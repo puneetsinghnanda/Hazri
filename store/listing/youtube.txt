@@ -1,0 +1,53 @@
+YOUTUBE: HAZRI PROMO VIDEO
+(The video Google Play shows on the store listing. Channel: Hazri, on hazriapp.dev@gmail.com.)
+
+TITLE (max 100; about 70 show in search)
+Hazri: Nitnem & Gurbani Path App with Audio | Japji Sahib, Sukhmani Sahib, Simran
+
+DESCRIPTION (the first two lines show before "more", so they carry the key words and the link)
+Hazri is a free Nitnem and Gurbani app for your daily Sikh path: read and listen to Japji Sahib, Jaap Sahib, Rehras Sahib, Kirtan Sohila and Sukhmani Sahib with audio, every line highlighted as it is recited.
+📲 Get Hazri on Google Play: https://play.google.com/store/apps/details?id=app.hazri
+
+No ads. No login. No password. Your Nitnem gutka, the Gurbani audio, the calendar and your diary are on your phone and work offline.
+
+What you can do with Hazri:
+✅ Nitnem Gurbani with audio: Japji Sahib, Jaap Sahib, Tav Prasad Savaiye, Chaupai Sahib, Anand Sahib, Rehras Sahib, Kirtan Sohila, Sukhmani Sahib and Ardas
+✅ Read along: each line lights up with the recitation, with Gurbani meanings (arth) and Hindi and English transliteration
+✅ Your whole Nitnem from Amrit Vela to night, with reminders at the time you choose
+✅ Waheguru Simran with a timer, and a live globe of the sangat in Simran right now, city by city, never by name
+✅ Paath together: Sangat groups and private groups for your family and Gurdwara, with a shared goal
+✅ The Nanakshahi calendar with every Gurpurab, Sangrand, Masya and Puranmashi, and a reminder on the morning
+✅ Illustrated Sikh saakhis, narrated in Punjabi
+✅ The Gurmat Quiz: 340 questions on the Gurus, Gurdwaras, banis and Sikh history
+✅ A private diary of your path, with your streak and badges
+✅ In Punjabi, Hindi and English
+
+🌐 Website: https://hazri.me
+🔒 Privacy: https://hazri.me/privacy
+✉️ Feedback and help: support@hazri.me
+
+Every line of Gurbani in Hazri comes from reviewed sources. Nothing is machine-translated.
+
+Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh 🙏
+
+#Nitnem #Gurbani #Waheguru
+
+(Chapters: only if your video has these sections. Add the real start times, the first must be 0:00, and YouTube needs at least three, each 10 seconds or longer.)
+0:00 Hazri: mark your Hazri every day
+0:00 Nitnem with audio
+0:00 Waheguru Simran
+0:00 Paath together with the sangat
+0:00 Nanakshahi calendar and Gurpurabs
+
+TAGS (paste as one comma-separated line; 348 of 500 characters)
+Hazri,Hazri app,Nitnem,Nitnem app,Gurbani,Gurbani app,Gurbani path,Nitnem path,Japji Sahib,Japji Sahib path,Sukhmani Sahib,Sukhmani Sahib path,Rehras Sahib,Kirtan Sohila,Jaap Sahib,Chaupai Sahib,Anand Sahib,Waheguru Simran,Naam Simran,Nanakshahi calendar,Gurpurab dates,Sikh app,Sikh prayer app,Gurmat quiz,Sikh saakhi,ਨਿਤਨੇਮ,ਗੁਰਬਾਣੀ,नितनेम,गुरबाणी
+
+SETTINGS
+Audience: No, it's not made for kids
+Visibility: Public (it can then be found on YouTube too) or Unlisted (only through Play)
+Category: Education (or People & Blogs)
+Video language and title/description language: English
+Comments: On, held for review if you prefer
+Monetisation: Off (Play will not show a video with ads)
+Embedding: Allowed
+License: Standard YouTube License
