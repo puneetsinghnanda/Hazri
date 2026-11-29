@@ -4151,8 +4151,9 @@ def _option(letter: str, text: str, state: str = "open") -> str:
             f'{text}</div>')
 
 
-def quiz_question() -> str:
-    """A question, answered wrong, design A of round 8 (owner, 2026-10-28;
+def quiz_question(right: bool = False) -> str:
+    """A question, answered wrong (or, with [right], answered right: the
+    chosen option green, the bar green and Right over the explanation), design A of round 8 (owner, 2026-10-28;
     QZ15): the question on a navy stage with the topic's drawing and five
     bars; the options as white cards over its foot, in the bank's order,
     marked at once; the explanation word for word with no source (QZ7); and
@@ -4169,7 +4170,8 @@ def quiz_question() -> str:
                 f'{"opacity:.5;" if state == "f" else ""}">'
                 f'<div style="width:34px;height:34px;border-radius:17px;flex:none;background:{mark_bg};color:{mark_fg};'
                 f'display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">{mark}</div>{text}</div>')
-    bars = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{"#F08A80" if i == 0 else "rgba(255,255,255,.18)"}"></div>'
+    first = "#6CCB9C" if right else "#F08A80"
+    bars = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{first if i == 0 else "rgba(255,255,255,.18)"}"></div>'
                    for i in range(5))
     close = ('<svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>')
     return f"""
@@ -4189,9 +4191,9 @@ def quiz_question() -> str:
     Puran Singh Ji establish the Pingalwara, a home for destitute and disabled people?</div>
 </div>
 <div class="col" style="gap:10px;padding:0 20px;margin-top:-34px">
-  {opt("A", "Lahore", "w")}{opt("B", "Ludhiana", "f")}{opt("C", "Amritsar", "r")}{opt("D", "Delhi", "f")}
-  <div class="card col" style="background:var(--kesriSoft);box-shadow:none;padding:14px 16px;gap:4px">
-    <div style="font-weight:700;color:var(--kesriInk)">The answer is Amritsar</div>
+  {opt("A", "Lahore", "f" if right else "w")}{opt("B", "Ludhiana", "f")}{opt("C", "Amritsar", "r")}{opt("D", "Delhi", "f")}
+  <div class="card col" style="background:var(--{"sageSoft" if right else "kesriSoft"});box-shadow:none;padding:14px 16px;gap:4px">
+    <div style="font-weight:700;color:var(--{"sage" if right else "kesriInk"})">{"Right" if right else "The answer is Amritsar"}</div>
     <div style="font-size:14px;line-height:1.45;color:var(--ink2)">After Partition in 1947, Bhagat Puran Singh Ji
       settled in Amritsar and set up the Pingalwara to care for the destitute and disabled.</div>
   </div>
@@ -5335,6 +5337,7 @@ SCREENS = [
     ("112-MenuSaakhis", "Menu — the left drawer, with Saakhis", menu_saakhis),
     ("113-TodayQuiz", "Today — scrolled to the quiz and the saakhis", today_quiz),
     ("114-QuizQuestion", "Gurmat Quiz — a question, answered wrong", quiz_question),
+    ("143-QuizQuestionRight", "Gurmat Quiz — a question, answered right", lambda: quiz_question(True)),
     ("115-QuizResult", "Gurmat Quiz — your answers", quiz_result),
     ("116-QuizBoard", "Gurmat Quiz — one quiz's leaderboard", quiz_board),
     ("117-QuizBoardNoProfile", "Gurmat Quiz — everyone, without a profile", quiz_board_no_profile),
