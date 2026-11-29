@@ -116,5 +116,14 @@
       "85-TodayAppBar.light",
       "89-SimranSitting.dark"
     ]
+  },
+  "thumbnail": {
+    "_comment": "The promo video's YouTube thumbnail. `screens` are left, centre, right. `live` replaces the Simran screen's live-today count for this picture alone, and the counter is lifted out of the screen; it is an illustration, and wants the real figure once Hazri has one.",
+    "screens": [
+      "43-Vichar.light",
+      "88-Simran.dark",
+      "85-TodayAppBar.light"
+    ],
+    "live": "1,248"
   }
 }

@@ -99,14 +99,17 @@ function feature() {
 // The promo video's YouTube thumbnail, 1280 x 720: the feature graphic's
 // ringed name, made larger for a picture that is often seen small, and
 // three phones.
-function thumbnail() {
-  const [a, b, c] = cfg.feature.screens;
+function thumbnail(liveBox) {
+  const [left, mid, right] = cfg.thumbnail.screens;
+  const globe = mid + '#live';
   return `<div class="stage" style="width:1280px;height:720px;color:${INK};background:radial-gradient(90% 90% at 40% 40%, #FFFFFF, #E6E7EE)">
-    <div style="position:absolute;left:80px;top:96px;display:flex;align-items:center;gap:18px">${mark(76, NAVY, KESRI)}<span style="font-size:52px;font-weight:700">Hazri</span></div>
-    <h1 class="disp" style="position:absolute;left:70px;top:210px;width:640px;font-size:118px;line-height:.98;font-weight:900;letter-spacing:-.02em">NITNEM &amp; ${ring('GURBANI')}</h1>
-    <p style="position:absolute;left:80px;top:500px;width:560px;font-size:40px;line-height:1.25;font-weight:600;color:#3a3d5c">With audio, Simran and Sangat. No ads, no login.</p>
-    <svg width="420" height="180" style="position:absolute;left:560px;top:40px" viewBox="0 0 420 180"><path d="M10 150 C 130 30, 240 180, 360 50" fill="none" stroke="${INK}" stroke-width="6" stroke-dasharray="3 20" stroke-linecap="round"/></svg>
-    ${phone(a, 280, 700, 150, frameB, 'transform:rotate(-7deg)')}${phone(c, 280, 990, 170, frameB, 'transform:rotate(7deg)')}${phone(b, 300, 840, 90, frameB, 'z-index:2')}</div>`;
+    <div style="position:absolute;left:70px;top:80px;display:flex;align-items:center;gap:18px">${mark(76, NAVY, KESRI)}<span style="font-size:52px;font-weight:700">Hazri</span></div>
+    <h1 class="disp" style="position:absolute;left:60px;top:190px;width:600px;font-size:110px;line-height:.98;font-weight:900;letter-spacing:-.02em">NITNEM &amp; ${ring('GURBANI')}</h1>
+    <p style="position:absolute;left:70px;top:470px;width:520px;font-size:38px;line-height:1.25;font-weight:600;color:#3a3d5c">With audio, Simran and Sangat. No ads, no login.</p>
+    ${phone(left, 260, 640, 170, frameB, 'transform:rotate(-7deg)')}${phone(right, 260, 1000, 180, frameB, 'transform:rotate(7deg)')}${phone(globe, 290, 810, 80, frameB, 'z-index:2')}
+    ${pop(globe, liveBox, 2.3, 600, 600, 'z-index:3;background-color:#0C0F24;box-shadow:0 30px 80px rgba(0,0,0,.35);outline:5px solid #fff;transform:rotate(-3deg)')}
+    <div class="chip" style="left:610px;top:530px;padding:12px 24px;font-size:28px;z-index:4;box-shadow:0 18px 50px rgba(27,29,58,.25);transform:rotate(-4deg)">
+      <span class="dot" style="background:#5BD38D"></span>Live now</div></div>`;
 }
 // ---- the developer page ------------------------------------------------------
 // Play Console -> Settings -> Developer page. The developer is Puneet Singh
@@ -138,13 +141,29 @@ function devHeader() {
 
 (async () => {
   const browser = await chromium.launch();
-  const names = new Set([...cfg.slides.map((s) => s.screen), ...cfg.feature.screens]);
+  const names = new Set([...cfg.slides.map((s) => s.screen), ...cfg.feature.screens, ...cfg.thumbnail.screens]);
   const raw = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   for (const n of names) {
     await raw.goto(file('design', 'html', n + '.html'));
     await raw.waitForTimeout(700); // the globe and the fonts settle
     ss[n] = 'data:image/png;base64,' + (await raw.screenshot()).toString('base64');
   }
+
+  // The thumbnail's Simran screen, with its live count set to cfg.thumbnail.live,
+  // and the box of the line that shows it, for lifting out.
+  const live = cfg.thumbnail.screens[1];
+  await raw.goto(file('design', 'html', live + '.html'));
+  await raw.waitForTimeout(700);
+  const liveBox = await raw.evaluate((count) => {
+    const span = [...document.querySelectorAll('span')].find((e) => /live/.test(e.parentElement.textContent) && /^\d[\d,]*$/.test(e.textContent.trim()));
+    span.textContent = count;
+    // The words alone, not the full-width line they sit in.
+    const range = document.createRange();
+    range.selectNodeContents(span.parentElement);
+    const r = range.getBoundingClientRect();
+    return [r.x - 12, r.y - 6, r.width + 24, r.height + 12];
+  }, cfg.thumbnail.live);
+  ss[live + '#live'] = 'data:image/png;base64,' + (await raw.screenshot()).toString('base64');
 
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   const render = async (html, w, h, rel) => {
@@ -158,7 +177,7 @@ function devHeader() {
   fs.mkdirSync(out, { recursive: true });
   for (let i = 0; i < cfg.slides.length; i++) await render(slide(cfg.slides[i], i), 1080, 1920, `screenshot-${i + 1}.png`);
   await render(feature(), 1024, 500, 'feature-graphic.png');
-  await render(thumbnail(), 1280, 720, 'youtube-thumbnail.png');
+  await render(thumbnail(liveBox), 1280, 720, 'youtube-thumbnail.png');
   fs.mkdirSync(path.join(out, 'developer'), { recursive: true });
   await render(devMonogram(), 512, 512, 'developer/icon-monogram.png');
   await render(devMark(), 512, 512, 'developer/icon-mark.png');
