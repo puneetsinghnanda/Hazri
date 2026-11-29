@@ -749,7 +749,7 @@ numbers and none is invented.
   Share). There is no "More to read" on it: the library is reached from the
   menu (owner, 2026-10-10).
 - **Share** (owner, 2026-11-25, option V-C; `16-sharing.md` VC1-VC16,
-  designs 132-134): opens **Make a card**, the card as it will be sent above
+  designs 132-134; **specified, not built** as of 2026-11-29): opens **Make a card**, the card as it will be sent above
   three tabs. **Style**: Of the day (default: Remembrance on a Shaheedi or
   Joti Jot day, Prakash on a Prakash or Gurgaddi Purab, otherwise Amrit Vela),
   Folio (the paper card with a kesri border and ੴ), Amrit Vela, Raat,

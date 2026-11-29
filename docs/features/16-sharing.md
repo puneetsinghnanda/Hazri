@@ -1,6 +1,9 @@
 # 16 · Sharing
 
-Written 2026-11-25 with the owner, after one round of design
+**Specified and designed, not built** (checked 2026-11-29: no Make a card
+screen, invite sheet or Share with family action is in `lib/`, and none of
+§6's strings is in the ARB files; Share still opens the old words-or-picture
+sheet). Written 2026-11-25 with the owner, after one round of design
 (`design/review/sharing-designs.html`, published for review the same day).
 The owner chose **V-C** for the ਅੱਜ ਦਾ ਵਿਚਾਰ card, **G-A** for the group
 invite, **P-A** for a Sikh calendar day, and the four link previews (**L**).
