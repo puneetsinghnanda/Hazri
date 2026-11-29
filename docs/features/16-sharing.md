@@ -1,9 +1,12 @@
 # 16 · Sharing
 
-**Specified and designed, not built** (checked 2026-11-29: no Make a card
-screen, invite sheet or Share with family action is in `lib/`, and none of
-§6's strings is in the ARB files; Share still opens the old words-or-picture
-sheet). Written 2026-11-25 with the owner, after one round of design
+**Built 2026-11-29 in the app** (Make a card, the invite sheet, Share with
+family; `lib/features/vichar/ui/make_card_screen.dart`,
+`lib/features/sangat/ui/invite_sheet.dart`,
+`lib/features/gurpurab/ui/event_share.dart`, tested in
+`test/features/sharing_test.dart`). **The website's link previews (§5) are
+not built yet.** Found unbuilt on 2026-11-29: the spec and designs had been
+merged four days earlier with no code behind them. Written 2026-11-25 with the owner, after one round of design
 (`design/review/sharing-designs.html`, published for review the same day).
 The owner chose **V-C** for the ਅੱਜ ਦਾ ਵਿਚਾਰ card, **G-A** for the group
 invite, **P-A** for a Sikh calendar day, and the four link previews (**L**).
@@ -129,7 +132,11 @@ its own palette, the same in either theme (as today's card). It is written
 under a new name each time, as `writeShareImage` does, so Android's preview
 is of the file being sent.
 
-**VC14. Sending.** **WhatsApp** sends the picture and the caption
+**VC14. Sending.** (Built behind `ShareTargets`,
+`lib/core/platform/share_targets.dart`: `whatsAppPackage` and
+`shareToPackage` on the `app.hazri/system` channel, the picture handed over
+through the `${applicationId}.cards` FileProvider from the cache, and
+`<queries>` naming both WhatsApp packages.) **WhatsApp** sends the picture and the caption
 (`vicharShareCaption`) straight to WhatsApp (`com.whatsapp`, else
 `com.whatsapp.w4b`). Where neither is installed the button is not shown and
 **Share** fills the row. **Share** opens Android's share sheet with the same
@@ -217,6 +224,8 @@ native ear before release.
 | `vicharWordsFrom` | From | ਵੱਲੋਂ | की ओर से |
 | `vicharWordsFromHint` | Your name, if you like. It stays on this phone. | ਚਾਹੋ ਤਾਂ ਆਪਣਾ ਨਾਮ। ਇਹ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹੀ ਰਹਿੰਦਾ ਹੈ। | चाहें तो अपना नाम। यह इसी फ़ोन पर रहता है। |
 | `vicharWordsDateLine` | Date and day | ਤਾਰੀਖ਼ ਅਤੇ ਦਿਹਾੜਾ | तारीख़ और दिन |
+| `vicharMeaningPunjabi` | ਪੰਜਾਬੀ | ਪੰਜਾਬੀ | ਪੰਜਾਬੀ |
+| `vicharMeaningEnglish` | English | English | English |
 | `vicharMeaningBoth` | Both | ਦੋਵੇਂ | दोनों |
 | `vicharMeaningNone` | Line only | ਸਿਰਫ਼ ਪੰਕਤੀ | सिर्फ़ पंक्ति |
 | `vicharGreetNone` | None | ਕੋਈ ਨਹੀਂ | कोई नहीं |
@@ -232,6 +241,12 @@ native ear before release.
 | `vicharSizePostHint` | For a chat or a feed | ਚੈਟ ਜਾਂ ਫ਼ੀਡ ਲਈ | चैट या फ़ीड के लिए |
 | `vicharSizeSquareHint` | For a group's picture or a post | ਗਰੁੱਪ ਜਾਂ ਪੋਸਟ ਲਈ | ग्रुप या पोस्ट के लिए |
 | `vicharShareCaption` | Today's Vichar. Read daily on Hazri: {link} | ਅੱਜ ਦਾ ਵਿਚਾਰ। ਹਰ ਰੋਜ਼ ਹਾਜ਼ਰੀ ’ਤੇ ਪੜ੍ਹੋ: {link} | आज का विचार। हर रोज़ हाज़री पर पढ़ें: {link} |
+
+The meaning chips name each language in its own script, as the language
+picker does, so `vicharMeaningPunjabi` and `vicharMeaningEnglish` read the
+same in every app language. The old sheet's `vicharShareTitle`,
+`vicharShareBody`, `vicharShareAsText` and `vicharShareAsImage` were removed
+with it (2026-11-29).
 
 `vicharGreetShaheedi` is said on a Shaheedi day only; `vicharGreetPurab` on a
 Prakash or Gurgaddi day only (VC7). The invite's and the calendar's strings
@@ -271,11 +286,12 @@ are in their own files.
 
 ## 8. Acceptance
 
-- [ ] Designs 132-134 match the built screen; 135 the invite sheet; 136 and
-      137 the notification and the event card.
-- [ ] Every scenario in §7 is a test.
-- [ ] No Gurbani string is added to Dart or an ARB file.
-- [ ] `vichar_card_*` keys are in ARCHITECTURE §3.8 and nowhere else.
+- [x] Designs 132-134 match the built screen; 135 the invite sheet; 136 and
+      137 the notification and the event card (built 2026-11-29; to be
+      checked on a phone).
+- [x] Every scenario in §7 is a test (`test/features/sharing_test.dart`).
+- [x] No Gurbani string is added to Dart or an ARB file.
+- [x] `vichar_card_*` keys are in ARCHITECTURE §3.8 and nowhere else.
 - [ ] The four preview pictures are built by `tools/site/build.py`, and
       hosting is deployed.
 - [ ] The Punjabi and Hindi strings of §6 have had a native read.

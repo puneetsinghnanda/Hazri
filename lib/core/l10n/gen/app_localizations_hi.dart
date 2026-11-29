@@ -1138,18 +1138,6 @@ class LHi extends L {
   String get vicharExplore => 'और देखें';
 
   @override
-  String get vicharShareTitle => 'यह विचार साझा करें';
-
-  @override
-  String get vicharShareBody => 'भेजने का तरीका चुनें';
-
-  @override
-  String get vicharShareAsText => 'पाठ के रूप में';
-
-  @override
-  String get vicharShareAsImage => 'छवि के रूप में';
-
-  @override
   String get vicharMeaningPa => 'पंजाबी में';
 
   @override
@@ -4469,4 +4457,173 @@ class LHi extends L {
   @override
   String get privacyPhonePlay =>
       'अपडेट और रेटिंग: ये इस फ़ोन पर गूगल प्ले के ज़रिए होते हैं, और हाज़िरी आपकी रेटिंग कभी नहीं देखती';
+
+  @override
+  String get vicharCardTitle => 'कार्ड बनाएँ';
+
+  @override
+  String get vicharCardTabStyle => 'रूप';
+
+  @override
+  String get vicharCardTabWords => 'शब्द';
+
+  @override
+  String get vicharCardTabSize => 'आकार';
+
+  @override
+  String get vicharCardAsText => 'टेक्स्ट में';
+
+  @override
+  String get vicharCardWhatsApp => 'WhatsApp';
+
+  @override
+  String get vicharCardShare => 'शेयर करें';
+
+  @override
+  String get vicharStyleOfDay => 'आज का';
+
+  @override
+  String get vicharStyleFolio => 'पत्रा';
+
+  @override
+  String get vicharStyleDawn => 'अमृत वेला';
+
+  @override
+  String get vicharStyleNight => 'रात';
+
+  @override
+  String get vicharStylePhulkari => 'फुलकारी';
+
+  @override
+  String get vicharStyleBold => 'गाढ़ा';
+
+  @override
+  String get vicharStylePhoto => 'तस्वीर';
+
+  @override
+  String vicharStyleResolves(String style) {
+    return 'आज: $style';
+  }
+
+  @override
+  String get vicharStyleRemembrance => 'स्मरण';
+
+  @override
+  String get vicharStylePrakash => 'प्रकाश पर्व';
+
+  @override
+  String get vicharWordsGreeting => 'शुभकामना';
+
+  @override
+  String get vicharWordsMeaning => 'अर्थ';
+
+  @override
+  String get vicharWordsFrom => 'की ओर से';
+
+  @override
+  String get vicharWordsFromHint =>
+      'चाहें तो अपना नाम। यह इसी फ़ोन पर रहता है।';
+
+  @override
+  String get vicharWordsDateLine => 'तारीख़ और दिन';
+
+  @override
+  String get vicharMeaningPunjabi => 'ਪੰਜਾਬੀ';
+
+  @override
+  String get vicharMeaningEnglish => 'English';
+
+  @override
+  String get vicharMeaningBoth => 'दोनों';
+
+  @override
+  String get vicharMeaningNone => 'सिर्फ़ पंक्ति';
+
+  @override
+  String get vicharGreetNone => 'कोई नहीं';
+
+  @override
+  String get vicharGreetMorning => 'शुभ प्रभात जी';
+
+  @override
+  String get vicharGreetFateh => 'वाहिगुरु जी का खालसा, वाहिगुरु जी की फ़तह';
+
+  @override
+  String get vicharGreetShaheedi => 'शहीदों को कोटि कोटि प्रणाम';
+
+  @override
+  String get vicharGreetPurab => 'गुरपुरब की लख लख बधाइयाँ';
+
+  @override
+  String vicharFrom(String name) {
+    return '$name की ओर से';
+  }
+
+  @override
+  String get vicharSizeStatus => 'स्टेटस';
+
+  @override
+  String get vicharSizePost => 'पोस्ट';
+
+  @override
+  String get vicharSizeSquare => 'वर्गाकार';
+
+  @override
+  String get vicharSizeStatusHint =>
+      'WhatsApp स्टेटस और स्टोरी के लिए, QR कोड के साथ';
+
+  @override
+  String get vicharSizePostHint => 'चैट या फ़ीड के लिए';
+
+  @override
+  String get vicharSizeSquareHint => 'ग्रुप या पोस्ट के लिए';
+
+  @override
+  String vicharShareCaption(String link) {
+    return 'आज का विचार। हर रोज़ हाज़री पर पढ़ें: $link';
+  }
+
+  @override
+  String get sangatInviteTitle => 'परिवार को बुलाएँ';
+
+  @override
+  String get sangatInviteOpening => 'आइए मिलकर पाठ करें 🙏';
+
+  @override
+  String get sangatInviteAsSent => 'संदेश, जैसा यह भेजा जाएगा';
+
+  @override
+  String get sangatInviteWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String get sangatInviteOtherApps => 'अन्य ऐप';
+
+  @override
+  String get sangatInviteCopyCode => 'कोड कॉपी करें';
+
+  @override
+  String get notifActionShareFamily => 'परिवार के साथ शेयर करें';
+
+  @override
+  String get eventCardKickerShaheedi => 'शहीदी दिवस';
+
+  @override
+  String get eventCardKickerJotiJot => 'ज्योति ज्योत दिवस';
+
+  @override
+  String get eventCardKickerPrakash => 'प्रकाश पर्व';
+
+  @override
+  String get eventCardKickerGurgaddi => 'गुरगद्दी पर्व';
+
+  @override
+  String get eventCardKickerDay => 'सिख कैलेंडर में';
+
+  @override
+  String get eventCardFoot => 'पूरी कहानी हाज़री पर पढ़ें';
+
+  @override
+  String eventCardCaption(String event, String link) {
+    return '$event। हाज़री पर संगत के साथ दिन याद करें: $link';
+  }
 }

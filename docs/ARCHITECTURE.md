@@ -720,6 +720,13 @@ carries `isFromPlay`, `checkUpdate`, `startUpdate`, `completeUpdate` and
 and sends `updateState` and `updateAccepted` back. Neither talks to Hazri's
 backend; both talk only to the Play Store app on the phone.
 
+Sharing (`16-sharing.md` VC14, 08-sangat IV4b, 02 CE7; 2026-11-29) adds two
+methods to `app.hazri/system`: `whatsAppPackage` (`com.whatsapp`, else
+`com.whatsapp.w4b`, else null, both named in the manifest's `<queries>`) and
+`shareToPackage` (text, and a card from the cache handed over through the
+`${applicationId}.cards` FileProvider, `res/xml/card_paths.xml`). Dart reaches
+them through `ShareTargets` (`lib/core/platform/share_targets.dart`).
+
 ### 3.10 Android backup
 
 `android:allowBackup="true"` with `dataExtractionRules` and

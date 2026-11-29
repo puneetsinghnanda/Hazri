@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -14,9 +13,8 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/progress_ring.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../nitnem/domain/bani.dart';
-import '../../profile/ui/messages.dart';
-import '../data/sangat_api.dart';
 import '../domain/sangat_models.dart';
+import 'invite_sheet.dart';
 
 /// "5000 Japji Sahib by 31 Dec" or "100000 minutes of Naam Simran by 31 Dec".
 String goalSummary(BuildContext context, WidgetRef ref, SangatGoal g) {
@@ -403,34 +401,9 @@ class _PillButton extends StatelessWidget {
   }
 }
 
-/// IV2, IV4: reuses the current code or makes a new one, then Android's
-/// share sheet with `sangatInviteMessage`.
-Future<void> shareInvite(BuildContext context, WidgetRef ref, SangatGroup group) async {
-  final l = L.of(context);
-  final dates = HazriDates.of(context);
-  final banis = ref.read(banisProvider).value ?? const <Bani>[];
-  try {
-    final invite = await ref.read(sangatApiProvider).invite(group.groupId);
-    final g = group.goal;
-    final goal = g == null
-        ? ''
-        : g.isSimran
-        ? l.sangatSimranMinutesUnit
-        : banis.where((b) => b.id == g.baniId).firstOrNull?.name(l.localeName) ?? '';
-    await Share.share(
-      l.sangatInviteMessage(
-        group.displayName(l.localeName),
-        g?.target ?? 0,
-        goal,
-        g == null ? '' : dates.shortDate(parseLocalDateKey(g.endDay)),
-        invite.link,
-        invite.code,
-      ),
-    );
-  } on Object catch (e) {
-    if (context.mounted) ProfileMessages.snack(context, ProfileMessages.of(l, e));
-  }
-}
+/// IV2, IV4, IV4a: the invite sheet (design 135).
+Future<void> shareInvite(BuildContext context, WidgetRef ref, SangatGroup group) =>
+    showInviteSheet(context, group);
 
 /// "Updated 9:41 AM", with the offline line when the last refresh failed.
 class UpdatedLine extends StatelessWidget {

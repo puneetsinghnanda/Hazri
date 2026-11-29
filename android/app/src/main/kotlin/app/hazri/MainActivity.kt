@@ -206,12 +206,61 @@ class MainActivity : AudioServiceActivity() {
                             result.success(false)
                         }
                     }
+                    // 16-sharing VC14, 08-sangat IV4b: which WhatsApp is on
+                    // the phone, or null, so its button shows only then.
+                    "whatsAppPackage" -> result.success(
+                        listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { installed(it) },
+                    )
+                    // The same: text, and a card from the cache if given,
+                    // handed straight to that app. False when it cannot be.
+                    "shareToPackage" -> result.success(
+                        shareToPackage(
+                            call.argument<String>("package") ?: "",
+                            call.argument<String>("text") ?: "",
+                            call.argument<String>("image"),
+                        ),
+                    )
                     // 08-sangat IV6: the Play install referrer, once. Answers
                     // null when Play has none or the service is missing.
                     "installReferrer" -> readInstallReferrer(result)
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun installed(pkg: String): Boolean = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getPackageInfo(pkg, android.content.pm.PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(pkg, 0)
+        }
+        true
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun shareToPackage(pkg: String, text: String, image: String?): Boolean {
+        if (pkg.isEmpty() || !installed(pkg)) return false
+        return try {
+            val intent = Intent(Intent.ACTION_SEND).setPackage(pkg).putExtra(Intent.EXTRA_TEXT, text)
+            if (image != null) {
+                val uri = androidx.core.content.FileProvider.getUriForFile(
+                    this,
+                    "$packageName.cards",
+                    java.io.File(image),
+                )
+                intent.type = "image/png"
+                intent.putExtra(Intent.EXTRA_STREAM, uri)
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } else {
+                intent.type = "text/plain"
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun readInstallReferrer(result: MethodChannel.Result) {

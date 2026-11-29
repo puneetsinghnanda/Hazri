@@ -427,9 +427,19 @@ abstract final class ReminderPlanner {
       title: title,
       body: body,
       route: '/gurpurab',
-      actions: [NotificationAction(id: 'calendar', label: l.notifActionSeeCalendar, route: '/gurpurab')],
+      actions: _eventActions(l, e),
     );
   }
+
+  /// CE7: Share with family, then See calendar.
+  static List<NotificationAction> _eventActions(L l, PlannerEvent e) => [
+    NotificationAction(
+      id: 'share',
+      label: l.notifActionShareFamily,
+      route: '/gurpurab?share=${Uri.encodeQueryComponent(e.id)}',
+    ),
+    NotificationAction(id: 'calendar', label: l.notifActionSeeCalendar, route: '/gurpurab'),
+  ];
 
   /// CE6: the evening before, at 20:00 of [day], for an event on the next day.
   /// Remembrance for joti-jot and shaheedi, plain for every other kind.
@@ -442,7 +452,7 @@ abstract final class ReminderPlanner {
       title: remember ? l.notifEveRememberTitle(e.name) : l.notifEveTitle(e.name),
       body: l.notifEveBody,
       route: '/gurpurab',
-      actions: [NotificationAction(id: 'calendar', label: l.notifActionSeeCalendar, route: '/gurpurab')],
+      actions: _eventActions(l, e),
     );
   }
 

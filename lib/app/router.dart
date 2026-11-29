@@ -233,7 +233,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => QuizBoardScreen(scope: state.uri.queryParameters['scope']),
       ),
       GoRoute(path: Routes.quizMe, builder: (_, _) => const QuizMeScreen()),
-      GoRoute(path: Routes.gurpurab, builder: (_, _) => const GurpurabScreen()),
+      GoRoute(
+        path: Routes.gurpurab,
+        builder: (_, s) => GurpurabScreen(shareEventId: s.uri.queryParameters['share']),
+      ),
       GoRoute(path: Routes.goals, builder: (_, _) => const GoalsScreen()),
       GoRoute(path: Routes.goalPlan, builder: (_, _) => const GoalPlannerScreen()),
       GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),

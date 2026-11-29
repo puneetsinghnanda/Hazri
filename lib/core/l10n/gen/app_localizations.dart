@@ -2079,30 +2079,6 @@ abstract class L {
   /// **'Explore'**
   String get vicharExplore;
 
-  /// No description provided for @vicharShareTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share this Vichar'**
-  String get vicharShareTitle;
-
-  /// No description provided for @vicharShareBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how to send it'**
-  String get vicharShareBody;
-
-  /// No description provided for @vicharShareAsText.
-  ///
-  /// In en, this message translates to:
-  /// **'As text'**
-  String get vicharShareAsText;
-
-  /// No description provided for @vicharShareAsImage.
-  ///
-  /// In en, this message translates to:
-  /// **'As image'**
-  String get vicharShareAsImage;
-
   /// No description provided for @vicharMeaningPa.
   ///
   /// In en, this message translates to:
@@ -7809,6 +7785,324 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Updates and the rating card: they go through Google Play on this phone, and Hazri never sees your rating'**
   String get privacyPhonePlay;
+
+  /// No description provided for @vicharCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a card'**
+  String get vicharCardTitle;
+
+  /// No description provided for @vicharCardTabStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get vicharCardTabStyle;
+
+  /// No description provided for @vicharCardTabWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get vicharCardTabWords;
+
+  /// No description provided for @vicharCardTabSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get vicharCardTabSize;
+
+  /// No description provided for @vicharCardAsText.
+  ///
+  /// In en, this message translates to:
+  /// **'As text'**
+  String get vicharCardAsText;
+
+  /// No description provided for @vicharCardWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get vicharCardWhatsApp;
+
+  /// No description provided for @vicharCardShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get vicharCardShare;
+
+  /// No description provided for @vicharStyleOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Of the day'**
+  String get vicharStyleOfDay;
+
+  /// No description provided for @vicharStyleFolio.
+  ///
+  /// In en, this message translates to:
+  /// **'Folio'**
+  String get vicharStyleFolio;
+
+  /// No description provided for @vicharStyleDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Amrit Vela'**
+  String get vicharStyleDawn;
+
+  /// No description provided for @vicharStyleNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Raat'**
+  String get vicharStyleNight;
+
+  /// No description provided for @vicharStylePhulkari.
+  ///
+  /// In en, this message translates to:
+  /// **'Phulkari'**
+  String get vicharStylePhulkari;
+
+  /// No description provided for @vicharStyleBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get vicharStyleBold;
+
+  /// No description provided for @vicharStylePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get vicharStylePhoto;
+
+  /// No description provided for @vicharStyleResolves.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {style}'**
+  String vicharStyleResolves(String style);
+
+  /// No description provided for @vicharStyleRemembrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembrance'**
+  String get vicharStyleRemembrance;
+
+  /// No description provided for @vicharStylePrakash.
+  ///
+  /// In en, this message translates to:
+  /// **'Prakash Purab'**
+  String get vicharStylePrakash;
+
+  /// No description provided for @vicharWordsGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Greeting'**
+  String get vicharWordsGreeting;
+
+  /// No description provided for @vicharWordsMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get vicharWordsMeaning;
+
+  /// No description provided for @vicharWordsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get vicharWordsFrom;
+
+  /// No description provided for @vicharWordsFromHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, if you like. It stays on this phone.'**
+  String get vicharWordsFromHint;
+
+  /// No description provided for @vicharWordsDateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and day'**
+  String get vicharWordsDateLine;
+
+  /// No description provided for @vicharMeaningPunjabi.
+  ///
+  /// In en, this message translates to:
+  /// **'ਪੰਜਾਬੀ'**
+  String get vicharMeaningPunjabi;
+
+  /// No description provided for @vicharMeaningEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get vicharMeaningEnglish;
+
+  /// No description provided for @vicharMeaningBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get vicharMeaningBoth;
+
+  /// No description provided for @vicharMeaningNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Line only'**
+  String get vicharMeaningNone;
+
+  /// No description provided for @vicharGreetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get vicharGreetNone;
+
+  /// No description provided for @vicharGreetMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning ji'**
+  String get vicharGreetMorning;
+
+  /// No description provided for @vicharGreetFateh.
+  ///
+  /// In en, this message translates to:
+  /// **'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh'**
+  String get vicharGreetFateh;
+
+  /// No description provided for @vicharGreetShaheedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Our salute to the Shaheeds'**
+  String get vicharGreetShaheedi;
+
+  /// No description provided for @vicharGreetPurab.
+  ///
+  /// In en, this message translates to:
+  /// **'Greetings on the Gurpurab'**
+  String get vicharGreetPurab;
+
+  /// No description provided for @vicharFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String vicharFrom(String name);
+
+  /// No description provided for @vicharSizeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get vicharSizeStatus;
+
+  /// No description provided for @vicharSizePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get vicharSizePost;
+
+  /// No description provided for @vicharSizeSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get vicharSizeSquare;
+
+  /// No description provided for @vicharSizeStatusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For WhatsApp Status and stories, with a QR code'**
+  String get vicharSizeStatusHint;
+
+  /// No description provided for @vicharSizePostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a chat or a feed'**
+  String get vicharSizePostHint;
+
+  /// No description provided for @vicharSizeSquareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a group\'s picture or a post'**
+  String get vicharSizeSquareHint;
+
+  /// No description provided for @vicharShareCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Vichar. Read daily on Hazri: {link}'**
+  String vicharShareCaption(String link);
+
+  /// No description provided for @sangatInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your family'**
+  String get sangatInviteTitle;
+
+  /// No description provided for @sangatInviteOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s do paath together 🙏'**
+  String get sangatInviteOpening;
+
+  /// No description provided for @sangatInviteAsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The message, exactly as it will be sent'**
+  String get sangatInviteAsSent;
+
+  /// No description provided for @sangatInviteWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sangatInviteWhatsApp;
+
+  /// No description provided for @sangatInviteOtherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get sangatInviteOtherApps;
+
+  /// No description provided for @sangatInviteCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get sangatInviteCopyCode;
+
+  /// No description provided for @notifActionShareFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with family'**
+  String get notifActionShareFamily;
+
+  /// No description provided for @eventCardKickerShaheedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaheedi day'**
+  String get eventCardKickerShaheedi;
+
+  /// No description provided for @eventCardKickerJotiJot.
+  ///
+  /// In en, this message translates to:
+  /// **'Joti Jot day'**
+  String get eventCardKickerJotiJot;
+
+  /// No description provided for @eventCardKickerPrakash.
+  ///
+  /// In en, this message translates to:
+  /// **'Prakash Purab'**
+  String get eventCardKickerPrakash;
+
+  /// No description provided for @eventCardKickerGurgaddi.
+  ///
+  /// In en, this message translates to:
+  /// **'Gurgaddi Purab'**
+  String get eventCardKickerGurgaddi;
+
+  /// No description provided for @eventCardKickerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Sikh calendar'**
+  String get eventCardKickerDay;
+
+  /// No description provided for @eventCardFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full story on Hazri'**
+  String get eventCardFoot;
+
+  /// No description provided for @eventCardCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{event}. Remember the day with the sangat on Hazri: {link}'**
+  String eventCardCaption(String event, String link);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
