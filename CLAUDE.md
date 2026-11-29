@@ -742,7 +742,11 @@ answers `500 INTERNAL` from the endpoint that needs it.
   (0.1.0), full rollout, published 27 Nov 2026 (`play.google.com/store/apps/details?id=app.hazri`);
   the website's buttons link to it. **1.0.0** (2026-11-29) is the next release: the version is
   `pubspec.yaml`'s, shown with the build number in Settings and About
-  (`formatAppVersion`), and it carries in-app updates and the rating card. What follows is how it got there.
+  (`formatAppVersion`), and it carries in-app updates and the rating card.
+  Build 326 (1.0.0) was uploaded to Play by the owner on 2026-11-29, and the
+  website's `/privacy` line about Play's updates and rating card was deployed
+  the same day. The update sheet first shows when the release after 1.0.0
+  reaches a phone that has 1.0.0 from Play. What follows is how it got there.
 - **Google Play: the first closed test is published** (submitted and approved 2026-11-01,
   build 281 / 0.1.0; build 293 uploaded to internal testing on 2026-11-09, and
   internal testing has its own tester list and opt-in link, separate from the
