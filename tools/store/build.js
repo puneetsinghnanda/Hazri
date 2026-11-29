@@ -5,6 +5,7 @@
 //
 //   screenshot-1.png ... screenshot-8.png   1080 x 1920, phone screenshots
 //   feature-graphic.png                     1024 x 500
+//   youtube-thumbnail.png                   1280 x 720, the promo video's thumbnail
 //   icon-512.png                            512 x 512, the launcher mark
 //
 //   node tools/store/build.js
@@ -95,6 +96,18 @@ function feature() {
     <svg width="400" height="200" style="position:absolute;left:520px;top:30px" viewBox="0 0 400 200"><path d="M10 170 C 120 40, 220 200, 330 60" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="3 18" stroke-linecap="round"/></svg>
     ${phone(b, 270, 690, 70, frameB)}</div>`;
 }
+// The promo video's YouTube thumbnail, 1280 x 720: the feature graphic's
+// ringed name, made larger for a picture that is often seen small, and
+// three phones.
+function thumbnail() {
+  const [a, b, c] = cfg.feature.screens;
+  return `<div class="stage" style="width:1280px;height:720px;color:${INK};background:radial-gradient(90% 90% at 40% 40%, #FFFFFF, #E6E7EE)">
+    <div style="position:absolute;left:80px;top:96px;display:flex;align-items:center;gap:18px">${mark(76, NAVY, KESRI)}<span style="font-size:52px;font-weight:700">Hazri</span></div>
+    <h1 class="disp" style="position:absolute;left:70px;top:210px;width:640px;font-size:118px;line-height:.98;font-weight:900;letter-spacing:-.02em">NITNEM &amp; ${ring('GURBANI')}</h1>
+    <p style="position:absolute;left:80px;top:500px;width:560px;font-size:40px;line-height:1.25;font-weight:600;color:#3a3d5c">With audio, Simran and Sangat. No ads, no login.</p>
+    <svg width="420" height="180" style="position:absolute;left:560px;top:40px" viewBox="0 0 420 180"><path d="M10 150 C 130 30, 240 180, 360 50" fill="none" stroke="${INK}" stroke-width="6" stroke-dasharray="3 20" stroke-linecap="round"/></svg>
+    ${phone(a, 280, 700, 150, frameB, 'transform:rotate(-7deg)')}${phone(c, 280, 990, 170, frameB, 'transform:rotate(7deg)')}${phone(b, 300, 840, 90, frameB, 'z-index:2')}</div>`;
+}
 // ---- the developer page ------------------------------------------------------
 // Play Console -> Settings -> Developer page. The developer is Puneet Singh
 // Nanda, for every app, so the monogram is the one that outlives Hazri; the
@@ -145,6 +158,7 @@ function devHeader() {
   fs.mkdirSync(out, { recursive: true });
   for (let i = 0; i < cfg.slides.length; i++) await render(slide(cfg.slides[i], i), 1080, 1920, `screenshot-${i + 1}.png`);
   await render(feature(), 1024, 500, 'feature-graphic.png');
+  await render(thumbnail(), 1280, 720, 'youtube-thumbnail.png');
   fs.mkdirSync(path.join(out, 'developer'), { recursive: true });
   await render(devMonogram(), 512, 512, 'developer/icon-monogram.png');
   await render(devMark(), 512, 512, 'developer/icon-mark.png');
