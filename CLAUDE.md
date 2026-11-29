@@ -722,6 +722,9 @@ answers `500 INTERNAL` from the endpoint that needs it.
   Google's Digital Asset Links API reads both on both hosts. Deploy hosting
   only from a branch whose `assetlinks.json` names both keys; one without
   Play's would break the links of every Play install.
+- **Hazri is live on Google Play in production** since 2026-11-27: build 318
+  (0.1.0), full rollout, published 27 Nov 2026 (`play.google.com/store/apps/details?id=app.hazri`);
+  the website's buttons link to it. What follows is how it got there.
 - **Google Play: the first closed test is published** (submitted and approved 2026-11-01,
   build 281 / 0.1.0; build 293 uploaded to internal testing on 2026-11-09, and
   internal testing has its own tester list and opt-in link, separate from the

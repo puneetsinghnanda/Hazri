@@ -7,7 +7,7 @@ Nitnem Gurbani with audio: Japji Sahib, Sukhmani Sahib, Simran, Gurpurab dates
 FULL DESCRIPTION (max 4000)
 Hazri is a Nitnem and Gurbani app for your daily Sikh path. Read and listen to Japji Sahib, Jaap Sahib, Rehras Sahib, Kirtan Sohila and Sukhmani Sahib with audio, follow the Nanakshahi calendar of Gurpurab dates, sit in Waheguru Simran and do path together with your family and sangat. Mark your Hazri to Waheguru, every day.
 
-No ads. No login. No password. Your Nitnem gutka, the Gurbani audio, the calendar and your diary are all on your phone and work offline.
+No ads. No login. No password. Your Nitnem gutka, the Gurbani audio, the calendar and your diary are all on your phone and work offline. Sukhmani Sahib's recitation downloads once, then stays.
 
 NITNEM GURBANI WITH AUDIO
 Every bani of the daily Nitnem, in Gurmukhi, each with its own recitation:
@@ -36,12 +36,16 @@ YOUR NITNEM, MORNING TO NIGHT
 NANAKSHAHI CALENDAR AND GURPURAB DATES
 • Every Gurpurab of the year: Prakash Purab, Gurgaddi Divas, Joti Jot and Shaheedi Purab
 • Sangrand, Masya and Puranmashi dates, Jor Melas and days of Sikh history
-• Today's Nanakshahi date, and a reminder on the morning of each Gurpurab
+• Today's Nanakshahi date, and a reminder the evening before each Gurpurab and on the morning itself
 • Stories of the Gurpurabs, historic Gurdwaras and days of Sikh history
 
 WAHEGURU SIMRAN
 • Sit in Naam Simran with a gentle Waheguru recitation and a timer
 • A live globe shows where the sangat is in Simran right now, city by city. Never by name
+
+LIVE SANGAT
+• Naam Simran, Mool Mantar and Chaupai Sahib play around the clock, at the same moment on every phone
+• Open one and listen with everyone who is there, see how many are listening, and sit for as long as you like
 
 SIKH SAAKHIS (SAKHIS)
 • Illustrated saakhis from Sikh history and the lives of the Gurus
@@ -50,7 +54,7 @@ SIKH SAAKHIS (SAKHIS)
 GURMAT QUIZ
 • 340 Sikh quiz questions in 17 topics: the ten Gurus, Sri Guru Granth Sahib Ji, the Five Takhts, historic Gurdwaras, Sikh banis, Sikh heroes, Sikh history and culture
 • Five questions at a time, with a new topic each day
-• Make a profile to earn points and climb the daily, weekly and monthly leaderboards
+• Make a profile to earn points and climb the leaderboards for today, the month and all time
 
 DO PATH TOGETHER WITH THE SANGAT
 • Join the Sangat groups for Japji Sahib, Sukhmani Sahib and Naam Simran
