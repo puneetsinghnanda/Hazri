@@ -122,6 +122,10 @@ dependencies {
     // invite's code (08-sangat IV6). MainActivity calls it directly rather
     // than through a plugin.
     implementation("com.android.installreferrer:installreferrer:2.2")
+    // Google Play's in-app updates and rating card (17-app-updates.md,
+    // 18-rate-app.md), called from PlayCore.kt rather than through plugins.
+    implementation("com.google.android.play:app-update:2.1.0")
+    implementation("com.google.android.play:review:2.0.1")
 }
 
 flutter {

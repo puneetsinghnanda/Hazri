@@ -708,6 +708,17 @@ No `user.db` table is added. Every backed-up row already has `id`, `updatedAt` a
 | `snoozed:{reminderId}:{day}` | A goal reminder already snoozed once that day | `02-notifications.md` §6.3 |
 | `quiz_me_v1` | The last `GET /quiz/me` answer, so the quiz page and Your numbers open offline | `14-quiz.md` QZ35 |
 | `quiz_boards_v1` | The last copy of each board shown, keyed by board id, for "Not updated · no connection" | `14-quiz.md` QZ30 |
+| `app_update_checked_v1` | The local date Google Play was last asked for an update (once a day) | `17-app-updates.md` AU1 |
+| `app_update_declined_v1` | The local date No thanks was tapped on Play's update sheet; Play is not asked again for 3 days | `17-app-updates.md` AU3 |
+| `rate_asked_at_v1` | The hazri count the rating card was last asked for at (7, 14, 21, 28) | `18-rate-app.md` RA1 |
+| `rate_asks_v1` | How many times the rating card was asked for, up to 4 | `18-rate-app.md` RA4 |
+| `rate_done_v1` | True once Rate Hazri on Play Store was tapped in the menu; never asked again | `18-rate-app.md` RA5 |
+
+The method channel `app.hazri/play` (`android/.../PlayCore.kt`, 2026-11-29)
+carries `isFromPlay`, `checkUpdate`, `startUpdate`, `completeUpdate` and
+`requestReview` to Google Play Core's `app-update` and `review` libraries,
+and sends `updateState` and `updateAccepted` back. Neither talks to Hazri's
+backend; both talk only to the Play Store app on the phone.
 
 ### 3.10 Android backup
 

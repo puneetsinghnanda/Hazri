@@ -4453,4 +4453,20 @@ class LHi extends L {
   @override
   String get emailSentRestoreUntil =>
       'जब तक आप इसे नहीं खोलते, इस फ़ोन पर कोई प्रोफ़ाइल नहीं है।';
+
+  @override
+  String get updateDownloading => 'अपडेट डाउनलोड हो रहा है…';
+
+  @override
+  String get updateDownloaded => 'अपडेट डाउनलोड हो गया';
+
+  @override
+  String get updateRestart => 'फिर से चालू करें';
+
+  @override
+  String get menuRate => 'प्ले स्टोर पर हाज़िरी को रेट करें';
+
+  @override
+  String get privacyPhonePlay =>
+      'अपडेट और रेटिंग: ये इस फ़ोन पर गूगल प्ले के ज़रिए होते हैं, और हाज़िरी आपकी रेटिंग कभी नहीं देखती';
 }

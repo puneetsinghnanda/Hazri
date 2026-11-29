@@ -2535,5 +2535,10 @@
   "@profileRestoreLostBody": {"placeholders": {"email": {"type": "String"}}},
   "profileRestoreNew": "Set up a new profile instead",
   "profileRestoreGone": "There is no profile for that email any more. You can set up a new one.",
-  "emailSentRestoreUntil": "Until you open it, there is no profile on this phone."
+  "emailSentRestoreUntil": "Until you open it, there is no profile on this phone.",
+  "updateDownloading": "Downloading the update…",
+  "updateDownloaded": "Update downloaded",
+  "updateRestart": "Restart",
+  "menuRate": "Rate Hazri on Play Store",
+  "privacyPhonePlay": "Updates and the rating card: they go through Google Play on this phone, and Hazri never sees your rating"
 }

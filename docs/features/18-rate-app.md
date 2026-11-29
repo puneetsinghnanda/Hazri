@@ -1,17 +1,17 @@
 # 18 · Rate the app
 
-**Proposed 2026-11-29, for the owner's review. Not built.** PRD §2.3 item 3.4
+**Decided and built 2026-11-29** (1.0.0). PRD §2.3 item 3.4
 ("Rate the app. Play's In-App Review API, never on the way out of a failure
-or after a report, plus a plain 'Rate on Play' row"). The owner set when it
+or after a report, plus a plain row in the menu"). The owner set when it
 asks the same day: **on every seventh day of hazri, 7, 14, 21, 28 and so
-on**, and **not again once a review is written**.
+on**, and **not again once a review is written**, and then **stop after 4 asks**.
 
 ---
 
 ## 1. What Google allows, and what it does not tell us
 
-The card is **Google Play's own rating card** (the In-App Review API, through
-the `in_app_review` plugin): stars and an optional comment, shown over Hazri,
+The card is **Google Play's own rating card** (the In-App Review API, Play
+Core's `review` library called from `PlayCore.kt`, channel `app.hazri/play`): stars and an optional comment, shown over Hazri,
 sent to Play, never to Hazri. Three things Google decides, not Hazri:
 
 1. **Whether the card actually shows.** Play keeps a quota per person, "time
@@ -45,11 +45,11 @@ the person goes to Play from Hazri's own Rate row.
   the card; Play's card is the whole thing (Google's rule, §1.3).
 - **RA4. When it stops.** After **4 asks** (days 7, 14, 21 and 28 for most
   people), Hazri never asks again by itself. It also stops for good the
-  moment the person taps **Rate Hazri on Play** in the menu (RA5), since
+  moment the person taps **Rate Hazri on Play Store** in the menu (RA5), since
   that is the one sign Hazri can see that they went to review. (Play's quota
   also keeps the card from showing often; several asks a month apart are
   what Google expects.)
-- **RA5. A Rate row, always there.** Menu: **Rate Hazri on Play**, opening
+- **RA5. A Rate row, always there.** Menu: **Rate Hazri on Play Store**, opening
   Hazri's page on the Play Store (not the card, §1.3). Tapping it sets
   `rate_done_v1` (RA4).
 - **RA6. Only from Google Play.** On an install from GitHub's APK neither the
@@ -60,7 +60,7 @@ the person goes to Play from Hazri's own Rate row.
 
 | Key | English |
 |---|---|
-| `menuRate` | Rate Hazri on Play |
+| `menuRate` | Rate Hazri on Play Store |
 
 The card's own words are Play's, in the phone's language.
 
@@ -68,7 +68,7 @@ The card's own words are Play's, in the phone's language.
 
 `rate_asked_at_v1` (the hazri count last asked at), `rate_asks_v1` (how many
 asks, up to 4) and `rate_done_v1` (true after the Rate row). On the phone
-only; in ARCHITECTURE's preferences table when built.
+only; ARCHITECTURE §3.9.4.
 
 ## 5. Scenarios
 
@@ -78,14 +78,21 @@ only; in ARCHITECTURE's preferences table when built.
 | RA-2 | RA-1 during a recitation | The 7th day's hazri marked mid-paath | Asked only once the recitation stops and Today shows |
 | RA-3 | Asked at 7 | Hazri on days 8 to 13 | Not asked |
 | RA-4 | Asked at 7, 14, 21, 28 | 35th hazri day | Not asked again (RA4) |
-| RA-5 | Tapped Rate Hazri on Play after day 7 | 14th hazri day | Not asked (RA4) |
+| RA-5 | Tapped Rate Hazri on Play Store after day 7 | 14th hazri day | Not asked (RA4) |
 | RA-6 | A badge sheet shows on the 7th day | — | The card is asked for after the sheet closes |
 | RA-7 | Installed from the APK | 7th hazri day | Nothing; no Rate row |
 | RA-8 | Asked at 7 and Play's quota hides the card | — | Nothing shows; it counts as an ask |
 
-## 6. Open
+## 6. Decided
 
-| # | Question | Default |
+| # | Question | Answer |
 |---|---|---|
-| RA-a | Stop after 4 asks (days 7-28), or keep asking every 7th day forever and let Play's quota decide? | **4 asks**: Hazri cannot see a review, so asking forever would keep asking people who already wrote one |
-| RA-b | Where the Rate row sits in the menu | After Badges, before Notifications |
+| RA-a | Stop after 4 asks, or ask every 7th day forever | **4 asks** (owner, 2026-11-29) |
+| RA-b | Where the Rate row sits in the menu | After Badges (design 112) |
+
+## 7. Testing
+
+`test/features/play_test.dart` with a fake `PlayStore` (RA1, RA2, RA4, RA5,
+RA6), watched failing with the cap at 5; `test/widget/saakhi_screens_test.dart`
+holds the row to Play installs and after Badges. The card itself is seen once
+by hand on a Play install.

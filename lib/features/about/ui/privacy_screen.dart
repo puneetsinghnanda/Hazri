@@ -41,6 +41,7 @@ class PrivacyScreen extends ConsumerWidget {
           l.privacyPhoneContent,
           l.privacyPhoneSignIn,
           l.privacyPhoneOther,
+          l.privacyPhonePlay,
         ]),
         _Section(title: l.privacyWithProfile, icon: HazriIconData.mail, items: [
           l.privacyProfileDetails,

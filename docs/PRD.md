@@ -191,10 +191,18 @@ a full-screen player.
 | 3.1 | **Report an issue / feedback.** The one place free text the reader typed leaves the phone, because they pressed send; never through analytics; the privacy screen names it | Not started |
 | 3.2 | **Badges** | **Specified and designed** (§4.14) |
 | 3.3 | **Sehaj Path and the marker.** Either a marker of where the reader is in a Saroop (no scripture shipped), or the full 1430 Angs in the app (a content programme gated on the text licence) | **Blocked on D12** |
-| 3.4 | **Rate the app.** Play's In-App Review API, never on the way out of a failure or after a report, plus a plain "Rate on Play" row | Not started |
+| 3.4 | **Rate the app.** Play's In-App Review API, never on the way out of a failure or after a report, plus a plain "Rate Hazri on Play Store" row in the menu. Asked for on each seventh day of hazri (7, 14, 21, 28) at a calm moment, four times at most, and never again once the row is used (`18-rate-app.md`, owner 2026-11-29) | **Built 2026-11-29** (1.0.0) |
 | 3.5 | **A digital Gurdwara visit.** Start with Google's existing Street View where it exists; commission a 360° tour only where a Gurdwara committee has agreed in writing. The first feature that needs the network to work | Not started |
 | 3.6 | **Analytics collection switched on**, with Crashlytics and a working opt-out; the privacy screen changes in the same release (§8) | Not started |
 | 3.7 | **Notifications** | **Moved into Phase 2** and specified (§4.10); a badge and a met goal are in-app sheets, not notifications |
+
+**In-app updates** (owner, 2026-11-29; `17-app-updates.md`) were added
+beside the seven, not as one of them, once Hazri was live on Google Play:
+Google Play's own flexible update, offered by Play's sheet at a calm app
+start (option B), a quiet bar above the tabs while it downloads, then
+"Update downloaded · Restart"; if nobody restarts, it installs when Hazri
+goes to the background. Never an immediate update, never a notification.
+**Built 2026-11-29** (1.0.0).
 
 ### 2.4 Off the roadmap
 
@@ -1027,6 +1035,7 @@ sends nothing without a profile. The closed list for Phase 2:
 | **A recitation download** | Once, when Sukhmani Sahib is first played or on the first Wi-Fi (added 2026-11-19) | A plain request for the file from the Hazri website (`/audio/sukhmani-sahib.ogg`), with nothing about the person; like any web request it carries the phone's IP address. Checked against its SHA-256 and kept on the phone |
 | **A listening mark** | With a profile, every five minutes while a live group's page plays (added 2026-11-18, `15-live-sangat.md` LS15) | The group; the server takes the city from the profile. It counts the listener for 24 hours and adds five minutes to the sangat's. Minutes listened are counted on the phone and never sent |
 | **Joining a live group** | With a profile, when the reader joins one | Shown to everybody on that group's page: the first name, the initial of the last name, the city, and the minutes there this month (LS8, LS9) |
+| **An update check and the rating card** | Install from Google Play only (added 2026-11-29, `17-app-updates.md`, `18-rate-app.md`) | Nothing by Hazri. The check, the download and the rating card are between the phone and the Play Store app, as Play's own updates are; Hazri is never told a rating or whether one was written |
 | **Analytics** | Never in Phase 2 | Firebase Analytics ships with collection off (`setAnalyticsCollectionEnabled(false)` at start-up); the Settings switch is shown off and inert |
 
 **Never, in any phase:** an advertising ID (`AD_ID` removed from the merged
@@ -1553,7 +1562,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `96-Badges` | Badges, all ten | **new** | Option 2A: a two-column grid, earned in colour with the date, the rest greyed with how to earn them. UI3 |
 | `97-BadgeDetail` | One badge, opened | **new** | Option 3B: a full page with what it marks and how it is earned; previous and next. UI4 |
 | `98-ProfileBadges` | Your profile, with badges | superseded | Replaced by 100 |
-| `112-MenuSaakhis` | Menu, the left drawer | **new** | Option A, chosen 25 Oct: the navy header (name, city, badges), then Today, Saakhis with a count, Gurmat Quiz, Library, Badges, Notifications, Settings, Privacy and data, About and credits, Help. 13-saakhi.md SK11 |
+| `112-MenuSaakhis` | Menu, the left drawer | **new** | Option A, chosen 25 Oct: the navy header (name, city, badges), then Today, Saakhis with a count, Gurmat Quiz, Library, Badges, Rate Hazri on Play Store (Play installs, 29 Nov), Notifications, Settings, Privacy and data, About and credits, Help. 13-saakhi.md SK11, 18-rate-app.md RA5 |
 | `99-MenuBadges` | Menu, with badges | superseded | Its navy header lives on in 112; the bottom sheet is replaced by the left drawer |
 
 **Menu, settings and account** — `01-accounts.md`
@@ -1572,6 +1581,15 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `34-VerifyEmail` | Verify your email | current |  |
 | `35-PrivacyData` | Privacy and my data | current |  |
 | `49-Sync` | Sync | superseded | No sync switch; a weekly backup runs with a profile. 10-backup.md |
+
+**Updates and rating** — `17-app-updates.md`, `18-rate-app.md`
+
+| Screen | Title | Status | Note |
+|---|---|---|---|
+| `144-UpdateSheet` | In-app update, Google Play's sheet | **new** | Option B, chosen 29 Nov: Play's sheet at a calm app start, Update or No thanks. AU3, AU6 |
+| `145-UpdateDownloading` | In-app update, downloading | **new** | A quiet dark bar above the tabs with the progress. AU4 |
+| `146-UpdateReady` | In-app update, Restart | **new** | Update downloaded · Restart; installs on leaving if not tapped. AU5 |
+| `147-RateCard` | Rate the app, Google Play's card | **new** | On hazri days 7, 14, 21, 28, four times at most. RA1-RA5 |
 
 **Reference**
 

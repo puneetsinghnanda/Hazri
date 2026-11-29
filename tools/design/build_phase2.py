@@ -3896,6 +3896,7 @@ def menu_saakhis() -> str:
         "Gurmat Quiz": sv.format('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"/>'),
         "Library": icon("nitnem", 20),
         "Badges": sv.format('<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>'),
+        "Rate Hazri on Play Store": sv.format('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
         "Notifications": icon("bell", 20),
         "Settings": sv.format('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
         "Privacy and data": icon("shield", 20),
@@ -3913,7 +3914,9 @@ def menu_saakhis() -> str:
         return (f'<div class="row" style="gap:14px;min-height:48px;padding:0 12px;border-radius:14px;background:{bg};'
                 f'color:{fg};font-size:15px;font-weight:{700 if on else 600}"><div style="color:{ic}">{glyph[t]}</div>{t}{badge}</div>')
 
-    top = item("Today", on=True) + item("Saakhis", count=4) + item("Gurmat Quiz") + item("Library") + item("Badges")
+    # 18-rate-app RA5 (2026-11-29): Rate Hazri on Play Store after Badges, on a Play install.
+    top = (item("Today", on=True) + item("Saakhis", count=4) + item("Gurmat Quiz") + item("Library") + item("Badges")
+           + item("Rate Hazri on Play Store"))
     rest = "".join(item(t) for t in ["Notifications", "Settings", "Privacy and data", "About and credits", "Help"])
     return f"""
 {today_backdrop()}
@@ -3932,7 +3935,7 @@ def menu_saakhis() -> str:
   <div class="col" style="padding:10px 8px 0">{top}
     <div style="height:1px;background:var(--rule);margin:8px 12px"></div>{rest}</div>
   <div style="flex:1"></div>
-  <div style="padding:0 20px 22px;font-size:12px;color:var(--muted)">Hazri · version 2.0</div>
+  <div style="padding:0 20px 22px;font-size:12px;color:var(--muted)">Hazri · version 1.0.0 (320)</div>
 </div>
 """
 
@@ -5274,6 +5277,87 @@ def today_elder() -> str:
 """
 
 
+# ------------------------------------------------- in-app updates and the rating card
+
+def _today_under(overlay: str) -> str:
+    """Today with a profile (design 85), with something laid over it."""
+    return f"""
+{app_bar("Welcome, Harpreet")}
+<div class="col" style="gap:13px;padding:0 20px;margin-top:-32px">
+  {hazri_banner(dict(EN, hazriWith="Marked at 5:10 AM, with Japji Sahib"))}
+  {streak_strip()}
+  {goal_widget()}
+  <div class="btn" style="background:var(--primary);color:var(--onPrimary)">
+    {icon("simran", 20)}<div>Start Naam Simran · 11 min</div></div>
+</div>
+{nav("today")}
+{overlay}
+"""
+
+
+def _update_bar(text: str, action: str | None, progress: float | None = None) -> str:
+    """17-app-updates AU3 B: the quiet dark bar above the tabs."""
+    bar = (f'<div style="position:absolute;left:0;bottom:0;height:3px;width:{progress * 100:.0f}%;background:#F2A24E"></div>'
+           if progress is not None else "")
+    act = f'<div style="font-weight:700;color:#F2A24E;font-size:15px">{action}</div>' if action else ""
+    return f"""
+<div class="row" style="position:absolute;left:14px;right:14px;bottom:96px;gap:12px;padding:14px 16px;border-radius:14px;
+  background:#1B1D3A;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden;z-index:5">
+  <div style="flex:1;font-size:14px">{text}</div>{act}{bar}</div>"""
+
+
+def _play_frame(body: str) -> str:
+    """A sheet Google Play draws over Hazri: Play's colours, not Hazri's."""
+    return f"""
+<div style="position:absolute;inset:0;background:rgba(20,22,45,.45);z-index:6"></div>
+<div class="col" style="position:absolute;left:0;right:0;bottom:0;background:#fff;color:#1F1F1F;border-radius:24px 24px 0 0;
+  padding:22px 22px 30px;gap:10px;z-index:7;font-family:Roboto,system-ui,sans-serif">
+  {body}
+  <div style="font-size:11px;color:#9aa0a6;text-align:center;margin-top:4px">Drawn by Google Play, not Hazri</div>
+</div>"""
+
+
+def _play_head(title: str) -> str:
+    return f"""<div class="row" style="gap:12px">
+    <div style="width:44px;height:44px;border-radius:12px;background:#0C0F24;display:flex;align-items:center;justify-content:center">
+      {app_mark(30, arc="#fff", sun="#F2A24E")}</div>
+    <div class="col"><div style="font-size:17px;font-weight:500">{title}</div>
+      <div style="font-size:13px;color:#5f6368">Hazri · Google Play</div></div></div>"""
+
+
+def update_sheet() -> str:
+    """144: Google Play's update sheet at a calm app start (17-app-updates AU3 B, AU6)."""
+    return _today_under(_play_frame(f"""{_play_head("Update available")}
+  <div style="font-size:14px;color:#444;line-height:1.45">An update for this app is available. It downloads in the
+    background while you keep using the app.</div>
+  <div class="row" style="justify-content:flex-end;gap:10px;margin-top:6px">
+    <div style="padding:10px 16px;border-radius:20px;color:#0b57d0;font-weight:500">No thanks</div>
+    <div style="padding:10px 22px;border-radius:20px;background:#0b57d0;color:#fff;font-weight:500">Update</div></div>"""))
+
+
+def update_downloading() -> str:
+    """145: the download, a quiet bar above the tabs (AU4)."""
+    return _today_under(_update_bar("Downloading the update…", None, .45))
+
+
+def update_ready() -> str:
+    """146: Update downloaded · Restart; it installs when Hazri goes to the background (AU5)."""
+    return _today_under(_update_bar("Update downloaded", "Restart"))
+
+
+def rate_card() -> str:
+    """147: Google Play's rating card on the seventh hazri day (18-rate-app RA1-RA3)."""
+    stars = "".join('<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.4">'
+                    '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>'
+                    for _ in range(5))
+    return _today_under(_play_frame(f"""{_play_head("Rate this app")}
+  <div style="font-size:14px;color:#444;line-height:1.45">Tell others what you think.</div>
+  <div class="row" style="justify-content:center;gap:10px;margin:6px 0">{stars}</div>
+  <div class="row" style="justify-content:flex-end;gap:10px">
+    <div style="padding:10px 16px;border-radius:20px;color:#0b57d0;font-weight:500">Not now</div>
+    <div style="padding:10px 22px;border-radius:20px;background:#e8eaed;color:#9aa0a6;font-weight:500">Submit</div></div>"""))
+
+
 SCREENS = [
     ("29-Simran", "Simran", simran_tab),
     ("30-Today", "Today", today),
@@ -5366,6 +5450,10 @@ SCREENS = [
     ("140-ProfileBringBack", "Your profile — bring it back", profile_bring_back),
     ("141-ProfileWaiting", "Your profile — waiting for your link", profile_waiting),
     ("142-TodayElder", "Today in elder mode, five tabs", today_elder),
+    ("144-UpdateSheet", "In-app update — Google Play's sheet", update_sheet),
+    ("145-UpdateDownloading", "In-app update — downloading", update_downloading),
+    ("146-UpdateReady", "In-app update — downloaded, Restart", update_ready),
+    ("147-RateCard", "Rate the app — Google Play's card", rate_card),
 ]
 
 

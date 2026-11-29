@@ -22,8 +22,8 @@ behaviour has to survive.
 | 14 | The Gurmat Quiz | [`14-quiz.md`](14-quiz.md) |
 | 15 | Live sangat (designed, not built) | [`15-live-sangat.md`](15-live-sangat.md) |
 | 16 | Sharing: the ਅੱਜ ਦਾ ਵਿਚਾਰ card, invites, a calendar day, link previews | [`16-sharing.md`](16-sharing.md) |
-| 17 | In-app updates (proposed 2026-11-29, not built) | [`17-app-updates.md`](17-app-updates.md) |
-| 18 | Rate the app (proposed 2026-11-29, not built) | [`18-rate-app.md`](18-rate-app.md) |
+| 17 | In-app updates (option B, built 2026-11-29) | [`17-app-updates.md`](17-app-updates.md) |
+| 18 | Rate the app (4 asks, built 2026-11-29) | [`18-rate-app.md`](18-rate-app.md) |
 
 `00-platform.md` holds what they all share: the backend, the data model, and
 the testing rule that comes out of how this went wrong.

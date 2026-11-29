@@ -10,6 +10,7 @@ import '../core/theme/icon_data.dart';
 import '../core/widgets/app_icon.dart';
 import '../core/widgets/surfaces.dart';
 import '../features/audio/ui/mini_player.dart';
+import '../features/play/ui/update_bar.dart';
 import 'router.dart';
 
 /// The five tabs, in branch order.
@@ -76,6 +77,8 @@ class HomeShell extends ConsumerWidget {
           children: [
             // The tab on screen, so the strip stands down when what it
             // would open is already in front of the person.
+            // 17-app-updates AU3 B: the download, then Restart.
+            const UpdateBar(),
             MiniPlayer(currentTab: routeForTab(HomeTab.values[shell.currentIndex])),
             _BottomNav(
               tabs: tabs,

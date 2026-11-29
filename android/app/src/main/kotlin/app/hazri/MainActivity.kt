@@ -22,6 +22,9 @@ class MainActivity : AudioServiceActivity() {
     private var reminders: MethodChannel? = null
     private var launchTap: Map<String, Any?>? = null
 
+    // 17-app-updates, 18-rate-app: Google Play's update and rating card.
+    private var play: PlayCore? = null
+
     private fun tapOf(intent: Intent?): Map<String, Any?>? {
         if (intent?.action != Reminders.ACTION_TAP) return null
         intent.getIntExtra(Reminders.EXTRA_ID, 0).let { if (it != 0) Reminders.dismiss(this, it) }
@@ -49,8 +52,32 @@ class MainActivity : AudioServiceActivity() {
         }
     }
 
+    @Deprecated("Play's update flow still answers through onActivityResult")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (play?.onActivityResult(requestCode, resultCode) == true) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onDestroy() {
+        play?.dispose()
+        super.onDestroy()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val playChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.hazri/play")
+        val core = PlayCore(this, playChannel).also { play = it }
+        playChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "isFromPlay" -> result.success(core.isFromPlay())
+                "checkUpdate" -> core.check(result)
+                "startUpdate" -> core.start(result)
+                "completeUpdate" -> core.complete(result)
+                "requestReview" -> core.requestReview(result)
+                else -> result.notImplemented()
+            }
+        }
         reminders = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.hazri/reminders").apply {
             setMethodCallHandler { call, result ->
                 try {

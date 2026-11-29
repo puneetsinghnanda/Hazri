@@ -7779,6 +7779,36 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Until you open it, there is no profile on this phone.'**
   String get emailSentRestoreUntil;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the update…'**
+  String get updateDownloading;
+
+  /// No description provided for @updateDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Update downloaded'**
+  String get updateDownloaded;
+
+  /// No description provided for @updateRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get updateRestart;
+
+  /// No description provided for @menuRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Hazri on Play Store'**
+  String get menuRate;
+
+  /// No description provided for @privacyPhonePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates and the rating card: they go through Google Play on this phone, and Hazri never sees your rating'**
+  String get privacyPhonePlay;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -97,6 +97,22 @@ Phase 2 feature (`docs/features/13-saakhi.md`): the Guru's face is never
 shown, only light where it would be (2026-10-21); the lesson page is design D for every saakhi; nothing
 about a saakhi is counted, and there is no Diary link.
 
+**Rate the app (3.4) and in-app updates were built on 2026-11-29**, for
+1.0.0, once Hazri was live on Play (`docs/features/17-app-updates.md`,
+`18-rate-app.md`, designs 144-147). Both are Google Play's own: Play Core's
+`app-update` and `review` libraries called from `android/.../PlayCore.kt`
+over the `app.hazri/play` channel, behind the `PlayStore` interface
+(`lib/features/play/`), and only on an install from Play. Updates are
+**option B**: Play's sheet at a calm app start (Today showing, nothing
+playing, no sheet open), a dark bar above the tabs while it downloads, then
+Update downloaded · Restart, and installed when Hazri goes to the
+background if nobody taps it; No thanks rests it 3 days. The rating card is
+asked for on each seventh hazri day (7, 14, 21, 28), **four times at most**,
+and never again once the menu's **Rate Hazri on Play Store** row is used:
+Google never tells an app whether a review was written. Hazri sends nothing
+for either. Google Maven is not reachable from a session's sandbox, so only
+CI compiles the Play libraries.
+
 **The Gurmat Quiz was added on 2026-10-27** as a Phase 2 feature
 (`docs/features/14-quiz.md`, PRD §4.21), after six rounds of design: the
 owner's 340-question bank in `content.db`, five questions drawn by the server,
@@ -724,7 +740,9 @@ answers `500 INTERNAL` from the endpoint that needs it.
   Play's would break the links of every Play install.
 - **Hazri is live on Google Play in production** since 2026-11-27: build 318
   (0.1.0), full rollout, published 27 Nov 2026 (`play.google.com/store/apps/details?id=app.hazri`);
-  the website's buttons link to it. What follows is how it got there.
+  the website's buttons link to it. **1.0.0** (2026-11-29) is the next release: the version is
+  `pubspec.yaml`'s, shown with the build number in Settings and About
+  (`formatAppVersion`), and it carries in-app updates and the rating card. What follows is how it got there.
 - **Google Play: the first closed test is published** (submitted and approved 2026-11-01,
   build 281 / 0.1.0; build 293 uploaded to internal testing on 2026-11-09, and
   internal testing has its own tester list and opt-in link, separate from the

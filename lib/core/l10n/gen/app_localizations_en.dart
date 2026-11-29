@@ -4477,4 +4477,20 @@ class LEn extends L {
   @override
   String get emailSentRestoreUntil =>
       'Until you open it, there is no profile on this phone.';
+
+  @override
+  String get updateDownloading => 'Downloading the update…';
+
+  @override
+  String get updateDownloaded => 'Update downloaded';
+
+  @override
+  String get updateRestart => 'Restart';
+
+  @override
+  String get menuRate => 'Rate Hazri on Play Store';
+
+  @override
+  String get privacyPhonePlay =>
+      'Updates and the rating card: they go through Google Play on this phone, and Hazri never sees your rating';
 }

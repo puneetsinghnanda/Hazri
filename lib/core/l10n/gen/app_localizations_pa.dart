@@ -4460,4 +4460,20 @@ class LPa extends L {
   @override
   String get emailSentRestoreUntil =>
       'ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਸਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹਦੇ, ਇਸ ਫ਼ੋਨ ਉੱਤੇ ਕੋਈ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਹੈ।';
+
+  @override
+  String get updateDownloading => 'ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…';
+
+  @override
+  String get updateDownloaded => 'ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ';
+
+  @override
+  String get updateRestart => 'ਮੁੜ ਚਾਲੂ ਕਰੋ';
+
+  @override
+  String get menuRate => 'ਪਲੇ ਸਟੋਰ ’ਤੇ ਹਾਜ਼ਰੀ ਨੂੰ ਰੇਟ ਕਰੋ';
+
+  @override
+  String get privacyPhonePlay =>
+      'ਅੱਪਡੇਟ ਅਤੇ ਰੇਟਿੰਗ: ਇਹ ਇਸ ਫ਼ੋਨ ’ਤੇ ਗੂਗਲ ਪਲੇ ਰਾਹੀਂ ਹੁੰਦੇ ਹਨ, ਅਤੇ ਹਾਜ਼ਰੀ ਤੁਹਾਡੀ ਰੇਟਿੰਗ ਕਦੇ ਨਹੀਂ ਵੇਖਦੀ';
 }

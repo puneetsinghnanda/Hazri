@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +14,8 @@ import '../core/db/content_db.dart';
 import '../core/db/content_repository.dart';
 import '../features/badges/data/badge_controller.dart';
 import '../features/badges/ui/badge_widgets.dart';
+import '../features/audio/data/notification_access.dart';
+import '../features/play/data/rate_controller.dart';
 import '../features/profile/data/profile_controller.dart';
 import '../features/profile/ui/city_picker_sheet.dart';
 import '../features/saakhi/data/saakhi_repository.dart';
@@ -110,6 +114,18 @@ class _MenuDrawer extends ConsumerWidget {
                       // Owner, 2026-11-18: the calendar has its own row, after Vichar.
                       _Row(icon: HazriIconData.calendar, label: l.gurpurabTitle, onTap: () => go(Routes.gurpurab)),
                       _Row(icon: HazriIconData.sparkle, label: l.badgesTitle, onTap: () => go(Routes.badges)),
+                      // 18-rate-app RA5, RA6: the Play Store page, on a Play
+                      // install; using it ends Hazri's own asking (RA4).
+                      if (ref.watch(fromPlayProvider).value ?? false)
+                        _Row(
+                          icon: HazriIconData.star,
+                          label: l.menuRate,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            unawaited(ref.read(rateControllerProvider).rated());
+                            unawaited(ref.read(systemSettingsProvider).openUrl(kPlayListing));
+                          },
+                        ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         child: Divider(height: 1, color: c.rule),
