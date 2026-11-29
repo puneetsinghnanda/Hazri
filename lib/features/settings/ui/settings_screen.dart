@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/app_version.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/theme/hazri_colors.dart';
@@ -273,11 +274,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
 
               const SizedBox(height: 20),
-              Text(
-                l.settingsVersion(appVersion),
-                textAlign: TextAlign.center,
-                style: HazriText.caption.copyWith(color: c.muted),
-              ),
+              if ((ref.watch(appVersionProvider).value ?? '').isNotEmpty)
+                Text(
+                  l.settingsVersion(ref.watch(appVersionProvider).value!),
+                  textAlign: TextAlign.center,
+                  style: HazriText.caption.copyWith(color: c.muted),
+                ),
             ],
           ),
         ),
@@ -285,9 +287,6 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 }
-
-/// Kept in one place so About and Settings agree.
-const String appVersion = '0.1.0';
 
 class _SegmentedRow extends StatelessWidget {
   const _SegmentedRow({

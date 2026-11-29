@@ -7,7 +7,7 @@ import '../../../core/theme/hazri_text.dart';
 import '../../../core/widgets/app_mark.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../settings/ui/screen_scaffold.dart';
-import '../../settings/ui/settings_screen.dart' show appVersion;
+import '../../../core/platform/app_version.dart';
 
 /// About and credits (PRD 1.17).
 ///
@@ -34,10 +34,11 @@ class AboutScreen extends ConsumerWidget {
                 l.appName,
                 style: HazriText.display26.copyWith(color: c.ink),
               ),
-              Text(
-                l.settingsVersion(appVersion),
-                style: HazriText.caption.copyWith(color: c.muted),
-              ),
+              if ((ref.watch(appVersionProvider).value ?? '').isNotEmpty)
+                Text(
+                  l.settingsVersion(ref.watch(appVersionProvider).value!),
+                  style: HazriText.caption.copyWith(color: c.muted),
+                ),
             ],
           ),
         ),
