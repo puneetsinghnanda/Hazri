@@ -22,9 +22,10 @@ index, and each has its own page at `/gurpurab/topic/<topic>`. The build fails i
 four, `design/review/web-quiz-{desk,phone}.png`). Every page ends with a box,
 Test yourself: one question at a time, four options, the right one marked
 green and a wrong pick red, a line of why, then the score out of three, Try
-again, and **Play the Gurmat Quiz in Hazri**, which opens `/q/<topic>` for the
-topic nearest the story (`quiz_topic` in `articles.py`: the Guru the slug
-names, Sri Guru Granth Sahib Ji, the Five Takhts, Historic Gurdwaras, Sikh
+again, and **Play the Gurmat Quiz in Hazri**, which opens the quiz on the
+topic nearest the story straight in Hazri on an Android phone that has it (an
+`intent://` address for `/q/<topic>` on the App Link host) and the Play Store
+everywhere else, never the `/q/` page in between (owner, 2026-11-30). The topic is chosen by `quiz_topic` in `articles.py` (the Guru the slug names, Sri Guru Granth Sahib Ji, the Five Takhts, Historic Gurdwaras, Sikh
 Banis, Sikh Heroes for a shaheedi or birth anniversary, Sikh Culture for the
 monthly days, else Sikh History).
 

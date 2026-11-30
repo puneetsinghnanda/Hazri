@@ -219,6 +219,11 @@ def quiz_topic(art):
     return 'sikh-history', 'Sikh History'
 
 
+# Play the Gurmat Quiz in Hazri goes straight to the quiz or to Play, never
+# through /q/ (owner, 2026-11-30). On Android it is an intent:// address on the
+# app's App Link host, so Hazri opens on that quiz when it is installed and
+# Chrome falls back to the Play Store when it is not; anywhere else it is the
+# Play Store page.
 QUIZ_JS = '''<script>(function(){var b=document.getElementById('quiz');if(!b)return;
 var d=JSON.parse(b.querySelector('script').textContent),i=0,score=0,res=[],L='ABCD';
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -239,7 +244,7 @@ box.appendChild(ol)}
 function done(){var box=b.querySelector('.qbody');box.innerHTML='';
 box.appendChild(el('h3','qscore','You got '+score+' of 3 right'));var r=el('div','qrow qtop');i=3;r.appendChild(dots());box.appendChild(r);
 box.appendChild(el('div','qsub qmore','More questions on '+esc(d.name)+' are waiting in the Gurmat Quiz.'));
-var a=el('div','qrow');var p=el('a','qbtn kesri','Play the Gurmat Quiz in Hazri');p.href='/q/'+d.topic;a.appendChild(p);
+var a=el('div','qrow');var p=el('a','qbtn kesri','Play the Gurmat Quiz in Hazri');p.href=/Android/i.test(navigator.userAgent)?'intent://hazri-dfcc1.web.app/q/'+d.topic+'#Intent;scheme=https;package=app.hazri;S.browser_fallback_url='+encodeURIComponent(d.play)+';end':d.play;a.appendChild(p);
 var t=el('button','qghost','Try again');t.onclick=function(){i=0;score=0;res=[];show()};a.appendChild(t);box.appendChild(a)}
 show()})()</script>'''
 
@@ -249,7 +254,7 @@ def quiz_box(art):
     if not qs:
         return ''
     topic, name = quiz_topic(art)
-    data = json.dumps({'qs': qs, 'topic': topic, 'name': name}, ensure_ascii=False).replace('</', '<\\/')
+    data = json.dumps({'qs': qs, 'topic': topic, 'name': name, 'play': PLAY}, ensure_ascii=False).replace('</', '<\\/')
     return (f'<section class="q" id="quiz" aria-labelledby="quiz-h"><small>Test yourself</small>'
             f'<h2 id="quiz-h">Three questions on this story</h2>'
             f'<div class="qsub">Tap an answer. Every answer is in the story above.</div>'
