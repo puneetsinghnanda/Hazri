@@ -244,13 +244,13 @@
         110.06,
         122.45,
         135.12,
-        147.37,
-        163.07,
-        179.84,
-        207.17
+        154,
+        170,
+        187,
+        208
       ],
       "meaning_at": null,
-      "timing_note": "Estimated by Claude, 2026-11-30, from each page's share of the Punjabi text, snapped to the nearest pause; for the owner to correct by ear.",
+      "timing_note": "Pages 13-16 at the owner's times, 2026-11-30; pages 1-12 estimated by Claude from each page's share of the Punjabi text, snapped to the nearest pause.",
       "voice": "the owner's Punjabi recording"
     }
   },
