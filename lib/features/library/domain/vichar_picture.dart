@@ -44,12 +44,14 @@ String vicharPictureAssetFor(LibraryEntry e) {
 /// Story (its slug) to picture (`assets/vichar/stories/<name>.jpg`), the
 /// owner's pictures of 2026-11-30, built by tools/vichar/build_story_pictures.py.
 /// A Guru is shown only with light where the face would be (CLAUDE.md rule 3).
-/// A story not here keeps the picture for its kind of day: Sri Guru Granth
-/// Sahib Ji's days the palki, Masya and Puranmashi the night, and Guru Nanak
-/// Dev Ji's Joti Jot, Kandh Sahib and Chola Sahib until his picture comes.
+/// A story not here keeps the picture for its kind of day: only Sri Guru
+/// Granth Sahib Ji's two days, which keep the palki.
 const storyPictures = <String, String>{
   // The Gurus.
-  'prakash-purab-guru-nanak-dev-ji': 'nankana-sahib',
+  'prakash-purab-guru-nanak-dev-ji': 'guru-nanak-dev-ji',
+  'joti-jot-purab-guru-nanak-dev-ji': 'guru-nanak-dev-ji',
+  'kandh-sahib-batala-guru-nanak-marriage': 'guru-nanak-dev-ji',
+  'chola-sahib-jor-mela-dera-baba-nanak': 'guru-nanak-dev-ji',
   'prakash-purab-guru-angad-dev-ji': 'guru-angad-dev-ji',
   'gurgaddi-purab-guru-angad-dev-ji': 'guru-angad-dev-ji',
   'joti-jot-purab-guru-angad-dev-ji': 'guru-angad-dev-ji',
@@ -111,6 +113,8 @@ const storyPictures = <String, String>{
   'saka-nankana-sahib-1921': 'nankana-sahib',
   'nanakshahi-new-year-chet-sangrand': 'sikh-new-year',
   'sangrand': 'sangrand',
+  'masya': 'masya',
+  'puranmashi': 'puranmashi',
   'shaheedi-saka-paonta-sahib': 'paonta-sahib',
   'sikh-dastaar-divas-world-turban-day': 'sikh-dastaar-divas',
   // The Shaheeds and the Panth's history.
@@ -120,7 +124,7 @@ const storyPictures = <String, String>{
   'shaheedi-bhai-jaita-ji-bhai-jivan-singh': 'shaheed-singh-rear-view',
   'shaheedi-purab-bhai-mani-singh-ji': 'shaheed-singh-rear-view',
   'bhai-taru-singh-ji': 'shaheed-singh-rear-view',
-  'baba-deep-singh-ji': 'shaheed-singh-rear-view',
+  'baba-deep-singh-ji': 'baba-deep-singh-ji',
   'shaheedi-bhai-subeg-singh-bhai-shahbaz-singh': 'shaheed-singh-rear-view',
   'wadda-ghallughara-kup-rohira': 'shaheed-singh-rear-view',
   'chhota-ghallughara-1746-kahnuwan': 'shaheed-singh-rear-view',

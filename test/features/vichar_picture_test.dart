@@ -71,7 +71,7 @@ void main() {
         vicharPictureAssetFor(_e('Prakash Purab', id: 'prakash-purab-guru-gobind-singh-ji')),
         'assets/vichar/stories/guru-gobind-singh-ji.jpg',
       );
-      expect(vicharPictureAssetFor(_e('Masya', id: 'masya')), VicharPicture.night.asset);
+      expect(vicharPictureAssetFor(_e('Masya', id: 'not-a-story')), VicharPicture.night.asset);
       expect(
         vicharPictureAssetFor(_e('Prakash Purab', id: 'pehla-prakash-purab-guru-granth-sahib-ji')),
         VicharPicture.palki.asset,
@@ -83,11 +83,6 @@ void main() {
       expect(left, {
         'pehla-prakash-purab-guru-granth-sahib-ji',
         'gurta-gaddi-diwas-guru-granth-sahib-ji',
-        'joti-jot-purab-guru-nanak-dev-ji',
-        'kandh-sahib-batala-guru-nanak-marriage',
-        'chola-sahib-jor-mela-dera-baba-nanak',
-        'masya',
-        'puranmashi',
       });
     });
   });

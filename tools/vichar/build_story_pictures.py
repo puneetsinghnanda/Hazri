@@ -20,10 +20,20 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "assets", "vichar", "stories")
-# The corner's curve ends about 10 px in on the diagonal (a radius of ~34 px);
-# 12 px clears it with a pixel to spare.
-INSET = 12
 MAX = 600
+
+
+def inset_of(im: Image.Image) -> int:
+    """How far in the white corner reaches, read on the diagonal from each
+    corner (about 10 px on the 270 px masters, 23 px on the 550 px ones), plus
+    3 px so no antialiased edge is left."""
+    w, h = im.size
+    white = lambda p: min(p) > 240
+    reach = 0
+    for sx, sy, dx, dy in ((0, 0, 1, 1), (w - 1, 0, -1, 1), (0, h - 1, 1, -1), (w - 1, h - 1, -1, -1)):
+        d = next((i for i in range(min(w, h) // 2) if not white(im.getpixel((sx + dx * i, sy + dy * i)))), 0)
+        reach = max(reach, d)
+    return reach + 3
 
 
 def name_of(path: str) -> str:
@@ -34,7 +44,8 @@ def name_of(path: str) -> str:
 def build(path: str) -> str:
     im = Image.open(path).convert("RGB")
     w, h = im.size
-    im = im.crop((INSET, INSET, w - INSET, h - INSET))
+    inset = inset_of(im)
+    im = im.crop((inset, inset, w - inset, h - inset))
     w, h = im.size
     side = min(w, h)
     left, top = (w - side) // 2, (h - side) // 2

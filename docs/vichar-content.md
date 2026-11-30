@@ -48,21 +48,18 @@ and shared by the kind of day (`label`), never fetched (PRD §8):
 `vicharPictureFor` in `lib/features/library/domain/vichar_picture.dart` is the
 rule, tested in `test/features/vichar_picture_test.dart`.
 
-**Since 2026-11-30 most stories have a picture of their own** (the owner's 34
-pictures, `assets/vichar/stories/`, built from the masters by
+**Since 2026-11-30 every story but two has a picture of its own** (the
+owner's 38 pictures, `assets/vichar/stories/`, built from the masters by
 `tools/vichar/build_story_pictures.py`, which trims their white rounded
-corners and takes the centred square). `storyPictures` maps a story's slug to
-its picture and `vicharPictureAssetFor` uses it, falling back to the table
-above. Every Guru is shown with light where the face would be. The June 1984
-stories and the four people the owner was asked about show Sri Akal Takht
-Sahib, a place rather than a portrait. Seven stories still use the table:
-Sri Guru Granth Sahib Ji's two days (the palki), Masya and Puranmashi (the
-night), and Guru Nanak Dev Ji's Joti Jot, Kandh Sahib and Chola Sahib, which
-wait for a picture of Guru Nanak Dev Ji; his Prakash Purab shows Nankana
-Sahib meanwhile. A new story without a picture fails the test until it is
-given one or added to the list of those that use the table. The masters are
-about 240-300 px, so the 92 px card is a little soft at 3x; larger ones
-replace them by running the script again.
+corners, reading how far each reaches in, and takes the centred square).
+`storyPictures` maps a story's slug to its picture and `vicharPictureAssetFor`
+uses it, falling back to the table above. Every Guru is shown with light
+where the face would be. The June 1984 stories and the four people the owner
+was asked about show Sri Akal Takht Sahib, a place rather than a portrait.
+Sri Guru Granth Sahib Ji's two days keep the palki. A new story without a
+picture fails the test until it is given one. The first 34 masters are about
+270 px, so their 92 px card is a little soft at 3x; the last four are 550 px.
+Larger ones replace them by running the script again.
 
 ## Where entries come from
 
