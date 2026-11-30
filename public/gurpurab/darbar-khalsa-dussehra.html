@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@600;700&family=Mukta:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/stories.css?v=0fafc170ee">
+<link rel="stylesheet" href="/stories.css?v=8cd09456fe">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Darbar Khalsa on Dussehra: what the day means in the Sikh calendar", "description": "Why the SGPC's calendar marks Dussehra as Darbar Khalsa: the Khalsa's gatherings, the shastar tradition at Takht Sachkhand Sri Hazur Sahib, and the Sikh view of the festival.", "mainEntityOfPage": "https://hazri.me/gurpurab/darbar-khalsa-dussehra", "datePublished": "2026-10-19", "dateModified": "2026-10-19", "inLanguage": "en", "author": {"@type": "Organization", "name": "Hazri", "url": "https://hazri.me"}, "publisher": {"@type": "Organization", "name": "Hazri", "url": "https://hazri.me"}, "about": "Darbar Khalsa (Dussehra)", "articleSection": ["Sikh Days"], "keywords": "Darbar Khalsa, Dussehra Sikh, Hazur Sahib Dussehra, shastar", "image": ["https://hazri.me/img/stories/og/panj-pyare.jpg"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hazri", "item": "https://hazri.me/"}, {"@type": "ListItem", "position": 2, "name": "Gurpurab calendar", "item": "https://hazri.me/gurpurab"}, {"@type": "ListItem", "position": 3, "name": "Darbar Khalsa on Dussehra: what the day means in the Sikh calendar", "item": "https://hazri.me/gurpurab/darbar-khalsa-dussehra"}]}</script>
 </head>
@@ -48,6 +48,29 @@
 <h2>How the day is observed</h2>
 <p>Sangats gather for kirtan, katha and Ardas, and in some places the shastar are honoured.</p>
 </div>
+<section class="q" id="quiz" aria-labelledby="quiz-h"><small>Test yourself</small><h2 id="quiz-h">Three questions on this story</h2><div class="qsub">Tap an answer. Every answer is in the story above.</div><div class="qbody" aria-live="polite"><noscript><p class="qsub">The questions need JavaScript.</p></noscript></div><script type="application/json">{"qs": [["How does the SGPC calendar mark Dussehra?", ["As Darbar Khalsa", "As Bandi Chhor Divas", "As Hola Mohalla", "As Khalsa Saajna Divas"], 0, "The SGPC's calendar marks Dussehra as Darbar Khalsa, a gathering of the Khalsa."], ["Where is Dussehra kept with a great procession of historic weapons?", ["Sri Akal Takht Sahib", "Takht Sachkhand Sri Hazur Sahib, Nanded", "Takht Sri Patna Sahib", "Takht Sri Kesgarh Sahib"], 1, "At Hazur Sahib, the Takht's historic weapons are carried out and displayed."], ["According to the Gurus, where does victory over evil begin?", ["On the battlefield", "With wealth", "With victory over the five thieves within", "With pilgrimage"], 2, "Victory over evil begins with victory over lust, anger, greed, attachment and pride."]], "topic": "sikh-culture", "name": "Sikh Culture and Practices"}</script></section><script>(function(){var b=document.getElementById('quiz');if(!b)return;
+var d=JSON.parse(b.querySelector('script').textContent),i=0,score=0,res=[],L='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dots(){var w=el('div','qdots');for(var k=0;k<3;k++)w.appendChild(el('i',res[k]===true?'ok':res[k]===false?'no':k===i?'on':''));return w}
+function show(){var q=d.qs[i],box=b.querySelector('.qbody');box.innerHTML='';
+var r=el('div','qrow qtop');r.appendChild(dots());r.appendChild(el('span','qsub','Question '+(i+1)+' of 3'));box.appendChild(r);
+box.appendChild(el('div','qask',esc(q[0])));var ol=el('ol');
+q[1].forEach(function(o,k){var li=el('li','', '<b>'+L[k]+'</b>'+esc(o));li.tabIndex=0;li.setAttribute('role','button');
+li.onclick=li.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(ol.dataset.done)return;e.preventDefault&&e.preventDefault();ol.dataset.done=1;
+var ok=k===q[2];res[i]=ok;if(ok)score++;
+[].forEach.call(ol.children,function(x,j){x.className=j===q[2]?'right':j===k?'wrong':'faded';x.firstChild.textContent=j===q[2]?'✓':j===k?'✕':L[j]});
+r.replaceChild(dots(),r.firstChild);
+box.appendChild(el('div','qwhy','<strong>'+(ok?'Right.':'Not quite.')+'</strong> '+esc(q[3])));
+var nx=el('div','qrow');nx.appendChild(el('span'));var bt=el('button','qbtn',i<2?'Next question →':'See your score');
+bt.onclick=function(){i++;i<3?show():done()};nx.appendChild(bt);box.appendChild(nx);bt.focus()};ol.appendChild(li)});
+box.appendChild(ol)}
+function done(){var box=b.querySelector('.qbody');box.innerHTML='';
+box.appendChild(el('h3','qscore','You got '+score+' of 3 right'));var r=el('div','qrow qtop');i=3;r.appendChild(dots());box.appendChild(r);
+box.appendChild(el('div','qsub qmore','More questions on '+esc(d.name)+' are waiting in the Gurmat Quiz.'));
+var a=el('div','qrow');var p=el('a','qbtn kesri','Play the Gurmat Quiz in Hazri');p.href='/q/'+d.topic;a.appendChild(p);
+var t=el('button','qghost','Try again');t.onclick=function(){i=0;score=0;res=[];show()};a.appendChild(t);box.appendChild(a)}
+show()})()</script>
 <section class="poster" aria-labelledby="poster-h">
 <small>Every day, before Waheguru</small>
 <h2 id="poster-h">Mark your Hazri to Waheguru</h2>

@@ -177,6 +177,82 @@ FOOT = '''<div class="wrap"><footer>
 '''
 
 
+# Three questions at the end of each story (owner, 2026-11-30, style A of four
+# in design/review/web-quiz-*.png): written from the story's own text, in
+# tools/site/quiz/*.json as [question, [four options], index of the right one,
+# the one-line why]. They are separate from the app's Gurmat Quiz bank, whose
+# answers the server keeps secret for the leaderboards. The page records
+# nothing and sends nothing.
+QUIZ = {}
+for _f in sorted((Path(__file__).parent / 'quiz').glob('*.json')):
+    QUIZ.update(json.loads(_f.read_text()))
+
+# The Gurmat Quiz topic a story's end card opens (/q/<topic>), and its name.
+_GURU_TOPICS = [
+    ('guru-nanak', 'guru-nanak-dev-ji', 'Guru Nanak Dev Ji'), ('nanak', 'guru-nanak-dev-ji', 'Guru Nanak Dev Ji'),
+    ('angad', 'guru-angad-dev-ji', 'Guru Angad Dev Ji'), ('amar-das', 'guru-amar-das-ji', 'Guru Amar Das Ji'),
+    ('ram-das', 'guru-ram-das-ji', 'Guru Ram Das Ji'), ('arjan', 'guru-arjan-dev-ji', 'Guru Arjan Dev Ji'),
+    ('hargobind', 'guru-hargobind-sahib-ji', 'Guru Hargobind Sahib Ji'), ('miri-piri', 'guru-hargobind-sahib-ji', 'Guru Hargobind Sahib Ji'),
+    ('bandi-chhor', 'guru-hargobind-sahib-ji', 'Guru Hargobind Sahib Ji'), ('har-rai', 'guru-har-rai-ji', 'Guru Har Rai Ji'),
+    ('harkrishan', 'guru-har-krishan-ji', 'Guru Har Krishan Ji'), ('tegh-bahadur', 'guru-tegh-bahadur-ji', 'Guru Tegh Bahadur Ji'),
+    ('bakala', 'guru-tegh-bahadur-ji', 'Guru Tegh Bahadur Ji'), ('gobind-singh', 'guru-gobind-singh-ji', 'Guru Gobind Singh Ji'),
+    ('granth', 'sri-guru-granth-sahib-ji', 'Sri Guru Granth Sahib Ji'), ('akal-takht', 'five-takhts', 'the Five Takhts'),
+    ('sahibzad', 'sikh-heroes', 'Sikh Heroes'), ('bhagat-', 'sikh-banis', 'Sikh Banis'),
+]
+
+
+def quiz_topic(art):
+    for key, topic, name in _GURU_TOPICS:
+        if key in art['slug']:
+            return topic, name
+    cats = {c['slug'] for c in art['cats']}
+    if 'gurudwaras' in cats:
+        return 'historic-gurdwaras', 'Historic Gurdwaras'
+    if art['kind'] in ('shaheedi', 'birth'):
+        return 'sikh-heroes', 'Sikh Heroes'
+    if art['group'] in ('monthly', 'panth'):
+        return 'sikh-culture', 'Sikh Culture and Practices'
+    return 'sikh-history', 'Sikh History'
+
+
+QUIZ_JS = '''<script>(function(){var b=document.getElementById('quiz');if(!b)return;
+var d=JSON.parse(b.querySelector('script').textContent),i=0,score=0,res=[],L='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dots(){var w=el('div','qdots');for(var k=0;k<3;k++)w.appendChild(el('i',res[k]===true?'ok':res[k]===false?'no':k===i?'on':''));return w}
+function show(){var q=d.qs[i],box=b.querySelector('.qbody');box.innerHTML='';
+var r=el('div','qrow qtop');r.appendChild(dots());r.appendChild(el('span','qsub','Question '+(i+1)+' of 3'));box.appendChild(r);
+box.appendChild(el('div','qask',esc(q[0])));var ol=el('ol');
+q[1].forEach(function(o,k){var li=el('li','', '<b>'+L[k]+'</b>'+esc(o));li.tabIndex=0;li.setAttribute('role','button');
+li.onclick=li.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(ol.dataset.done)return;e.preventDefault&&e.preventDefault();ol.dataset.done=1;
+var ok=k===q[2];res[i]=ok;if(ok)score++;
+[].forEach.call(ol.children,function(x,j){x.className=j===q[2]?'right':j===k?'wrong':'faded';x.firstChild.textContent=j===q[2]?'\u2713':j===k?'\u2715':L[j]});
+r.replaceChild(dots(),r.firstChild);
+box.appendChild(el('div','qwhy','<strong>'+(ok?'Right.':'Not quite.')+'</strong> '+esc(q[3])));
+var nx=el('div','qrow');nx.appendChild(el('span'));var bt=el('button','qbtn',i<2?'Next question \u2192':'See your score');
+bt.onclick=function(){i++;i<3?show():done()};nx.appendChild(bt);box.appendChild(nx);bt.focus()};ol.appendChild(li)});
+box.appendChild(ol)}
+function done(){var box=b.querySelector('.qbody');box.innerHTML='';
+box.appendChild(el('h3','qscore','You got '+score+' of 3 right'));var r=el('div','qrow qtop');i=3;r.appendChild(dots());box.appendChild(r);
+box.appendChild(el('div','qsub qmore','More questions on '+esc(d.name)+' are waiting in the Gurmat Quiz.'));
+var a=el('div','qrow');var p=el('a','qbtn kesri','Play the Gurmat Quiz in Hazri');p.href='/q/'+d.topic;a.appendChild(p);
+var t=el('button','qghost','Try again');t.onclick=function(){i=0;score=0;res=[];show()};a.appendChild(t);box.appendChild(a)}
+show()})()</script>'''
+
+
+def quiz_box(art):
+    qs = QUIZ.get(art['slug'])
+    if not qs:
+        return ''
+    topic, name = quiz_topic(art)
+    data = json.dumps({'qs': qs, 'topic': topic, 'name': name}, ensure_ascii=False).replace('</', '<\\/')
+    return (f'<section class="q" id="quiz" aria-labelledby="quiz-h"><small>Test yourself</small>'
+            f'<h2 id="quiz-h">Three questions on this story</h2>'
+            f'<div class="qsub">Tap an answer. Every answer is in the story above.</div>'
+            f'<div class="qbody" aria-live="polite"><noscript><p class="qsub">The questions need JavaScript.</p></noscript></div>'
+            f'<script type="application/json">{data}</script></section>{QUIZ_JS}')
+
+
 def poster(art):
     when = 'on the morning of the day' if art['remind'] else 'on every Gurpurab of the year'
     return f'''<section class="poster" aria-labelledby="poster-h">
@@ -306,6 +382,7 @@ def page(art, arts):
 <div class="body">
 {figure(art) if story_picture(art) else ''}{body}
 </div>
+{quiz_box(art)}
 {poster(art)}
 </article>
 <aside>
@@ -479,6 +556,18 @@ def build(here, public, cal):
     untagged = [a['slug'] for a in arts if not a['cats']]
     if untagged:
         raise SystemExit('no topic in categories.json for: ' + ', '.join(untagged))
+
+    # Every page ends with three questions, each with four different options,
+    # the right one among them and a line of why (tools/site/quiz/).
+    for slug in set(QUIZ) - set(by_slug):
+        raise SystemExit(f"tools/site/quiz: {slug!r} has questions but no article")
+    for a in arts:
+        qs = QUIZ.get(a['slug'])
+        if not qs or len(qs) != 3:
+            raise SystemExit(f"tools/site/quiz: {a['slug']} needs three questions")
+        for q, opts, right, why in qs:
+            if len(opts) != 4 or len(set(opts)) != 4 or right not in range(4) or not q.strip() or not why.strip():
+                raise SystemExit(f"tools/site/quiz: {a['slug']}: {q!r} is not four different options, a right one and a why")
 
     out = public / 'gurpurab'
     out.mkdir(exist_ok=True)

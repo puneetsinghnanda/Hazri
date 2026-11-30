@@ -1,0 +1,17 @@
+{
+ "sangrand": [
+  ["What is Sangrand?", ["The full moon", "The first day of each month of the Nanakshahi calendar", "The new moon", "The Sikh New Year only"], 1, "Sangrand is the first day of each month, when the sun enters a new sign."],
+  ["Which compositions are read in gurdwaras on Sangrand?", ["The Shabad Hazare", "The Laavan", "The Barah Maha", "The Zafarnama"], 2, "Gurdwaras read the Barah Maha verses for the new month."],
+  ["What did the Gurus teach about lucky and unlucky days?", ["Sangrand is lucky", "Only Gurpurabs are blessed", "The new moon is unlucky", "No day is lucky or unlucky in itself"], 3, "The Gurus taught that a day is blessed when the Divine is remembered in it."]
+ ],
+ "masya": [
+  ["What is Masya?", ["The day of the new moon", "The day of the full moon", "The first day of the month", "A Gurpurab"], 0, "Masya is the day of the new moon, when the moon cannot be seen."],
+  ["Where is the best-known Masya gathering held?", ["Anandpur Sahib", "Sri Darbar Sahib, Tarn Taran", "Patna Sahib", "Hazur Sahib"], 1, "The best known is at Sri Darbar Sahib, Tarn Taran, the town founded by Sri Guru Arjan Dev Ji."],
+  ["According to the Gurus, what is the true pilgrimage?", ["A dip at the new moon", "Visiting every gurdwara", "To bathe in the Name", "Fasting"], 2, "The Gurus taught that the true pilgrimage is to bathe in the Name."]
+ ],
+ "puranmashi": [
+  ["Which Gurpurab is celebrated on a full moon?", ["Bandi Chhor Divas", "Guru Gobind Singh Ji's Prakash Purab", "Vaisakhi", "Guru Nanak Dev Ji's Prakash Purab"], 3, "Guru Nanak Gurpurab falls on the full moon of Katak, so its date moves each year."],
+  ["Which full moon is Rakhar Puniya?", ["The full moon of Sawan", "The full moon of Katak", "The full moon of Magh", "The full moon of Chet"], 0, "Rakhar Puniya, the full moon of Sawan, is when the Baba Bakala Jorh Mela is held."],
+  ["What paath do many gurdwaras in Punjab hold every Puranmashi?", ["Jaap Sahib", "Sukhmani Sahib", "Asa di Vaar", "Anand Sahib"], 1, "Many hold a Sukhmani Sahib paath, kirtan and Ardas in the evening."]
+ ]
+}

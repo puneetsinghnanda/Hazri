@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@600;700&family=Mukta:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/stories.css?v=0fafc170ee">
+<link rel="stylesheet" href="/stories.css?v=8cd09456fe">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rakhar Puniya Jorh Mela at Baba Bakala Sahib: Guru Ladho Re", "description": "The Jorh Mela at Baba Bakala Sahib on Rakhar Puniya remembers how Bhai Makhan Shah Lubana found Sri Guru Tegh Bahadur Sahib Ji and cried Guru ladho re. The mela and its story.", "mainEntityOfPage": "https://hazri.me/gurpurab/baba-bakala-rakhar-puniya-jor-mela", "datePublished": "2026-10-19", "dateModified": "2026-10-19", "inLanguage": "en", "author": {"@type": "Organization", "name": "Hazri", "url": "https://hazri.me"}, "publisher": {"@type": "Organization", "name": "Hazri", "url": "https://hazri.me"}, "about": "Jorh Mela – Baba Bakala Sahib / Guru Ladho Re", "articleSection": ["Gurudwaras", "Guru Sahibans", "Sikh Days"], "keywords": "Baba Bakala Jor Mela, Rakhar Puniya, Guru Ladho Re, Makhan Shah Lubana", "image": ["https://hazri.me/img/stories/og/guru-tegh-bahadur-ji.jpg"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hazri", "item": "https://hazri.me/"}, {"@type": "ListItem", "position": 2, "name": "Gurpurab calendar", "item": "https://hazri.me/gurpurab"}, {"@type": "ListItem", "position": 3, "name": "Rakhar Puniya Jorh Mela at Baba Bakala Sahib: Guru Ladho Re", "item": "https://hazri.me/gurpurab/baba-bakala-rakhar-puniya-jor-mela"}]}</script>
 </head>
@@ -46,6 +46,29 @@
 <h2>The mela</h2>
 <p>Gurdwara Baba Bakala Sahib, with Gurdwara Bhora Sahib at the place of the underground room, draws sangats from across Punjab for the mela, with kirtan, katha, Ardas and langar. Read the story of <a href="/gurpurab/gurgaddi-purab-guru-tegh-bahadur-ji">the Gurgaddi of Sri Guru Tegh Bahadur Sahib Ji</a>.</p>
 </div>
+<section class="q" id="quiz" aria-labelledby="quiz-h"><small>Test yourself</small><h2 id="quiz-h">Three questions on this story</h2><div class="qsub">Tap an answer. Every answer is in the story above.</div><div class="qbody" aria-live="polite"><noscript><p class="qsub">The questions need JavaScript.</p></noscript></div><script type="application/json">{"qs": [["On which full moon is the Jorh Mela at Baba Bakala Sahib held?", ["The full moon of Katak", "The full moon of Jeth", "The full moon of Magh", "Rakhar Puniya, the full moon of Sawan"], 3, "It is held on Rakhar Puniya, the full moon of Sawan."], ["Where did Tegh Bahadur Ji meditate at Bakala?", ["In a room below the ground", "On a hilltop", "By the river", "In a garden"], 0, "He lived quietly in a room below the ground; Gurdwara Bhora Sahib marks the place."], ["How many coins did Makhan Shah place before each claimant?", ["One", "Two", "Five", "Fifty"], 1, "He put two coins before each claimant and waited."]], "topic": "guru-tegh-bahadur-ji", "name": "Guru Tegh Bahadur Ji"}</script></section><script>(function(){var b=document.getElementById('quiz');if(!b)return;
+var d=JSON.parse(b.querySelector('script').textContent),i=0,score=0,res=[],L='ABCD';
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dots(){var w=el('div','qdots');for(var k=0;k<3;k++)w.appendChild(el('i',res[k]===true?'ok':res[k]===false?'no':k===i?'on':''));return w}
+function show(){var q=d.qs[i],box=b.querySelector('.qbody');box.innerHTML='';
+var r=el('div','qrow qtop');r.appendChild(dots());r.appendChild(el('span','qsub','Question '+(i+1)+' of 3'));box.appendChild(r);
+box.appendChild(el('div','qask',esc(q[0])));var ol=el('ol');
+q[1].forEach(function(o,k){var li=el('li','', '<b>'+L[k]+'</b>'+esc(o));li.tabIndex=0;li.setAttribute('role','button');
+li.onclick=li.onkeydown=function(e){if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(ol.dataset.done)return;e.preventDefault&&e.preventDefault();ol.dataset.done=1;
+var ok=k===q[2];res[i]=ok;if(ok)score++;
+[].forEach.call(ol.children,function(x,j){x.className=j===q[2]?'right':j===k?'wrong':'faded';x.firstChild.textContent=j===q[2]?'✓':j===k?'✕':L[j]});
+r.replaceChild(dots(),r.firstChild);
+box.appendChild(el('div','qwhy','<strong>'+(ok?'Right.':'Not quite.')+'</strong> '+esc(q[3])));
+var nx=el('div','qrow');nx.appendChild(el('span'));var bt=el('button','qbtn',i<2?'Next question →':'See your score');
+bt.onclick=function(){i++;i<3?show():done()};nx.appendChild(bt);box.appendChild(nx);bt.focus()};ol.appendChild(li)});
+box.appendChild(ol)}
+function done(){var box=b.querySelector('.qbody');box.innerHTML='';
+box.appendChild(el('h3','qscore','You got '+score+' of 3 right'));var r=el('div','qrow qtop');i=3;r.appendChild(dots());box.appendChild(r);
+box.appendChild(el('div','qsub qmore','More questions on '+esc(d.name)+' are waiting in the Gurmat Quiz.'));
+var a=el('div','qrow');var p=el('a','qbtn kesri','Play the Gurmat Quiz in Hazri');p.href='/q/'+d.topic;a.appendChild(p);
+var t=el('button','qghost','Try again');t.onclick=function(){i=0;score=0;res=[];show()};a.appendChild(t);box.appendChild(a)}
+show()})()</script>
 <section class="poster" aria-labelledby="poster-h">
 <small>Every day, before Waheguru</small>
 <h2 id="poster-h">Mark your Hazri to Waheguru</h2>
