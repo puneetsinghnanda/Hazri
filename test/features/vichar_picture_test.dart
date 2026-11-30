@@ -74,16 +74,13 @@ void main() {
       expect(vicharPictureAssetFor(_e('Masya', id: 'not-a-story')), VicharPicture.night.asset);
       expect(
         vicharPictureAssetFor(_e('Prakash Purab', id: 'pehla-prakash-purab-guru-granth-sahib-ji')),
-        VicharPicture.palki.asset,
+        'assets/vichar/stories/guru-granth-sahib-ji.jpg',
       );
     });
 
-    test('only a few stories are left on the picture for their kind of day', () {
+    test('every story has a picture of its own', () {
       final left = stories.keys.where((s) => !storyPictures.containsKey(s)).toSet();
-      expect(left, {
-        'pehla-prakash-purab-guru-granth-sahib-ji',
-        'gurta-gaddi-diwas-guru-granth-sahib-ji',
-      });
+      expect(left, isEmpty);
     });
   });
 }

@@ -48,17 +48,19 @@ and shared by the kind of day (`label`), never fetched (PRD §8):
 `vicharPictureFor` in `lib/features/library/domain/vichar_picture.dart` is the
 rule, tested in `test/features/vichar_picture_test.dart`.
 
-**Since 2026-11-30 every story but two has a picture of its own** (the
-owner's 38 pictures, `assets/vichar/stories/`, built from the masters by
+**Since 2026-11-30 every story has a picture of its own** (the
+owner's 39 pictures, `assets/vichar/stories/`, built from the masters by
 `tools/vichar/build_story_pictures.py`, which trims their white rounded
 corners, reading how far each reaches in, and takes the centred square).
 `storyPictures` maps a story's slug to its picture and `vicharPictureAssetFor`
 uses it, falling back to the table above. Every Guru is shown with light
 where the face would be. The June 1984 stories and the four people the owner
 was asked about show Sri Akal Takht Sahib, a place rather than a portrait.
-Sri Guru Granth Sahib Ji's two days keep the palki. A new story without a
+Sri Guru Granth Sahib Ji's two days show the Saroop in the palki (the
+owner's picture; its open pages are illegible script, not Gurbani). A new story without a
 picture fails the test until it is given one. The first 34 masters are about
-270 px, so their 92 px card is a little soft at 3x; the last four are 550 px.
+270 px, so their 92 px card is a little soft at 3x; the later five are 550
+px and more. Larger masters for the 34 were promised on 2026-11-30.
 Larger ones replace them by running the script again.
 
 ## Where entries come from

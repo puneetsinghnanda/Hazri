@@ -769,13 +769,11 @@ answers `500 INTERNAL` from the endpoint that needs it.
   safety form.
 - **The quiz's questions are English for now** (QZ6), and the Punjabi and
   Hindi topic names and labels are Claude's draft.
-- **The Vichar stories have their own pictures** (owner, 2026-11-30): 38 in
-  `assets/vichar/stories/`, mapped by slug in `storyPictures`
-  (`docs/vichar-content.md` Library); all but Sri Guru Granth Sahib Ji's two
-  days, which keep the palki. Still wanted: larger masters for the first 34
-  (they are about 270 px). Whether 04
-  (Guru Arjan Dev Ji) and 05 (Guru Ram Das Ji) are the right way round was
-  asked and not yet answered.
+- **The Vichar stories have their own pictures** (owner, 2026-11-30): 39 in
+  `assets/vichar/stories/`, one for every story, mapped by slug in
+  `storyPictures` (`docs/vichar-content.md` Library). Still wanted: larger
+  masters for the first 34 (they are about 270 px; promised). 04 (Guru Arjan
+  Dev Ji) and 05 (Guru Ram Das Ji) were confirmed by the owner.
 - **Picture rights for `assets/vichar/`.** The five pictures are the owner's
   (2026-11-09); the night Harmandir Sahib looks like a third-party painting,
   so its rights want checking before production.
