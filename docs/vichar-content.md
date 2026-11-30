@@ -58,9 +58,14 @@ where the face would be. The June 1984 stories and the four people the owner
 was asked about show Sri Akal Takht Sahib, a place rather than a portrait.
 Sri Guru Granth Sahib Ji's two days show the Saroop in the palki (the
 owner's picture; its open pages are illegible script, not Gurbani). A new story without a
-picture fails the test until it is given one. The first 34 masters are about
-270 px, so their 92 px card is a little soft at 3x; the later five are 550
-px and more. Larger masters for the 34 were promised on 2026-11-30.
+picture fails the test until it is given one. The app's squares are built
+from the owner's 800 px masters (at most 600 px), and **the website's story
+pages show the same pictures** from the 1200 px masters
+(`public/img/stories/`, with a 1200 x 630 crop in `og/` as each page's link
+preview), in place of the Wikimedia photographs; a story the list does not
+name keeps its Commons photo. Which story uses which picture is
+`tools/vichar/story_pictures.json`, read by `tools/site/articles.py` and held
+equal to the app's `storyPictures` by the test.
 Larger ones replace them by running the script again.
 
 ## Where entries come from

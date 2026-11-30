@@ -78,6 +78,15 @@ void main() {
       );
     });
 
+    test('the website reads the same list (tools/vichar/story_pictures.json)', () {
+      final site = (jsonDecode(File('tools/vichar/story_pictures.json').readAsStringSync()) as Map).cast<String, String>();
+      expect(site, storyPictures);
+      for (final name in storyPictures.values.toSet()) {
+        expect(File('public/img/stories/$name.jpg').existsSync(), isTrue, reason: 'website $name');
+        expect(File('public/img/stories/og/$name.jpg').existsSync(), isTrue, reason: 'preview $name');
+      }
+    });
+
     test('every story has a picture of its own', () {
       final left = stories.keys.where((s) => !storyPictures.containsKey(s)).toSet();
       expect(left, isEmpty);

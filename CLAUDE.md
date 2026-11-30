@@ -771,9 +771,12 @@ answers `500 INTERNAL` from the endpoint that needs it.
   Hindi topic names and labels are Claude's draft.
 - **The Vichar stories have their own pictures** (owner, 2026-11-30): 39 in
   `assets/vichar/stories/`, one for every story, mapped by slug in
-  `storyPictures` (`docs/vichar-content.md` Library). Still wanted: larger
-  masters for the first 34 (they are about 270 px; promised). 04 (Guru Arjan
-  Dev Ji) and 05 (Guru Ram Das Ji) were confirmed by the owner.
+  `storyPictures` (`docs/vichar-content.md` Library), from the owner's 800 px
+  masters; the website's story pages show the same pictures from the 1200 px
+  masters (`public/img/stories/`, also each page's link preview) instead of
+  Wikimedia photos, by `tools/vichar/story_pictures.json`. **Needs
+  `firebase deploy --only hosting:public`.** 04 (Guru Arjan Dev Ji) and 05
+  (Guru Ram Das Ji) were confirmed by the owner.
 - **Picture rights for `assets/vichar/`.** The five pictures are the owner's
   (2026-11-09); the night Harmandir Sahib looks like a third-party painting,
   so its rights want checking before production.

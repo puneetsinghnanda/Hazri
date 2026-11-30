@@ -43,6 +43,8 @@ String vicharPictureAssetFor(LibraryEntry e) {
 
 /// Story (its slug) to picture (`assets/vichar/stories/<name>.jpg`), the
 /// owner's pictures of 2026-11-30, built by tools/vichar/build_story_pictures.py.
+/// The website reads the same list from tools/vichar/story_pictures.json, and
+/// test/features/vichar_picture_test.dart holds the two equal.
 /// A Guru is shown only with light where the face would be (CLAUDE.md rule 3).
 /// A story not here keeps the picture for its kind of day; since 2026-11-30
 /// every story has its own, so that is only for a story added later.
@@ -116,8 +118,8 @@ const storyPictures = <String, String>{
   // Sri Guru Granth Sahib Ji in the palki (owner, 2026-11-30).
   'pehla-prakash-purab-guru-granth-sahib-ji': 'guru-granth-sahib-ji',
   'gurta-gaddi-diwas-guru-granth-sahib-ji': 'guru-granth-sahib-ji',
-  'masya': 'masya',
-  'puranmashi': 'puranmashi',
+  'masya': 'masya-night-harmandir-sahib',
+  'puranmashi': 'puranmashi-night-harmandir-sahib',
   'shaheedi-saka-paonta-sahib': 'paonta-sahib',
   'sikh-dastaar-divas-world-turban-day': 'sikh-dastaar-divas',
   // The Shaheeds and the Panth's history.

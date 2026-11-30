@@ -7,10 +7,13 @@ serve several days (the twelve Sangrands, a Jorh Mela held on two days), and
 the build fails if any event is left without a page or an article names an
 event the calendar does not have.
 
-An article's `img` is a Wikimedia Commons file name, shown from Commons with a
-credit; with none, the page draws its own illustration. Nothing here is
-Gurbani and no picture is of a Guru (CLAUDE.md rule 3): the photographs are
-of places.
+Since 2026-11-30 a story shows the owner's own picture for it, the one the app
+shows (tools/vichar/story_pictures.json, public/img/stories/, built by
+tools/vichar/build_story_pictures.py), and that is its link preview too. A
+story without one falls back to its `img`, a Wikimedia Commons file name shown
+from Commons with a credit, and with neither the page draws its own
+illustration. Nothing here is Gurbani, and a Guru is shown only with light
+where the face would be (CLAUDE.md rule 3).
 """
 import hashlib
 import html
@@ -185,6 +188,23 @@ def poster(art):
 </section>'''
 
 
+STORY_PICTURES = json.loads(
+    (Path(__file__).resolve().parent.parent / 'vichar' / 'story_pictures.json').read_text())
+
+
+def story_picture(art):
+    """The owner's picture for this story, as a path on the site, or None."""
+    name = STORY_PICTURES.get(art['slug'])
+    return f'/img/stories/{name}.jpg' if name else None
+
+
+def preview_of(art):
+    """The link preview's picture: the story's own, cropped 1200 x 630, else
+    the Commons photograph."""
+    name = STORY_PICTURES.get(art['slug'])
+    return f'{SITE}/img/stories/og/{name}.jpg' if name else image_of(art)
+
+
 def image_of(art):
     img = art.get('img')
     if not img:
@@ -194,6 +214,10 @@ def image_of(art):
 
 def figure(art):
     label = art.get('alt') or art['title']
+    own = story_picture(art)
+    if own:
+        return (f'<figure class="art"><img src="{own}" alt="{esc(art["name"])}" decoding="async" '
+                f'loading="eager"></figure>')
     art_svg = illustration(art['slug'], art['group'], art['kind'], label)
     url = image_of(art)
     if not url:
@@ -260,7 +284,7 @@ def more(art, arts):
 
 def page(art, arts):
     canonical = f"{SITE}/gurpurab/{art['slug']}"
-    image = image_of(art)
+    image = preview_of(art)
     evs = art['events']
     if art['group'] == 'monthly':
         when = f"<b>Every month</b> in the Nanakshahi calendar"
