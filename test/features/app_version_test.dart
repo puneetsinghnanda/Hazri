@@ -19,8 +19,8 @@ void main() {
     expect(formatAppVersion('', '320'), '');
   });
 
-  test('the release is 1.0.0', () {
-    expect(File('pubspec.yaml').readAsStringSync(), contains(RegExp(r'^version: 1\.0\.0\+', multiLine: true)));
+  test('the release is 1.0.1', () {
+    expect(File('pubspec.yaml').readAsStringSync(), contains(RegExp(r'^version: 1\.0\.1\+', multiLine: true)));
   });
 
   testWidgets('Settings and About show the installed version and build', (tester) async {
