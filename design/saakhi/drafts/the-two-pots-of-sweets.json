@@ -1,0 +1,311 @@
+{
+  "_note": "One saakhi. Reviewed by the owner, who is the reviewer for every saakhi. Rules: docs/features/13-saakhi.md.",
+  "schema": "saakhi-1.0",
+  "id": "the-two-pots-of-sweets",
+  "status": {
+    "en": "draft 2026-11-30: design and Punjabi narration in review",
+    "pa": "draft: written by Claude from the English"
+  },
+  "source": {
+    "kind": "retold",
+    "note": "Retold from the owner's account of Pir Bhikhan Shah (2026-11-30; it reads like SikhiWiki's page), at 15 story pages. The Pir's words are kept close to the account. The account spells him Bhikham and Bhikan; Bhikhan is used."
+  },
+  "title": {
+    "en": "The Two Pots of Sweets",
+    "pa": "ਮਿਠਿਆਈ ਦੀਆਂ ਦੋ ਹਾਂਡੀਆਂ"
+  },
+  "subtitle": {
+    "en": "Pir Bhikhan Shah's test",
+    "pa": "ਪੀਰ ਭੀਖਣ ਸ਼ਾਹ ਦੀ ਪਰਖ"
+  },
+  "blurb": {
+    "en": "a saakhi about the holy child Gobind Rai, to whom everyone is equally dear, to read and listen to with your children.",
+    "pa": "ਬਾਲ ਗੋਬਿੰਦ ਰਾਇ ਜੀ ਦੀ ਸਾਖੀ, ਜਿਨ੍ਹਾਂ ਲਈ ਸਭ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ ਹਨ, ਬੱਚਿਆਂ ਨਾਲ ਪੜ੍ਹਨ ਅਤੇ ਸੁਣਨ ਲਈ।"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "p1",
+      "title": {
+        "en": "The Pir of Thaska",
+        "pa": "ਠਸਕੇ ਦੇ ਪੀਰ"
+      },
+      "text": {
+        "en": "In the village of Thaska, in the district of Karnal, there lived a holy Muslim saint named Pir Bhikhan Shah. He was a Sayyid, and people came from far and wide to sit with him and learn from him.",
+        "pa": "ਕਰਨਾਲ ਜ਼ਿਲ੍ਹੇ ਦੇ ਪਿੰਡ ਠਸਕਾ ਵਿੱਚ ਪੀਰ ਭੀਖਣ ਸ਼ਾਹ ਨਾਂ ਦੇ ਇੱਕ ਪਵਿੱਤਰ ਮੁਸਲਮਾਨ ਫ਼ਕੀਰ ਰਹਿੰਦੇ ਸਨ। ਉਹ ਸੱਯਦ ਸਨ, ਅਤੇ ਦੂਰ ਦੂਰ ਤੋਂ ਲੋਕ ਉਨ੍ਹਾਂ ਕੋਲ ਬੈਠਣ ਅਤੇ ਸਿੱਖਿਆ ਲੈਣ ਆਉਂਦੇ ਸਨ।"
+      }
+    },
+    {
+      "page": 2,
+      "image": "p2",
+      "title": {
+        "en": "A morning prayer",
+        "pa": "ਸਵੇਰ ਦੀ ਨਮਾਜ਼"
+      },
+      "text": {
+        "en": "One morning, as on every morning, the time came for namaaz. Everyone turned to the west, towards Mecca, as Muslims always do when they pray.",
+        "pa": "ਇੱਕ ਸਵੇਰ, ਹਰ ਸਵੇਰ ਵਾਂਗ, ਨਮਾਜ਼ ਦਾ ਵੇਲਾ ਹੋਇਆ। ਸਭ ਨੇ ਪੱਛਮ ਵੱਲ, ਮੱਕੇ ਵੱਲ ਮੂੰਹ ਕੀਤਾ, ਜਿਵੇਂ ਮੁਸਲਮਾਨ ਨਮਾਜ਼ ਪੜ੍ਹਦੇ ਸਮੇਂ ਸਦਾ ਕਰਦੇ ਹਨ।"
+      }
+    },
+    {
+      "page": 3,
+      "image": "p3",
+      "title": {
+        "en": "A bow towards the east",
+        "pa": "ਪੂਰਬ ਵੱਲ ਸਿਜਦਾ"
+      },
+      "text": {
+        "en": "But that morning Pir Bhikhan Shah did something no one expected. He turned to the east, towards the faraway city of Patna, and made a deep, respectful bow.",
+        "pa": "ਪਰ ਉਸ ਸਵੇਰ ਪੀਰ ਭੀਖਣ ਸ਼ਾਹ ਨੇ ਉਹ ਕੀਤਾ ਜਿਸ ਦੀ ਕਿਸੇ ਨੂੰ ਆਸ ਨਹੀਂ ਸੀ। ਉਨ੍ਹਾਂ ਨੇ ਪੂਰਬ ਵੱਲ, ਦੂਰ ਪਟਨਾ ਸ਼ਹਿਰ ਵੱਲ ਮੂੰਹ ਕੀਤਾ, ਅਤੇ ਬੜੇ ਅਦਬ ਨਾਲ ਝੁਕ ਕੇ ਸਿਜਦਾ ਕੀਤਾ।"
+      }
+    },
+    {
+      "page": 4,
+      "image": "p4",
+      "title": {
+        "en": "The disciples are troubled",
+        "pa": "ਮੁਰੀਦ ਹੈਰਾਨ"
+      },
+      "text": {
+        "en": "His disciples and the village people were surprised, and some were upset. \"Why did you bow to the east?\" they asked. \"We always bow to the west!\"",
+        "pa": "ਉਨ੍ਹਾਂ ਦੇ ਮੁਰੀਦ ਅਤੇ ਪਿੰਡ ਦੇ ਲੋਕ ਹੈਰਾਨ ਰਹਿ ਗਏ, ਅਤੇ ਕਈ ਨਾਰਾਜ਼ ਵੀ ਹੋਏ। ਉਨ੍ਹਾਂ ਪੁੱਛਿਆ, \"ਤੁਸੀਂ ਪੂਰਬ ਵੱਲ ਸਿਜਦਾ ਕਿਉਂ ਕੀਤਾ? ਅਸੀਂ ਤਾਂ ਸਦਾ ਪੱਛਮ ਵੱਲ ਸਿਜਦਾ ਕਰਦੇ ਹਾਂ!\""
+      }
+    },
+    {
+      "page": 5,
+      "image": "p5",
+      "title": {
+        "en": "The Pir's answer",
+        "pa": "ਪੀਰ ਜੀ ਦਾ ਉੱਤਰ"
+      },
+      "text": {
+        "en": "The Pir smiled and said, \"Today a beloved of God has been born, who will be both a saint and a hero. He has come to destroy evil, sin and falsehood, and to fight for virtue and truth. I will go to that sacred place, to be blessed by seeing this holy child.\"",
+        "pa": "ਪੀਰ ਜੀ ਮੁਸਕਰਾਏ ਅਤੇ ਬੋਲੇ, \"ਅੱਜ ਰੱਬ ਦਾ ਇੱਕ ਪਿਆਰਾ ਜਨਮਿਆ ਹੈ, ਜੋ ਸੰਤ ਵੀ ਹੋਵੇਗਾ ਅਤੇ ਸੂਰਮਾ ਵੀ। ਉਹ ਬੁਰਾਈ, ਪਾਪ ਅਤੇ ਝੂਠ ਦਾ ਨਾਸ ਕਰਨ ਆਇਆ ਹੈ, ਅਤੇ ਨੇਕੀ ਤੇ ਸੱਚ ਲਈ ਲੜੇਗਾ। ਮੈਂ ਉਸ ਪਵਿੱਤਰ ਥਾਂ ਜਾਵਾਂਗਾ, ਉਸ ਪਵਿੱਤਰ ਬਾਲਕ ਦੇ ਦਰਸ਼ਨ ਕਰਨ।\""
+      }
+    },
+    {
+      "page": 6,
+      "image": "p6",
+      "title": {
+        "en": "The long journey",
+        "pa": "ਲੰਮਾ ਸਫ਼ਰ"
+      },
+      "text": {
+        "en": "So Pir Bhikhan Shah set out for Patna with his disciples and some servants. They travelled for many days, across hundreds of miles, until at last they reached the city.",
+        "pa": "ਤਾਂ ਪੀਰ ਭੀਖਣ ਸ਼ਾਹ ਆਪਣੇ ਮੁਰੀਦਾਂ ਅਤੇ ਕੁਝ ਸੇਵਕਾਂ ਨਾਲ ਪਟਨੇ ਵੱਲ ਤੁਰ ਪਏ। ਉਹ ਕਈ ਦਿਨ ਸੈਂਕੜੇ ਮੀਲ ਸਫ਼ਰ ਕਰਦੇ ਰਹੇ, ਅਤੇ ਅੰਤ ਸ਼ਹਿਰ ਪਹੁੰਚ ਗਏ।"
+      }
+    },
+    {
+      "page": 7,
+      "image": "p7",
+      "title": {
+        "en": "At the door in Patna",
+        "pa": "ਪਟਨੇ ਦੇ ਦਰ ਉੱਤੇ"
+      },
+      "text": {
+        "en": "At the house where the child had been born, the Pir bowed with great respect and sat down beside the door. When someone asked what he wanted, he said, \"I have come from a faraway place, to be blessed by seeing the holy child.\"",
+        "pa": "ਜਿਸ ਘਰ ਵਿੱਚ ਬਾਲਕ ਨੇ ਜਨਮ ਲਿਆ ਸੀ, ਉੱਥੇ ਪੀਰ ਜੀ ਨੇ ਬੜੇ ਅਦਬ ਨਾਲ ਸਿਰ ਨਿਵਾਇਆ ਅਤੇ ਦਰਵਾਜ਼ੇ ਕੋਲ ਬੈਠ ਗਏ। ਜਦੋਂ ਕਿਸੇ ਨੇ ਪੁੱਛਿਆ ਕਿ ਉਹ ਕੀ ਚਾਹੁੰਦੇ ਹਨ, ਤਾਂ ਉਨ੍ਹਾਂ ਕਿਹਾ, \"ਮੈਂ ਬੜੀ ਦੂਰੋਂ ਆਇਆ ਹਾਂ, ਪਵਿੱਤਰ ਬਾਲਕ ਦੇ ਦਰਸ਼ਨ ਕਰ ਕੇ ਨਿਹਾਲ ਹੋਣ ਲਈ।\""
+      }
+    },
+    {
+      "page": 8,
+      "image": "p8",
+      "title": {
+        "en": "Mata Gujri hesitates",
+        "pa": "ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਝਿਜਕੇ"
+      },
+      "text": {
+        "en": "Mata Gujri Ji was told that a fakir had come to see the baby. She hesitated, and kindly made some excuses, for the child was very young.",
+        "pa": "ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਨੂੰ ਦੱਸਿਆ ਗਿਆ ਕਿ ਇੱਕ ਫ਼ਕੀਰ ਬਾਲਕ ਨੂੰ ਵੇਖਣ ਆਇਆ ਹੈ। ਉਹ ਝਿਜਕੇ, ਅਤੇ ਪਿਆਰ ਨਾਲ ਕੁਝ ਬਹਾਨੇ ਬਣਾਏ, ਕਿਉਂਕਿ ਬਾਲਕ ਅਜੇ ਬਹੁਤ ਛੋਟਾ ਸੀ।"
+      }
+    },
+    {
+      "page": 9,
+      "image": "p9",
+      "title": {
+        "en": "The Pir will not leave",
+        "pa": "ਪੀਰ ਜੀ ਨਾ ਗਏ"
+      },
+      "text": {
+        "en": "But the Pir would not give up. \"I have travelled for many days and hundreds of miles,\" he said. \"I will not go away, and I will not eat or drink, until I have seen the child.\"",
+        "pa": "ਪਰ ਪੀਰ ਜੀ ਨੇ ਹਾਰ ਨਾ ਮੰਨੀ। ਉਨ੍ਹਾਂ ਕਿਹਾ, \"ਮੈਂ ਕਈ ਦਿਨਾਂ ਵਿੱਚ ਸੈਂਕੜੇ ਮੀਲ ਸਫ਼ਰ ਕਰ ਕੇ ਆਇਆ ਹਾਂ। ਜਦੋਂ ਤੱਕ ਬਾਲਕ ਦੇ ਦਰਸ਼ਨ ਨਹੀਂ ਹੁੰਦੇ, ਮੈਂ ਨਾ ਇੱਥੋਂ ਜਾਵਾਂਗਾ, ਨਾ ਕੁਝ ਖਾਵਾਂਗਾ, ਨਾ ਪੀਵਾਂਗਾ।\""
+      }
+    },
+    {
+      "page": 10,
+      "image": "p10",
+      "title": {
+        "en": "The holy child",
+        "pa": "ਪਵਿੱਤਰ ਬਾਲਕ"
+      },
+      "text": {
+        "en": "At last, the Pir was allowed to see the child. When he saw the holy baby, he bowed down with deep respect.",
+        "pa": "ਅੰਤ ਪੀਰ ਜੀ ਨੂੰ ਬਾਲਕ ਦੇ ਦਰਸ਼ਨ ਕਰਨ ਦੀ ਆਗਿਆ ਮਿਲ ਗਈ। ਪਵਿੱਤਰ ਬਾਲਕ ਨੂੰ ਵੇਖ ਕੇ ਉਨ੍ਹਾਂ ਨੇ ਬੜੇ ਅਦਬ ਨਾਲ ਸਿਜਦਾ ਕੀਤਾ।"
+      }
+    },
+    {
+      "page": 11,
+      "image": "p11",
+      "title": {
+        "en": "Two pots of sweets",
+        "pa": "ਮਿਠਿਆਈ ਦੀਆਂ ਦੋ ਹਾਂਡੀਆਂ"
+      },
+      "text": {
+        "en": "Then he placed two clay pots full of sweets before the child. He had bought one pot from a Muslim's shop, and the other from a Hindu's shop. He sat down with folded hands, watching the child.",
+        "pa": "ਫਿਰ ਉਨ੍ਹਾਂ ਨੇ ਬਾਲਕ ਅੱਗੇ ਮਿਠਿਆਈ ਨਾਲ ਭਰੀਆਂ ਮਿੱਟੀ ਦੀਆਂ ਦੋ ਹਾਂਡੀਆਂ ਰੱਖੀਆਂ। ਇੱਕ ਹਾਂਡੀ ਉਨ੍ਹਾਂ ਨੇ ਇੱਕ ਮੁਸਲਮਾਨ ਦੀ ਦੁਕਾਨ ਤੋਂ ਲਈ ਸੀ, ਅਤੇ ਦੂਜੀ ਇੱਕ ਹਿੰਦੂ ਦੀ ਦੁਕਾਨ ਤੋਂ। ਉਹ ਹੱਥ ਜੋੜ ਕੇ ਬੈਠ ਗਏ ਅਤੇ ਬਾਲਕ ਵੱਲ ਵੇਖਦੇ ਰਹੇ।"
+      }
+    },
+    {
+      "page": 12,
+      "image": "p12",
+      "title": {
+        "en": "Two small hands",
+        "pa": "ਦੋ ਨਿੱਕੇ ਹੱਥ"
+      },
+      "text": {
+        "en": "The child reached out, and placed his left hand on one pot and his right hand on the other, at the very same moment. Then he smiled at the Pir. The Pir bowed again, even more deeply than before.",
+        "pa": "ਬਾਲਕ ਨੇ ਹੱਥ ਵਧਾਏ, ਅਤੇ ਆਪਣਾ ਖੱਬਾ ਹੱਥ ਇੱਕ ਹਾਂਡੀ ਉੱਤੇ ਅਤੇ ਸੱਜਾ ਹੱਥ ਦੂਜੀ ਹਾਂਡੀ ਉੱਤੇ, ਇੱਕੋ ਵੇਲੇ ਰੱਖ ਦਿੱਤਾ। ਫਿਰ ਉਹ ਪੀਰ ਜੀ ਵੱਲ ਵੇਖ ਕੇ ਮੁਸਕਰਾਏ। ਪੀਰ ਜੀ ਨੇ ਪਹਿਲਾਂ ਨਾਲੋਂ ਵੀ ਡੂੰਘਾ ਸਿਜਦਾ ਕੀਤਾ।"
+      }
+    },
+    {
+      "page": 13,
+      "image": "p13",
+      "title": {
+        "en": "The disciples ask",
+        "pa": "ਮੁਰੀਦਾਂ ਦਾ ਸਵਾਲ"
+      },
+      "text": {
+        "en": "His disciples had watched it all. As they left the house, they asked, \"Why did you place two pots before the child, and not just one?\"",
+        "pa": "ਉਨ੍ਹਾਂ ਦੇ ਮੁਰੀਦਾਂ ਨੇ ਇਹ ਸਭ ਵੇਖਿਆ ਸੀ। ਘਰੋਂ ਬਾਹਰ ਆਉਂਦਿਆਂ ਉਨ੍ਹਾਂ ਪੁੱਛਿਆ, \"ਤੁਸੀਂ ਬਾਲਕ ਅੱਗੇ ਇੱਕ ਦੀ ਥਾਂ ਦੋ ਹਾਂਡੀਆਂ ਕਿਉਂ ਰੱਖੀਆਂ?\""
+      }
+    },
+    {
+      "page": 14,
+      "image": "p14",
+      "title": {
+        "en": "The Pir's test",
+        "pa": "ਪੀਰ ਜੀ ਦੀ ਪਰਖ"
+      },
+      "text": {
+        "en": "The Pir explained, \"I wanted to know whom this holy child would favour. If he touched the pot from the Hindu's shop, he would favour the Hindus. If he touched the pot from the Muslim's shop, he would favour the Muslims.\"",
+        "pa": "ਪੀਰ ਜੀ ਨੇ ਸਮਝਾਇਆ, \"ਮੈਂ ਜਾਣਨਾ ਚਾਹੁੰਦਾ ਸੀ ਕਿ ਇਹ ਪਵਿੱਤਰ ਬਾਲਕ ਕਿਸ ਦਾ ਪੱਖ ਕਰੇਗਾ। ਜੇ ਉਹ ਹਿੰਦੂ ਦੀ ਦੁਕਾਨ ਵਾਲੀ ਹਾਂਡੀ ਨੂੰ ਛੂਹੰਦਾ, ਤਾਂ ਹਿੰਦੂਆਂ ਦਾ ਪੱਖ ਕਰਦਾ। ਜੇ ਮੁਸਲਮਾਨ ਦੀ ਦੁਕਾਨ ਵਾਲੀ ਨੂੰ ਛੂਹੰਦਾ, ਤਾਂ ਮੁਸਲਮਾਨਾਂ ਦਾ।\""
+      }
+    },
+    {
+      "page": 15,
+      "image": "p15",
+      "title": {
+        "en": "Equally dear",
+        "pa": "ਸਭ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ"
+      },
+      "text": {
+        "en": "\"But the child touched both pots at once,\" said the Pir. \"To him, Hindus and Muslims are equally dear. As he grows, he will help everyone who needs him.\" The Pir returned home overjoyed, and he stood by the Guru for the rest of his life.",
+        "pa": "ਪੀਰ ਜੀ ਨੇ ਕਿਹਾ, \"ਪਰ ਬਾਲਕ ਨੇ ਦੋਹਾਂ ਹਾਂਡੀਆਂ ਨੂੰ ਇੱਕੋ ਵੇਲੇ ਛੂਹਿਆ। ਉਸ ਲਈ ਹਿੰਦੂ ਅਤੇ ਮੁਸਲਮਾਨ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ ਹਨ। ਵੱਡਾ ਹੋ ਕੇ ਉਹ ਹਰ ਲੋੜਵੰਦ ਦੀ ਮਦਦ ਕਰੇਗਾ।\" ਪੀਰ ਜੀ ਬਹੁਤ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਘਰ ਮੁੜੇ, ਅਤੇ ਸਾਰੀ ਉਮਰ ਗੁਰੂ ਸਾਹਿਬ ਦੇ ਨਾਲ ਖੜ੍ਹੇ ਰਹੇ।"
+      }
+    }
+  ],
+  "lesson": {
+    "image": "p16",
+    "title": {
+      "en": "The lesson",
+      "pa": "ਸਿੱਖਿਆ"
+    },
+    "line": {
+      "en": "To the Guru, everyone is equally dear.",
+      "pa": "ਗੁਰੂ ਲਈ ਸਭ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ ਹਨ।"
+    },
+    "ask": {
+      "en": "How can you show everyone around you that they are equally dear?",
+      "pa": "ਤੁਸੀਂ ਆਪਣੇ ਆਲੇ-ਦੁਆਲੇ ਸਭ ਨੂੰ ਇਹ ਕਿਵੇਂ ਮਹਿਸੂਸ ਕਰਾ ਸਕਦੇ ਹੋ ਕਿ ਉਹ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ ਹਨ?"
+    },
+    "narration": {
+      "en": "The Guru's love has no walls. Whoever we are, we are all equally dear to him. How can you show everyone around you that they are equally dear?",
+      "pa": "ਗੁਰੂ ਦੇ ਪਿਆਰ ਦੀਆਂ ਕੋਈ ਕੰਧਾਂ ਨਹੀਂ। ਅਸੀਂ ਕੋਈ ਵੀ ਹੋਈਏ, ਅਸੀਂ ਸਾਰੇ ਉਨ੍ਹਾਂ ਨੂੰ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ ਹਾਂ। ਤੁਸੀਂ ਆਪਣੇ ਆਲੇ-ਦੁਆਲੇ ਸਭ ਨੂੰ ਇਹ ਕਿਵੇਂ ਮਹਿਸੂਸ ਕਰਾ ਸਕਦੇ ਹੋ ਕਿ ਉਹ ਇੱਕੋ ਜਿਹੇ ਪਿਆਰੇ ਹਨ?"
+    }
+  },
+  "shabad": null,
+  "narration": {
+    "en": null,
+    "pa": {
+      "file": "the-two-pots-of-sweets.pa.mp3",
+      "master": "not in git (SK13)",
+      "duration": 208.17,
+      "page_starts": [
+        0.0,
+        12.74,
+        23.48,
+        33.14,
+        45.35,
+        63.21,
+        72.7,
+        89.31,
+        101.94,
+        113.3,
+        119.93,
+        139.1,
+        151.34,
+        162.0,
+        177.1,
+        194.69
+      ],
+      "meaning_at": null,
+      "timing_note": "Estimated by Claude, 2026-11-30, from each page's share of the Punjabi text, snapped to the nearest pause; for the owner to correct by ear.",
+      "voice": "the owner's Punjabi recording"
+    }
+  },
+  "images": {
+    "cover": {
+      "status": "ok",
+      "title_in_image": true,
+      "note": "Mata Gujri Ji's face is shown here and in light on pages 8, 10-12"
+    },
+    "p1": {
+      "status": "ok"
+    },
+    "p2": {
+      "status": "ok"
+    },
+    "p3": {
+      "status": "ok"
+    },
+    "p4": {
+      "status": "ok"
+    },
+    "p5": {
+      "status": "ok"
+    },
+    "p6": {
+      "status": "ok"
+    },
+    "p7": {
+      "status": "ok"
+    },
+    "p8": {
+      "status": "ok"
+    },
+    "p9": {
+      "status": "ok"
+    },
+    "p10": {
+      "status": "ok"
+    },
+    "p11": {
+      "status": "ok"
+    },
+    "p12": {
+      "status": "ok"
+    },
+    "p13": {
+      "status": "ok"
+    },
+    "p14": {
+      "status": "ok"
+    },
+    "p15": {
+      "status": "ok"
+    },
+    "p16": {
+      "status": "ok"
+    }
+  }
+}
