@@ -109,11 +109,16 @@ void main() {
     await settle(tester);
     expect(find.text(l.saakhiSeeAll), findsOneWidget);
     expect(find.text(l.saakhiOfTheDay.toUpperCase()), findsOneWidget);
-    // 25 October 2026 is day 20,751 since 1970: 20,751 % 4 = 3, the fourth saakhi.
-    expect(find.descendant(of: card, matching: find.text('ਸੰਤ ਸਿਪਾਹੀ')), findsWidgets);
+    // 25 October 2026 is day 20,751 since 1970: 20,751 % 5 = 1, the second saakhi.
+    expect(find.descendant(of: card, matching: find.text('ਅਨੰਦੁ ਭਇਆ ਮੇਰੀ ਮਾਏ')), findsWidgets);
     expect(find.descendant(of: card, matching: find.text(l.saakhiListen)), findsOneWidget);
     expect(find.descendant(of: card, matching: find.text(l.saakhiReadShort)), findsOneWidget);
-    for (final other in ['Bhai Lalo and Malik Bhago', 'Anand Bhaya Meri Maaye', 'Why Was the Hut Broken?']) {
+    for (final other in [
+      'Bhai Lalo and Malik Bhago',
+      'Why Was the Hut Broken?',
+      'The Saint-Soldier',
+      'The Shield of Ardaas',
+    ]) {
       expect(find.descendant(of: card, matching: find.text(other)), findsOneWidget, reason: other);
     }
     expect(tester.takeException(), isNull);
@@ -123,7 +128,7 @@ void main() {
     final l = await pumpAt(tester, '/today');
     await tester.tap(find.byTooltip(l.menuTooltip).first);
     await settle(tester);
-    expect(find.text('4'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
     expect(find.text(l.helpSheetTitle), findsOneWidget);
     // It slides in from the left edge.
     expect(tester.getTopLeft(find.text(l.navToday).last).dx, lessThan(100));

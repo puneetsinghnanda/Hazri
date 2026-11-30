@@ -259,10 +259,14 @@ class _SaakhiReaderScreenState extends ConsumerState<SaakhiReaderScreen> {
                             0 => _Cover(
                               saakhi: s,
                               language: lang,
-                              onListen: s.narrationIn(lang) == null && s.narrationIn('en') == null
+                              onListen: s.narration.isEmpty
                                   ? null
                                   : () {
-                                      if (s.narrationIn(lang) == null) _setLanguage(s, 'en');
+                                      // A saakhi may be recorded in one language only (the fifth
+                                      // has Punjabi alone): fall back to the one that has a voice.
+                                      if (s.narrationIn(lang) == null) {
+                                        _setLanguage(s, s.narrationIn('pa') != null ? 'pa' : 'en');
+                                      }
                                       _player?.seek(Duration.zero);
                                       _setPlaying(s, true);
                                     },

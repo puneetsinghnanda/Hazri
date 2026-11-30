@@ -165,6 +165,10 @@ face in light, SK2) and closed the remaining items, except the Punjabi
 narration. The two Gurbani checks stay listed because SK3 asks for them.
 *The Saint-Soldier* and *Why Was the Hut Broken?* became final on
 2026-10-25.
+*The Shield of Ardaas* (ਅਰਦਾਸ ਦੀ ਢਾਲ) became final on 2026-11-30: fifteen
+story pages and the lesson (the owner asked for at least fourteen), the
+owner's Punjabi narration and no English recording yet. Pages 13-16 are at
+the owner's times; pages 1-12 are Claude's estimates (SK-24).
 
 ### Bhai Lalo and Malik Bhago
 
@@ -198,6 +202,14 @@ narration. The two Gurbani checks stay listed because SK3 asks for them.
 | SK-20 | The recording ends before the family question (2:17 to 2:28) | The question shows on screen |
 | SK-21 | Punjabi text is Claude's draft; Punjabi narration | **Closed**: the owner recorded it, 2026-10-27 (`sone_di_khaan`); timings under SK-23 |
 | SK-22 | No shabad | None unless the owner sends one with its Ang |
+
+### The Shield of Ardaas
+
+| # | Item | Default |
+|---|---|---|
+| SK-24 | Pages 2-12's Punjabi start times are estimated from each page's share of the text | The owner corrects any by ear |
+| SK-25 | No English recording; Listen with English chosen plays the Punjabi | **Open**: an English recording when the owner has one |
+| SK-26 | The cover and page 1 are wider than 9:16, so a phone trims their sides | Accepted by the owner, 2026-11-30 |
 
 ### The Saint-Soldier
 

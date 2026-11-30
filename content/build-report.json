@@ -306,6 +306,14 @@
         "en",
         "pa"
       ]
+    },
+    {
+      "id": "the-shield-of-ardaas",
+      "pages": 15,
+      "shabad": false,
+      "narration": [
+        "pa"
+      ]
     }
   ],
   "quiz": {
@@ -313,7 +321,7 @@
     "questions": 340,
     "days": 92
   },
-  "content_version": 11,
-  "source_digest": "17fa1e91e4d60c40",
-  "bytes": 5033984
+  "content_version": 12,
+  "source_digest": "7eac9525a6f067c3",
+  "bytes": 5050368
 }

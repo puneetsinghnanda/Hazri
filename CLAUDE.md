@@ -503,7 +503,9 @@ is true of the code now, then what is live, then what is still open.
   `BadgeId` as proper nouns by script; everything else is in the ARB files.
 - **First run** (step 10): Android's splash, Welcome, Language, How you read;
   `/` is a redirect, not a screen.
-- **Saakhis** (`13-saakhi.md`, built 2026-10-25): four saakhis on the phone,
+- **Saakhis** (`13-saakhi.md`, built 2026-10-25): five saakhis on the phone
+  (the fifth, The Shield of Ardaas, 2026-11-30: fifteen pages and a
+  Punjabi recording only, content version 12),
   `content.db` table `saakhi` (content version 9) from
   `content/source/saakhi/*.json` (content version 11 adds the owner's
   Punjabi narration, 2026-10-27, and a saakhi opens in Punjabi in every app
