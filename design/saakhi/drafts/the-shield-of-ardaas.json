@@ -302,7 +302,8 @@
       "status": "ok"
     },
     "p14": {
-      "status": "fix: a muzzle flash makes Guru Ji look as if he fires; the story says he did not"
+      "status": "ok",
+      "note": "replaced 2026-11-30 without the muzzle flash"
     },
     "p15": {
       "status": "ok"
