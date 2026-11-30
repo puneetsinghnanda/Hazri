@@ -48,3 +48,12 @@ that quota at all.** The artifact upload is kept as a convenience and marked
 The APK is signed with the standard Android debug key, which is fine for
 testing and cannot be uploaded to Google Play. A Play build uses Play App
 Signing with an upload key kept outside this repository.
+
+## The Play Store bundle
+
+A hand-started run on a branch with the release key also builds an Android
+App Bundle (`hazri-<run number>.aab`) and attaches it to the same
+pre-release as the APK. Play takes the bundle, not the APK. Its version code
+is the run number, so each bundle is higher than the last, as Play requires.
+A run without the key builds no bundle: one signed with a throwaway key could
+never be followed by an update.
