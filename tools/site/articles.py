@@ -302,9 +302,9 @@ def page(art, arts):
 <p class="dek">{esc(art['desc'])}</p>
 <p class="when">{when}</p>
 {tag_chips(art['cats'])}
-{figure(art)}
+{'' if story_picture(art) else figure(art)}
 <div class="body">
-{body}
+{figure(art) if story_picture(art) else ''}{body}
 </div>
 {poster(art)}
 </article>

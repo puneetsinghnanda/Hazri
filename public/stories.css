@@ -124,5 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; color: var
   .poster { padding: 24px 20px }
   .dek { font-size: 18px }
 }
-/* The owner's picture for a story (2026-11-30): shown whole, not cropped to 16:9. */
-figure.art img { aspect-ratio: auto; max-height: 78vh; width: 100%; object-fit: cover }
+/* The owner's picture for a story (2026-11-30, option A of four in
+   design/review/web-story-picture-*.png): a third of the column, on the
+   right, with the story's opening wrapping round it. */
+figure.art { float: right; width: 34%; margin: 6px 0 14px 24px; border-radius: 16px }
+figure.art img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30% }
+.body::after { content: ""; display: block; clear: both }
+@media (max-width: 600px) { figure.art { width: 42%; margin: 4px 0 10px 14px } }
