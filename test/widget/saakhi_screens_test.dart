@@ -118,10 +118,15 @@ void main() {
       'Anand Bhaya Meri Maaye',
       'Why Was the Hut Broken?',
       'The Shield of Ardaas',
-      'The Two Pots of Sweets',
     ]) {
       expect(find.descendant(of: card, matching: find.text(other)), findsOneWidget, reason: other);
     }
+    // The small covers are a sideways list built as it scrolls: the sixth
+    // saakhi is past the edge until the row is swiped.
+    final last = find.descendant(of: card, matching: find.text('The Two Pots of Sweets'));
+    await tester.scrollUntilVisible(last, 120,
+        scrollable: find.descendant(of: card, matching: find.byType(Scrollable)).first);
+    expect(last, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
