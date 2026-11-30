@@ -290,15 +290,16 @@ const N = PAGES.length;
 const COVER_NOTE = S.coverNote;
 const PANKTI = S.shabad ? S.shabad.lines.join('<br>') : '';
 const MEANING = S.shabad ? S.shabad.meaning : {};      // by language; a missing language shows none (SK3)
-const NARR = S.narration;                               // null until a recording exists
+const NARR = S.narration;
+const NL = S.narrationLang || 'en';                     // the language the recording speaks                               // null until a recording exists
 
 const UI = {
   en:{page:(n)=>`Page ${n} of ${N}`, begin:'Read the saakhi', listen:'Listen', ang:S.shabad?`${S.shabad.source.en} · Ang ${S.shabad.ang}`:'', open:'Open in reader',
       share:'Share', gurbani:'Gurbani', angShort:S.shabad?`Ang ${S.shabad.ang}`:'', lessonWord:'Lesson', again:'Read again', title:S.title.en, sub:S.subtitle.en,
-      noAudio: NARR ? '' : 'Narration coming soon'},
+      noAudio: NARR && NL==='en' ? '' : 'English narration coming soon'},
   pa:{page:(n)=>`ਪੰਨਾ ${n} / ${N}`, begin:'ਸਾਖੀ ਪੜ੍ਹੋ', listen:'ਸੁਣੋ', ang:S.shabad?`${S.shabad.source.pa} · ਅੰਗ ${S.shabad.ang}`:'', open:'ਪਾਠ ਵਿੱਚ ਖੋਲ੍ਹੋ',
       share:'ਸਾਂਝਾ ਕਰੋ', gurbani:'ਗੁਰਬਾਣੀ', angShort:S.shabad?`ਅੰਗ ${S.shabad.ang}`:'', lessonWord:'ਸਿੱਖਿਆ', again:'ਦੁਬਾਰਾ ਪੜ੍ਹੋ', title:S.title.pa, sub:S.subtitle.pa,
-      noAudio:'ਪੰਜਾਬੀ ਆਵਾਜ਼ ਜਲਦੀ ਆ ਰਹੀ ਹੈ'}
+      noAudio: NARR && NL==='pa' ? '' : 'ਪੰਜਾਬੀ ਆਵਾਜ਼ ਜਲਦੀ ਆ ਰਹੀ ਹੈ'}
 };
 
 const I = {
@@ -315,7 +316,7 @@ const I = {
 };
 
 let idx = -1;           // -1 = cover
-let lang = 'en';
+let lang = (S.narrationLang || 'en');   // opens in the recording's language (SK9a)
 let playing = false, raf = null;
 const $ = (s)=>document.querySelector(s);
 
@@ -331,10 +332,11 @@ const pageAt = (t)=>{ let p=0; for(let i=1;i<CUES.length;i++) if(t>=CUES[i]-0.05
 const fmt = (s)=>{ s=Math.max(0,s); return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'); };
 
 document.getElementById('cardImg').src = IMGS.cover;
+document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('sel',x.dataset.l===lang));
 $('#open').setAttribute('aria-label', 'Open ' + S.title.en);
 $('#cardPa').textContent = S.title.pa; $('#cardEn').textContent = S.title.en;
 $('#cardPages').textContent = N + ' pages';
-$('#cardLangs').textContent = NARR ? 'English narration' : 'Narration coming';
+$('#cardLangs').textContent = NARR ? (NL==='pa' ? 'ਪੰਜਾਬੀ narration' : 'English narration') : 'Narration coming';
 $('#cardLen').textContent = NARR ? 'About ' + Math.max(1, Math.round(NARR.duration/60)) + ' min' : 'Read along';
 $('#kbdTimes').textContent = NARR ? 'Page starts: ' + NARR.page_starts.map(fmt).join(' · ') + ', to the end at ' + fmt(NARR.duration) + '.' : 'No narration yet: the pages turn by tap or swipe.';
 // slides
@@ -366,7 +368,7 @@ function paintBars(){
 }
 function paintLesson(){
   if(!PAGES[idx] || !PAGES[idx].lesson) return;
-  const t = AUDIO.currentTime, on = playing && lang==='en';
+  const t = AUDIO.currentTime, on = playing && lang===NL;
   // Option C turns to its Gurbani step when the narration reaches the source line.
   // When the voice reaches the meaning, open the Gurbani row so it can be read along.
   if(on && t>=LESSON_PARTS.meaning && !gbOpen){ gbOpen=true; render(); return; }
@@ -374,7 +376,7 @@ function paintLesson(){
 }
 function paintTime(){
   const h = $('#hint'); if(!h) return;
-  if(lang==='pa' || !NARR){ h.textContent = UI[lang].noAudio; return; }
+  if(lang!==NL || !NARR){ h.textContent = UI[lang].noAudio; return; }
   h.textContent = (playing || AUDIO.currentTime>0) ? `${fmt(AUDIO.currentTime)} / ${fmt(DUR())}` : '';
 }
 
@@ -425,7 +427,7 @@ function render(){
   $('#ttl').textContent = u.title; $('#ttl').className = 'ttl' + (lang==='pa'?' pa':'');
   const tb = $('#textBox');
   const paC = lang==='pa' ? ' pa' : '';
-  const canPlay = lang==='en' && !!NARR;
+  const canPlay = lang===NL && !!NARR;
   if(idx<0){
     tb.innerHTML = `<div class="coverBox">
       <div class="pt pa">${S.title.pa}</div>
@@ -436,7 +438,7 @@ function render(){
       : `<button class="begin" id="go">${I.book}<span class="${paC}">${u.begin}</span></button>`}
     </div>`;
     $('#go').onclick = ()=>go(0);
-    const gl=$('#goListen'); if(gl) gl.onclick = ()=>{ if(lang!=='en') setLang('en'); AUDIO.currentTime = 0; idx = 0; setPlay(true); };
+    const gl=$('#goListen'); if(gl) gl.onclick = ()=>{ if(lang!==NL) setLang(NL); AUDIO.currentTime = 0; idx = 0; setPlay(true); };
     paintBars(); return;
   }
   const p = PAGES[idx];
@@ -478,7 +480,7 @@ function tick(){
   if(playing) raf = requestAnimationFrame(tick);
 }
 function setPlay(v){
-  if(v && (lang!=='en' || !NARR)) return;
+  if(v && (lang!==NL || !NARR)) return;
   playing = v;
   if(v){
     // Resume inside the page on screen; otherwise start it from its beginning.
