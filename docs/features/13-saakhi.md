@@ -203,6 +203,19 @@ the owner's times; pages 1-12 are Claude's estimates (SK-24).
 | SK-21 | Punjabi text is Claude's draft; Punjabi narration | **Closed**: the owner recorded it, 2026-10-27 (`sone_di_khaan`); timings under SK-23 |
 | SK-22 | No shabad | None unless the owner sends one with its Ang |
 
+*The Two Pots of Sweets* (ਮਿਠਿਆਈ ਦੀਆਂ ਦੋ ਹਾਂਡੀਆਂ, Pir Bhikhan Shah) became
+final on 2026-11-30: fifteen story pages and the lesson, the owner's Punjabi
+narration, pages 4-16 at the owner's times.
+
+### The Two Pots of Sweets
+
+| # | Item | Default |
+|---|---|---|
+| SK-27 | Pages 2-3's Punjabi start times are Claude's estimates | The owner corrects any by ear |
+| SK-28 | No English recording | **Open**: an English recording when the owner has one |
+| SK-29 | Mata Gujri Ji's face is shown on the cover and in light on pages 8, 10-12; most images are 3:4, so a phone trims their sides | Accepted by the owner, 2026-11-30 |
+| SK-30 | No shabad (ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ, Ang 1349, was suggested) | None unless the owner sends one with its Ang |
+
 ### The Shield of Ardaas
 
 | # | Item | Default |

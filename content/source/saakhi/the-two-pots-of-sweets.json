@@ -3,8 +3,8 @@
   "schema": "saakhi-1.0",
   "id": "the-two-pots-of-sweets",
   "status": {
-    "en": "draft 2026-11-30: design and Punjabi narration in review",
-    "pa": "draft: written by Claude from the English"
+    "en": "final 2026-11-30 (text; no English recording yet)",
+    "pa": "final 2026-11-30: the owner's Punjabi narration"
   },
   "source": {
     "kind": "retold",
@@ -257,7 +257,7 @@
     "cover": {
       "status": "ok",
       "title_in_image": true,
-      "note": "Mata Gujri Ji's face is shown here and in light on pages 8, 10-12"
+      "note": "Accepted by the owner, 2026-11-30: Mata Gujri Ji's face is shown on the cover and in light on pages 8, 10-12"
     },
     "p1": {
       "status": "ok"

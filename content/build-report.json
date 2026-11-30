@@ -314,6 +314,14 @@
       "narration": [
         "pa"
       ]
+    },
+    {
+      "id": "the-two-pots-of-sweets",
+      "pages": 15,
+      "shabad": false,
+      "narration": [
+        "pa"
+      ]
     }
   ],
   "quiz": {
@@ -321,7 +329,7 @@
     "questions": 340,
     "days": 92
   },
-  "content_version": 12,
-  "source_digest": "7eac9525a6f067c3",
-  "bytes": 5050368
+  "content_version": 13,
+  "source_digest": "d83b7f5b7b88dec3",
+  "bytes": 5062656
 }
