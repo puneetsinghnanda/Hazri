@@ -252,6 +252,7 @@ each:
 | Vichar articles (2026-10-19) | 107, 108, 109 | A calendar card for a Gurpurab, photo-led for a gurdwara, a timeline for a day of history (`docs/vichar-content.md` Layouts) |
 | Saakhis (2026-10-25) | 111, 112 (110 superseded) | The library, and the menu as a left drawer, option A (replaces 99; Gurmat Quiz under Saakhis since 2026-10-27). Today's option 1A, a row of covers (110), was **replaced 2026-10-27 by option C**, one card with the day's saakhi large and the others small, drawn in 113; the reader is `design/saakhi/reader.template.html` (`13-saakhi.md`) |
 | Today, Nitnem and Sangat (2026-10-29, 2026-10-30) | 120, 121, 102 | The goal card folds a goal of more than three to now, next and missed with Show all (1A, 120); Nitnem as one card per part of the day tinted by its light, Before sleep lavender not navy, More banis sage green with "Any time of day" (2A, 121, replaces 12); My paath goals on Nitnem as a saffron banner with the count, a bar, the next paath and Change (1C, 2026-10-30, drawn in 121); the built-in groups say Joined, not Leave, on the Sangat page, and Leave is inside the group (3E, drawn in 102) |
+| Today's event (2026-11-30) | 113 | Option A of four (`design/review/today-event-options.png`): the day's event replaces the Sikh calendar card, with its story's picture, the day, the story's first line, Read the story and a Sikh calendar link; the next event however far ahead, in elder mode too (`05-today.md` T13) |
 | Today's order (2026-11-09) | 113 | The Sikh calendar above "Did you know?", Today's Vichar under it, then the quiz card and the saakhis (`05-today.md` §5.3) |
 | Vichar library (2026-11-09) | 122 | Option 1, from the owner's mock-up: the dawn header with ੴ, search, four picture tiles (Sikh days, Gurdwaras, Guru Sahibans, Banis), each entry an article card with a kind-and-date pill, headline, three lines, minutes and a picture by kind of day from `assets/vichar/` (replaces 43, `docs/vichar-content.md` Library) |
 | Simran counts (2026-11-09) | 123, 124 | Option C of four: live today and here today as two figures, green and blue (here today keeps its meaning, everyone counted who has not opened the app today); during a sitting both stay, smaller, either side of the countdown (`07-simran.md` CT3; replace 88 and 89) |
@@ -746,7 +747,9 @@ answers `500 INTERNAL` from the endpoint that needs it.
   Build 326 (1.0.0) was uploaded to Play by the owner on 2026-11-29, and the
   website's `/privacy` line about Play's updates and rating card was deployed
   the same day. The update sheet first shows when the release after 1.0.0
-  reaches a phone that has 1.0.0 from Play. What follows is how it got there.
+  reaches a phone that has 1.0.0 from Play. **1.0.1** (2026-11-30) carries Make a card,
+  the invite sheet and Share with family, a picture for every Vichar story,
+  and the day's event on Today (T13). What follows is how it got there.
 - **Google Play: the first closed test is published** (submitted and approved 2026-11-01,
   build 281 / 0.1.0; build 293 uploaded to internal testing on 2026-11-09, and
   internal testing has its own tester list and opt-in link, separate from the

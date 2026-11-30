@@ -82,9 +82,9 @@ void main() {
     expect(quiz, lessThan(saakhis));
   });
 
-  testWidgets('§5.3, T5: in elder mode the calendar and the Vichar step aside', (tester) async {
+  testWidgets('§5.3, T5, T13: in elder mode the Vichar steps aside and the day\'s event stays', (tester) async {
     await pump(tester, elder: true);
-    expect(find.byKey(TodayScreen.calendarKey, skipOffstage: false), findsNothing);
+    expect(find.byKey(TodayScreen.calendarKey, skipOffstage: false), findsOneWidget);
     expect(find.byType(VicharCard, skipOffstage: false), findsNothing);
     expect(find.byType(QuizTodayCard, skipOffstage: false), findsOneWidget);
   });
@@ -92,7 +92,7 @@ void main() {
   // Owner, 2026-11-18: an event on the calendar card opens the Vichar page
   // that tells its story (calendar_event.vichar_slug, content version 12);
   // with no event this week, the calendar.
-  Future<List<String>> tapCalendar(WidgetTester tester, DateTime now) async {
+  Future<List<String>> tapCalendar(WidgetTester tester, DateTime now, {String? expectText, Key? tapKey}) async {
     final app = await TestApp.create(prefs: {'onboarding_done': true}, now: now);
     addTearDown(app.dispose);
     final opened = <String>[];
@@ -121,7 +121,10 @@ void main() {
     final card = find.byKey(TodayScreen.calendarKey, skipOffstage: false);
     await tester.ensureVisible(card);
     await settle(tester);
-    await tester.tap(card);
+    if (expectText != null) {
+      expect(find.descendant(of: card, matching: find.text(expectText)), findsOneWidget);
+    }
+    await tester.tap(tapKey == null ? card : find.byKey(tapKey));
     await settle(tester);
     return opened;
   }
@@ -131,8 +134,26 @@ void main() {
     expect(await tapCalendar(tester, DateTime(2026, 10, 8, 9)), ['/library/bhai-taru-singh-ji']);
   });
 
-  testWidgets('with no event within a week, the card opens the calendar', (tester) async {
-    // Outside Nanakshahi 558 there are no events, so the card shows the date.
+  testWidgets('T13: an event more than a week away still shows, says how far, and opens its story', (tester) async {
+    // 29 December 2026: the next event is on 7 January, nine days off.
+    final l = await L.delegate.load(const Locale('en'));
+    final opened = await tapCalendar(tester, DateTime(2026, 12, 29, 9), expectText: l.libraryInDays(9));
+    expect(opened.single, startsWith('/library/'));
+  });
+
+  testWidgets('T13: today\'s event says Today, and Sikh calendar opens the calendar', (tester) async {
+    final l = await L.delegate.load(const Locale('en'));
+    final opened = await tapCalendar(
+      tester,
+      DateTime(2026, 11, 30, 9),
+      expectText: l.today,
+      tapKey: TodayScreen.calendarLinkKey,
+    );
+    expect(opened, ['/gurpurab']);
+  });
+
+  testWidgets('with no event left in the calendar, the card opens the calendar', (tester) async {
+    // Past the shipped calendar there are no events, so the card shows the date.
     expect(await tapCalendar(tester, DateTime(2027, 6, 1, 9)), ['/gurpurab']);
   });
 

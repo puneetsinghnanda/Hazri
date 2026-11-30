@@ -203,9 +203,6 @@
     }
   },
   "simranTileDone": "Done today ✓",
-  "gurpurabTileToday": "Today · Gurpurab",
-  "gurpurabTileTomorrow": "Tomorrow · Gurpurab",
-  "gurpurabTileUpcoming": "Gurpurab",
   "helpSheetTitle": "How Hazri works",
   "helpTip1Title": "Your Hazri",
   "helpTip1Body": "Read any Nitnem bani or sit for five minutes of Naam Simran, and today's Hazri is marked.",
@@ -2593,5 +2590,7 @@
   "eventCardKickerDay": "In the Sikh calendar",
   "eventCardFoot": "Read the full story on Hazri",
   "eventCardCaption": "{event}. Remember the day with the sangat on Hazri: {link}",
-  "@eventCardCaption": {"placeholders": {"event": {"type": "String"}, "link": {"type": "String"}}}
+  "@eventCardCaption": {"placeholders": {"event": {"type": "String"}, "link": {"type": "String"}}},
+  "todayEventReadStory": "Read the story",
+  "todayEventCalendar": "Sikh calendar"
 }

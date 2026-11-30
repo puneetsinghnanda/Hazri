@@ -30,6 +30,9 @@ import '../../goals/ui/set_goal_card.dart';
 import '../../quiz/ui/quiz_today_card.dart';
 import '../../saakhi/ui/saakhi_library_screen.dart';
 import '../../vichar/ui/vichar_card.dart';
+import '../../vichar/domain/card_options.dart' show mainEventOn;
+import '../../library/data/library_repository.dart';
+import '../../library/domain/vichar_picture.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../profile/ui/profile_banner.dart';
 import '../../../core/db/user_db.dart' show GoalItem, ItemType;
@@ -41,6 +44,7 @@ class TodayScreen extends ConsumerWidget {
 
   /// The Sikh calendar card, for tests that check where it sits (§5.3).
   static const calendarKey = ValueKey('today-calendar');
+  static const calendarLinkKey = ValueKey('today-calendar-link');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -81,13 +85,12 @@ class TodayScreen extends ConsumerWidget {
                     // §5.3 (owner, 2026-11-09): after the button, the Sikh
                     // calendar, then the quiz's calendar leaf ("Did you know?",
                     // QZ9 design 1A), then ਅੱਜ ਦਾ ਵਿਚਾਰ, then the quiz card
-                    // (design D, QZ12) and the saakhis. The calendar and the
-                    // Vichar step aside in elder mode (T5); the quiz cards and
-                    // the saakhis stay (QZ9, SK15).
-                    if (!elder) ...[
-                      const SizedBox(height: 12),
-                      const _GurpurabCard(key: TodayScreen.calendarKey),
-                    ],
+                    // (design D, QZ12) and the saakhis. The Vichar steps aside
+                    // in elder mode (T5); the event, the quiz cards and the
+                    // saakhis stay (T13, QZ9, SK15).
+                    // T13 (owner, 2026-11-30): the day's event, in elder mode too.
+                    const SizedBox(height: 12),
+                    const _GurpurabCard(key: TodayScreen.calendarKey),
                     const SizedBox(height: 12),
                     const QuizTodayCard(),
                     if (!elder) ...[
@@ -568,10 +571,15 @@ class _CtaButton extends ConsumerWidget {
   }
 }
 
-/// The Gurpurab calendar, full width on Today (PRD 1.3).
+/// The day's event on Today, option A (owner, 2026-11-30; 05-today.md
+/// T13, design 113): the event's story picture on the left, the day and the
+/// kind, the name, the story's first line, its reading time and the
+/// Nanakshahi date, then Read the story and a small Sikh calendar link.
 ///
-/// A card rather than half a row: it has both the next event and today's
-/// Nanakshahi date to show, and neither fits in a tile without truncating.
+/// Always the next event however far ahead (it replaced the "within a week,
+/// else today's date" card), and shown in elder mode too. Outside the
+/// shipped calendar, with no event left, it is the calendar and today's
+/// Nanakshahi date as before.
 class _GurpurabCard extends ConsumerWidget {
   const _GurpurabCard({super.key});
 
@@ -583,73 +591,156 @@ class _GurpurabCard extends ConsumerWidget {
     final today = ref.watch(clockProvider).today();
     final events = ref.watch(calendarEventsProvider).value ?? const <CalendarEventRow>[];
     final calendar = ref.watch(nanakshahiCalendarProvider).value;
+    final next = nextEventFrom(events, today);
 
-    // The next event within a week, else today's Nanakshahi date (PRD 1.3).
-    CalendarEventRow? next;
-    for (final e in events) {
-      final d = DateTime.parse(e.date);
-      final days = d.difference(today).inDays;
-      if (days >= 0 && days <= 7) {
-        next = e;
-        break;
-      }
+    if (next == null) {
+      return HazriCard(
+        onTap: () => context.push(Routes.gurpurab),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(color: c.kesriSoft, borderRadius: BorderRadius.circular(14)),
+              child: Center(child: AppIcon(HazriIconData.calendar, size: 22, color: c.kesriInk)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.gurpurabTitle,
+                      style: HazriText.caption.copyWith(color: c.muted, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(
+                    calendar?.dateFor(today)?.labelWithYear(lang) ?? l.gurpurabNoData,
+                    style: HazriText.bodyStrong.copyWith(color: c.ink),
+                  ),
+                ],
+              ),
+            ),
+            AppIcon(HazriIconData.chevronRight, size: 18, color: c.muted),
+          ],
+        ),
+      );
     }
 
-    final ns = calendar?.dateFor(today);
-    final when = next == null
-        ? null
-        : switch (DateTime.parse(next.date).difference(today).inDays) {
-            0 => l.gurpurabTileToday,
-            1 => l.gurpurabTileTomorrow,
-            _ => l.gurpurabTileUpcoming,
-          };
-    final name = next?.nameFor(lang);
+    final day = DateTime.parse(next.date);
+    final days = day.difference(today).inDays;
+    final when = switch (days) {
+      0 => l.today,
+      1 => l.tomorrow,
+      < 7 => DateFormat.EEEE(l.localeName).format(day),
+      _ => l.libraryInDays(days),
+    };
+    final slug = next.vicharSlug;
+    final entry = slug == null ? null : ref.watch(libraryEntryProvider(slug)).value;
+    final picture = slug != null && storyPictures.containsKey(slug)
+        ? 'assets/vichar/stories/${storyPictures[slug]}.jpg'
+        : entry != null
+        ? vicharPictureAssetFor(entry)
+        : VicharPicture.dawn.asset;
+    final line = entry == null ? '' : storyOpening(entry.summary);
+    final ns = calendar?.dateFor(day);
+    final meta = [
+      if (entry != null) l.libraryMinutes(entry.minutes),
+      if (ns != null) ns.labelWithYear(lang),
+      HazriDates.of(context).dayMonth(day),
+    ].join(' · ');
+    void openStory() => context.push(slug != null ? Routes.libraryEntry(slug) : Routes.gurpurab);
 
-    // The event opens the Vichar page that tells its story (owner,
-    // 2026-11-18); with no event this week, or none for it, the calendar.
-    final slug = next?.vicharSlug;
     return HazriCard(
-      onTap: () => context.push(slug != null ? Routes.libraryEntry(slug) : Routes.gurpurab),
-      child: Row(
+      onTap: openStory,
+      padding: const EdgeInsets.all(12),
+      child: Column(
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(color: c.kesriSoft, borderRadius: BorderRadius.circular(14)),
-            child: Center(child: AppIcon(HazriIconData.calendar, size: 22, color: c.kesriInk)),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  when ?? l.gurpurabTitle,
-                  style: HazriText.caption.copyWith(
-                    color: next == null ? c.muted : c.kesriInk,
-                    fontWeight: FontWeight.w700,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.asset(picture, width: 104, fit: BoxFit.cover, excludeFromSemantics: true),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+                            decoration: BoxDecoration(color: c.kesri, borderRadius: BorderRadius.circular(999)),
+                            child: Text(when, style: HazriText.captionStrong.copyWith(color: Colors.white)),
+                          ),
+                          Text(calendarKindLabel(l, next.kind),
+                              style: HazriText.captionStrong.copyWith(color: c.kesriInk)),
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+                      Text(next.nameFor(lang), style: HazriText.bodyStrong.copyWith(color: c.ink, fontSize: 16.5)),
+                      if (line.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Text(
+                          line,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: HazriText.bodySmall.copyWith(color: c.ink2, height: 1.35),
+                        ),
+                      ],
+                      const SizedBox(height: 6),
+                      Text(meta, style: HazriText.caption.copyWith(color: c.muted)),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  name ?? ns?.labelWithYear(lang) ?? l.gurpurabNoData,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: HazriText.bodyStrong.copyWith(color: c.ink),
-                ),
-                // With an event on the card, today's Nanakshahi date still has
-                // somewhere to go.
-                if (next != null && ns != null) ...[
-                  const SizedBox(height: 2),
-                  Text(ns.labelWithYear(lang), style: HazriText.caption.copyWith(color: c.muted)),
-                ],
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          AppIcon(HazriIconData.chevronRight, size: 18, color: c.muted),
+          const SizedBox(height: 10),
+          Divider(height: 1, color: c.rule),
+          Row(
+            children: [
+              Expanded(
+                child: TextButton(
+                  onPressed: openStory,
+                  style: TextButton.styleFrom(alignment: Alignment.centerLeft, padding: EdgeInsets.zero),
+                  child: Text(
+                    slug != null ? l.todayEventReadStory : l.gurpurabTitle,
+                    style: HazriText.bodyStrong.copyWith(color: c.kesriInk, fontSize: 14),
+                  ),
+                ),
+              ),
+              TextButton.icon(
+                key: TodayScreen.calendarLinkKey,
+                onPressed: () => context.push(Routes.gurpurab),
+                icon: AppIcon(HazriIconData.calendar, size: 15, color: c.muted),
+                label: Text(l.todayEventCalendar, style: HazriText.caption.copyWith(color: c.muted)),
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
+}
+
+/// The next event from [today] on, however far ahead; on that date, its main
+/// event (16-sharing.md VC5). Null when the calendar has none left.
+CalendarEventRow? nextEventFrom(List<CalendarEventRow> events, DateTime today) {
+  final key = DateFormat('yyyy-MM-dd').format(today);
+  final upcoming = events.where((e) => !e.supplementary && e.date.compareTo(key) >= 0).toList();
+  if (upcoming.isEmpty) return null;
+  final first = upcoming.map((e) => e.date).reduce((a, b) => a.compareTo(b) <= 0 ? a : b);
+  return mainEventOn(upcoming, DateTime.parse(first));
+}
+
+/// A story's opening for the card: its first sentence.
+String storyOpening(String text) {
+  final t = text.trim();
+  final m = RegExp(r'^.+?[.।!?](?=\s|$)', dotAll: true).firstMatch(t);
+  return (m?.group(0) ?? t).trim();
 }

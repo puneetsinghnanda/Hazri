@@ -368,15 +368,6 @@ class LEn extends L {
   String get simranTileDone => 'Done today ✓';
 
   @override
-  String get gurpurabTileToday => 'Today · Gurpurab';
-
-  @override
-  String get gurpurabTileTomorrow => 'Tomorrow · Gurpurab';
-
-  @override
-  String get gurpurabTileUpcoming => 'Gurpurab';
-
-  @override
   String get helpSheetTitle => 'How Hazri works';
 
   @override
@@ -4650,4 +4641,10 @@ class LEn extends L {
   String eventCardCaption(String event, String link) {
     return '$event. Remember the day with the sangat on Hazri: $link';
   }
+
+  @override
+  String get todayEventReadStory => 'Read the story';
+
+  @override
+  String get todayEventCalendar => 'Sikh calendar';
 }

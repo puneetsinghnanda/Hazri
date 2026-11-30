@@ -110,9 +110,6 @@
   "arcNothingYet": "आज अभी कुछ शुरू नहीं हुआ",
   "simranTileProgress": "{total} में से {done} मिनट",
   "simranTileDone": "आज हो गया ✓",
-  "gurpurabTileToday": "आज · गुरपुरब",
-  "gurpurabTileTomorrow": "कल · गुरपुरब",
-  "gurpurabTileUpcoming": "गुरपुरब",
   "helpSheetTitle": "हाज़िरी कैसे काम करती है",
   "helpTip1Title": "आपकी हाज़री",
   "helpTip1Body": "नितनेम की कोई भी बाणी पढ़ें या पाँच मिनट नाम सिमरन करें, और आज की हाज़री लग जाती है।",
@@ -1363,5 +1360,7 @@
   "eventCardKickerGurgaddi": "गुरगद्दी पर्व",
   "eventCardKickerDay": "सिख कैलेंडर में",
   "eventCardFoot": "पूरी कहानी हाज़री पर पढ़ें",
-  "eventCardCaption": "{event}। हाज़री पर संगत के साथ दिन याद करें: {link}"
+  "eventCardCaption": "{event}। हाज़री पर संगत के साथ दिन याद करें: {link}",
+  "todayEventReadStory": "कहानी पढ़ें",
+  "todayEventCalendar": "सिख कैलेंडर"
 }

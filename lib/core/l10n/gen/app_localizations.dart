@@ -759,24 +759,6 @@ abstract class L {
   /// **'Done today ✓'**
   String get simranTileDone;
 
-  /// No description provided for @gurpurabTileToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Today · Gurpurab'**
-  String get gurpurabTileToday;
-
-  /// No description provided for @gurpurabTileTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Tomorrow · Gurpurab'**
-  String get gurpurabTileTomorrow;
-
-  /// No description provided for @gurpurabTileUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'Gurpurab'**
-  String get gurpurabTileUpcoming;
-
   /// No description provided for @helpSheetTitle.
   ///
   /// In en, this message translates to:
@@ -8103,6 +8085,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{event}. Remember the day with the sangat on Hazri: {link}'**
   String eventCardCaption(String event, String link);
+
+  /// No description provided for @todayEventReadStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the story'**
+  String get todayEventReadStory;
+
+  /// No description provided for @todayEventCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sikh calendar'**
+  String get todayEventCalendar;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

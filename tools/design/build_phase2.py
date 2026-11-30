@@ -4089,20 +4089,29 @@ def quiz_pick_card() -> str:
 
 
 def today_calendar_card() -> str:
-    """The Sikh calendar on Today, as `_GurpurabCard` draws it: the next event
-    within a week (here the day's own, from content/source/gurpurab-558.json),
-    else the Gurpurab calendar and today's Nanakshahi date. It opens the
-    calendar."""
+    """The day's event on Today, option A (owner, 2026-11-30; 05-today.md
+    T13), replacing the Sikh calendar card: the event's story picture, the
+    day and its kind, the name, the story's first line, its reading time and
+    the date, then Read the story and a small Sikh calendar link. Always the
+    next event however far ahead, and in elder mode too. Drawn for 30
+    November, Sahibzada Baba Zorawar Singh Ji's birth anniversary."""
     return f"""
-  <div class="card row" style="padding:14px;gap:12px">
-    <div style="width:44px;height:44px;border-radius:14px;flex:none;background:var(--kesriSoft);
-      color:var(--kesriInk);display:flex;align-items:center;justify-content:center">{icon("calendar", 22)}</div>
-    <div class="col" style="flex:1;min-width:0;gap:2px">
-      <div style="font-size:12px;font-weight:700;color:var(--kesriInk)">Today · Gurpurab</div>
-      <div style="font-size:15px;font-weight:700;line-height:1.3">Prakash Purab, Guru Ram Das Ji</div>
-      <div style="font-size:12px;color:var(--muted)">11 Katak 558</div>
+  <div class="card" style="padding:12px;overflow:hidden">
+    <div class="row" style="gap:12px;align-items:stretch">
+      <div style="width:104px;height:128px;border-radius:14px;flex:none;background:url({_vichar_img("stories/four-sahibzaade.jpg")}) center/cover"></div>
+      <div class="col" style="flex:1;min-width:0;gap:3px">
+        <div class="row" style="gap:6px"><div style="background:var(--kesri);color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700">Today</div>
+          <span style="font-size:12px;font-weight:700;color:var(--kesriInk)">Birth anniversary</span></div>
+        <div style="font-size:16.5px;font-weight:700;line-height:1.25;margin-top:2px">Birth anniversary – Sahibzada Baba Zorawar Singh Ji</div>
+        <div style="font-size:12.5px;color:var(--ink2);line-height:1.35">The third son of Sri Guru Gobind Singh Ji, who with his younger brother stood firm at Sirhind.</div>
+        <div style="flex:1"></div>
+        <div style="font-size:12px;color:var(--muted)">3 min read · 15 Maghar, 558 · 30 Nov</div>
+      </div>
     </div>
-    <div style="color:var(--muted);transform:rotate(180deg)">{icon("back", 18)}</div>
+    <div class="row" style="justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)">
+      <div style="font-size:14px;font-weight:700;color:var(--kesriInk)">Read the story</div>
+      <div class="row" style="gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)">{icon("calendar", 14)}Sikh calendar</div>
+    </div>
   </div>"""
 
 

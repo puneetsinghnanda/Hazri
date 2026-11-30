@@ -110,9 +110,6 @@
   "arcNothingYet": "ਅੱਜ ਹਾਲੇ ਕੁਝ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ",
   "simranTileProgress": "{total} ਵਿੱਚੋਂ {done} ਮਿੰਟ",
   "simranTileDone": "ਅੱਜ ਹੋ ਗਿਆ ✓",
-  "gurpurabTileToday": "ਅੱਜ · ਗੁਰਪੁਰਬ",
-  "gurpurabTileTomorrow": "ਕੱਲ੍ਹ · ਗੁਰਪੁਰਬ",
-  "gurpurabTileUpcoming": "ਗੁਰਪੁਰਬ",
   "helpSheetTitle": "ਹਾਜ਼ਰੀ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ",
   "helpTip1Title": "ਤੁਹਾਡੀ ਹਾਜ਼ਰੀ",
   "helpTip1Body": "ਨਿਤਨੇਮ ਦੀ ਕੋਈ ਵੀ ਬਾਣੀ ਪੜ੍ਹੋ ਜਾਂ ਪੰਜ ਮਿੰਟ ਨਾਮ ਸਿਮਰਨ ਕਰੋ, ਅਤੇ ਅੱਜ ਦੀ ਹਾਜ਼ਰੀ ਲੱਗ ਜਾਂਦੀ ਹੈ।",
@@ -1363,5 +1360,7 @@
   "eventCardKickerGurgaddi": "ਗੁਰਗੱਦੀ ਪੁਰਬ",
   "eventCardKickerDay": "ਸਿੱਖ ਕੈਲੰਡਰ ਵਿੱਚ",
   "eventCardFoot": "ਪੂਰੀ ਕਹਾਣੀ ਹਾਜ਼ਰੀ ’ਤੇ ਪੜ੍ਹੋ",
-  "eventCardCaption": "{event}। ਹਾਜ਼ਰੀ ’ਤੇ ਸੰਗਤ ਨਾਲ ਦਿਹਾੜਾ ਯਾਦ ਕਰੋ: {link}"
+  "eventCardCaption": "{event}। ਹਾਜ਼ਰੀ ’ਤੇ ਸੰਗਤ ਨਾਲ ਦਿਹਾੜਾ ਯਾਦ ਕਰੋ: {link}",
+  "todayEventReadStory": "ਕਹਾਣੀ ਪੜ੍ਹੋ",
+  "todayEventCalendar": "ਸਿੱਖ ਕੈਲੰਡਰ"
 }

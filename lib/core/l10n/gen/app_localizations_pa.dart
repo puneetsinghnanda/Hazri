@@ -368,15 +368,6 @@ class LPa extends L {
   String get simranTileDone => 'ਅੱਜ ਹੋ ਗਿਆ ✓';
 
   @override
-  String get gurpurabTileToday => 'ਅੱਜ · ਗੁਰਪੁਰਬ';
-
-  @override
-  String get gurpurabTileTomorrow => 'ਕੱਲ੍ਹ · ਗੁਰਪੁਰਬ';
-
-  @override
-  String get gurpurabTileUpcoming => 'ਗੁਰਪੁਰਬ';
-
-  @override
   String get helpSheetTitle => 'ਹਾਜ਼ਰੀ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ';
 
   @override
@@ -4632,4 +4623,10 @@ class LPa extends L {
   String eventCardCaption(String event, String link) {
     return '$event। ਹਾਜ਼ਰੀ ’ਤੇ ਸੰਗਤ ਨਾਲ ਦਿਹਾੜਾ ਯਾਦ ਕਰੋ: $link';
   }
+
+  @override
+  String get todayEventReadStory => 'ਕਹਾਣੀ ਪੜ੍ਹੋ';
+
+  @override
+  String get todayEventCalendar => 'ਸਿੱਖ ਕੈਲੰਡਰ';
 }

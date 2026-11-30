@@ -46,7 +46,7 @@ call to action does not know about goals.
 | 4 | Streak card | While any of the last 7 days has hazri (owner, 2026-11-25; was: a streak of 2 days or more) | T12 |
 | 5 | Set Goal card, or the goal widget | Always, one or the other | `04-goals.md` §7.1 |
 | 6 | Call to action | When `content.db` has a bani to offer | T4 |
-| 7 | Sikh calendar card: the next event within a week, else the Gurpurab calendar and today's Nanakshahi date. Tapping an event opens its Vichar page (`calendar_event.vichar_slug`); with no event, or none for it, the calendar (owner, 2026-11-18). The calendar also has its own row in the menu, after Vichar | Always; not in elder mode (T5) | 2026-11-18 |
+| 7 | The day's event (T13, option A, owner 2026-11-30, design 113; replaced the Sikh calendar card): the next event however far ahead, with its Vichar story's picture, Read the story and a Sikh calendar link. Past the shipped calendar, the Gurpurab calendar and today's Nanakshahi date. The calendar also has its own row in the menu, after Vichar | Always, in elder mode too (T13) | 2026-11-30 |
 | 8 | Gurmat Quiz: the calendar leaf, "Did you know?" (1A, no buttons) | When `content.db` has quiz topics; in elder mode too | `14-quiz.md` QZ9 |
 | 9 | Vichar card (ਅੱਜ ਦਾ ਵਿਚਾਰ) | When the dataset has a line for the date; not in elder mode (T5) | T6 |
 | 10 | Gurmat Quiz: the quiz card (D) | When `content.db` has quiz topics; in elder mode too | `14-quiz.md` QZ9, QZ12 |
@@ -98,7 +98,24 @@ It says what it is and how long it takes. Which item is "not yet met" comes
 from `verdictOn`, never from a count of its own.
 
 **T5. Elder mode is a mode, not a screen.** One widget tree; elder mode changes
-sizes, spacing and which of the secondary cards (7, 8) appear. The fork goes.
+sizes, spacing and which of the secondary cards (8) appear; since
+2026-11-30 the day's event (7) stays (T13). The fork goes.
+
+**T13. The day's event** (owner, 2026-11-30, option A of four in
+`design/review/today-event-options.png`). The card shows the next event from
+today on, however far ahead: on its date, the main event of
+`16-sharing.md` VC5. On the left, its story's picture
+(`assets/vichar/stories/`, by `calendar_event.vichar_slug`; the kind-of-day
+picture when it has none). On the right, a pill with when it is (Today,
+Tomorrow, the weekday within a week, else "In {n} days"), the kind, the
+name (CE4), the first sentence of its Vichar story when the library is on
+the phone, and the reading time with the Nanakshahi and Gregorian dates.
+Under them, **Read the story** (`todayEventReadStory`) and a small **Sikh
+calendar** link (`todayEventCalendar`). The card and Read the story open
+the story (the calendar when the event has none); the link opens the
+calendar. It shows in elder mode too. With no event left in the shipped
+calendar, it is the Gurpurab calendar and today's Nanakshahi date, and opens
+the calendar.
 
 **T6. Every card opens the thing it describes**, and no card is a dead end. A
 card with no data (no Vichar line for the date, no bani for the slot) is

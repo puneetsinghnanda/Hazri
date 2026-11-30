@@ -368,15 +368,6 @@ class LHi extends L {
   String get simranTileDone => 'आज हो गया ✓';
 
   @override
-  String get gurpurabTileToday => 'आज · गुरपुरब';
-
-  @override
-  String get gurpurabTileTomorrow => 'कल · गुरपुरब';
-
-  @override
-  String get gurpurabTileUpcoming => 'गुरपुरब';
-
-  @override
   String get helpSheetTitle => 'हाज़िरी कैसे काम करती है';
 
   @override
@@ -4626,4 +4617,10 @@ class LHi extends L {
   String eventCardCaption(String event, String link) {
     return '$event। हाज़री पर संगत के साथ दिन याद करें: $link';
   }
+
+  @override
+  String get todayEventReadStory => 'कहानी पढ़ें';
+
+  @override
+  String get todayEventCalendar => 'सिख कैलेंडर';
 }
