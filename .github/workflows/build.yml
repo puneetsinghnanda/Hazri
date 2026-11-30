@@ -37,6 +37,8 @@ on:
       - 'assets/**'
       - 'content/**'
       - 'tools/content_pipeline/**'
+      # test/features/vichar_picture_test.dart reads the stories' slugs.
+      - 'tools/site/articles/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
@@ -56,6 +58,8 @@ on:
       - 'assets/**'
       - 'content/**'
       - 'tools/content_pipeline/**'
+      # test/features/vichar_picture_test.dart reads the stories' slugs.
+      - 'tools/site/articles/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'

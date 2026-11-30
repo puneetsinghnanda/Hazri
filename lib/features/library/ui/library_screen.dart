@@ -344,7 +344,7 @@ class _EntryCard extends ConsumerWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(14),
             child: Image.asset(
-              vicharPictureFor(entry).asset,
+              vicharPictureAssetFor(entry),
               width: 92,
               height: 92,
               fit: BoxFit.cover,

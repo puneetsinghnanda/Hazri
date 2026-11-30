@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -41,5 +42,53 @@ void main() {
     for (final p in VicharPicture.values) {
       expect(File(p.asset).existsSync(), isTrue, reason: p.asset);
     }
+  });
+
+  group('the story pictures (owner, 2026-11-30)', () {
+    final stories = <String, String>{
+      for (final f in Directory('tools/site/articles').listSync().whereType<File>().where((f) => f.path.endsWith('.json')))
+        for (final a in (jsonDecode(f.readAsStringSync()) as List).cast<Map<String, Object?>>())
+          a['slug']! as String: f.path,
+    };
+
+    test('every mapped story exists, and every picture is a bundled file', () {
+      for (final MapEntry(key: slug, value: name) in storyPictures.entries) {
+        expect(stories, contains(slug), reason: 'no story $slug');
+        expect(File('assets/vichar/stories/$name.jpg').existsSync(), isTrue, reason: name);
+      }
+    });
+
+    test('every picture in the folder is used', () {
+      final used = storyPictures.values.toSet();
+      for (final f in Directory('assets/vichar/stories').listSync().whereType<File>()) {
+        final name = f.uri.pathSegments.last.replaceAll('.jpg', '');
+        expect(used, contains(name), reason: '$name is bundled and never shown');
+      }
+    });
+
+    test('a story with its own picture shows it; one without keeps its kind of day', () {
+      expect(
+        vicharPictureAssetFor(_e('Prakash Purab', id: 'prakash-purab-guru-gobind-singh-ji')),
+        'assets/vichar/stories/guru-gobind-singh-ji.jpg',
+      );
+      expect(vicharPictureAssetFor(_e('Masya', id: 'masya')), VicharPicture.night.asset);
+      expect(
+        vicharPictureAssetFor(_e('Prakash Purab', id: 'pehla-prakash-purab-guru-granth-sahib-ji')),
+        VicharPicture.palki.asset,
+      );
+    });
+
+    test('only a few stories are left on the picture for their kind of day', () {
+      final left = stories.keys.where((s) => !storyPictures.containsKey(s)).toSet();
+      expect(left, {
+        'pehla-prakash-purab-guru-granth-sahib-ji',
+        'gurta-gaddi-diwas-guru-granth-sahib-ji',
+        'joti-jot-purab-guru-nanak-dev-ji',
+        'kandh-sahib-batala-guru-nanak-marriage',
+        'chola-sahib-jor-mela-dera-baba-nanak',
+        'masya',
+        'puranmashi',
+      });
+    });
   });
 }
