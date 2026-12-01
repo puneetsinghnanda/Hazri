@@ -1093,7 +1093,8 @@ section again as Google Play's privacy policy URL: the three change together.
 - **App Links** on `hazri-dfcc1.web.app` and `hazri-dfcc1.firebaseapp.com`
   (`/verify`, `/j/<code>`), `autoVerify`, release fingerprint only; the
   `hazri://` scheme.
-- **Backup:** `allowBackup="true"`, including `user.db` and preferences,
+- **Backup:** `allowBackup="true"`, including `user.db` and Hazri's own
+  preferences file, never Firebase's sign-in files (`01-accounts.md` R12),
   excluding `content.db`.
 - **Signing:** one release key from four GitHub secrets; never in git. A
   build without them is signed with a throwaway key and cannot install over a

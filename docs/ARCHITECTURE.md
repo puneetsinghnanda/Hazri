@@ -730,8 +730,10 @@ them through `ShareTargets` (`lib/core/platform/share_targets.dart`).
 ### 3.10 Android backup
 
 `android:allowBackup="true"` with `dataExtractionRules` and
-`fullBackupContent` that include `user.db*` and the shared preferences and
-exclude `content.db` and caches (`01-accounts.md` D5). Switching backup off
+`fullBackupContent` that include `user.db*` and Hazri's own shared
+preferences file (`FlutterSharedPreferences.xml`) and nothing else: not
+`content.db`, not caches, and never Firebase's files, which hold the
+install's anonymous sign-in (`01-accounts.md` D5, R12, 2026-12-01). Switching backup off
 would lose the diary on a new phone for everybody without a profile.
 
 
