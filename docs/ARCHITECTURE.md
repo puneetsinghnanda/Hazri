@@ -1484,6 +1484,15 @@ token (`Authorization: Bearer`); the admin routes additionally require the
 admin's Google token (`11-admin.md` AC3). The common rules — errors, rate
 limits, the 401 retry, timeouts — are `01-accounts.md` §6.0, here in §6.1.
 
+**No answer may be cached** (`01-accounts.md` R15, 2026-12-01). Every
+response carries `Cache-Control: no-store`, set before any route so errors
+carry it too; `GET /presence/globe` alone sets `private, max-age=60`, which a
+shared cache may not keep either. Every request from the app carries
+`Cache-Control: no-cache`. Without them a proxy on the owner's connection
+replayed a "404 NO_PROFILE" from before setup after the profile was made,
+with no request reaching the server, and could as well hand one person's
+answer to another.
+
 | Area | Endpoints | Here |
 |---|---|---|
 | Profile and links | `GET/POST /profile`, `PATCH /profile`, `PATCH /profile/email`, `POST /profile/verification-email`, `POST /profile/restore-request`, `POST /tokens/verify` | §6.1 (`PATCH /profile` is `01-accounts.md` §13.8) |

@@ -21,6 +21,17 @@ class _StuckAuth implements AuthService {
   Future<String> idToken({bool forceRefresh = false}) => Completer<String>().future;
 }
 
+class _Auth implements AuthService {
+  @override
+  String? get uid => 'uid-1';
+
+  @override
+  Future<void> ensureSignedIn() async {}
+
+  @override
+  Future<String> idToken({bool forceRefresh = false}) async => 'token';
+}
+
 void main() {
   test('a token that never comes fails as a network error within the timeout', () async {
     final api = ApiClient(
@@ -30,5 +41,20 @@ void main() {
       timeout: const Duration(milliseconds: 50),
     );
     await expectLater(api.get('/profile').timeout(const Duration(seconds: 2)), throwsA(isA<NetworkException>()));
+  });
+
+  test('every request asks for a fresh answer, never a kept one (R15)', () async {
+    final seen = <String?>[];
+    final api = ApiClient(
+      auth: _Auth(),
+      client: MockClient((req) async {
+        seen.add(req.headers['Cache-Control']);
+        return http.Response('{}', 200);
+      }),
+      baseUrl: 'https://test/api/v1',
+    );
+    await api.get('/profile');
+    await api.post('/profile', {'name': 'x'});
+    expect(seen, ['no-cache', 'no-cache']);
   });
 }

@@ -87,7 +87,11 @@ class ApiClient {
     );
     final req = http.Request(method, uri)
       ..headers['Authorization'] = 'Bearer $token'
-      ..headers['Content-Type'] = 'application/json';
+      ..headers['Content-Type'] = 'application/json'
+      // 01-accounts R15: a fresh answer every time. A proxy on the owner's
+      // connection replayed a "404 NO_PROFILE" from before setup after the
+      // profile was made (2026-12-01); the server now says no-store as well.
+      ..headers['Cache-Control'] = 'no-cache';
     if (body != null) req.body = jsonEncode(body);
     try {
       final streamed = await _http.send(req).timeout(_timeout);

@@ -23,6 +23,17 @@ export function createApp(deps: Deps): express.Express {
   app.disable('x-powered-by');
   app.set('etag', false);
 
+  // 01-accounts R15 (2026-12-01): nothing between the phone and here may
+  // keep an answer. Every answer is about one caller at one moment, and a
+  // 404 with no Cache-Control may be cached by default: a "404 NO_PROFILE"
+  // from before setup was replayed to a phone after its profile was made,
+  // with no request reaching this server. First, so errors carry it too; a
+  // route that may be kept on the phone (the globe, private) sets its own.
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+
   // The admin website is a different origin (hazri-admin-d4b72.web.app) calling
   // https://hazri-dfcc1.web.app/api/v1/admin/*.
   app.use('/api/v1/admin', cors({ origin: ADMIN_ORIGINS, methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'], maxAge: 3600 }));
