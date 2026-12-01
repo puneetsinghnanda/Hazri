@@ -140,62 +140,47 @@ void main() {
     expect(find.textContaining(l.saakhiPages(8)), findsWidgets);
   });
 
-  testWidgets(
-    'Today shows one card: the day\'s saakhi, Listen and Read, and the others below (option C)',
-    (tester) async {
-      final l = await pumpAt(tester, '/today');
-      final card = find.byType(SaakhiTodayRow);
-      await tester.scrollUntilVisible(
-        find.text(l.saakhiMore.toUpperCase()),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await settle(tester);
-      expect(find.text(l.saakhiSeeAll), findsOneWidget);
-      expect(find.text(l.saakhiOfTheDay.toUpperCase()), findsOneWidget);
-      // 25 October 2026 is day 20,751 since 1970: 20,751 % 4 = 3, the fourth saakhi.
-      expect(
-        find.descendant(of: card, matching: find.text('ਸੰਤ ਸਿਪਾਹੀ')),
-        findsWidgets,
-      );
-      expect(
-        find.descendant(of: card, matching: find.text(l.saakhiListen)),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: card, matching: find.text(l.saakhiReadShort)),
-        findsOneWidget,
-      );
-      for (final other in [
-        'Bhai Lalo and Malik Bhago',
-        'Anand Bhaya Meri Maaye',
-        'Why Was the Hut Broken?',
-      ]) {
-        expect(
-          find.descendant(of: card, matching: find.text(other)),
-          findsOneWidget,
-          reason: other,
-        );
-      }
-      expect(tester.takeException(), isNull);
-    },
-  );
+  testWidgets('Today shows one card: the day\'s saakhi, Listen and Read, and the others below (option C)',
+      (tester) async {
+    final l = await pumpAt(tester, '/today');
+    final card = find.byType(SaakhiTodayRow);
+    await tester.scrollUntilVisible(find.text(l.saakhiMore.toUpperCase()), 300, scrollable: find.byType(Scrollable).first);
+    await settle(tester);
+    expect(find.text(l.saakhiSeeAll), findsOneWidget);
+    expect(find.text(l.saakhiOfTheDay.toUpperCase()), findsOneWidget);
+    // 25 October 2026 is day 20,751 since 1970: 20,751 % 6 = 3, the fourth saakhi.
+    expect(find.descendant(of: card, matching: find.text('ਸੰਤ ਸਿਪਾਹੀ')), findsWidgets);
+    expect(find.descendant(of: card, matching: find.text(l.saakhiListen)), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.text(l.saakhiReadShort)), findsOneWidget);
+    for (final other in [
+      'Bhai Lalo and Malik Bhago',
+      'Anand Bhaya Meri Maaye',
+      'Why Was the Hut Broken?',
+      'The Shield of Ardaas',
+    ]) {
+      expect(find.descendant(of: card, matching: find.text(other)), findsOneWidget, reason: other);
+    }
+    // The small covers are a sideways list built as it scrolls: the sixth
+    // saakhi is past the edge until the row is swiped.
+    final last = find.descendant(of: card, matching: find.text('The Two Pots of Sweets'));
+    await tester.scrollUntilVisible(last, 120,
+        scrollable: find.descendant(of: card, matching: find.byType(Scrollable)).first);
+    expect(last, findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
-  testWidgets(
-    'the menu is a left drawer with Saakhis and its count (option A)',
-    (tester) async {
-      final l = await pumpAt(tester, '/today');
-      await tester.tap(find.byTooltip(l.menuTooltip).first);
-      await settle(tester);
-      expect(find.text('4'), findsOneWidget);
-      expect(find.text(l.helpSheetTitle), findsOneWidget);
-      // It slides in from the left edge.
-      expect(tester.getTopLeft(find.text(l.navToday).last).dx, lessThan(100));
-      await tester.tap(find.text(l.saakhiTitle).last);
-      await settle(tester);
-      expect(find.byType(SaakhiLibraryScreen), findsOneWidget);
-    },
-  );
+  testWidgets('the menu is a left drawer with Saakhis and its count (option A)', (tester) async {
+    final l = await pumpAt(tester, '/today');
+    await tester.tap(find.byTooltip(l.menuTooltip).first);
+    await settle(tester);
+    expect(find.text('6'), findsOneWidget);
+    expect(find.text(l.helpSheetTitle), findsOneWidget);
+    // It slides in from the left edge.
+    expect(tester.getTopLeft(find.text(l.navToday).last).dx, lessThan(100));
+    await tester.tap(find.text(l.saakhiTitle).last);
+    await settle(tester);
+    expect(find.byType(SaakhiLibraryScreen), findsOneWidget);
+  });
 
   testWidgets(
     'the menu has Gurpurab calendar after Vichar, and it opens the calendar (owner, 2026-11-18)',

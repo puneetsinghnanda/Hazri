@@ -48,15 +48,19 @@ that quota at all.** The artifact upload is kept as a convenience and marked
 The APK is signed with the release key from the four `ANDROID_*` secrets
 (`docs/signing.md`), or with a throwaway debug key when they are absent.
 
-## Getting a Play Store bundle
+## The Play Store bundle
 
-A run started by hand also builds **`app-release.aab`**, the app bundle Google
-Play takes, and attaches it to the same `apk-<branch>` pre-release. It is
-built only when the release key is present, because Play binds the app to the
-first upload key it sees. Its build number (`versionCode`) is the workflow's
-run number, so each bundle is higher than the one before and Play never
-refuses it as a repeat; the version name still comes from `pubspec.yaml`. The
-log step *Build the Play Store bundle* prints the SHA-256 of the key that
-signed it: that is the **upload key**. Play re-signs what it ships with its
-own app signing key, whose SHA-256 (Play Console -> Setup -> App signing) also
-has to go into `public/.well-known/assetlinks.json` and Firebase.
+A run started by hand also builds the Android App Bundle Google Play takes,
+and attaches it to the same `apk-<branch>` pre-release as
+**`hazri-<run number>.aab`**; older bundles are taken off the release, so the
+one there is always the one built with that APK. Play takes the bundle, not
+the APK. It is built only when the release key is present, because Play binds
+the app to the first upload key it sees: a bundle signed with a throwaway key
+could never be followed by an update. Its build number (`versionCode`) is the
+workflow's run number, so each bundle is higher than the one before and Play
+never refuses it as a repeat; the version name still comes from
+`pubspec.yaml`. The log step *Build the Play Store bundle* prints the SHA-256
+of the key that signed it: that is the **upload key**. Play re-signs what it
+ships with its own app signing key, whose SHA-256 (Play Console -> Setup ->
+App signing) also has to go into `public/.well-known/assetlinks.json` and
+Firebase.

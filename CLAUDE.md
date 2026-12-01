@@ -615,7 +615,10 @@ is true of the code now, then what is live, then what is still open.
   Not now; then Welcome, {name} (design 131). With no connection the details
   are kept (`pending_profile_v1`) and sent at the next start. `/` is a
   redirect, not a screen.
-- **Saakhis** (`13-saakhi.md`, built 2026-10-25): four saakhis on the phone,
+- **Saakhis** (`13-saakhi.md`, built 2026-10-25): six saakhis on the phone
+  (the fifth and sixth, The Shield of Ardaas and The Two Pots of Sweets,
+  2026-11-30: fifteen pages and a Punjabi recording only; content
+  version 14 since they were merged with the other branch's 13, 2026-12-01),
   `content.db` table `saakhi` (content version 9) from
   `content/source/saakhi/*.json` (content version 11 adds the owner's
   Punjabi narration, 2026-10-27, and a saakhi opens in Punjabi in every app

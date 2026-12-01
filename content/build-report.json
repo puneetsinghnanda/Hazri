@@ -306,6 +306,22 @@
         "en",
         "pa"
       ]
+    },
+    {
+      "id": "the-shield-of-ardaas",
+      "pages": 15,
+      "shabad": false,
+      "narration": [
+        "pa"
+      ]
+    },
+    {
+      "id": "the-two-pots-of-sweets",
+      "pages": 15,
+      "shabad": false,
+      "narration": [
+        "pa"
+      ]
     }
   ],
   "quiz": {
@@ -313,7 +329,7 @@
     "questions": 340,
     "days": 92
   },
-  "content_version": 13,
-  "source_digest": "1f8d713163aa8487",
-  "bytes": 5038080
+  "content_version": 14,
+  "source_digest": "a57d723ed694150c",
+  "bytes": 5066752
 }

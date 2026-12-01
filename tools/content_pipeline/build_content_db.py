@@ -45,9 +45,9 @@ ARTICLES_DIR = os.path.join(ROOT, "tools", "site", "articles")
 # (14-quiz.md QZ4): the server draws and scores, the phone shows.
 QUIZ_BANK_OUT = os.path.join(ROOT, "functions", "src", "quiz-bank.json")
 # The order Today's row and the library show them in (owner, 2026-10-25).
-SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier"]
+SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier", "the-shield-of-ardaas", "the-two-pots-of-sweets"]
 
-CONTENT_VERSION = 13
+CONTENT_VERSION = 14
 
 # Must match ContentDb.schemaVersion in lib/core/db/content_db.dart.
 DRIFT_SCHEMA_VERSION = 1
@@ -970,6 +970,13 @@ def source_digest() -> str:
 
 
 def main() -> int:
+    # CI checks the committed database byte for byte, built on ubuntu-24.04's
+    # SQLite 3.45. Another SQLite lays the same rows out differently, and a
+    # database built with 3.53 failed that check on 2026-11-30 (run of the
+    # fifth and sixth saakhis). Refuse rather than write one CI will reject.
+    if not sqlite3.sqlite_version.startswith("3.45.") and "--any-sqlite" not in sys.argv:
+        sys.exit(f"SQLite {sqlite3.sqlite_version}, not 3.45: CI would reject this content.db. "
+                 "Run with /usr/bin/python3 (ubuntu-24.04), or pass --any-sqlite for a local try.")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     if os.path.exists(OUT):
         os.remove(OUT)

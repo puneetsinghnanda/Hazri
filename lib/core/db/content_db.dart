@@ -342,8 +342,11 @@ class ContentDb extends _$ContentDb {
     },
   );
 
-  /// The content version baked in by the pipeline.
-  static const int expectedVersion = 13;
+  /// The content version baked in by the pipeline. It must move with
+  /// CONTENT_VERSION in tools/content_pipeline/build_content_db.py, or a phone
+  /// that already has the app keeps its old copy and never sees new content
+  /// (content_db_test holds the two together).
+  static const int expectedVersion = 14;
 
   /// Copies `assets/content/content.db` into app storage if it is missing or
   /// out of date, and returns the opened database.

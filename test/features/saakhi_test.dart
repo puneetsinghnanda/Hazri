@@ -25,24 +25,31 @@ void main() {
   });
   tearDown(() => user.close());
 
-  test('the four saakhis ship, in the order Today shows them', () async {
+  test('the six saakhis ship, in the order Today shows them', () async {
     final all = await repo.all();
     expect(all.map((s) => s.id), [
       'bhai-lalo-malik-bhago',
       'anand-bhaya-meri-maaye',
       'why-was-the-hut-broken',
       'the-saint-soldier',
+      'the-shield-of-ardaas',
+      'the-two-pots-of-sweets',
     ]);
     for (final s in all) {
-      expect(s.pages, hasLength(7), reason: s.id);
-      expect(s.pageCount, 8, reason: 'seven pages and the lesson');
+      // The Shield of Ardaas and The Two Pots of Sweets have fifteen pages
+      // and, so far, a Punjabi recording only (owner, 2026-11-30); the first
+      // four have seven and both.
+      final shield = const {'the-shield-of-ardaas', 'the-two-pots-of-sweets'}.contains(s.id);
+      final pages = shield ? 15 : 7;
+      expect(s.pages, hasLength(pages), reason: s.id);
+      expect(s.pageCount, pages + 1, reason: 'the pages and the lesson');
       expect(s.title.has('en') && s.title.has('pa'), isTrue, reason: s.id);
-      expect(s.narrationIn('en'), isNotNull, reason: s.id);
-      // The owner's Punjabi recordings, 2026-10-27 (SK8): a start for every
-      // page and the lesson, in order, inside the recording.
+      expect(s.narrationIn('en'), shield ? isNull : isNotNull, reason: s.id);
+      // The owner's Punjabi recordings (SK8): a start for every page and the
+      // lesson, in order, inside the recording.
       final pa = s.narrationIn('pa');
       expect(pa, isNotNull, reason: s.id);
-      expect(pa!.pageStarts, hasLength(8), reason: s.id);
+      expect(pa!.pageStarts, hasLength(pages + 1), reason: s.id);
       for (var i = 1; i < pa.pageStarts.length; i++) {
         expect(pa.pageStarts[i], greaterThan(pa.pageStarts[i - 1]), reason: '${s.id} page ${i + 1}');
       }
