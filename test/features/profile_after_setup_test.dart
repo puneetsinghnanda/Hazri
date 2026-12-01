@@ -8,6 +8,7 @@ import 'package:hazri/app/router.dart';
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/core/theme/hazri_theme.dart';
 import 'package:hazri/features/profile/data/profile_controller.dart';
+import 'package:hazri/features/profile/data/profile_trace.dart';
 import 'package:hazri/features/profile/ui/city_field.dart';
 import 'package:hazri/features/profile/ui/profile_made_screen.dart';
 import 'package:hazri/features/profile/ui/profile_screen.dart';
@@ -98,6 +99,15 @@ void main() {
     expect(find.text(l.profileNone), findsNothing);
     expect(find.text('Akshnoor Kaur'), findsWidgets);
     expect(app.container.read(profileControllerProvider), isA<ProfileLoaded>());
+
+    // R14: the trace tells the story, and holds no name.
+    final trace = app.container.read(profileTraceProvider).lines.join('\n');
+    expect(trace, contains('controller built (#'));
+    expect(trace, contains(': 404 NO_PROFILE'));
+    expect(trace, contains('profile set by the app'));
+    expect(trace, contains('Profile screen opened on: ProfileLoaded'));
+    expect(trace, isNot(contains('Akshnoor')));
+    expect(trace, isNot(contains('ludhiana')));
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 5));

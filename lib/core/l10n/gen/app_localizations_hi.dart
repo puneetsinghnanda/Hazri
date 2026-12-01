@@ -3821,6 +3821,22 @@ class LHi extends L {
   String get notifDiagRefresh => 'रीफ़्रेश करें';
 
   @override
+  String get notifDiagProfile => 'प्रोफ़ाइल जाँचें';
+
+  @override
+  String get notifDiagProfileSub =>
+      'इस फ़ोन ने आपकी प्रोफ़ाइल के बारे में क्या किया, सबसे नया अंत में। केवल इसी फ़ोन पर रखा जाता है; सहायता को भेजने के लिए कॉपी करें।';
+
+  @override
+  String get notifDiagProfileEmpty => 'अभी कुछ दर्ज नहीं';
+
+  @override
+  String get notifDiagCopy => 'कॉपी करें';
+
+  @override
+  String get notifDiagCopied => 'कॉपी हो गया';
+
+  @override
   String get globeTipYou => 'आप यहाँ हैं';
 
   @override

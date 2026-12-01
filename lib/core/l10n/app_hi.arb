@@ -1362,5 +1362,10 @@
   "eventCardFoot": "पूरी कहानी हाज़री पर पढ़ें",
   "eventCardCaption": "{event}। हाज़री पर संगत के साथ दिन याद करें: {link}",
   "todayEventReadStory": "कहानी पढ़ें",
-  "todayEventCalendar": "सिख कैलेंडर"
+  "todayEventCalendar": "सिख कैलेंडर",
+  "notifDiagProfile": "प्रोफ़ाइल जाँचें",
+  "notifDiagProfileSub": "इस फ़ोन ने आपकी प्रोफ़ाइल के बारे में क्या किया, सबसे नया अंत में। केवल इसी फ़ोन पर रखा जाता है; सहायता को भेजने के लिए कॉपी करें।",
+  "notifDiagProfileEmpty": "अभी कुछ दर्ज नहीं",
+  "notifDiagCopy": "कॉपी करें",
+  "notifDiagCopied": "कॉपी हो गया"
 }

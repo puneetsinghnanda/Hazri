@@ -1362,5 +1362,10 @@
   "eventCardFoot": "ਪੂਰੀ ਕਹਾਣੀ ਹਾਜ਼ਰੀ ’ਤੇ ਪੜ੍ਹੋ",
   "eventCardCaption": "{event}। ਹਾਜ਼ਰੀ ’ਤੇ ਸੰਗਤ ਨਾਲ ਦਿਹਾੜਾ ਯਾਦ ਕਰੋ: {link}",
   "todayEventReadStory": "ਕਹਾਣੀ ਪੜ੍ਹੋ",
-  "todayEventCalendar": "ਸਿੱਖ ਕੈਲੰਡਰ"
+  "todayEventCalendar": "ਸਿੱਖ ਕੈਲੰਡਰ",
+  "notifDiagProfile": "ਪ੍ਰੋਫ਼ਾਈਲ ਜਾਂਚਾਂ",
+  "notifDiagProfileSub": "ਇਸ ਫ਼ੋਨ ਨੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਬਾਰੇ ਕੀ ਕੀਤਾ, ਸਭ ਤੋਂ ਨਵਾਂ ਅਖੀਰ ਵਿੱਚ। ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ; ਸਹਾਇਤਾ ਨੂੰ ਭੇਜਣ ਲਈ ਕਾਪੀ ਕਰੋ।",
+  "notifDiagProfileEmpty": "ਅਜੇ ਕੁਝ ਦਰਜ ਨਹੀਂ",
+  "notifDiagCopy": "ਕਾਪੀ ਕਰੋ",
+  "notifDiagCopied": "ਕਾਪੀ ਹੋ ਗਿਆ"
 }

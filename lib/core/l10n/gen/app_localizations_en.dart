@@ -3839,6 +3839,22 @@ class LEn extends L {
   String get notifDiagRefresh => 'Refresh';
 
   @override
+  String get notifDiagProfile => 'Profile checks';
+
+  @override
+  String get notifDiagProfileSub =>
+      'What this phone did about your profile, newest last. Kept only on this phone; copy it to send to support.';
+
+  @override
+  String get notifDiagProfileEmpty => 'Nothing recorded yet';
+
+  @override
+  String get notifDiagCopy => 'Copy';
+
+  @override
+  String get notifDiagCopied => 'Copied';
+
+  @override
   String get globeTipYou => 'You are here';
 
   @override

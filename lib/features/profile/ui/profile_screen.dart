@@ -22,6 +22,7 @@ import '../../settings/ui/screen_scaffold.dart';
 import '../data/profile_api.dart';
 import '../data/profile_controller.dart';
 import '../data/profile_recovery.dart';
+import '../data/profile_trace.dart';
 import '../domain/profile.dart';
 import 'change_email_dialog.dart';
 import 'city_picker_sheet.dart';
@@ -52,6 +53,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   void initState() {
     super.initState();
+    final shown = ref.read(profileControllerProvider);
+    ref.read(profileTraceProvider).add('Profile screen opened on: ${shown.runtimeType}');
     WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
   }
 

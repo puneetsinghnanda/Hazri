@@ -2271,6 +2271,11 @@
   "notifDiagProbeTitle": "Hazri alarm test",
   "notifDiagBatteryAllow": "Let Hazri run in the background",
   "notifDiagRefresh": "Refresh",
+  "notifDiagProfile": "Profile checks",
+  "notifDiagProfileSub": "What this phone did about your profile, newest last. Kept only on this phone; copy it to send to support.",
+  "notifDiagProfileEmpty": "Nothing recorded yet",
+  "notifDiagCopy": "Copy",
+  "notifDiagCopied": "Copied",
   "globeTipYou": "You are here",
   "globeTipLive": "{count} live today",
   "@globeTipLive": {

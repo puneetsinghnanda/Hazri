@@ -6718,6 +6718,36 @@ abstract class L {
   /// **'Refresh'**
   String get notifDiagRefresh;
 
+  /// No description provided for @notifDiagProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile checks'**
+  String get notifDiagProfile;
+
+  /// No description provided for @notifDiagProfileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What this phone did about your profile, newest last. Kept only on this phone; copy it to send to support.'**
+  String get notifDiagProfileSub;
+
+  /// No description provided for @notifDiagProfileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet'**
+  String get notifDiagProfileEmpty;
+
+  /// No description provided for @notifDiagCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get notifDiagCopy;
+
+  /// No description provided for @notifDiagCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get notifDiagCopied;
+
   /// No description provided for @globeTipYou.
   ///
   /// In en, this message translates to:

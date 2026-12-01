@@ -12,6 +12,7 @@ import '../domain/profile.dart';
 import 'profile_api.dart';
 import 'profile_cache.dart';
 import 'profile_recovery.dart';
+import 'profile_trace.dart';
 
 /// `01-accounts.md` §8.3.
 sealed class ProfileState {
@@ -79,9 +80,20 @@ class ProfileController extends Notifier<ProfileState> {
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
   ProfileRecoveryNotifier get _recovery => ref.read(profileRecoveryProvider.notifier);
 
+  /// R14: what happened, for the Diagnostics screen. Never sent.
+  void _trace(String event) => ref.read(profileTraceProvider).add(event);
+
+  /// How many times this process built the controller: more than one means
+  /// the state was started again, which R14's trace has to show.
+  static int _builds = 0;
+
   @override
   ProfileState build() {
-    scheduleMicrotask(_bootstrap);
+    _builds++;
+    scheduleMicrotask(() {
+      _trace('controller built (#$_builds this run)');
+      unawaited(_bootstrap());
+    });
     return const ProfileLoading();
   }
 
@@ -91,6 +103,7 @@ class ProfileController extends Notifier<ProfileState> {
     try {
       await _auth.ensureSignedIn();
     } on NetworkException {
+      _trace('sign-in failed (no network), uid ${ProfileTrace.uidTail(_auth.uid)}');
       if (_auth.uid == null) {
         state = const ProfileUnavailable();
         return;
@@ -105,6 +118,7 @@ class ProfileController extends Notifier<ProfileState> {
         unawaited(_recovery.rememberLost(name: p.name, email: p.email));
       },
     );
+    _trace('signed in, uid ${ProfileTrace.uidTail(_auth.uid)}; saved profile: ${cached == null ? 'none' : 'yes'}');
     if (cached != null) state = ProfileLoaded(cached, isStale: true);
     // 3. The server.
     await refresh();
@@ -120,11 +134,14 @@ class ProfileController extends Notifier<ProfileState> {
   /// is left to the caller.
   Future<CreateOutcome> create({required String name, String? email, String? phone, required String cityId}) async {
     try {
+      _trace('create: sent');
       final p = await _api.create(name: name, email: email, phone: phone, cityId: cityId);
+      _trace('create: made');
       await _prefs.remove(kPending);
       await setProfile(p);
       return ProfileCreated(p);
     } on NetworkException {
+      _trace('create: no network, kept on the phone');
       await _prefs.setString(kPending, jsonEncode({'name': name, 'email': email, 'phone': phone, 'cityId': cityId}));
       return const ProfileKept();
     }
@@ -156,13 +173,16 @@ class ProfileController extends Notifier<ProfileState> {
   /// is dropped (R1).
   Future<void> refresh() async {
     final mine = ++_version;
+    _trace('check #$mine: asking the server, uid ${ProfileTrace.uidTail(_auth.uid)}');
     _inFlight++;
     // Notify listeners that a refresh started without changing the state.
     ref.notifyListeners();
     try {
       final p = await _api.get();
+      _trace('check #$mine: profile${mine == _version ? '' : ' (dropped: #$_version is newer)'}');
       if (mine == _version) await _show(p);
     } on ApiException catch (e) {
+      _trace('check #$mine: ${e.statusCode} ${e.code}${mine == _version ? '' : ' (dropped: #$_version is newer)'}');
       if (mine != _version) return;
       if (e.statusCode == 404 && e.code == 'NO_PROFILE') {
         // R6: a profile this phone was showing is offered back, not dropped.
@@ -172,9 +192,11 @@ class ProfileController extends Notifier<ProfileState> {
       } else {
         _keepOrUnavailable();
       }
-    } on NetworkException {
+    } on NetworkException catch (e) {
+      _trace('check #$mine: no network ($e)');
       if (mine == _version) _keepOrUnavailable();
     } on Object catch (e) {
+      _trace('check #$mine: failed (${e.runtimeType})');
       debugPrint('Hazri: profile refresh failed ($e)');
       if (mine == _version) _keepOrUnavailable();
     } finally {
@@ -216,6 +238,7 @@ class ProfileController extends Notifier<ProfileState> {
 
   Future<void> setProfile(Profile p) async {
     _version++;
+    _trace('profile set by the app (#$_version)');
     await _show(p);
   }
 
@@ -228,11 +251,13 @@ class ProfileController extends Notifier<ProfileState> {
     await _cache.write(p, ownerUid: _auth.uid);
     await _recovery.clear();
     state = ProfileLoaded(p, isStale: false);
+    _trace('state: profile');
   }
 
   Future<void> _clear() async {
     await _cache.clear();
     state = const ProfileNone();
+    _trace('state: no profile');
   }
 }
 

@@ -3828,6 +3828,22 @@ class LPa extends L {
   String get notifDiagRefresh => 'ਤਾਜ਼ਾ ਕਰੋ';
 
   @override
+  String get notifDiagProfile => 'ਪ੍ਰੋਫ਼ਾਈਲ ਜਾਂਚਾਂ';
+
+  @override
+  String get notifDiagProfileSub =>
+      'ਇਸ ਫ਼ੋਨ ਨੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫ਼ਾਈਲ ਬਾਰੇ ਕੀ ਕੀਤਾ, ਸਭ ਤੋਂ ਨਵਾਂ ਅਖੀਰ ਵਿੱਚ। ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ; ਸਹਾਇਤਾ ਨੂੰ ਭੇਜਣ ਲਈ ਕਾਪੀ ਕਰੋ।';
+
+  @override
+  String get notifDiagProfileEmpty => 'ਅਜੇ ਕੁਝ ਦਰਜ ਨਹੀਂ';
+
+  @override
+  String get notifDiagCopy => 'ਕਾਪੀ ਕਰੋ';
+
+  @override
+  String get notifDiagCopied => 'ਕਾਪੀ ਹੋ ਗਿਆ';
+
+  @override
   String get globeTipYou => 'ਤੁਸੀਂ ਇੱਥੇ ਹੋ';
 
   @override
