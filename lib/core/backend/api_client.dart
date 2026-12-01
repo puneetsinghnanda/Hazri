@@ -73,7 +73,15 @@ class ApiClient {
     Map<String, String>? query, {
     required bool refresh,
   }) async {
-    final token = await _auth.idToken(forceRefresh: refresh);
+    // The sign-in and its token get the same limit as the request: a check
+    // that never ends left a screen on what the app believed before it
+    // (01-accounts R13, 2026-12-01).
+    final String token;
+    try {
+      token = await _auth.idToken(forceRefresh: refresh).timeout(_timeout);
+    } on TimeoutException catch (e) {
+      throw NetworkException(e);
+    }
     final uri = Uri.parse('$_base$path').replace(
       queryParameters: (query == null || query.isEmpty) ? null : query,
     );

@@ -42,13 +42,26 @@ class ProfileScreen extends ConsumerStatefulWidget {
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _sending = false;
 
+  /// Until this screen's own question is answered, "no profile" and "could
+  /// not load" are what the app believed before it opened, not an answer:
+  /// it shows loading instead (01-accounts R13). On 2026-12-01 the owner made
+  /// a profile, saw Welcome, and this screen still said "No profile found"
+  /// from start-up's answer while the server had the profile.
+  bool _asking = true;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
   }
 
-  Future<void> _refresh() => ref.read(profileControllerProvider.notifier).refresh();
+  Future<void> _refresh() async {
+    try {
+      await ref.read(profileControllerProvider.notifier).refresh();
+    } finally {
+      if (mounted && _asking) setState(() => _asking = false);
+    }
+  }
 
   Future<void> _push(String route, {Object? extra}) async {
     await context.push(route, extra: extra);
@@ -90,9 +103,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       title: l.profileYourTitle,
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
       children: [
-        if (refreshing && state is! ProfileLoading) const LinearProgressIndicator(minHeight: 2),
+        if (refreshing && state is! ProfileLoading && !(_asking && state is! ProfileLoaded))
+          const LinearProgressIndicator(minHeight: 2),
         const SizedBox(height: 4),
         switch (state) {
+          ProfileLoading() || ProfileNone() || ProfileUnavailable() when _asking => const Padding(
+              padding: EdgeInsets.symmetric(vertical: 60),
+              child: Center(child: CircularProgressIndicator()),
+            ),
           ProfileLoading() => const Padding(
               padding: EdgeInsets.symmetric(vertical: 60),
               child: Center(child: CircularProgressIndicator()),

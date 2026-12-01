@@ -156,4 +156,39 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 5));
   });
+
+  testWidgets('a stale "no profile" never shows: the Profile screen waits for its own answer', (tester) async {
+    final l = await L.delegate.load(const Locale('en'));
+    app = await TestApp.create(prefs: {'onboarding_done': true}, now: DateTime(2026, 12, 1, 22), extra: server.overrides());
+    usePhoneFrame(tester);
+    final GoRouter router = app.container.read(routerProvider);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: app.container,
+      child: MaterialApp.router(
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        theme: HazriTheme.light(),
+        routerConfig: router,
+      ),
+    ));
+    await net(tester);
+    // The phone believes there is none (start-up's answer); the server has
+    // one by now (made 22 seconds later in the owner's log, 2026-12-01).
+    expect(app.container.read(profileControllerProvider), isA<ProfileNone>());
+    stored = {...profileJson(name: 'Akshnoor Kaur', email: null), 'cityId': 'ludhiana'};
+
+    final answer = server.hold('GET', '/profile');
+    router.push(Routes.profile);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text(l.profileNone), findsNothing, reason: 'the old verdict, before the screen\'s own question was answered');
+
+    answer.complete();
+    await net(tester);
+    expect(find.text(l.profileNone), findsNothing);
+    expect(find.text('Akshnoor Kaur'), findsWidgets);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 5));
+  });
 }
