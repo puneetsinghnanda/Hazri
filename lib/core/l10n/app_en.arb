@@ -2629,5 +2629,12 @@
   "storyQuizRight": "Right.",
   "storyQuizWrong": "Not quite.",
   "storyQuizMore": "More questions in the Gurmat Quiz",
-  "storyQuizPlay": "Play the quiz"
+  "storyQuizPlay": "Play the quiz",
+  "storyQuizCount": "Question {n} of {total}",
+  "storyQuizNext": "Next question",
+  "storyQuizSeeScore": "See your score",
+  "storyQuizScore": "You got {right} of {total} right",
+  "storyQuizAgain": "Try again",
+  "@storyQuizCount": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@storyQuizScore": {"placeholders": {"right": {"type": "int"}, "total": {"type": "int"}}}
 }

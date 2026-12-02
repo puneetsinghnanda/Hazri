@@ -8319,6 +8319,36 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Play the quiz'**
   String get storyQuizPlay;
+
+  /// No description provided for @storyQuizCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String storyQuizCount(int n, int total);
+
+  /// No description provided for @storyQuizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get storyQuizNext;
+
+  /// No description provided for @storyQuizSeeScore.
+  ///
+  /// In en, this message translates to:
+  /// **'See your score'**
+  String get storyQuizSeeScore;
+
+  /// No description provided for @storyQuizScore.
+  ///
+  /// In en, this message translates to:
+  /// **'You got {right} of {total} right'**
+  String storyQuizScore(int right, int total);
+
+  /// No description provided for @storyQuizAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get storyQuizAgain;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

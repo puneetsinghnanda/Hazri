@@ -4748,4 +4748,23 @@ class LPa extends L {
 
   @override
   String get storyQuizPlay => 'ਕੁਇਜ਼ ਖੇਡੋ';
+
+  @override
+  String storyQuizCount(int n, int total) {
+    return 'ਸਵਾਲ $n / $total';
+  }
+
+  @override
+  String get storyQuizNext => 'ਅਗਲਾ ਸਵਾਲ';
+
+  @override
+  String get storyQuizSeeScore => 'ਆਪਣਾ ਨਤੀਜਾ ਵੇਖੋ';
+
+  @override
+  String storyQuizScore(int right, int total) {
+    return '$total ਵਿੱਚੋਂ $right ਸਹੀ';
+  }
+
+  @override
+  String get storyQuizAgain => 'ਦੁਬਾਰਾ ਕਰੋ';
 }

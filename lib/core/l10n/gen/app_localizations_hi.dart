@@ -4742,4 +4742,23 @@ class LHi extends L {
 
   @override
   String get storyQuizPlay => 'क्विज़ खेलें';
+
+  @override
+  String storyQuizCount(int n, int total) {
+    return 'सवाल $n / $total';
+  }
+
+  @override
+  String get storyQuizNext => 'अगला सवाल';
+
+  @override
+  String get storyQuizSeeScore => 'अपना नतीजा देखें';
+
+  @override
+  String storyQuizScore(int right, int total) {
+    return '$total में से $right सही';
+  }
+
+  @override
+  String get storyQuizAgain => 'फिर से करें';
 }

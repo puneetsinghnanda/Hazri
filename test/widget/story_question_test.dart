@@ -69,13 +69,6 @@ void main() {
     return L.delegate.load(const Locale('en'));
   }
 
-  test('the day\'s question turns by date, the same all day', () {
-    expect(_arjan.questionOn(day)?.question, 'Who was the scribe?');
-    expect(_arjan.questionOn(DateTime(2026, 12, 2, 23, 59))?.question, 'Who was the scribe?');
-    expect(_arjan.questionOn(DateTime(2026, 12, 3))?.question, 'Where was he born?');
-    expect(_noQuiz.questionOn(day), isNull);
-  });
-
   test('a question that is not whole is left out', () {
     final e = LibraryEntry.fromJson({
       'id': 'x',
@@ -101,38 +94,61 @@ void main() {
         reason: 'the tile sits on the picture\'s lower edge');
   });
 
-  testWidgets('one question at the end: a wrong pick says Not quite, why, and offers the quiz', (tester) async {
+  testWidgets('three questions, one at a time: marked, why, Next; then the score, Play and Try again', (tester) async {
     final l = await pump(tester, _arjan.id);
-    final wrong = find.text('Baba Budha Ji');
-    await tester.scrollUntilVisible(wrong, 300, scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(find.text('Bhai Gurdas Ji'));
-    await settle(tester);
-    expect(find.text('Who was the scribe?'), findsOneWidget);
+    Future<void> tapText(String t) async {
+      final f = find.text(t);
+      await tester.scrollUntilVisible(f, 300, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(f);
+      await settle(tester);
+      await tester.tap(f);
+      await settle(tester);
+    }
+
+    Future<void> next() async {
+      final f = find.byKey(StoryQuestionCard.nextKey);
+      await tester.ensureVisible(f);
+      await settle(tester);
+      await tester.tap(f);
+      await settle(tester);
+    }
+
+    // 1: a wrong pick.
+    await tester.scrollUntilVisible(find.text('Where was he born?'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text(l.storyQuizCount(1, 3)), findsOneWidget);
     expect(find.text(l.storyQuizTap), findsOneWidget);
-    expect(find.byKey(StoryQuestionCard.playKey), findsNothing);
-    await tester.tap(wrong);
-    await settle(tester);
+    expect(find.byKey(StoryQuestionCard.nextKey), findsNothing);
+    await tapText('Amritsar');
     expect(find.textContaining(l.storyQuizWrong), findsOneWidget);
-    expect(find.textContaining('Bhai Gurdas Ji.'), findsOneWidget);
+    expect(find.textContaining('Born at Goindwal Sahib.'), findsOneWidget);
     expect(find.text('✓'), findsOneWidget);
     expect(find.text('✕'), findsOneWidget);
-    expect(find.byKey(StoryQuestionCard.playKey), findsOneWidget);
     // Answered once: another tap changes nothing.
-    await tester.tap(find.text('Bhai Mani Singh Ji'));
-    await settle(tester);
+    await tapText('Kartarpur');
     expect(find.text('✕'), findsOneWidget);
-  });
+    await next();
 
-  testWidgets('the right answer says Right', (tester) async {
-    final l = await pump(tester, _arjan.id);
-    final right = find.text('Bhai Gurdas Ji');
-    await tester.scrollUntilVisible(right, 300, scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(right);
-    await settle(tester);
-    await tester.tap(right);
-    await settle(tester);
+    // 2: the right one.
+    expect(find.text(l.storyQuizCount(2, 3)), findsOneWidget);
+    await tapText('Open to everyone');
     expect(find.textContaining(l.storyQuizRight), findsOneWidget);
-    expect(find.text('✕'), findsNothing);
+    await next();
+
+    // 3: wrong again; the last Next says See your score.
+    expect(find.text(l.storyQuizCount(3, 3)), findsOneWidget);
+    await tapText('Baba Budha Ji');
+    expect(find.text(l.storyQuizSeeScore), findsOneWidget);
+    await next();
+
+    expect(find.text(l.storyQuizScore(1, 3)), findsOneWidget);
+    expect(find.byKey(StoryQuestionCard.playKey), findsOneWidget);
+    final again = find.byKey(StoryQuestionCard.againKey);
+    await tester.ensureVisible(again);
+    await settle(tester);
+    await tester.tap(again);
+    await settle(tester);
+    expect(find.text('Where was he born?'), findsOneWidget);
+    expect(find.text(l.storyQuizCount(1, 3)), findsOneWidget);
   });
 
   testWidgets('a story with no questions shows no box', (tester) async {

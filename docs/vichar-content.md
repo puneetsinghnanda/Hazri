@@ -151,15 +151,17 @@ app loads no photo, because it reaches nothing PRD §8 does not list.
 
 ## Questions (owner, 2026-12-02)
 
-Every article in the app ends with **one question** from the story's three,
-the same ones the website asks (`tools/site/quiz/*.json`, written from the
-story's own text). The question turns by date (days since 1970 modulo three),
-the same all day, so a reader who comes back tomorrow meets another. A tap
-marks the right answer green and a wrong pick red, says "Right." or "Not
-quite." with the line of why, and offers **Play the quiz**, which opens the
-Gurmat Quiz on the story's topic (`quizTopic`, `quiz_topic` in
-`tools/site/articles.py`). It is answered once, on the phone: nothing is sent
-or counted, and it earns no points.
+Every article in the app ends with **the story's three questions**, the same
+ones the website asks (`tools/site/quiz/*.json`, written from the story's own
+text), as the website asks them (the owner first chose one, then "keep 3
+question in the app also" the same day): one at a time, with three dots and
+"Question 1 of 3". A tap marks the right answer green and a wrong pick red,
+says "Right." or "Not quite." with the line of why, then **Next question**
+(**See your score** after the third). The end says "You got 2 of 3 right"
+with the dots in green and red, **Play the quiz**, which opens the Gurmat
+Quiz on the story's topic (`quizTopic`, `quiz_topic` in
+`tools/site/articles.py`), and **Try again**. Each is answered once a round,
+on the phone: nothing is sent or counted, and it earns no points.
 
 The questions reach the app inside the story entries (`quiz`, `quizTopic` in
 `functions/src/vichar-entries.json`, written by `python3 tools/site/build.py`),

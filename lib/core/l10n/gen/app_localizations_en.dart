@@ -4766,4 +4766,23 @@ class LEn extends L {
 
   @override
   String get storyQuizPlay => 'Play the quiz';
+
+  @override
+  String storyQuizCount(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get storyQuizNext => 'Next question';
+
+  @override
+  String get storyQuizSeeScore => 'See your score';
+
+  @override
+  String storyQuizScore(int right, int total) {
+    return 'You got $right of $total right';
+  }
+
+  @override
+  String get storyQuizAgain => 'Try again';
 }

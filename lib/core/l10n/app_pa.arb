@@ -1399,5 +1399,10 @@
   "storyQuizRight": "ਸਹੀ।",
   "storyQuizWrong": "ਪੂਰਾ ਸਹੀ ਨਹੀਂ।",
   "storyQuizMore": "ਗੁਰਮਤਿ ਕੁਇਜ਼ ਵਿੱਚ ਹੋਰ ਸਵਾਲ",
-  "storyQuizPlay": "ਕੁਇਜ਼ ਖੇਡੋ"
+  "storyQuizPlay": "ਕੁਇਜ਼ ਖੇਡੋ",
+  "storyQuizCount": "ਸਵਾਲ {n} / {total}",
+  "storyQuizNext": "ਅਗਲਾ ਸਵਾਲ",
+  "storyQuizSeeScore": "ਆਪਣਾ ਨਤੀਜਾ ਵੇਖੋ",
+  "storyQuizScore": "{total} ਵਿੱਚੋਂ {right} ਸਹੀ",
+  "storyQuizAgain": "ਦੁਬਾਰਾ ਕਰੋ"
 }

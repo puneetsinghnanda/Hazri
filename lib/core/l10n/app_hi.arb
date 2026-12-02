@@ -1399,5 +1399,10 @@
   "storyQuizRight": "सही।",
   "storyQuizWrong": "पूरा सही नहीं।",
   "storyQuizMore": "गुरमत क्विज़ में और सवाल",
-  "storyQuizPlay": "क्विज़ खेलें"
+  "storyQuizPlay": "क्विज़ खेलें",
+  "storyQuizCount": "सवाल {n} / {total}",
+  "storyQuizNext": "अगला सवाल",
+  "storyQuizSeeScore": "अपना नतीजा देखें",
+  "storyQuizScore": "{total} में से {right} सही",
+  "storyQuizAgain": "फिर से करें"
 }

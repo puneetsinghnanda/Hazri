@@ -101,19 +101,11 @@ class LibraryEntry {
   final String imageCaption;
 
   /// The story's questions, written from its own text
-  /// (docs/vichar-content.md Questions); the article shows one a day.
+  /// (docs/vichar-content.md Questions); the article asks all three.
   final List<StoryQuestion> quiz;
 
   /// The Gurmat Quiz topic the question's Play the quiz opens; empty for none.
   final String quizTopic;
-
-  /// The day's question: the same all day, the next one tomorrow, so a
-  /// reader who comes back meets another (owner, 2026-12-02).
-  StoryQuestion? questionOn(DateTime day) {
-    if (quiz.isEmpty) return null;
-    final days = DateTime.utc(day.year, day.month, day.day).difference(DateTime.utc(1970)).inDays;
-    return quiz[days % quiz.length];
-  }
 
   /// The body as paragraphs; one that starts "## " is a heading.
   List<String> get paragraphs => body
