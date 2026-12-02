@@ -22,6 +22,18 @@
       ],
       "cleanUrls": true,
       "trailingSlash": false,
+      "redirects": [
+        {
+          "source": "/v",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Dvichar_card",
+          "type": 302
+        },
+        {
+          "source": "/e",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Devent_card",
+          "type": 302
+        }
+      ],
       "rewrites": [
         {
           "source": "/api/**",

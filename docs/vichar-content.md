@@ -163,6 +163,10 @@ Quiz on the story's topic (`quizTopic`, `quiz_topic` in
 `tools/site/articles.py`), and **Try again**. Each is answered once a round,
 on the phone: nothing is sent or counted, and it earns no points.
 
+**Share** sends the story's title, summary and its page on the website at
+**`https://hazri.me/gurpurab/<slug>`** (owner, 2026-12-02; it was the
+`hazri-dfcc1.web.app` address, `libraryShareText`).
+
 **No article scrolls under Android's navigation bar** (2026-12-02). The
 photo-led and timeline articles once did, so on a phone with three buttons
 Next question could sit on the Back key, and a tap on Next left the article

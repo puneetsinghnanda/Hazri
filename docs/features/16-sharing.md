@@ -142,10 +142,17 @@ through the `${applicationId}.cards` FileProvider from the cache, and
 **Share** fills the row. **Share** opens Android's share sheet with the same
 picture and caption. Sending closes Make a card.
 
-**VC15. The links.** Every card's caption and QR use one link,
+**VC15. The links.** Every card's caption and QR use one short link,
+**`https://hazri.me/v`** here and **`https://hazri.me/e`** for a calendar day
+(02 CE8) (owner, 2026-12-02: the Play address was too long in WhatsApp).
+Firebase Hosting answers each with a 302 to
 `https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3D{campaign}`,
-with `vichar_card` here and `event_card` for a calendar day (02 CE8).
-Play Console's acquisition report reads it; the app reads nothing back and
+with `vichar_card` and `event_card` (`firebase.json` `redirects`), so Play
+Console's acquisition report still reads the campaign. They are on hazri.me,
+not `kSiteBase`, because the manifest claims every path there as an App Link.
+`test/core/share_link_test.dart` holds each link against its redirect. **A
+build with them needs `firebase deploy --only hosting:public` first**, or a
+shared link lands on the website's 404 page. The app reads nothing back and
 records nothing. An invite keeps its own `/j/{code}` link (08 IV5, IV6),
 because that link carries the code through the install.
 

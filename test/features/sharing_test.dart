@@ -190,7 +190,7 @@ void main() {
       });
       expect(targets.sent.single.package, 'com.whatsapp');
       expect(targets.sent.single.image, isNotNull);
-      expect(targets.sent.single.text, contains('utm_campaign%3Dvichar_card'));
+      expect(targets.sent.single.text, contains('https://hazri.me/v'));
       final prefs = app.container.read(sharedPreferencesProvider);
       expect(prefs.getString(CardPrefs.styleKey), 'bold');
       expect(prefs.getString(CardPrefs.fromKey), 'Harpreet and family');

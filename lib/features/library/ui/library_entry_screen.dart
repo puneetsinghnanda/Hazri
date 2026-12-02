@@ -76,8 +76,11 @@ DateTime? _dayOf(LibraryEntry e, DateTime today) {
   return d == null ? null : parseLocalDateKey(d);
 }
 
-Future<void> _share(LibraryEntry e) =>
-    Share.share('${e.title}\n\n${e.summary}\n\n$kSiteBase/gurpurab/${e.id}'.trim(), subject: e.title);
+/// What Share sends for a story: its title, summary and its page on the
+/// website, on hazri.me (owner, 2026-12-02), not the web.app host.
+String libraryShareText(LibraryEntry e) => '${e.title}\n\n${e.summary}\n\n$kWebsite/gurpurab/${e.id}'.trim();
+
+Future<void> _share(LibraryEntry e) => Share.share(libraryShareText(e), subject: e.title);
 
 /// A screen reached from a notification has nothing beneath it, so back goes
 /// to Today rather than closing the app.

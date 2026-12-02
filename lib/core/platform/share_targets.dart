@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../backend/backend.dart' show kWebsite;
+
 /// Where a share goes (16-sharing.md VC14, 08-sangat IV4b, 02 CE7).
 ///
 /// Behind an interface (CLAUDE.md rule 6) so a widget test can see what was
@@ -67,8 +69,21 @@ final shareTargetsProvider = Provider<ShareTargets>((ref) => const AndroidShareT
 /// Whether WhatsApp is on the phone, read once a session.
 final whatsAppPackageProvider = FutureProvider<String?>((ref) => ref.watch(shareTargetsProvider).whatsApp());
 
-/// VC15: the one Play link a card's caption and QR carry, by campaign.
-/// The app reads nothing back and records nothing.
-String playShareLink(String campaign) =>
+/// VC15: the one link a card's caption and QR carry, by campaign: short,
+/// on hazri.me (`/v` a Vichar card, `/e` a calendar day), which Firebase
+/// Hosting answers with a 302 to [playShareTarget] (`firebase.json`
+/// `redirects`, owner 2026-12-02: "it shows big URL of playstore"). On
+/// hazri.me and not `kSiteBase`, because the manifest claims every path on
+/// `kSiteBase` as an App Link and would open Hazri instead of Play. The app
+/// reads nothing back and records nothing.
+String playShareLink(String campaign) => '$kWebsite/${kShortLinkPaths[campaign]}';
+
+/// The short path for each campaign; `test/core/share_link_test.dart` holds
+/// each against its redirect in `firebase.json`.
+const kShortLinkPaths = {'vichar_card': 'v', 'event_card': 'e'};
+
+/// Where a short link lands: Play's listing with the campaign in the install
+/// referrer, which Play Console's acquisition report reads.
+String playShareTarget(String campaign) =>
     'https://play.google.com/store/apps/details?id=app.hazri'
     '&referrer=utm_source%3Dshare%26utm_campaign%3D$campaign';
