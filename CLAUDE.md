@@ -83,6 +83,15 @@ git history and is not a reference.
    the discipline stays because it is also what makes these parts testable,
    and the 60-pending reminder cap inherited from iOS stays with it.
 7. Every change ends with `flutter analyze` clean and `flutter test` passing.
+8. **The app never tells the reader about its own shortcomings** (owner,
+   2026-12-02, standing). No message, banner, sheet or notification may say
+   that Hazri's data was damaged, set aside, lost or reset, that a migration
+   or check failed, or that the app got something wrong. Hazri recovers
+   quietly (as `UserDb.setAsideIfUnreadable` does) and records it where a
+   developer looks (`debugPrint`, the profile trace under Diagnostics, the
+   feature file). What stays allowed is what the reader can act on and is not
+   the app's fault: no connection, Retry, a field to correct, a choice to
+   make. Do not propose such a message either.
 
 ## The roadmap
 
