@@ -146,7 +146,12 @@ void main() {
         );
     expect(labelIn('The Two Pots of Sweets'), findsOneWidget);
     expect(labelIn('The Shield of Ardaas'), findsOneWidget);
-    expect(find.text(l.saakhiNew), findsNWidgets(2));
+    expect(find.text(l.saakhiNew.toUpperCase()), findsNWidgets(2));
+    // G5: the word sits on the ring at the cover's foot, centred.
+    final ring = find.ancestor(of: labelIn('The Two Pots of Sweets'), matching: find.byType(NewRing));
+    final label = labelIn('The Two Pots of Sweets');
+    expect(tester.getCenter(label).dx, moreOrLessEquals(tester.getCenter(ring).dx, epsilon: 0.5));
+    expect(tester.getBottomLeft(ring).dy, inExclusiveRange(tester.getTopLeft(label).dy, tester.getBottomLeft(label).dy));
     // The first saakhi is now last, and not New.
     final first = find.text('Bhai Lalo and Malik Bhago');
     await tester.scrollUntilVisible(first, 300, scrollable: find.byType(Scrollable).first);

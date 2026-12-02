@@ -119,11 +119,16 @@ marks the saakhi (`user.db` `saakhi_favourites`), and the library shows it.
 **SK16. Newest first, the last two New** (owner, 2026-12-02). The library
 and the small covers on Today's card list the saakhis newest first: the
 reverse of the pipeline's order (`SAAKHI_ORDER`, the order they were added).
-The two most recently added (`kNewSaakhiCount`) carry a dark blue **New** label (saffron until the owner's test of build
-354, 2026-12-02)
-in the corner of their cover (top left on the library's cards and Today's
-large cover, top right on Today's small covers, whose top left shows the
-listening time). Adding a saakhi moves the label on by itself. The day's
+The two most recently added (`kNewSaakhiCount`) carry **option G5** (owner,
+2026-12-02, from eight options and six colours, `design/review/saakhi-labels-*.png`,
+drawn by `tools/design/review_saakhi_labels.py`): a violet ring round the
+cover (#A88BFF to #6C4BD8), a thin gap in the card's colour inside it, and
+NEW in the app's language on the ring at the cover's foot, on the library's
+cards, Today's large cover and its small covers alike (`NewRing`). It was a
+saffron corner label, then dark blue on build 354; the owner liked neither.
+**Trending is not built** (owner, 2026-12-02: "Only New for now"); how a
+saakhi would become Trending (chosen by the owner, or counted, which SK7 and
+PRD §8 rule out today) is open. Adding a saakhi moves the label on by itself. The day's
 saakhi still turns by date over the pipeline's order, as SK11 says; only
 the order the rest are listed in changed.
 
