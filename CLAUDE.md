@@ -798,8 +798,10 @@ answers `500 INTERNAL` from the endpoint that needs it.
 - **The website's `/privacy` and `/delete-account` pages are live** (deployed
   2026-10-30, the hosting deploy that also put `/q/` up). They are the Play
   Store's privacy policy and account deletion URLs; deletion is by email to
-  `support@hazri.me` (forwarded to the owner) and done by hand, because the
-  app has no delete button yet, and Play also wants one inside the app.
+  `support@hazri.me` (forwarded to the owner) and done with **Delete** on the
+  admin website's People page since 2026-12-02 (`11-admin.md` 4.4: everything
+  held about the profile goes), because the app has no delete button yet, and
+  Play also wants one inside the app.
   `/privacy` is PRD §8 in the reader's words and changes with it and the Data
   safety form.
 - **The quiz's questions are English for now** (QZ6), and the Punjabi and

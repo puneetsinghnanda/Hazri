@@ -619,7 +619,9 @@ Anything not listed in Sections 1–11 is out of scope. Specifically:
   `support@hazri.me` and the owner deletes the profile by hand within 30
   days. It is on hazri.me and not `kSiteBase` because the App Link filter
   claims every path on `kSiteBase`. Deleting in the app itself is still not
-  built.)*
+  built.)* *(Amended 2026-12-02: the owner deletes it with **Delete** on the
+  admin website's People page, which removes everything held about the
+  profile, `11-admin.md` 4.4.)*
 
 - Phone number verification (OTP).
 

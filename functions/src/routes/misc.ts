@@ -95,8 +95,8 @@ export function vicharEntryDto(id: string, d: Record<string, unknown>): VicharEn
 
 /** A story's questions, each kept only when whole: four different options and the right one among them. */
 function quizOf(v: unknown): VicharEntryDto['quiz'] {
-  if (!Array.isArray(v)) return [];
-  return v.filter(
+  if (!Array.isArray(v)) return undefined;
+  const whole = v.filter(
     (q): q is { question: string; options: string[]; answer: number; why: string } =>
       typeof q === 'object' && q !== null &&
       typeof (q as { question?: unknown }).question === 'string' &&
@@ -107,6 +107,8 @@ function quizOf(v: unknown): VicharEntryDto['quiz'] {
       (q as { answer: number }).answer >= 0 && (q as { answer: number }).answer < 4 &&
       typeof (q as { why?: unknown }).why === 'string',
   );
+  // None at all is left out of the answer, not sent as an empty list.
+  return whole.length ? whole : undefined;
 }
 
 /** The bundled story pages, read once at cold start. */

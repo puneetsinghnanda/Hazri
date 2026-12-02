@@ -271,7 +271,23 @@ function personRow(p: Person): string {
     ? `${esc(p.email)} ${p.emailVerified ? '<span title="Confirmed">✓</span>' : '<span class="muted">(not confirmed)</span>'}`
     : '<span class="muted">—</span>';
   return `<tr><td>${esc(p.name)}</td><td>${esc(cityLabel(p.cityId))}</td><td>${email}</td><td>${esc(p.phone ?? '—')}</td>
-    <td>${esc((p.createdAt ?? '').slice(0, 10))}</td><td>${esc(p.lastSeenDay ?? '—')}</td><td>${p.groups.map(esc).join(', ') || '<span class="muted">—</span>'}</td></tr>`;
+    <td>${esc((p.createdAt ?? '').slice(0, 10))}</td><td>${esc(p.lastSeenDay ?? '—')}</td><td>${p.groups.map(esc).join(', ') || '<span class="muted">—</span>'}</td>
+    <td><button class="danger" data-delete="${esc(p.profileId)}" data-name="${esc(p.name)}">Delete</button></td></tr>`;
+}
+
+/** 4.4 (owner, 2026-12-02): delete a person and everything held about them,
+ *  after a confirmation that names them. True when it was deleted. */
+async function deletePerson(profileId: string, name: string): Promise<boolean> {
+  if (!confirm(`Delete ${name} and everything Hazri holds about them: profile, backups, groups, quiz scores, feedback?\n\nThis cannot be undone. Their diary on their own phone is not touched.`)) return false;
+  try {
+    const r = await api<{ removed: Record<string, number> }>('DELETE', `/people/${encodeURIComponent(profileId)}`);
+    const what = Object.entries(r.removed).map(([k, n]) => `${k} ${n}`).join(', ');
+    alert(`${name} was deleted.\n\nRemoved: ${what}`);
+    return true;
+  } catch (e) {
+    fail(e);
+    return false;
+  }
 }
 
 /** Everyone who made a profile, newest first, 50 at a time (owner, 2026-11-19). */
@@ -292,9 +308,20 @@ async function everyone(): Promise<void> {
     more.hidden = after === null;
   };
   out.innerHTML = `<div class="row" style="justify-content:space-between"><h3>Everyone registered</h3><span id="count" class="muted"></span></div>
-    <table><thead><tr><th>Name</th><th>City</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last opened</th><th>Groups</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>Name</th><th>City</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last opened</th><th>Groups</th><th></th></tr></thead><tbody id="rows"></tbody></table>
     <button id="more" class="quiet" hidden>Load 50 more</button>`;
   document.getElementById('more')!.onclick = () => load().catch(fail);
+  document.getElementById('rows')!.onclick = async (e) => {
+    const b = (e.target as HTMLElement).closest('button[data-delete]') as HTMLButtonElement | null;
+    if (!b) return;
+    b.disabled = true;
+    if (await deletePerson(b.dataset.delete!, b.dataset.name ?? '')) {
+      b.closest('tr')!.remove();
+      shown -= 1;
+    } else {
+      b.disabled = false;
+    }
+  };
   await load();
 }
 
@@ -310,7 +337,14 @@ async function people(): Promise<void> {
       out.innerHTML = `<table>${['name', 'email', 'cityId', 'emailVerified', 'createdAt', 'lastSeenDay', 'activeCustomGroups', 'groupLimit']
         .map((k) => `<tr><th>${k}</th><td>${esc(p[k])}</td></tr>`)
         .join('')}</table>
-        <div class="row"><label><span>Set group limit (5–100)</span><input id="limit" type="number" min="5" max="100" value="${esc(p.groupLimit)}"></label><button id="setlimit">Set</button></div>`;
+        <div class="row"><label><span>Set group limit (5–100)</span><input id="limit" type="number" min="5" max="100" value="${esc(p.groupLimit)}"></label><button id="setlimit">Set</button>
+        <button id="deleteperson" class="danger" style="margin-left:auto">Delete this person</button></div>`;
+      document.getElementById('deleteperson')!.onclick = async () => {
+        if (await deletePerson(String(p.profileId), String(p.name ?? ''))) {
+          out.innerHTML = '<p class="muted">Deleted.</p>';
+          void everyone().catch(fail);
+        }
+      };
       document.getElementById('setlimit')!.onclick = async () => {
         const limit = Number((document.getElementById('limit') as HTMLInputElement).value);
         try {

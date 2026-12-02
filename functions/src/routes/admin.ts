@@ -1,5 +1,6 @@
 // Admin endpoints (11-admin §5, ARCHITECTURE §6.6), all under /api/v1/admin,
 // admin-only (AC3). Every change writes adminAudit (AC5).
+import { deleteProfile } from '../profile/delete';
 import { Router } from 'express';
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { AggregateField, FieldPath, FieldValue, Timestamp } from 'firebase-admin/firestore';
@@ -495,6 +496,20 @@ export function adminRouter(deps: Deps): Router {
       await ref.set({ limit, setBy: by(res), updatedAt: FieldValue.serverTimestamp() });
       await audit(db, by(res), 'SET_GROUP_LIMIT', `groupLimits/${profileId}`, before.exists ? { limit: before.get('limit') } : null, { limit });
       res.json({ result: 'GROUP_LIMIT_SET', profileId, limit });
+    }),
+  );
+
+  // DELETE /people/{profileId} (4.4, owner 2026-12-02): a person and
+  // everything held about them, for duplicates, inactive profiles and
+  // deletion requests. The audit keeps the name and what went, not the data.
+  r.delete(
+    `${P}/people/:profileId`,
+    h(async (req, res) => {
+      const profileId = param(req, 'profileId');
+      const report = await deleteProfile(db, profileId);
+      if (!report) throw notFound();
+      await audit(db, by(res), 'DELETE_PROFILE', `profiles/${profileId}`, { name: report.name }, { removed: report.removed });
+      res.json({ result: 'PROFILE_DELETED', ...report });
     }),
   );
 

@@ -414,14 +414,15 @@ class NewLabel extends StatelessWidget {
     final c = context.colors;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      // Dark blue (owner, 2026-12-02, on build 354; it was saffron).
       decoration: BoxDecoration(
-        color: c.kesri,
+        color: c.primary,
         borderRadius: BorderRadius.circular(999),
         boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 4, offset: Offset(0, 1))],
       ),
       child: Text(
         L.of(context).saakhiNew,
-        style: HazriText.captionStrong.copyWith(color: Colors.white, fontSize: 10.5, height: 1.3),
+        style: HazriText.captionStrong.copyWith(color: c.onPrimary, fontSize: 10.5, height: 1.3),
       ),
     );
   }

@@ -119,7 +119,8 @@ marks the saakhi (`user.db` `saakhi_favourites`), and the library shows it.
 **SK16. Newest first, the last two New** (owner, 2026-12-02). The library
 and the small covers on Today's card list the saakhis newest first: the
 reverse of the pipeline's order (`SAAKHI_ORDER`, the order they were added).
-The two most recently added (`kNewSaakhiCount`) carry a saffron **New** label
+The two most recently added (`kNewSaakhiCount`) carry a dark blue **New** label (saffron until the owner's test of build
+354, 2026-12-02)
 in the corner of their cover (top left on the library's cards and Today's
 large cover, top right on Today's small covers, whose top left shows the
 listening time). Adding a saakhi moves the label on by itself. The day's
