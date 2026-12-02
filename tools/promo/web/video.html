@@ -1,0 +1,199 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Baloo;src:url(BalooPaaji2-Bold.ttf);font-weight:700}
+@font-face{font-family:Baloo;src:url(BalooPaaji2-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Baloo;src:url(BalooPaaji2-Medium.ttf);font-weight:500}
+@font-face{font-family:Serif;src:url(NotoSerifGurmukhi-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Serif;src:url(NotoSerifGurmukhi-Medium.ttf);font-weight:500}
+@font-face{font-family:Mukta;src:url(Mukta-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Mukta;src:url(Mukta-Bold.ttf);font-weight:700}
+:root{--navy:#262C63;--ink:#1B1D3A;--kesri:#D9730D;--kesriL:#F2A24E;--bg:#F4F3F8;--night:#0C0F24}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Baloo,Mukta,sans-serif}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.abs{position:absolute}
+.center{left:0;right:0;text-align:center}
+.phone{position:absolute;left:50%;width:560px;height:1212px;margin-left:-280px;border-radius:64px;background:#0b0b10;padding:14px;
+  box-shadow:0 40px 90px rgba(10,12,40,.35),0 0 0 2px rgba(255,255,255,.08) inset}
+.phone .scr{width:100%;height:100%;border-radius:52px;overflow:hidden;position:relative;background:#fff}
+.phone img{position:absolute;left:0;top:0;width:100%;}
+.head{font-weight:700;font-size:92px;line-height:1.15}
+.cap{font-family:Serif;font-weight:500;font-size:46px;line-height:1.45;padding:0 90px;text-wrap:balance}
+.notif{position:absolute;left:90px;right:90px;height:118px;border-radius:30px;background:rgba(255,255,255,.94);color:var(--ink);
+  display:flex;align-items:center;padding:0 30px;gap:24px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.notif .ic{width:66px;height:66px;border-radius:18px;flex:none}
+.notif b{font-weight:700;font-size:40px;display:block;line-height:1.1}
+.notif span{font-weight:500;font-size:30px;color:#5a5c78;line-height:1.2}
+.pill{display:inline-block;border-radius:999px;padding:18px 46px;font-weight:700;font-size:48px}
+</style></head><body><div id="stage">
+
+<!-- A: the busy day -->
+<div class="scene" id="A" style="background:radial-gradient(120% 80% at 50% 30%,#1F2447,#0C0F24 70%)">
+  <svg class="abs" id="clock" style="left:340px;top:330px" width="400" height="400" viewBox="-100 -100 200 200">
+    <circle r="92" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/>
+    <g id="ticks"></g>
+    <line id="hh" x1="0" y1="0" x2="0" y2="-48" stroke="#F2A24E" stroke-width="8" stroke-linecap="round"/>
+    <line id="mh" x1="0" y1="0" x2="0" y2="-74" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle r="7" fill="#F2A24E"/>
+  </svg>
+  <div id="notifs"></div>
+  <div class="abs center cap" id="capA" style="top:1050px;color:#fff;font-size:56px"></div>
+</div>
+
+<!-- B: the question -->
+<div class="scene" id="B" style="background:radial-gradient(90% 60% at 50% 45%,#161A37,#05060f 75%)">
+  <div class="abs center" id="b1" style="top:420px;font-family:Serif;font-weight:500;font-size:54px;color:#B9BAD3">ਕਦੇ ਸੋਚਿਆ ਹੈ…</div>
+  <div class="abs center" id="b2" style="top:560px;padding:0 80px;font-family:Serif;font-weight:600;font-size:84px;line-height:1.35;color:#fff">ਅਸੀਂ ਵਾਹਿਗੁਰੂ ਨੂੰ<br>ਕਦੋਂ ਯਾਦ ਕਰਦੇ ਹਾਂ?</div>
+  <div class="abs center" id="b3" style="top:880px;font-family:Serif;font-weight:600;font-size:72px;color:#F2A24E">ਸਿਰਫ਼ ਔਖੇ ਵੇਲੇ?</div>
+</div>
+
+<!-- C: dawn, five minutes -->
+<div class="scene" id="C">
+  <div class="abs" id="sky" style="inset:0"></div>
+  <img src="dawn.jpg" class="abs" id="dawnimg" style="left:-60px;width:1200px;top:1150px;filter:blur(6px) saturate(1.1);opacity:.0">
+  <div class="abs" id="sun" style="left:390px;width:300px;height:150px;border-radius:300px 300px 0 0;background:radial-gradient(circle at 50% 100%,#FFD08A,#F2A24E 55%,#D9730D)"></div>
+  <div class="abs" style="left:0;right:0;top:1150px;height:800px;background:linear-gradient(#0000,#0C0F24cc)"></div>
+  <div class="abs center cap" id="c1" style="top:330px;color:#fff;font-size:58px"></div>
+  <div class="abs center" id="c2" style="top:300px">
+    <div style="font-family:Serif;font-weight:600;font-size:62px;color:#fff">ਪਰ ਪੰਜ ਮਿੰਟ…</div>
+    <div style="font-weight:700;font-size:250px;line-height:1.05;color:#fff;text-shadow:0 0 60px rgba(242,162,78,.7)">5<span style="font-size:110px"> ਮਿੰਟ</span></div>
+    <div style="font-family:Serif;font-weight:600;font-size:60px;color:#FFE2BC;line-height:1.4">ਗੁਰੂ ਚਰਨਾਂ ਵਿੱਚ<br>ਹਾਜ਼ਰੀ ਲਈ</div>
+  </div>
+</div>
+
+<!-- D: logo -->
+<div class="scene" id="D" style="background:radial-gradient(100% 70% at 50% 40%,#fff,#F4F3F8 60%,#ECEBF3)">
+  <div class="abs center" id="d0" style="top:330px;font-family:Serif;font-weight:500;font-size:56px;color:#4D5070">ਬੜੇ ਪਿਆਰ ਨਾਲ ਪੇਸ਼ ਹੈ</div>
+  <svg class="abs" style="left:290px;top:470px" width="500" height="380" viewBox="0 0 270 205">
+    <path id="arch" d="M10 140 A125 125 0 0 1 260 140" fill="none" stroke="#262C63" stroke-width="22"/>
+    <clipPath id="clipSun"><rect x="0" y="0" width="270" height="140"/></clipPath>
+    <g clip-path="url(#clipSun)"><circle id="lsun" cx="135" cy="140" r="68" fill="#D9730D"/></g>
+    <rect id="bar" x="17" y="165" width="236" height="20" fill="#262C63"/>
+  </svg>
+  <div class="abs center" id="d1" style="top:880px;font-weight:700;font-size:170px;color:#262C63;line-height:1.1">ਹਾਜ਼ਰੀ</div>
+  <div class="abs center" id="d2" style="top:1080px;font-family:Mukta;font-weight:600;font-size:56px;letter-spacing:14px;color:#D9730D">HAZRI</div>
+</div>
+
+<!-- feature scenes -->
+<div class="scene" id="E" style="background:radial-gradient(110% 70% at 50% 20%,#1F2447,#080B1C 70%)">
+  <div class="abs center head" style="top:250px;color:#F2A24E">ਨਾਮ ਸਿਮਰਨ</div>
+  <div class="abs center cap" data-cap="06" style="top:370px;color:#EDECF6"></div>
+  <div class="phone" style="top:560px"><div class="scr"><img src="123-SimranCounts.png"></div></div>
+</div>
+<div class="scene" id="F" style="background:linear-gradient(#FBE8D2,#F4F3F8 45%)">
+  <div class="abs center head" style="top:250px;color:#262C63">ਨਿਤਨੇਮ</div>
+  <div class="abs center cap" data-cap="07" style="top:370px;color:#1B1D3A"></div>
+  <div class="phone" style="top:560px"><div class="scr"><img src="121-NitnemTinted.png"></div></div>
+</div>
+<div class="scene" id="G" style="background:linear-gradient(#DCE3F7,#F4F3F8 45%)">
+  <div class="abs center head" style="top:250px;color:#262C63">ਸੰਗਤ</div>
+  <div class="abs center cap" data-cap="08" style="top:370px;color:#1B1D3A"></div>
+  <div class="phone" style="top:560px"><div class="scr"><img src="102-SangatHome.png"><img id="g2" src="104-GroupGlobe.png" style="opacity:0"></div></div>
+</div>
+<div class="scene" id="H">
+  <img src="saakhi1.webp" class="abs" id="hbg" style="left:-60px;top:-100px;width:1200px;filter:blur(18px) brightness(.55)">
+  <div class="abs center head" style="top:250px;color:#FFD08A">ਸਾਖੀਆਂ</div>
+  <div class="abs center cap" data-cap="09" style="top:370px;color:#fff"></div>
+  <img src="saakhi2.webp" id="hcard" class="abs" style="left:610px;top:1180px;width:330px;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.5);z-index:5">
+  <div class="phone" style="top:560px;margin-left:-330px"><div class="scr"><img src="111-SaakhiLibrary.png"><div style="position:absolute;left:0;right:0;top:60.6%;height:29%;background:#F4F3F8"></div></div></div>
+</div>
+<div class="scene" id="I" style="background:linear-gradient(#E4E2F2,#F4F3F8 45%)">
+  <div class="abs center head" style="top:250px;color:#262C63">ਗੁਰਮਤਿ ਕੁਇਜ਼</div>
+  <div class="abs center cap" data-cap="10" style="top:370px;color:#1B1D3A"></div>
+  <div class="phone" style="top:560px"><div class="scr"><img src="114-QuizQuestion.png"></div></div>
+</div>
+<div class="scene" id="J" style="background:linear-gradient(#FBE8D2,#F4F3F8 45%)">
+  <div class="abs center head" style="top:250px;color:#D9730D">ਰੋਜ਼ ਦਾ ਚੇਤਾ</div>
+  <div class="abs center cap" data-cap="11" style="top:370px;color:#1B1D3A"></div>
+  <div class="phone" style="top:560px"><div class="scr"><img src="106-GoalPlanner.png"></div></div>
+  <div class="notif" id="n1" style="top:620px"><div class="ic" style="background:#262C63"></div><div><b>ਜਪੁਜੀ ਸਾਹਿਬ ਦਾ ਸਮਾਂ</b><span>Hazri · 06:00</span></div></div>
+  <div class="notif" id="n2" style="top:760px"><div class="ic" style="background:#D9730D"></div><div><b>ਤੁਹਾਡੇ 11 ਮਿੰਟ ਨਾਮ ਸਿਮਰਨ</b><span>ਇੱਕ ਟੈਪ ਨਾਲ ਟਾਈਮਰ ਸ਼ੁਰੂ।</span></div></div>
+</div>
+
+<!-- K: call to action -->
+<div class="scene" id="K" style="background:radial-gradient(110% 70% at 50% 35%,#323A7E,#262C63 45%,#141838)">
+  <svg class="abs" style="left:400px;top:300px" width="280" height="213" viewBox="0 0 270 205">
+    <path d="M10 140 A125 125 0 0 1 260 140" fill="none" stroke="#fff" stroke-width="22"/>
+    <clipPath id="clipSun2"><rect x="0" y="0" width="270" height="140"/></clipPath>
+    <g clip-path="url(#clipSun2)"><circle cx="135" cy="140" r="68" fill="#F2A24E"/></g>
+    <rect x="17" y="165" width="236" height="20" fill="#fff"/>
+  </svg>
+  <div class="abs center" id="k1" style="top:560px;font-family:Serif;font-weight:600;font-size:66px;line-height:1.4;color:#fff">ਅੱਜ ਤੋਂ ਹੀ ਲਗਾਓ<br>ਆਪਣੀ ਰੋਜ਼ ਦੀ <span style="color:#F2A24E">ਹਾਜ਼ਰੀ</span></div>
+  <div class="abs center" id="k2" style="top:820px"><span class="pill" style="background:#F2A24E;color:#1C1206">ਹੁਣੇ ਡਾਊਨਲੋਡ ਕਰੋ</span></div>
+  <div class="abs center" id="k3" style="top:960px;font-family:Mukta;font-weight:600;font-size:40px;color:#C9CBE6">Google Play ’ਤੇ · Hazri</div>
+  <div class="abs center" id="k4" style="top:1040px;font-weight:600;font-size:40px;color:#C9CBE6">ਨਾ ਇਸ਼ਤਿਹਾਰ · ਨਾ ਲੌਗਇਨ</div>
+</div>
+
+<div class="abs" id="fade" style="inset:0;background:#000;opacity:0;pointer-events:none"></div>
+</div>
+<script>
+let TL=null;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const out=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const NOTIFS=[["ਅਲਾਰਮ","ਸਵੇਰੇ 6:00 ਵਜੇ","#D9730D"],["ਦਫ਼ਤਰ ਦੀ ਮੀਟਿੰਗ","9:30 ਵਜੇ · ਦੇਰ ਨਾ ਕਰਨੀ","#1F7A8C"],["ਬੱਚਿਆਂ ਦਾ ਸਕੂਲ","ਛੁੱਟੀ 2:30 ਵਜੇ","#2E7A57"],
+ ["ਬਿਜਲੀ ਦਾ ਬਿੱਲ","ਅੱਜ ਆਖ਼ਰੀ ਤਾਰੀਖ","#85879F"],["ਨਵੇਂ ਸੁਨੇਹੇ","27 ਨਾ-ਪੜ੍ਹੇ","#262C63"],["ਮੀਟਿੰਗ ਵਧ ਗਈ","ਹੁਣ 7:00 ਵਜੇ ਤੱਕ","#9A4F00"]];
+function init(tl){
+  TL=tl; const L={}; tl.lines.forEach(l=>L[l.k]=l); TL.L=L;
+  const g=$('ticks');for(let i=0;i<12;i++){const a=i*Math.PI/6;g.innerHTML+=`<line x1="${Math.sin(a)*80}" y1="${-Math.cos(a)*80}" x2="${Math.sin(a)*88}" y2="${-Math.cos(a)*88}" stroke="rgba(255,255,255,.5)" stroke-width="4"/>`}
+  $('notifs').innerHTML=NOTIFS.map((n,i)=>`<div class="notif" id="nf${i}"><div class="ic" style="background:${n[2]}"></div><div><b>${n[0]}</b><span>${n[1]}</span></div></div>`).join('');
+  document.querySelectorAll('[data-cap]').forEach(e=>e.textContent=L[e.dataset.cap].text);
+  $('capA').textContent=L['01'].text; $('c1').textContent=L['03'].text;
+  const s=k=>L[k].s;
+  TL.sc=[['A',0],['B',s('02')-0.5],['C',s('03')-0.6],['D',s('05')-0.7],['E',s('06')-0.35],['F',s('07')-0.3],['G',s('08')-0.3],
+         ['H',s('09')-0.3],['I',s('10')-0.25],['J',s('11')-0.3],['K',s('12')-0.5]];
+}
+function sceneWin(id){const i=TL.sc.findIndex(x=>x[0]==id);return [TL.sc[i][1],i+1<TL.sc.length?TL.sc[i+1][1]:TL.end+1]}
+function phoneIn(sc,t,a,b){ // phone rises in, slow push
+  const p=sc.querySelector('.phone'); if(!p)return; const k=out(ramp(t,a,a+0.7));
+  p.style.transform=`translateY(${(1-k)*260}px) scale(${0.96+0.04*ramp(t,a,b)})`; p.style.opacity=k;
+  const h=sc.querySelector('.head'),c=sc.querySelector('.cap');
+  h.style.transform=`translateY(${(1-out(ramp(t,a,a+.5)))*40}px)`;h.style.opacity=out(ramp(t,a,a+.5));
+  c.style.opacity=out(ramp(t,a+.2,a+.7));
+}
+function render(t){
+  const L=TL.L, X=0.35;
+  for(const [id] of TL.sc){const [a,b]=sceneWin(id);const el=$(id);
+    const o=id=='A'?1-ramp(t,b-0.01,b+X):Math.min(ramp(t,a,a+X),1);
+    el.style.opacity=(t>=a-0.001&&t<b+X)?o:0; el.style.zIndex=TL.sc.findIndex(x=>x[0]==id);}
+  // A
+  {const [a,b]=sceneWin('A');const sp=1+ramp(t,0,b)*5;
+   const ang=t*sp*90; $('mh').setAttribute('transform',`rotate(${ang*3})`);$('hh').setAttribute('transform',`rotate(${ang/4})`);
+   NOTIFS.forEach((n,i)=>{const st=0.35+i*0.62;const k=out(ramp(t,st,st+.35));const e=$('nf'+i);
+     const slot=Math.min(NOTIFS.length-1,Math.floor(Math.max(0,t-0.35)/0.62))-i;
+     e.style.top=(300+Math.max(0,slot)*0+i*0)+'px';
+     e.style.transform=`translateY(${(1-k)*-200 + Math.max(0,slot)*125}px) scale(${1-Math.max(0,slot)*0.03}) rotate(${Math.sin(i*2.1+t*9)*0.6*k}deg)`;
+     e.style.opacity=k*(1-Math.max(0,slot)*0.14);e.style.zIndex=10+i;});
+   $('clock').style.opacity=0.35+0.65*(1-ramp(t,0.3,1.5));
+   $('capA').style.opacity=out(ramp(t,L['01'].s,L['01'].s+.4));}
+  // B
+  {const l=L['02'],d=l.e-l.s;$('b1').style.opacity=out(ramp(t,l.s-.1,l.s+.4));
+   $('b2').style.opacity=out(ramp(t,l.s+d*.18,l.s+d*.18+.5));$('b2').style.transform=`scale(${1.04-0.04*out(ramp(t,l.s+d*.18,l.s+d*.18+.8))})`;
+   $('b3').style.opacity=out(ramp(t,l.s+d*.7,l.s+d*.7+.5));}
+  // C
+  {const [a,b]=sceneWin('C');const k=ease(ramp(t,a,b));
+   $('sky').style.background=`linear-gradient(hsl(${232-5*k},${45+10*k}%,${8+14*k}%),hsl(${232-205*k},${45+40*k}%,${10+45*k}%) 70%)`;
+   $('sun').style.top=(1150-150*out(ramp(t,a,b)))+'px';$('sun').style.boxShadow=`0 0 ${80+200*k}px ${20+60*k}px rgba(242,162,78,${.25+.35*k})`;
+   $('dawnimg').style.opacity=.35*k;
+   const l3=L['03'],l4=L['04'];$('c1').style.opacity=out(ramp(t,l3.s-.1,l3.s+.4))*(1-ramp(t,l4.s-.4,l4.s-.05));
+   $('c2').style.opacity=out(ramp(t,l4.s-.1,l4.s+.5));$('c2').style.transform=`translateY(${(1-out(ramp(t,l4.s-.1,l4.s+.8)))*40}px)`;}
+  // D
+  {const [a]=sceneWin('D');const ar=$('arch');const len=393;ar.style.strokeDasharray=len;ar.style.strokeDashoffset=len*(1-ease(ramp(t,a+.1,a+1.1)));
+   $('lsun').setAttribute('cy',140+70*(1-out(ramp(t,a+.7,a+1.6))));$('bar').setAttribute('width',236*ease(ramp(t,a+.3,a+1.0)));$('bar').setAttribute('x',135-118*ease(ramp(t,a+.3,a+1.0)));
+   $('d0').style.opacity=out(ramp(t,L['05'].s-.1,L['05'].s+.4));
+   $('d1').style.opacity=out(ramp(t,a+1.2,a+1.8));$('d1').style.transform=`translateY(${(1-out(ramp(t,a+1.2,a+1.9)))*30}px)`;
+   $('d2').style.opacity=out(ramp(t,a+1.6,a+2.2));}
+  for(const id of ['E','F','G','H','I','J']){const [a,b]=sceneWin(id);if(t>=a-.01&&t<b+.5)phoneIn($(id),t,a,b);}
+  {const [a,b]=sceneWin('G');$('g2').style.opacity=ease(ramp(t,a+(b-a)*.55,a+(b-a)*.55+.4));}
+  {const [a,b]=sceneWin('H');$('hbg').style.transform=`scale(${1.05+0.05*ramp(t,a,b)})`;const k=out(ramp(t,a+.5,a+1.1));$('hcard').style.opacity=k;$('hcard').style.transform=`translateX(${(1-k)*200}px) rotate(${4-2*k}deg)`;}
+  {const [a]=sceneWin('J');for(const [id,d] of [['n1',.9],['n2',1.8]]){const k=out(ramp(t,a+d,a+d+.45));$(id).style.opacity=k;$(id).style.transform=`translateY(${(1-k)*-120}px)`;}}
+  {const [a]=sceneWin('K');const l=L['12'],m=L['13'];$('k1').style.opacity=out(ramp(t,l.s-.1,l.s+.5));
+   $('k2').style.opacity=out(ramp(t,m.s-.2,m.s+.3));$('k2').style.transform=`scale(${0.9+0.1*out(ramp(t,m.s-.2,m.s+.4))+0.02*Math.sin(Math.max(0,t-m.s)*5)*ramp(t,m.s+.4,m.s+.8)})`;
+   $('k3').style.opacity=out(ramp(t,m.s+.3,m.s+.8));$('k4').style.opacity=out(ramp(t,m.s+.6,m.s+1.1));}
+  $('fade').style.opacity=1-ramp(t,0,0.4);
+}
+</script></body></html>
