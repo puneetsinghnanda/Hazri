@@ -102,8 +102,9 @@ def option_b() -> str:
 
 
 def option_c() -> str:
-    """C. Three kinds as tiles first; the chosen one opens the message and
-    the details on the same page."""
+    """C, as chosen (owner, 2026-12-02): three kinds as tiles, the message,
+    one optional Email or phone field, Submit. Name and city are not shown:
+    the server takes them from the profile, when there is one."""
     tiles = []
     for label, sub, ic, on in (("An idea", "Something to add", "sparkle", True),
                                ("Not working", "Something wrong", "alert", False),
@@ -119,14 +120,10 @@ def option_c() -> str:
   {d.header("Send feedback")}
   <div class="row" style="gap:8px">{"".join(tiles)}</div>
   <div class="col" style="gap:6px">
-    {textarea(MSG, 118)}
+    {textarea(MSG, 150)}
     <div class="row" style="justify-content:flex-end">{counter(118)}</div>
   </div>
-  <div class="card col" style="padding:4px 14px">
-    {d.listrow("sangat", "Name and city", "Akshnoor Kaur · Ludhiana", "Optional")}
-    <div style="height:1px;background:var(--rule)"></div>
-    {d.listrow("phone", "Email or phone", "98140 12345", "Optional")}
-  </div>
+  {d.field("Email or phone", "98140 12345", "Only if you would like a reply.", optional=True)}
   <div style="flex:1"></div>
   <div style="padding-bottom:26px">{d.primary("Submit")}</div>""")
 
@@ -148,12 +145,12 @@ def sent() -> str:
 ADMIN_CSS = open(os.path.join(d.ROOT, "admin", "src", "style.css"), encoding="utf-8").read()
 
 ROWS = [
-    ("New", "2 Dec, 21:14", "Akshnoor Kaur", "Ludhiana", "—", "98140 12345", "Idea", MSG, "1.0.2 · Pixel 7, Android 15"),
+    ("New", "2 Dec, 21:14", "Akshnoor Kaur", "Ludhiana", "—", "98140 12345", "An idea", MSG, "1.0.2 · Pixel 7, Android 15"),
     ("New", "2 Dec, 19:02", "—", "—", "—", "—", "Not working",
      "The reminder for Japji Sahib did not come this morning, it came yesterday.", "1.0.2 · Redmi Note 12, Android 13"),
-    ("New", "2 Dec, 08:40", "Harpreet Singh", "Toronto", "harpreet@example.com", "—", "Other",
+    ("New", "2 Dec, 08:40", "Harpreet Singh", "Toronto", "harpreet@example.com", "—", "A message",
      "Waheguru. Thank you for making this app, my whole family uses it now.", "1.0.2 · Galaxy A54, Android 14"),
-    ("Read", "1 Dec, 22:31", "Simran", "Delhi", "—", "—", "Idea",
+    ("Read", "1 Dec, 22:31", "Simran", "Delhi", "—", "—", "An idea",
      "Can you add Sukhmani Sahib in parts, so I can do one ashtpadi a day?", "1.0.1 · Pixel 6a, Android 14"),
     ("Done", "30 Nov, 07:12", "Gurpreet Kaur", "Amritsar", "gk@example.com", "98765 43210", "Not working",
      "The text was too small on my phone even after changing the size.", "1.0.1 · Vivo Y21, Android 11"),
@@ -161,36 +158,32 @@ ROWS = [
 
 
 def admin() -> str:
-    pill = {"New": "background:#fde4c8;color:#8a4a0a", "Read": "", "Done": "background:#dcebdf;color:#2f5a3a"}
+    """As chosen (owner, 2026-12-02): no status, no Mark read or Done; every
+    message newest first, with the kind to filter by and a search."""
     rows = "".join(
-        f'<tr><td><span class="pill" style="{pill[s]}">{s}</span></td><td class="small">{t}</td>'
-        f'<td><b>{n}</b><div class="small muted">{c}</div></td>'
-        f'<td class="small">{e}<br>{p}</td>'
+        f'<tr><td class="small" style="white-space:nowrap">{t}</td>'
+        f'<td>' + (f'<b>{n}</b><div class="small muted">{c}</div>' if n != "—" else '<span class="muted">No profile</span>')
+        + f'</td>'
+        f'<td class="small">' + ("<br>".join(x for x in (e, p) if x != "—") or '<span class="muted">—</span>') + '</td>'
         f'<td><span class="pill">{k}</span><div style="margin-top:4px">{m}</div>'
-        f'<div class="small muted" style="margin-top:4px">{dev}</div></td>'
-        f'<td style="white-space:nowrap">'
-        + ('<button class="quiet">Mark read</button> ' if s == "New" else "")
-        + ('<button>Done</button>' if s != "Done" else '<button class="quiet">Reopen</button>')
-        + '</td></tr>'
-        for s, t, n, c, e, p, k, m, dev in ROWS)
-    tabs = "".join(f'<button class="tab{" on" if i == 3 else ""}">{x}</button>'
-                   for i, x in enumerate(["New · 3", "Read · 1", "Done · 1", "All · 5"]))
+        f'<div class="small muted" style="margin-top:4px">{dev}</div></td></tr>'
+        for _s, t, n, c, e, p, k, m, dev in ROWS)
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>Admin · Feedback</title>
 <style>{ADMIN_CSS} main{{max-width:1180px}}</style></head><body>
-<header><b>Hazri admin</b><nav id="nav"><a href="#">Dashboard</a><a href="#">Built-in groups</a><a href="#">Reports</a><a href="#">People</a><a href="#">Announcements</a><a class="on" href="#">Feedback <span class="pill" style="background:var(--kesri);color:#fff">3</span></a></nav><span id="who">puneetsingh1802@gmail.com</span></header>
+<header><b>Hazri admin</b><nav id="nav"><a href="#">Dashboard</a><a href="#">Built-in groups</a><a href="#">Reports</a><a href="#">People</a><a href="#">Announcements</a><a class="on" href="#">Feedback</a></nav><span id="who">puneetsingh1802@gmail.com</span></header>
 <main>
 <h1 style="margin:6px 0 2px">Feedback</h1>
-<p class="muted" style="margin:0 0 10px">Messages sent from the app's Send feedback screen, newest first.</p>
-<div class="row" style="justify-content:space-between;align-items:center"><div class="tabs">{tabs}</div>
-<div class="row" style="align-items:center"><select><option>Every kind</option><option>Idea</option><option>Not working</option><option>Other</option></select><input placeholder="Search messages" style="width:220px"></div></div>
-<div class="card" style="padding:4px 12px"><table><thead><tr><th>Status</th><th>Sent</th><th>From</th><th>Contact</th><th>Message</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="muted" style="margin:0 0 10px">Messages sent from the app's Send feedback screen, newest first. Name and city come from the sender's profile.</p>
+<div class="row" style="justify-content:space-between;align-items:center;margin:12px 0"><div class="muted">5 messages</div>
+<div class="row" style="align-items:center"><select><option>Every kind</option><option>An idea</option><option>Not working</option><option>A message</option></select><input placeholder="Search messages" style="width:220px"></div></div>
+<div class="card" style="padding:4px 12px"><table><thead><tr><th>Sent</th><th>From</th><th>Email or phone</th><th>Message</th></tr></thead><tbody>{rows}</tbody></table></div>
 </main></body></html>"""
 
 
 OPTIONS = {
     "A": ("A · One form", option_a()),
     "B": ("B · Message card, details folded", option_b()),
-    "C": ("C · Kind first", option_c()),
+    "C": ("C · Kind first, as chosen", option_c()),
     "sent": ("Sent", sent()),
 }
 
