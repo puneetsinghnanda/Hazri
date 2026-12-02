@@ -4679,4 +4679,70 @@ class LEn extends L {
   @override
   String get privacyCrashOff =>
       'On unless you switch it off: Settings, Send crash reports.';
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackKindIdea => 'An idea';
+
+  @override
+  String get feedbackKindIdeaSub => 'Something to add';
+
+  @override
+  String get feedbackKindProblem => 'Not working';
+
+  @override
+  String get feedbackKindProblemSub => 'Something wrong';
+
+  @override
+  String get feedbackKindMessage => 'A message';
+
+  @override
+  String get feedbackKindMessageSub => 'Anything else';
+
+  @override
+  String get feedbackHint => 'Write your message';
+
+  @override
+  String get feedbackContact => 'Email or phone';
+
+  @override
+  String get feedbackOptional => 'optional';
+
+  @override
+  String get feedbackContactHint => 'Only if you would like a reply.';
+
+  @override
+  String get feedbackContactInvalid => 'Enter an email or a phone number';
+
+  @override
+  String get feedbackSubmit => 'Submit';
+
+  @override
+  String get feedbackSent => 'Thank you';
+
+  @override
+  String get feedbackSentBody =>
+      'Your message has reached the Hazri team. Every message is read.';
+
+  @override
+  String get feedbackBackToday => 'Back to Today';
+
+  @override
+  String get feedbackAnother => 'Send another';
+
+  @override
+  String get feedbackLimit =>
+      'You have sent five messages today. You can send more tomorrow.';
+
+  @override
+  String get feedbackFailed => 'Couldn\'t send your message. Try again.';
+
+  @override
+  String get privacyFeedbackTitle => 'If you send feedback';
+
+  @override
+  String get privacyFeedbackWhat =>
+      'When you press Submit: your message, the kind you picked, and the email or phone number if you give one; with a profile, your name and city; Hazri\'s version and the phone\'s model. Read only by the Hazri team.';
 }

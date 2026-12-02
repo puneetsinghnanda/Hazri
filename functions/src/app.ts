@@ -10,6 +10,7 @@ import { ApiError, Errors } from './errors';
 import { adminRouter } from './routes/admin';
 import { announcementsRouter } from './routes/announcements';
 import { backupRouter } from './routes/backup';
+import { feedbackRouter } from './routes/feedback';
 import { liveRouter } from './routes/live';
 import { miscRouter } from './routes/misc';
 import { presenceRouter } from './routes/presence';
@@ -54,6 +55,7 @@ export function createApp(deps: Deps): express.Express {
   app.use(miscRouter(deps));
   app.use(adminRouter(deps));
   app.use(announcementsRouter(deps));
+  app.use(feedbackRouter(deps));
 
   app.use((_req: Request, _res: Response, next: NextFunction) => next(Errors.notFound('No such endpoint')));
 

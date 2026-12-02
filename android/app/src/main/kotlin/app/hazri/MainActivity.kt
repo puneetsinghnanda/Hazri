@@ -223,6 +223,12 @@ class MainActivity : AudioServiceActivity() {
                     // 08-sangat IV6: the Play install referrer, once. Answers
                     // null when Play has none or the service is missing.
                     "installReferrer" -> readInstallReferrer(result)
+                    // 20-feedback FB5: the phone's make, model and Android
+                    // version, sent with a message so a "not working" one
+                    // says which phone it was.
+                    "deviceModel" -> result.success(
+                        "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"
+                    )
                     else -> result.notImplemented()
                 }
             }

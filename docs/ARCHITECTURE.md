@@ -1486,6 +1486,24 @@ while the snapshot is fresh.
 
 Pref `announcements_on_v1` (bool, default true) on the phone holds the switch.
 
+### 5.16 Feedback (`20-feedback.md`, 2026-12-02)
+
+`feedback/{autoId}`, written only by the `api` function from `POST /feedback`,
+read only by the admin page:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `kind` | string | `idea`, `problem` or `message` |
+| `message` | string | 1-255 code points, trimmed (FB2) |
+| `contact` | string or null | An email or phone number as typed, at most 100 characters (FB3) |
+| `name`, `cityId`, `profileId` | string or null | From the caller's profile at sending, never from the body; null without one (FB4) |
+| `appVersion`, `device`, `language` | string or null | As the app sent them (FB5) |
+| `createdAt` | timestamp | Server time |
+
+`feedbackQuota/{uid}`: `{ day, count }`, the IST day and how many that install
+has sent on it; the sixth in a day is refused (FB6). Ordered by `createdAt`
+alone, so no composite index.
+
 ## 6. The API
 
 One HTTPS Cloud Function, `api` (Express, `asia-south1`), reached through the
@@ -1512,6 +1530,7 @@ answer to another.
 | Badges | `GET /badges/sangat` | §6.5 |
 | Quiz | `POST /quiz/sessions`, `POST /quiz/sessions/{id}/answers`, `GET /quiz/board`, `GET /quiz/me` | §6.7 |
 | Devices | `POST` and `DELETE /devices/fcm-token` | §5.10 |
+| Feedback | `POST /feedback`, `GET /admin/feedback` | §6.10 |
 | Admin | `/admin/*` | §6.6 |
 
 ### 6.1 Profile, tokens and the common rules
@@ -1935,6 +1954,13 @@ shows it at once, saying it is waiting when the refresh fails (LS7).
 | `GET /admin/announcements/{id}/opens` | Admin | `{ opens: [{ name, cityId, at }] }`, newest first, up to 500 |
 | `GET /announcements/{id}?lang=` | Any signed-in install | `{ id, title, body, message, createdAt }` in that language |
 | `POST /announcements/{id}/opened` | With a profile | Records the open once; `{ result: "COUNTED" | "ALREADY" }` |
+
+### 6.10 Feedback (`20-feedback.md`, 2026-12-02)
+
+| Method and path | Who | Does |
+| --- | --- | --- |
+| `POST /feedback` | Any signed-in install | `{ kind, message, contact?, appVersion?, device?, language? }`; `201 { result: "FEEDBACK_SENT", id }`; `400 VALIDATION_ERROR` naming `kind`, `message` or `contact`; `429 RATE_LIMITED` with `retryAfterSeconds` to 00:00 IST after five in a day |
+| `GET /admin/feedback?after=` | Admin | `{ total, messages: [{ id, kind, message, contact, name, cityId, appVersion, device, language, createdAt }], next }`, newest first, 100 a page |
 
 ## 7. Scheduled and triggered Functions
 

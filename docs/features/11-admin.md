@@ -79,6 +79,13 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - **Send to everyone** asks "Send ... to N people now?" (naming any language left empty) and sends at once; there is no scheduling and no taking back.
 - **Sent**: every announcement with delivered, failed and opened (and the share), and **Who opened**: name, city and when.
 
+### 4.6 Feedback (owner, 2026-12-02, `20-feedback.md` FB9)
+
+- Every message sent from the app's Send feedback screen, newest first, 100 at a time with **Load 100 more**, and the count.
+- A filter by kind (An idea, Not working, A message) and a search over the message, name, city, email or phone and phone model of what is loaded.
+- Each row: when it was sent; the name and city from the sender's profile, or No profile; the email or phone they gave; the kind; the message; Hazri's version, the phone and the app language.
+- No status and no actions.
+
 ## 5. API
 
 > **Moved to [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) §6.6** on 2026-10-08, word for word, as the one home for schema, storage and APIs. It keeps this file's numbering there ("11-admin §5"), so a reference to this section still finds it.

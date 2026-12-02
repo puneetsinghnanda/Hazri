@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/settings/settings_controller.dart';
+import '../features/feedback/ui/feedback_screen.dart';
 import '../features/about/ui/about_screen.dart';
 import '../features/about/ui/licences_screen.dart';
 import '../features/about/ui/privacy_screen.dart';
@@ -84,6 +85,7 @@ abstract final class Routes {
   static const goalPlan = '/goals/plan';
   static const about = '/about';
   static const privacy = '/privacy';
+  static const feedback = '/feedback';
 
   /// The Sangat tab (08-sangat §8).
   static const sangat = '/sangat';
@@ -241,6 +243,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.goalPlan, builder: (_, _) => const GoalPlannerScreen()),
       GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),
       GoRoute(path: Routes.privacy, builder: (_, _) => const PrivacyScreen()),
+      // 20-feedback FB1: anybody, with or without a profile.
+      GoRoute(path: Routes.feedback, builder: (_, _) => const FeedbackScreen()),
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
       GoRoute(path: Routes.licences, builder: (_, _) => const LicencesScreen()),
       GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),

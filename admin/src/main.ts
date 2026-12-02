@@ -327,6 +327,80 @@ async function people(): Promise<void> {
   };
 }
 
+// ----------------------------------------------------------------- feedback
+
+/** 11-admin.md 4.6, 20-feedback.md FB9 (owner, 2026-12-02): every message
+ *  sent from the app, newest first; no status. The kind filter and the
+ *  search run on what is loaded, 100 at a time. */
+interface FeedbackMessage {
+  id: string;
+  kind: 'idea' | 'problem' | 'message' | null;
+  message: string;
+  contact: string | null;
+  name: string | null;
+  cityId: string | null;
+  appVersion: string | null;
+  device: string | null;
+  language: string | null;
+  createdAt: string | null;
+}
+
+const KIND_LABEL: Record<string, string> = { idea: 'An idea', problem: 'Not working', message: 'A message' };
+
+function feedbackRow(m: FeedbackMessage): string {
+  const sentAt = m.createdAt ? new Date(m.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+  const from = m.name
+    ? `<b>${esc(m.name)}</b><div class="small muted">${esc(cityLabel(m.cityId ?? ''))}</div>`
+    : '<span class="muted">No profile</span>';
+  const meta = [m.appVersion, m.device, m.language].filter(Boolean).map(esc).join(' · ');
+  return `<tr><td class="small" style="white-space:nowrap">${esc(sentAt)}</td><td>${from}</td>
+    <td class="small">${m.contact ? esc(m.contact) : '<span class="muted">—</span>'}</td>
+    <td><span class="pill">${esc(KIND_LABEL[m.kind ?? ''] ?? m.kind ?? '')}</span><div style="margin-top:4px;white-space:pre-wrap">${esc(m.message)}</div>
+    ${meta ? `<div class="small muted" style="margin-top:4px">${meta}</div>` : ''}</td></tr>`;
+}
+
+async function feedback(): Promise<void> {
+  html(`<h2>Feedback</h2><p class="muted">Messages sent from the app's Send feedback screen, newest first. Name and city come from the sender's profile.</p>
+    <div class="row" style="justify-content:space-between;align-items:center;margin:12px 0"><span id="count" class="muted">Loading…</span>
+      <div class="row" style="align-items:center"><select id="kind"><option value="">Every kind</option><option value="idea">An idea</option><option value="problem">Not working</option><option value="message">A message</option></select>
+      <input id="q" placeholder="Search messages" size="24"></div></div>
+    <div class="card"><table><thead><tr><th>Sent</th><th>From</th><th>Email or phone</th><th>Message</th></tr></thead><tbody id="rows"></tbody></table>
+    <button id="more" class="quiet" hidden>Load 100 more</button></div>`);
+  const all: FeedbackMessage[] = [];
+  let total = 0;
+  let after: string | null = null;
+  const show = () => {
+    const kind = (document.getElementById('kind') as HTMLSelectElement).value;
+    const q = (document.getElementById('q') as HTMLInputElement).value.trim().toLowerCase();
+    const list = all.filter(
+      (m) =>
+        (!kind || m.kind === kind) &&
+        (!q || [m.message, m.name, m.contact, cityLabel(m.cityId ?? ''), m.device].some((v) => (v ?? '').toLowerCase().includes(q))),
+    );
+    document.getElementById('rows')!.innerHTML = list.length
+      ? list.map(feedbackRow).join('')
+      : `<tr><td colspan="4" class="muted">${all.length ? 'No message matches.' : 'No messages yet.'}</td></tr>`;
+    const loaded = all.length < total ? ` (${all.length.toLocaleString('en-IN')} loaded)` : '';
+    document.getElementById('count')!.textContent =
+      `${total.toLocaleString('en-IN')} ${total === 1 ? 'message' : 'messages'}${loaded}${list.length !== all.length ? ` · ${list.length} shown` : ''}`;
+  };
+  const load = async () => {
+    const page = await api<{ total: number; messages: FeedbackMessage[]; next: string | null }>(
+      'GET',
+      `/feedback${after ? `?after=${encodeURIComponent(after)}` : ''}`,
+    );
+    all.push(...page.messages);
+    total = page.total;
+    after = page.next;
+    (document.getElementById('more') as HTMLButtonElement).hidden = after === null;
+    show();
+  };
+  document.getElementById('kind')!.onchange = show;
+  document.getElementById('q')!.oninput = show;
+  document.getElementById('more')!.onclick = () => load().catch(fail);
+  await load();
+}
+
 // ------------------------------------------------------------ announcements
 
 /** 02-notifications AN1-AN8 (owner, 2026-11-19): a message to every profile. */
@@ -608,6 +682,7 @@ async function route(): Promise<void> {
     else if (hash.startsWith('#/reports')) await reports();
     else if (hash.startsWith('#/people')) await people();
     else if (hash.startsWith('#/announcements')) await announcements();
+    else if (hash.startsWith('#/feedback')) await feedback();
     else await dashboard();
   } catch (e) {
     fail(e);

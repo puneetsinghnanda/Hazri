@@ -29,6 +29,9 @@ abstract interface class SystemSettings {
 
   /// Opens [url] in a browser. False when nothing on the phone can open it.
   Future<bool> openUrl(String url);
+
+  /// "Google Pixel 7, Android 15", or null (20-feedback FB5).
+  Future<String?> deviceModel();
 }
 
 class AndroidSystemSettings implements SystemSettings {
@@ -91,6 +94,17 @@ class AndroidSystemSettings implements SystemSettings {
   Future<String?> installReferrer() async {
     try {
       return await _channel.invokeMethod<String>('installReferrer');
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  @override
+  Future<String?> deviceModel() async {
+    try {
+      return await _channel.invokeMethod<String>('deviceModel');
     } on PlatformException {
       return null;
     } on MissingPluginException {

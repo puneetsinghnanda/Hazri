@@ -8151,6 +8151,132 @@ abstract class L {
   /// In en, this message translates to:
   /// **'On unless you switch it off: Settings, Send crash reports.'**
   String get privacyCrashOff;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackKindIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'An idea'**
+  String get feedbackKindIdea;
+
+  /// No description provided for @feedbackKindIdeaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Something to add'**
+  String get feedbackKindIdeaSub;
+
+  /// No description provided for @feedbackKindProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Not working'**
+  String get feedbackKindProblem;
+
+  /// No description provided for @feedbackKindProblemSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Something wrong'**
+  String get feedbackKindProblemSub;
+
+  /// No description provided for @feedbackKindMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A message'**
+  String get feedbackKindMessage;
+
+  /// No description provided for @feedbackKindMessageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else'**
+  String get feedbackKindMessageSub;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message'**
+  String get feedbackHint;
+
+  /// No description provided for @feedbackContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone'**
+  String get feedbackContact;
+
+  /// No description provided for @feedbackOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get feedbackOptional;
+
+  /// No description provided for @feedbackContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you would like a reply.'**
+  String get feedbackContactHint;
+
+  /// No description provided for @feedbackContactInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email or a phone number'**
+  String get feedbackContactInvalid;
+
+  /// No description provided for @feedbackSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get feedbackSubmit;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get feedbackSent;
+
+  /// No description provided for @feedbackSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message has reached the Hazri team. Every message is read.'**
+  String get feedbackSentBody;
+
+  /// No description provided for @feedbackBackToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Today'**
+  String get feedbackBackToday;
+
+  /// No description provided for @feedbackAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Send another'**
+  String get feedbackAnother;
+
+  /// No description provided for @feedbackLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent five messages today. You can send more tomorrow.'**
+  String get feedbackLimit;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your message. Try again.'**
+  String get feedbackFailed;
+
+  /// No description provided for @privacyFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you send feedback'**
+  String get privacyFeedbackTitle;
+
+  /// No description provided for @privacyFeedbackWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'When you press Submit: your message, the kind you picked, and the email or phone number if you give one; with a profile, your name and city; Hazri\'s version and the phone\'s model. Read only by the Hazri team.'**
+  String get privacyFeedbackWhat;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

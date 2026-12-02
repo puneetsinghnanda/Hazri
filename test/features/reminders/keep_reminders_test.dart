@@ -34,6 +34,8 @@ class _Settings implements SystemSettings {
   @override
   Future<String?> installReferrer() async => null;
   @override
+  Future<String?> deviceModel() async => null;
+  @override
   Future<bool> openUrl(String url) async => true;
 }
 

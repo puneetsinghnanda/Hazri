@@ -133,6 +133,8 @@ class _MenuDrawer extends ConsumerWidget {
                       _Row(icon: HazriIconData.bell, label: l.notifTitle, onTap: () => go(Routes.notifications)),
                       _Row(icon: HazriIconData.sliders, label: l.settingsTitle, onTap: () => go(Routes.settings)),
                       _Row(icon: HazriIconData.lock, label: l.privacyDataTitle, onTap: () => go(Routes.privacy)),
+                      // 20-feedback FB1 (owner, 2026-12-02).
+                      _Row(icon: HazriIconData.mail, label: l.feedbackTitle, onTap: () => go(Routes.feedback)),
                       _Row(icon: HazriIconData.book, label: l.settingsAboutCredits, onTap: () => go(Routes.about)),
                       _Row(
                         icon: HazriIconData.help,

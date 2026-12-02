@@ -4655,4 +4655,70 @@ class LHi extends L {
   @override
   String get privacyCrashOff =>
       'चालू रहती हैं जब तक आप बंद न करें: सेटिंग्स, क्रैश रिपोर्ट भेजें।';
+
+  @override
+  String get feedbackTitle => 'सुझाव भेजें';
+
+  @override
+  String get feedbackKindIdea => 'एक सुझाव';
+
+  @override
+  String get feedbackKindIdeaSub => 'कुछ जोड़ने के लिए';
+
+  @override
+  String get feedbackKindProblem => 'काम नहीं कर रहा';
+
+  @override
+  String get feedbackKindProblemSub => 'कुछ गड़बड़ है';
+
+  @override
+  String get feedbackKindMessage => 'एक संदेश';
+
+  @override
+  String get feedbackKindMessageSub => 'और कुछ भी';
+
+  @override
+  String get feedbackHint => 'अपना संदेश लिखें';
+
+  @override
+  String get feedbackContact => 'ईमेल या फ़ोन';
+
+  @override
+  String get feedbackOptional => 'वैकल्पिक';
+
+  @override
+  String get feedbackContactHint => 'सिर्फ़ अगर आप जवाब चाहते हैं।';
+
+  @override
+  String get feedbackContactInvalid => 'ईमेल या फ़ोन नंबर लिखें';
+
+  @override
+  String get feedbackSubmit => 'भेजें';
+
+  @override
+  String get feedbackSent => 'धन्यवाद';
+
+  @override
+  String get feedbackSentBody =>
+      'आपका संदेश हाज़री टीम तक पहुँच गया है। हर संदेश पढ़ा जाता है।';
+
+  @override
+  String get feedbackBackToday => 'आज पर वापस';
+
+  @override
+  String get feedbackAnother => 'और भेजें';
+
+  @override
+  String get feedbackLimit =>
+      'आप आज पाँच संदेश भेज चुके हैं। कल और भेज सकते हैं।';
+
+  @override
+  String get feedbackFailed => 'संदेश नहीं भेजा जा सका। फिर से कोशिश करें।';
+
+  @override
+  String get privacyFeedbackTitle => 'अगर आप सुझाव भेजें';
+
+  @override
+  String get privacyFeedbackWhat =>
+      'जब आप भेजें दबाते हैं: आपका संदेश, चुनी हुई किस्म, और ईमेल या फ़ोन नंबर अगर आप दें; प्रोफ़ाइल हो तो आपका नाम और शहर; हाज़री का वर्ज़न और फ़ोन का मॉडल। सिर्फ़ हाज़री टीम पढ़ती है।';
 }

@@ -54,7 +54,10 @@ git history and is not a reference.
    Quiz** started online (its topic and the five answers), and their first
    name, initial, city and quiz points on the leaderboards. Without a profile
    the quiz sends nothing and earns no points (`docs/features/14-quiz.md`,
-   2026-10-27). No client touches Firestore:
+   2026-10-27). From 1.0.2, **a message the reader sends** from Send feedback
+   (`docs/features/20-feedback.md`, owner 2026-12-02): the message, its kind, the
+   email or phone if given, and with a profile the name and city, read only on
+   the admin website. No client touches Firestore:
    everything goes through the `api` Cloud Function. **Firebase Analytics ships in Phase 2 with collection off and
    sends nothing** (`setAnalyticsCollectionEnabled(false)` at start-up), and
    is switched on only in Phase 3. **Crash reports ship from 1.0.2** (owner,

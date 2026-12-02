@@ -4661,4 +4661,70 @@ class LPa extends L {
   @override
   String get privacyCrashOff =>
       'ਚਾਲੂ ਰਹਿੰਦੀਆਂ ਹਨ ਜਦ ਤੱਕ ਤੁਸੀਂ ਬੰਦ ਨਾ ਕਰੋ: ਸੈਟਿੰਗਾਂ, ਖ਼ਰਾਬੀ ਦੀਆਂ ਰਿਪੋਰਟਾਂ ਭੇਜੋ।';
+
+  @override
+  String get feedbackTitle => 'ਸੁਝਾਅ ਭੇਜੋ';
+
+  @override
+  String get feedbackKindIdea => 'ਇੱਕ ਸੁਝਾਅ';
+
+  @override
+  String get feedbackKindIdeaSub => 'ਕੁਝ ਜੋੜਨ ਲਈ';
+
+  @override
+  String get feedbackKindProblem => 'ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ';
+
+  @override
+  String get feedbackKindProblemSub => 'ਕੁਝ ਗ਼ਲਤ ਹੈ';
+
+  @override
+  String get feedbackKindMessage => 'ਇੱਕ ਸੁਨੇਹਾ';
+
+  @override
+  String get feedbackKindMessageSub => 'ਹੋਰ ਕੁਝ ਵੀ';
+
+  @override
+  String get feedbackHint => 'ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ';
+
+  @override
+  String get feedbackContact => 'ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ';
+
+  @override
+  String get feedbackOptional => 'ਲੋੜ ਹੋਵੇ ਤਾਂ';
+
+  @override
+  String get feedbackContactHint => 'ਸਿਰਫ਼ ਜੇ ਤੁਸੀਂ ਜਵਾਬ ਚਾਹੁੰਦੇ ਹੋ।';
+
+  @override
+  String get feedbackContactInvalid => 'ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ ਲਿਖੋ';
+
+  @override
+  String get feedbackSubmit => 'ਭੇਜੋ';
+
+  @override
+  String get feedbackSent => 'ਧੰਨਵਾਦ';
+
+  @override
+  String get feedbackSentBody =>
+      'ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਹਾਜ਼ਰੀ ਟੀਮ ਤੱਕ ਪਹੁੰਚ ਗਿਆ ਹੈ। ਹਰ ਸੁਨੇਹਾ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ।';
+
+  @override
+  String get feedbackBackToday => 'ਅੱਜ ਵੱਲ ਵਾਪਸ';
+
+  @override
+  String get feedbackAnother => 'ਹੋਰ ਭੇਜੋ';
+
+  @override
+  String get feedbackLimit =>
+      'ਤੁਸੀਂ ਅੱਜ ਪੰਜ ਸੁਨੇਹੇ ਭੇਜ ਦਿੱਤੇ ਹਨ। ਕੱਲ੍ਹ ਹੋਰ ਭੇਜ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get feedbackFailed => 'ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜਿਆ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get privacyFeedbackTitle => 'ਜੇ ਤੁਸੀਂ ਸੁਝਾਅ ਭੇਜੋ';
+
+  @override
+  String get privacyFeedbackWhat =>
+      'ਜਦੋਂ ਤੁਸੀਂ ਭੇਜੋ ਦਬਾਉਂਦੇ ਹੋ: ਤੁਹਾਡਾ ਸੁਨੇਹਾ, ਚੁਣੀ ਕਿਸਮ, ਅਤੇ ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ ਜੇ ਤੁਸੀਂ ਦਿਓ; ਪ੍ਰੋਫ਼ਾਈਲ ਹੋਵੇ ਤਾਂ ਤੁਹਾਡਾ ਨਾਂ ਤੇ ਸ਼ਹਿਰ; ਹਾਜ਼ਰੀ ਦਾ ਵਰਜ਼ਨ ਤੇ ਫ਼ੋਨ ਦਾ ਮਾਡਲ। ਸਿਰਫ਼ ਹਾਜ਼ਰੀ ਟੀਮ ਪੜ੍ਹਦੀ ਹੈ।';
 }

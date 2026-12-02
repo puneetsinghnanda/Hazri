@@ -39,6 +39,8 @@ class FakeSystemSettings implements SystemSettings {
 
   @override
   Future<String?> installReferrer() async => null;
+  @override
+  Future<String?> deviceModel() async => null;
 
   final List<String> urls = [];
 

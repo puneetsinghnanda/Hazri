@@ -64,6 +64,8 @@ class PrivacyScreen extends ConsumerWidget {
           // 08-sangat GG7: a group's globe, counts per city only.
           l.privacyGroupGlobe,
         ]),
+        // 20-feedback FB8 (2026-12-02): only what the reader chose to send.
+        _Section(title: l.privacyFeedbackTitle, icon: HazriIconData.mail, items: [l.privacyFeedbackWhat]),
         // 19-crash-reports.md CR6 (2026-12-02): what a crash report holds,
         // what it never holds, and the switch.
         _Section(title: l.privacyCrashTitle, icon: HazriIconData.alert, items: [
