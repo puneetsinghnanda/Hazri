@@ -4721,4 +4721,7 @@ class LHi extends L {
   @override
   String get privacyFeedbackWhat =>
       'जब आप भेजें दबाते हैं: आपका संदेश, चुनी हुई किस्म, और ईमेल या फ़ोन नंबर अगर आप दें; प्रोफ़ाइल हो तो आपका नाम और शहर; हाज़री का वर्ज़न और फ़ोन का मॉडल। सिर्फ़ हाज़री टीम पढ़ती है।';
+
+  @override
+  String get saakhiNew => 'नई';
 }

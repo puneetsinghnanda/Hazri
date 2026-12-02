@@ -25,6 +25,7 @@ class SaakhiLibraryScreen extends ConsumerWidget {
     final l = L.of(context);
     final saakhis = ref.watch(saakhisProvider).value ?? const <Saakhi>[];
     final favourites = ref.watch(saakhiFavouritesProvider).value ?? const <String>{};
+    final newIds = newSaakhiIds(saakhis);
     return HazriScreen(
       title: l.saakhiTitle,
       subtitle: l.saakhiLibrarySubtitle,
@@ -39,10 +40,11 @@ class SaakhiLibraryScreen extends ConsumerWidget {
               style: HazriText.body.copyWith(color: c.muted),
             ),
           ),
-        for (final s in saakhis)
+        // SK16: newest first, the last two added marked New.
+        for (final s in newestFirst(saakhis))
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: SaakhiCard(saakhi: s, favourite: favourites.contains(s.id)),
+            child: SaakhiCard(saakhi: s, favourite: favourites.contains(s.id), isNew: newIds.contains(s.id)),
           ),
       ],
     );
@@ -50,10 +52,13 @@ class SaakhiLibraryScreen extends ConsumerWidget {
 }
 
 class SaakhiCard extends StatelessWidget {
-  const SaakhiCard({super.key, required this.saakhi, this.favourite = false});
+  const SaakhiCard({super.key, required this.saakhi, this.favourite = false, this.isNew = false});
 
   final Saakhi saakhi;
   final bool favourite;
+
+  /// SK16: one of the two most recently added.
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
@@ -67,15 +72,20 @@ class SaakhiCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset(
-              saakhi.cover,
-              width: 78,
-              height: 118,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(width: 78, height: 118, color: c.card2),
-            ),
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  saakhi.cover,
+                  width: 78,
+                  height: 118,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(width: 78, height: 118, color: c.card2),
+                ),
+              ),
+              if (isNew) const Positioned(left: 6, top: 6, child: NewLabel()),
+            ],
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -158,8 +168,11 @@ class SaakhiTodayRow extends ConsumerWidget {
     final today = ref.watch(clockProvider).today();
     final days = DateTime.utc(today.year, today.month, today.day).difference(DateTime.utc(1970)).inDays;
     final featured = saakhis[days % saakhis.length];
+    // SK16: the day's saakhi still turns by date over the pipeline's order;
+    // the others are shown newest first, the last two added marked New.
+    final newIds = newSaakhiIds(saakhis);
     final rest = [
-      for (final s in saakhis)
+      for (final s in newestFirst(saakhis))
         if (s.id != featured.id) s,
     ];
     return HazriCard(
@@ -185,7 +198,7 @@ class SaakhiTodayRow extends ConsumerWidget {
               ),
             ],
           ),
-          _Featured(saakhi: featured),
+          _Featured(saakhi: featured, isNew: newIds.contains(featured.id)),
           if (rest.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(l.saakhiMore.toUpperCase(), style: HazriText.eyebrow.copyWith(color: c.muted)),
@@ -197,7 +210,7 @@ class SaakhiTodayRow extends ConsumerWidget {
                 clipBehavior: Clip.none,
                 itemCount: rest.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 9),
-                itemBuilder: (context, i) => _CoverCard(saakhi: rest[i], width: 86, small: true),
+                itemBuilder: (context, i) => _CoverCard(saakhi: rest[i], width: 86, small: true, isNew: newIds.contains(rest[i].id)),
               ),
             ),
           ],
@@ -211,9 +224,10 @@ class SaakhiTodayRow extends ConsumerWidget {
 /// saakhi", the Punjabi name, the English name, the Punjabi subtitle, and
 /// Listen and Read (SK9a: Punjabi first).
 class _Featured extends StatelessWidget {
-  const _Featured({required this.saakhi});
+  const _Featured({required this.saakhi, this.isNew = false});
 
   final Saakhi saakhi;
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
@@ -225,15 +239,20 @@ class _Featured extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: () => context.push(Routes.saakhi(saakhi.id)),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset(
-              saakhi.cover,
-              width: 100,
-              height: 150,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(width: 100, height: 150, color: c.card2),
-            ),
+          child: Stack(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  saakhi.cover,
+                  width: 100,
+                  height: 150,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(width: 100, height: 150, color: c.card2),
+                ),
+              ),
+              if (isNew) const Positioned(left: 7, top: 7, child: NewLabel()),
+            ],
           ),
         ),
         const SizedBox(width: 12),
@@ -292,10 +311,11 @@ class _Featured extends StatelessWidget {
 }
 
 class _CoverCard extends StatelessWidget {
-  const _CoverCard({required this.saakhi, this.width = 118, this.small = false});
+  const _CoverCard({required this.saakhi, this.width = 118, this.small = false, this.isNew = false});
 
   final Saakhi saakhi;
   final double width;
+  final bool isNew;
 
   /// The "More saakhis" size on Today's card: smaller type, the chip kept.
   final bool small;
@@ -352,6 +372,8 @@ class _CoverCard extends StatelessWidget {
                     ),
                   ),
                 ),
+              // SK16: top right, the listening time keeps the top left.
+              if (isNew) const Positioned(right: 6, top: 6, child: NewLabel()),
               Positioned(
                 left: 9,
                 right: 9,
@@ -377,6 +399,29 @@ class _CoverCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// SK16 (owner, 2026-12-02): the corner label on the two most recently
+/// added saakhis' covers.
+class NewLabel extends StatelessWidget {
+  const NewLabel({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: BoxDecoration(
+        color: c.kesri,
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 4, offset: Offset(0, 1))],
+      ),
+      child: Text(
+        L.of(context).saakhiNew,
+        style: HazriText.captionStrong.copyWith(color: Colors.white, fontSize: 10.5, height: 1.3),
       ),
     );
   }

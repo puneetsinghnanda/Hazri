@@ -4745,4 +4745,7 @@ class LEn extends L {
   @override
   String get privacyFeedbackWhat =>
       'When you press Submit: your message, the kind you picked, and the email or phone number if you give one; with a profile, your name and city; Hazri\'s version and the phone\'s model. Read only by the Hazri team.';
+
+  @override
+  String get saakhiNew => 'New';
 }

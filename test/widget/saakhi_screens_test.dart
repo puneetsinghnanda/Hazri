@@ -131,13 +131,27 @@ void main() {
     },
   );
 
-  testWidgets('the library lists every saakhi with its pages and length', (
+  testWidgets('the library lists every saakhi, newest first, the last two added marked New (SK11, SK16)', (
     tester,
   ) async {
     final l = await pumpAt(tester, '/saakhis');
     expect(find.text(l.saakhiTitle), findsOneWidget);
-    expect(find.text('Anand Bhaya Meri Maaye'), findsOneWidget);
     expect(find.textContaining(l.saakhiPages(8)), findsWidgets);
+    double y(String title) => tester.getTopLeft(find.text(title)).dy;
+    // SK16: the newest at the top, the next newest under it.
+    expect(y('The Two Pots of Sweets'), lessThan(y('The Shield of Ardaas')));
+    Finder labelIn(String title) => find.descendant(
+          of: find.ancestor(of: find.text(title), matching: find.byType(SaakhiCard)),
+          matching: find.byType(NewLabel),
+        );
+    expect(labelIn('The Two Pots of Sweets'), findsOneWidget);
+    expect(labelIn('The Shield of Ardaas'), findsOneWidget);
+    expect(find.text(l.saakhiNew), findsNWidgets(2));
+    // The first saakhi is now last, and not New.
+    final first = find.text('Bhai Lalo and Malik Bhago');
+    await tester.scrollUntilVisible(first, 300, scrollable: find.byType(Scrollable).first);
+    expect(y('Bhai Lalo and Malik Bhago'), greaterThan(y('Anand Bhaya Meri Maaye')));
+    expect(labelIn('Bhai Lalo and Malik Bhago'), findsNothing);
   });
 
   testWidgets('Today shows one card: the day\'s saakhi, Listen and Read, and the others below (option C)',
@@ -152,17 +166,17 @@ void main() {
     expect(find.descendant(of: card, matching: find.text('ਸੰਤ ਸਿਪਾਹੀ')), findsWidgets);
     expect(find.descendant(of: card, matching: find.text(l.saakhiListen)), findsOneWidget);
     expect(find.descendant(of: card, matching: find.text(l.saakhiReadShort)), findsOneWidget);
-    for (final other in [
-      'Bhai Lalo and Malik Bhago',
-      'Anand Bhaya Meri Maaye',
-      'Why Was the Hut Broken?',
-      'The Shield of Ardaas',
-    ]) {
+    // SK16: the others newest first, the two newest marked New.
+    double x(String title) => tester.getTopLeft(find.descendant(of: card, matching: find.text(title))).dx;
+    for (final other in ['The Two Pots of Sweets', 'The Shield of Ardaas', 'Why Was the Hut Broken?']) {
       expect(find.descendant(of: card, matching: find.text(other)), findsOneWidget, reason: other);
     }
-    // The small covers are a sideways list built as it scrolls: the sixth
-    // saakhi is past the edge until the row is swiped.
-    final last = find.descendant(of: card, matching: find.text('The Two Pots of Sweets'));
+    expect(x('The Two Pots of Sweets'), lessThan(x('The Shield of Ardaas')));
+    expect(x('The Shield of Ardaas'), lessThan(x('Why Was the Hut Broken?')));
+    expect(find.descendant(of: card, matching: find.byType(NewLabel)), findsNWidgets(2));
+    // The small covers are a sideways list built as it scrolls: the first
+    // saakhi, now the last, is past the edge until the row is swiped.
+    final last = find.descendant(of: card, matching: find.text('Bhai Lalo and Malik Bhago'));
     await tester.scrollUntilVisible(last, 120,
         scrollable: find.descendant(of: card, matching: find.byType(Scrollable)).first);
     expect(last, findsOneWidget);

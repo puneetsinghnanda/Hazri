@@ -116,6 +116,16 @@ Two ways in (owner, 2026-10-25, from the options of that day):
 **SK12. Favourite** is a heart on each story page, kept on the phone. It
 marks the saakhi (`user.db` `saakhi_favourites`), and the library shows it.
 
+**SK16. Newest first, the last two New** (owner, 2026-12-02). The library
+and the small covers on Today's card list the saakhis newest first: the
+reverse of the pipeline's order (`SAAKHI_ORDER`, the order they were added).
+The two most recently added (`kNewSaakhiCount`) carry a saffron **New** label
+in the corner of their cover (top left on the library's cards and Today's
+large cover, top right on Today's small covers, whose top left shows the
+listening time). Adding a saakhi moves the label on by itself. The day's
+saakhi still turns by date over the pipeline's order, as SK11 says; only
+the order the rest are listed in changed.
+
 **SK15. Built** (2026-10-25). The reader, the library (design 111), Share,
 the Today card (design 113, option C since 2026-10-27; it was 110) and the
 left drawer (design 112) are in the app. The Today card is shown in elder mode too (owner, 2026-10-27; until then it
