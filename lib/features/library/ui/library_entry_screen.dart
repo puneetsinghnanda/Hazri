@@ -490,8 +490,13 @@ class _PhotoArticle extends ConsumerWidget {
       context,
       Scaffold(
         backgroundColor: c.bg,
+        // The picture and band are drawn under the status bar; nothing is
+        // drawn under the navigation bar, where a tap would be Back
+        // (2026-12-02: Next in the questions sat on Samsung's Back key).
         body: PhoneWidth(
-          child: ListView(
+          child: SafeArea(
+            top: false,
+            child: ListView(
             padding: EdgeInsets.zero,
             children: [
               SizedBox(
@@ -611,6 +616,7 @@ class _PhotoArticle extends ConsumerWidget {
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),
@@ -736,8 +742,13 @@ class _TimelineArticle extends ConsumerWidget {
       context,
       Scaffold(
         backgroundColor: c.bg,
+        // The picture and band are drawn under the status bar; nothing is
+        // drawn under the navigation bar, where a tap would be Back
+        // (2026-12-02: Next in the questions sat on Samsung's Back key).
         body: PhoneWidth(
-          child: ListView(
+          child: SafeArea(
+            top: false,
+            child: ListView(
             padding: EdgeInsets.zero,
             children: [
               Container(
@@ -850,6 +861,7 @@ class _TimelineArticle extends ConsumerWidget {
                 ),
               ),
             ],
+          ),
           ),
         ),
       ),

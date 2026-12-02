@@ -163,6 +163,14 @@ Quiz on the story's topic (`quizTopic`, `quiz_topic` in
 `tools/site/articles.py`), and **Try again**. Each is answered once a round,
 on the phone: nothing is sent or counted, and it earns no points.
 
+**No article scrolls under Android's navigation bar** (2026-12-02). The
+photo-led and timeline articles once did, so on a phone with three buttons
+Next question could sit on the Back key, and a tap on Next left the article
+for the library. The picture and the navy band still go under the status bar;
+the bottom stops above the buttons in all three layouts
+(`test/widget/story_question_route_test.dart`, watched failing on the old
+layouts).
+
 The questions reach the app inside the story entries (`quiz`, `quizTopic` in
 `functions/src/vichar-entries.json`, written by `python3 tools/site/build.py`),
 so a change to them needs `firebase deploy --only functions`; an entry without

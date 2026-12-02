@@ -82,12 +82,12 @@ void main() {
     expect(find.text('Why a door on every side?'), findsOneWidget);
   });
 
-  // A suspect of 2026-12-02, ruled out: had Next sat under Android's
-  // navigation bar (the gurdwara and day-of-history articles draw to the
-  // bottom edge), a tap on it would have been a tap on Back. It does not, in
-  // any layout; this holds it so.
+  // The cause (owner, 2026-12-02, confirmed on the phone): the gurdwara and
+  // day-of-history articles scrolled under Android's navigation bar, so with
+  // the article at the right place the Next button sat on Samsung's Back key,
+  // and a tap on Next was a tap on Back. No article may scroll under it.
   for (final layout in [EntryLayout.timeline, EntryLayout.photo, EntryLayout.calendar]) {
-    testWidgets('${layout.name}: scrolled to the end, Next sits above a 3-button navigation bar', (tester) async {
+    testWidgets('${layout.name}: nothing scrolls under a 3-button navigation bar, Next included', (tester) async {
       final entry = LibraryEntry(
         id: _arjan.id,
         kind: _arjan.kind,
@@ -120,14 +120,13 @@ void main() {
       await settle(tester);
       await tester.tap(amritsar);
       await settle(tester);
-      // As far down as it goes.
-      await tester.fling(scroll, const Offset(0, -3000), 3000);
-      await settle(tester);
       final screen = tester.view.physicalSize.height / tester.view.devicePixelRatio;
-      final next = find.byKey(StoryQuestionCard.nextKey);
-      expect(next, findsOneWidget);
-      expect(tester.getBottomRight(next).dy, lessThanOrEqualTo(screen - navBar),
-          reason: 'under the navigation bar, a tap on Next is a tap on Back');
+      // The scrolling area ends above the bar, so no content, wherever it is
+      // scrolled to, can sit under Back.
+      expect(tester.getBottomLeft(scroll).dy, lessThanOrEqualTo(screen - navBar),
+          reason: 'content under the navigation bar: a tap there is a tap on Back');
+      // And where Next is now, it is above the bar too.
+      expect(tester.getBottomRight(find.byKey(StoryQuestionCard.nextKey)).dy, lessThanOrEqualTo(screen - navBar));
     });
   }
 }
