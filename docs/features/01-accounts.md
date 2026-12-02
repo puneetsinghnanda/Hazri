@@ -728,7 +728,7 @@ A-1 it has no task to match against, and the affinity is the missing line.
 
 | Area | Decision |
 |---|---|
-| **Firebase Analytics** | **Do not touch it.** `firebase_analytics: ^12.6.0` stays in `pubspec.yaml`, collection stays off, the inert Settings switch stays. A separate feature document will cover it. |
+| **Firebase Analytics** | **Do not touch it.** `firebase_analytics: ^12.6.0` stays in `pubspec.yaml`, collection stays off. Its Settings row became Send crash reports on 2026-12-02 (`19-crash-reports.md`); Analytics itself has no switch until Phase 3. |
 | **Which parts of the app may require the network** | To be decided later. Until then, **follow the PRD**. |
 
 ### 13.8 Edit profile (D11)

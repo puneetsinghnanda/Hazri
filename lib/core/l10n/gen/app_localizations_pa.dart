@@ -938,10 +938,11 @@ class LPa extends L {
       'ਗੁਰਬਾਣੀ ਵਾਲੇ ਸਫ਼ਿਆਂ ਉੱਤੇ ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ · ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ · ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਚੱਲਦੀ ਹੈ';
 
   @override
-  String get settingsAnalytics => 'ਬੇਨਾਮ ਵਰਤੋਂ ਤੇ ਖ਼ਰਾਬੀ ਦੀ ਰਿਪੋਰਟ ਸਾਂਝੀ ਕਰੋ';
+  String get settingsCrashReports => 'ਖ਼ਰਾਬੀ ਦੀਆਂ ਰਿਪੋਰਟਾਂ ਭੇਜੋ';
 
   @override
-  String get settingsAnalyticsSub => 'ਇਸ ਬਿਲਡ ਵਿੱਚ ਕੁਝ ਇਕੱਠਾ ਨਹੀਂ ਹੁੰਦਾ';
+  String get settingsCrashReportsSub =>
+      'ਜਦੋਂ ਕੁਝ ਗ਼ਲਤ ਹੋਵੇ: ਐਪ ਵਿੱਚ ਕਿੱਥੇ, ਅਤੇ ਫ਼ੋਨ ਦਾ ਮਾਡਲ ਤੇ ਐਂਡਰਾਇਡ ਵਰਜ਼ਨ। ਤੁਹਾਡਾ ਨਾਂ, ਸ਼ਹਿਰ ਜਾਂ ਡਾਇਰੀ ਕਦੇ ਨਹੀਂ।';
 
   @override
   String get settingsLicences => 'ਓਪਨ-ਸੋਰਸ ਲਾਇਸੰਸ';
@@ -4645,4 +4646,19 @@ class LPa extends L {
 
   @override
   String get todayEventCalendar => 'ਸਿੱਖ ਕੈਲੰਡਰ';
+
+  @override
+  String get privacyCrashTitle => 'ਖ਼ਰਾਬੀ ਦੀਆਂ ਰਿਪੋਰਟਾਂ';
+
+  @override
+  String get privacyCrashWhat =>
+      'ਜਦੋਂ ਹਾਜ਼ਰੀ ਵਿੱਚ ਕੋਈ ਖ਼ਰਾਬੀ ਆਵੇ ਜਾਂ ਉਹ ਰੁਕ ਜਾਵੇ: ਐਪ ਵਿੱਚ ਕਿੱਥੇ ਹੋਇਆ, ਹਾਜ਼ਰੀ ਦਾ ਵਰਜ਼ਨ, ਫ਼ੋਨ ਦੀ ਕੰਪਨੀ, ਮਾਡਲ ਤੇ ਐਂਡਰਾਇਡ ਵਰਜ਼ਨ, ਖ਼ਾਲੀ ਮੈਮਰੀ ਤੇ ਸਟੋਰੇਜ, ਇੱਕ ਬੇਤਰਤੀਬ ਇੰਸਟਾਲ ਨੰਬਰ, ਅਤੇ ਪ੍ਰੋਫ਼ਾਈਲ ਨਾਲ ਐਪ ਦੇ ਆਖ਼ਰੀ ਕੁਝ ਕਦਮ, ਬਿਨਾਂ ਕਿਸੇ ਨਾਂ ਦੇ। ਗੂਗਲ ਦੀ ਸੇਵਾ Firebase Crashlytics ਨੂੰ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।';
+
+  @override
+  String get privacyCrashNever =>
+      'ਤੁਹਾਡਾ ਨਾਂ, ਈਮੇਲ, ਸ਼ਹਿਰ, ਡਾਇਰੀ, ਟੀਚੇ ਜਾਂ ਤੁਹਾਡਾ ਲਿਖਿਆ ਕੁਝ ਵੀ ਕਦੇ ਨਹੀਂ।';
+
+  @override
+  String get privacyCrashOff =>
+      'ਚਾਲੂ ਰਹਿੰਦੀਆਂ ਹਨ ਜਦ ਤੱਕ ਤੁਸੀਂ ਬੰਦ ਨਾ ਕਰੋ: ਸੈਟਿੰਗਾਂ, ਖ਼ਰਾਬੀ ਦੀਆਂ ਰਿਪੋਰਟਾਂ ਭੇਜੋ।';
 }

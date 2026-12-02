@@ -64,6 +64,13 @@ class PrivacyScreen extends ConsumerWidget {
           // 08-sangat GG7: a group's globe, counts per city only.
           l.privacyGroupGlobe,
         ]),
+        // 19-crash-reports.md CR6 (2026-12-02): what a crash report holds,
+        // what it never holds, and the switch.
+        _Section(title: l.privacyCrashTitle, icon: HazriIconData.alert, items: [
+          l.privacyCrashWhat,
+          l.privacyCrashNever,
+          l.privacyCrashOff,
+        ]),
         const SizedBox(height: 18),
         HazriCard(
           colour: c.card2,

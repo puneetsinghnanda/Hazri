@@ -937,10 +937,11 @@ class LHi extends L {
       'गुरबाणी वाले पन्नों पर कोई विज्ञापन नहीं · कोई लॉगिन नहीं · बिना इंटरनेट चलती है';
 
   @override
-  String get settingsAnalytics => 'गुमनाम उपयोग और क्रैश रिपोर्ट साझा करें';
+  String get settingsCrashReports => 'क्रैश रिपोर्ट भेजें';
 
   @override
-  String get settingsAnalyticsSub => 'इस बिल्ड में कुछ इकट्ठा नहीं होता';
+  String get settingsCrashReportsSub =>
+      'जब कुछ गड़बड़ हो: ऐप में कहाँ, और फ़ोन का मॉडल व एंड्रॉइड वर्ज़न। आपका नाम, शहर या डायरी कभी नहीं।';
 
   @override
   String get settingsLicences => 'ओपन-सोर्स लाइसेंस';
@@ -4639,4 +4640,19 @@ class LHi extends L {
 
   @override
   String get todayEventCalendar => 'सिख कैलेंडर';
+
+  @override
+  String get privacyCrashTitle => 'क्रैश रिपोर्ट';
+
+  @override
+  String get privacyCrashWhat =>
+      'जब हाज़री में कोई गड़बड़ी हो या वह रुक जाए: ऐप में कहाँ हुआ, हाज़री का वर्ज़न, फ़ोन की कंपनी, मॉडल और एंड्रॉइड वर्ज़न, खाली मेमोरी और स्टोरेज, एक बेतरतीब इंस्टॉल नंबर, और प्रोफ़ाइल के साथ ऐप के आख़िरी कुछ कदम, बिना किसी नाम के। गूगल की सेवा Firebase Crashlytics को भेजी जाती हैं।';
+
+  @override
+  String get privacyCrashNever =>
+      'आपका नाम, ईमेल, शहर, डायरी, लक्ष्य या आपका लिखा कुछ भी कभी नहीं।';
+
+  @override
+  String get privacyCrashOff =>
+      'चालू रहती हैं जब तक आप बंद न करें: सेटिंग्स, क्रैश रिपोर्ट भेजें।';
 }

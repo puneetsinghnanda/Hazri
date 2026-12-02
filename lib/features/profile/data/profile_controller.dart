@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/backend/api_exception.dart';
 import '../../../core/backend/auth_service.dart';
+import '../../../core/backend/crash_reporter.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../domain/profile.dart';
 import 'profile_api.dart';
@@ -197,6 +198,7 @@ class ProfileController extends Notifier<ProfileState> {
       if (mine == _version) _keepOrUnavailable();
     } on Object catch (e) {
       _trace('check #$mine: failed (${e.runtimeType})');
+      reportRecovered('profile check', e);
       debugPrint('Hazri: profile refresh failed ($e)');
       if (mine == _version) _keepOrUnavailable();
     } finally {

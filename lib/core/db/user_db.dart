@@ -8,6 +8,8 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart' as raw;
 
+import '../backend/crash_reporter.dart';
+
 part 'user_db.g.dart';
 
 // The schema of `user.db`, version 5. ARCHITECTURE §3.3 (04-goals §5) is the
@@ -321,6 +323,9 @@ class UserDb extends _$UserDb {
       final side = File('${file.path}$suffix');
       if (side.existsSync()) await side.rename('$target$suffix');
     }
+    // CLAUDE.md rule 8: the developer hears of it (19-crash-reports.md CR2),
+    // the reader does not.
+    reportRecovered('user.db unreadable, set aside', StateError('quick_check failed'));
     return target;
   }
 }

@@ -942,10 +942,11 @@ class LEn extends L {
       'No ads on Gurbani screens · No login · Works offline';
 
   @override
-  String get settingsAnalytics => 'Share anonymous usage & crash reports';
+  String get settingsCrashReports => 'Send crash reports';
 
   @override
-  String get settingsAnalyticsSub => 'Not collected in this build';
+  String get settingsCrashReportsSub =>
+      'When something goes wrong: where in the app, and the phone model and Android version. Never your name, city or diary.';
 
   @override
   String get settingsLicences => 'Open-source licences';
@@ -4663,4 +4664,19 @@ class LEn extends L {
 
   @override
   String get todayEventCalendar => 'Sikh calendar';
+
+  @override
+  String get privacyCrashTitle => 'Crash reports';
+
+  @override
+  String get privacyCrashWhat =>
+      'When Hazri runs into an error or stops responding: where in the app it happened, Hazri\'s version, the phone\'s make, model and Android version, its free memory and storage, a random installation number, and the app\'s last few steps with your profile, with no name in them. Sent to Firebase Crashlytics, Google\'s crash reporting service.';
+
+  @override
+  String get privacyCrashNever =>
+      'Never your name, email, city, diary, goals, or anything you type.';
+
+  @override
+  String get privacyCrashOff =>
+      'On unless you switch it off: Settings, Send crash reports.';
 }

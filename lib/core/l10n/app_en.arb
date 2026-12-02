@@ -597,8 +597,8 @@
   "settingsAboutCreditsSub": "Paathi, text sources, translations",
   "settingsPrivacy": "Privacy",
   "settingsPrivacySub": "No ads on Gurbani screens · No login · Works offline",
-  "settingsAnalytics": "Share anonymous usage & crash reports",
-  "settingsAnalyticsSub": "Not collected in this build",
+  "settingsCrashReports": "Send crash reports",
+  "settingsCrashReportsSub": "When something goes wrong: where in the app, and the phone model and Android version. Never your name, city or diary.",
   "settingsLicences": "Open-source licences",
   "settingsVersion": "Hazri {version}",
   "@settingsVersion": {
@@ -2597,5 +2597,9 @@
   "eventCardCaption": "{event}. Remember the day with the sangat on Hazri: {link}",
   "@eventCardCaption": {"placeholders": {"event": {"type": "String"}, "link": {"type": "String"}}},
   "todayEventReadStory": "Read the story",
-  "todayEventCalendar": "Sikh calendar"
+  "todayEventCalendar": "Sikh calendar",
+  "privacyCrashTitle": "Crash reports",
+  "privacyCrashWhat": "When Hazri runs into an error or stops responding: where in the app it happened, Hazri's version, the phone's make, model and Android version, its free memory and storage, a random installation number, and the app's last few steps with your profile, with no name in them. Sent to Firebase Crashlytics, Google's crash reporting service.",
+  "privacyCrashNever": "Never your name, email, city, diary, goals, or anything you type.",
+  "privacyCrashOff": "On unless you switch it off: Settings, Send crash reports."
 }

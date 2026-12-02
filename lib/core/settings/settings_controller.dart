@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../backend/crash_reporter.dart';
 import 'app_settings.dart';
 
 /// Set during bootstrap in `main.dart`.
@@ -28,6 +29,9 @@ class SettingsController extends Notifier<AppSettings> {
   static const _kSpeed = 'speed';
   static const _kOnboardingDone = 'onboarding_done';
   static const _kAnalytics = 'analytics_enabled';
+
+  /// 19-crash-reports.md CR4; read by `main()` before the app starts.
+  static const kCrashReports = 'crash_reports_enabled';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -61,6 +65,7 @@ class SettingsController extends Notifier<AppSettings> {
       speed: p.getDouble(_kSpeed) ?? base.speed,
       onboardingDone: p.getBool(_kOnboardingDone) ?? base.onboardingDone,
       analyticsEnabled: p.getBool(_kAnalytics) ?? base.analyticsEnabled,
+      crashReportsEnabled: p.getBool(kCrashReports) ?? base.crashReportsEnabled,
     );
   }
 
@@ -158,6 +163,13 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setAnalyticsEnabled(bool v) async {
     await _prefs.setBool(_kAnalytics, v);
     state = state.copyWith(analyticsEnabled: v);
+  }
+
+  /// CR4: takes effect at once, and from the next start.
+  Future<void> setCrashReportsEnabled(bool v) async {
+    await _prefs.setBool(kCrashReports, v);
+    state = state.copyWith(crashReportsEnabled: v);
+    await ref.read(crashReporterProvider).setEnabled(v);
   }
 
 }

@@ -1725,17 +1725,17 @@ abstract class L {
   /// **'No ads on Gurbani screens · No login · Works offline'**
   String get settingsPrivacySub;
 
-  /// No description provided for @settingsAnalytics.
+  /// No description provided for @settingsCrashReports.
   ///
   /// In en, this message translates to:
-  /// **'Share anonymous usage & crash reports'**
-  String get settingsAnalytics;
+  /// **'Send crash reports'**
+  String get settingsCrashReports;
 
-  /// No description provided for @settingsAnalyticsSub.
+  /// No description provided for @settingsCrashReportsSub.
   ///
   /// In en, this message translates to:
-  /// **'Not collected in this build'**
-  String get settingsAnalyticsSub;
+  /// **'When something goes wrong: where in the app, and the phone model and Android version. Never your name, city or diary.'**
+  String get settingsCrashReportsSub;
 
   /// No description provided for @settingsLicences.
   ///
@@ -8127,6 +8127,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Sikh calendar'**
   String get todayEventCalendar;
+
+  /// No description provided for @privacyCrashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get privacyCrashTitle;
+
+  /// No description provided for @privacyCrashWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'When Hazri runs into an error or stops responding: where in the app it happened, Hazri\'s version, the phone\'s make, model and Android version, its free memory and storage, a random installation number, and the app\'s last few steps with your profile, with no name in them. Sent to Firebase Crashlytics, Google\'s crash reporting service.'**
+  String get privacyCrashWhat;
+
+  /// No description provided for @privacyCrashNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never your name, email, city, diary, goals, or anything you type.'**
+  String get privacyCrashNever;
+
+  /// No description provided for @privacyCrashOff.
+  ///
+  /// In en, this message translates to:
+  /// **'On unless you switch it off: Settings, Send crash reports.'**
+  String get privacyCrashOff;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

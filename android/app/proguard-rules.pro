@@ -27,3 +27,13 @@
 }
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
 -keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+# Crash reports (docs/features/19-crash-reports.md CR7, 2026-12-02): Hazri's
+# own Android classes keep their names, and every class keeps its source file
+# and line numbers, so a trace from Reminders.kt, PlayCore.kt or MainActivity
+# reads as written without uploading a mapping file. The Crashlytics Gradle
+# plugin that would upload one is not used: it cannot be compiled or tried
+# from a session's sandbox (no Google Maven), and a wrong version breaks the
+# release build.
+-keepattributes SourceFile,LineNumberTable
+-keepnames class app.hazri.** { *; }

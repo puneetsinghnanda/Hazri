@@ -639,6 +639,7 @@ added. The *Phase 2* column is the target.
 | `speed` | double | 1.0 | Kept |
 | `onboarding_done` | bool | false | Kept |
 | `analytics_enabled` | bool | false | Kept, never written in Phase 2 |
+| `crash_reports_enabled` | bool | true | Settings -> Send crash reports; read by `main()` before Crashlytics is used (`19-crash-reports.md` CR4) |
 | `goal_complete_sheet_shown_on` | date | — | Kept (`04-goals.md` CE1) |
 | `notif_on_amrit_vela`, `notif_on_goal_reminders`, `notif_on_sikh_calendar`, `notif_on_hazri_nudge`, `notif_on_sangat` | bool | true | **New.** One switch per kind, keyed by its channel (`02-notifications.md` CM7) |
 | `hazri_banner_closed_v1` | String | — | **New** (2026-10-10). The local date the marked hazri banner was closed on (`05-today.md` T1a) |

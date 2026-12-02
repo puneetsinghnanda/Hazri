@@ -193,7 +193,7 @@ a full-screen player.
 | 3.3 | **Sehaj Path and the marker.** Either a marker of where the reader is in a Saroop (no scripture shipped), or the full 1430 Angs in the app (a content programme gated on the text licence) | **Blocked on D12** |
 | 3.4 | **Rate the app.** Play's In-App Review API, never on the way out of a failure or after a report, plus a plain "Rate Hazri on Play Store" row in the menu. Asked for on each seventh day of hazri (7, 14, 21, 28) at a calm moment, four times at most, and never again once the row is used (`18-rate-app.md`, owner 2026-11-29) | **Built 2026-11-29** (1.0.0) |
 | 3.5 | **A digital Gurdwara visit.** Start with Google's existing Street View where it exists; commission a 360° tour only where a Gurdwara committee has agreed in writing. The first feature that needs the network to work | Not started |
-| 3.6 | **Analytics collection switched on**, with Crashlytics and a working opt-out; the privacy screen changes in the same release (§8) | Not started |
+| 3.6 | **Analytics collection switched on**, with a working opt-out; the privacy screen changes in the same release (§8). Its Crashlytics half was brought forward into 1.0.2 (owner, 2026-12-02, `docs/features/19-crash-reports.md`) | Crashlytics done; Analytics not started |
 | 3.7 | **Notifications** | **Moved into Phase 2** and specified (§4.10); a badge and a met goal are in-app sheets, not notifications |
 
 **In-app updates** (owner, 2026-11-29; `17-app-updates.md`) were added
@@ -807,8 +807,8 @@ system font scale is respected up to 1.3×.
   their language, Roman under Gurmukhi, pause marks, Larivaar, text size, keep
   screen on, follow audio); Audio (speed, lock-screen controls); Bani versions
   (SGPC); Notifications (opens §4.10's screen); Display (theme Auto, Light,
-  Dark; elder mode); About (credits, privacy, the analytics switch shown as
-  off and inert, licences, version). **Removed:** the reminder rows, the
+  Dark; elder mode); About (credits, privacy, Send crash reports, on by default
+  since 1.0.2 (`19-crash-reports.md` CR4), licences, version). **Removed:** the reminder rows, the
   sunrise-and-sunset city, the diary-sync row.
 - **About and credits** (owner, 2026-11-09): what Hazri is; the calendar
   (SGPC jantri, Nanakshahi 558, in a sentence rather than the source row);
@@ -1036,7 +1036,8 @@ sends nothing without a profile. The closed list for Phase 2:
 | **A listening mark** | With a profile, every five minutes while a live group's page plays (added 2026-11-18, `15-live-sangat.md` LS15) | The group; the server takes the city from the profile. It counts the listener for 24 hours and adds five minutes to the sangat's. Minutes listened are counted on the phone and never sent |
 | **Joining a live group** | With a profile, when the reader joins one | Shown to everybody on that group's page: the first name, the initial of the last name, the city, and the minutes there this month (LS8, LS9) |
 | **An update check and the rating card** | Install from Google Play only (added 2026-11-29, `17-app-updates.md`, `18-rate-app.md`) | Nothing by Hazri. The check, the download and the rating card are between the phone and the Play Store app, as Play's own updates are; Hazri is never told a rating or whether one was written |
-| **Analytics** | Never in Phase 2 | Firebase Analytics ships with collection off (`setAnalyticsCollectionEnabled(false)` at start-up); the Settings switch is shown off and inert |
+| **Crash reports** | From 1.0.2, unless the reader switches them off in Settings (owner, 2026-12-02, `19-crash-reports.md`) | To Firebase Crashlytics, when the app runs into an error or freezes: where in the code, the app's version, the phone's make, model and Android version, free memory and storage, a random installation number, and the profile trace's last steps (no name). Never a name, email, city, diary, goals, anything typed, or the uid |
+| **Analytics** | Never in Phase 2 | Firebase Analytics ships with collection off (`setAnalyticsCollectionEnabled(false)` at start-up), and there is no switch for it |
 
 **Never, in any phase:** an advertising ID (`AD_ID` removed from the merged
 manifest), ad personalisation, location (the city is chosen from a list),
@@ -1052,8 +1053,8 @@ members of their group.
 | | Phase 1 | Phase 2 | Phase 3 |
 |---|---|---|---|
 | `INTERNET` | Removed | **Restored** | Present |
-| Firebase SDKs | None | Core, Auth (Anonymous), Analytics (off), Messaging (Sangat only). **No client Firestore** | The same, plus Crashlytics |
-| Analytics | n/a | **Off**; sends nothing | **On**, with a working opt-out that stops Analytics and Crashlytics |
+| Firebase SDKs | None | Core, Auth (Anonymous), Analytics (off), Messaging (Sangat only), Crashlytics (from 1.0.2, on with a switch). **No client Firestore** | The same |
+| Analytics | n/a | **Off**; sends nothing. Crash reports on, with Settings -> Send crash reports to stop them | **On**, with a working opt-out |
 | Feedback (3.1) | n/a | n/a | What the reader typed and sent; never through analytics |
 
 ### 8.3 The privacy screen
@@ -1067,7 +1068,9 @@ rewritten again in the change that ships the Gurmat Quiz: that with a
 profile, starting a quiz online sends its answers, and that with a profile your first name,
 initial, city and quiz points are on the leaderboards. It is rewritten
 again in the change that ships the live sangat (2026-11-18): the listening
-mark, and what joining a live group shows. In Phase 3
+mark, and what joining a live group shows. It is rewritten again in 1.0.2
+(2026-12-02) for crash reports: what one holds, what it never holds, and
+the switch (`19-crash-reports.md` CR6). In Phase 3
 it names analytics as a fourth category and points at the switch. It must
 match Google Play's Data safety form exactly. Since 2026-10-30 it ends with
 **Delete my account and data**, which opens the website's deletion request

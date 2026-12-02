@@ -261,10 +261,14 @@ class SettingsScreen extends ConsumerWidget {
                     subtitle: l.settingsPrivacySub,
                     onTap: () => context.push(Routes.privacy),
                   ),
+                  // 19-crash-reports.md CR4: on by default; off stops them at once.
                   SettingsRow(
-                    title: l.settingsAnalytics,
-                    subtitle: l.settingsAnalyticsSub,
-                    trailing: Switch(value: false, onChanged: null),
+                    title: l.settingsCrashReports,
+                    subtitle: l.settingsCrashReportsSub,
+                    trailing: Switch(
+                      value: ref.watch(settingsProvider).crashReportsEnabled,
+                      onChanged: (v) => ref.read(settingsProvider.notifier).setCrashReportsEnabled(v),
+                    ),
                   ),
                   SettingsRow(
                     title: l.settingsLicences,

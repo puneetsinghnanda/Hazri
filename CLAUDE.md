@@ -56,9 +56,12 @@ git history and is not a reference.
    the quiz sends nothing and earns no points (`docs/features/14-quiz.md`,
    2026-10-27). No client touches Firestore:
    everything goes through the `api` Cloud Function. **Firebase Analytics ships in Phase 2 with collection off and
-   sends nothing** (`setAnalyticsCollectionEnabled(false)` at start-up);
-   Crashlytics is not added at all until Phase 3, which is where collection is
-   switched on and the opt-out becomes live. PRD §8 is the per-phase table
+   sends nothing** (`setAnalyticsCollectionEnabled(false)` at start-up), and
+   is switched on only in Phase 3. **Crash reports ship from 1.0.2** (owner,
+   2026-12-02, `docs/features/19-crash-reports.md`): Firebase Crashlytics, on
+   by default, with Settings -> Send crash reports to stop them; a report holds
+   where in the code, the app version, the phone's make, model and Android
+   version, and never a name, email, city, diary, anything typed, or the uid. PRD §8 is the per-phase table
    and the privacy screen is its reader-facing copy — neither is allowed to
    run ahead of the other, so the screen is rewritten in the same change that
    ships the profile, attendance and the backup. Across every phase, in
@@ -831,8 +834,11 @@ answers `500 INTERNAL` from the endpoint that needs it.
   calendar card, photo-led or timeline, chosen by `layout_of` in
   `tools/site/articles.py` -- and the photo-led one draws its picture: the
   app loads no photo, because PRD §8 lists no photo host.
-- **Analytics ships with collection off** and the Settings switch is inert
-  and says so. Do not wire it up without rewriting the privacy screen.
+- **Analytics ships with collection off**, with no switch. Do not wire it up
+  without rewriting the privacy screen. **Crash reports are on from 1.0.2**
+  (`19-crash-reports.md`); before 1.0.2 reaches Play, the Data safety form
+  must declare crash logs and diagnostics, and the website's `/privacy` (already
+  changed in git) is deployed the same day.
 - **Around a hundred and fifty Punjabi and Hindi UI strings are mine** and
   want a native ear before release; the website is English only.
 - **CI's last step can fail after the APK is published** (2026-10-18, the
