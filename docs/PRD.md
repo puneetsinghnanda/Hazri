@@ -1095,7 +1095,9 @@ section again as Google Play's privacy policy URL: the three change together.
   `hazri://` scheme.
 - **Backup:** `allowBackup="true"`, including `user.db` and Hazri's own
   preferences file, never Firebase's sign-in files (`01-accounts.md` R12),
-  excluding `content.db`.
+  excluding `content.db`. A restored `user.db` that SQLite cannot read is moved
+  aside as `user.db.unreadable-<time>`, never deleted, and the app starts a
+  clean one (2026-12-02).
 - **Signing:** one release key from four GitHub secrets; never in git. A
   build without them is signed with a throwaway key and cannot install over a
   release build. `docs/signing.md`.

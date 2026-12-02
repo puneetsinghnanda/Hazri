@@ -2,9 +2,11 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:sqlite3/sqlite3.dart' as raw;
 
 part 'user_db.g.dart';
 
@@ -283,7 +285,43 @@ class UserDb extends _$UserDb {
     final dir = await getApplicationDocumentsDirectory();
     final file = File(p.join(dir.path, 'user.db'));
     await file.parent.create(recursive: true);
+    final setAside = await setAsideIfUnreadable(file);
+    if (setAside != null) debugPrint('Hazri: user.db could not be read; kept as $setAside, starting clean');
     return UserDb(NativeDatabase.createInBackground(file));
+  }
+
+  /// PRD 1.9 (2026-12-02): Android's backup brings user.db back after a
+  /// reinstall, so a damaged one would come back every time and the app
+  /// would fail on its first read. One that SQLite cannot read, or whose
+  /// quick check fails, is renamed `user.db.unreadable-<time>` with its
+  /// journal files, never deleted, and the caller starts a clean one; with a
+  /// profile, Restore on the Profile screen brings the server backup back.
+  /// Returns the new path, or null when there was nothing to set aside.
+  static Future<String?> setAsideIfUnreadable(File file, {DateTime? now}) async {
+    if (!file.existsSync()) return null;
+    var readable = false;
+    try {
+      final db = raw.sqlite3.open(file.path);
+      try {
+        final rows = db.select('PRAGMA quick_check');
+        readable = rows.length == 1 && rows.first.values.first == 'ok';
+      } finally {
+        db.close();
+      }
+    } on Object {
+      readable = false;
+    }
+    if (readable) return null;
+    final t = now ?? DateTime.now();
+    String two(int n) => n.toString().padLeft(2, '0');
+    final stamp = '${t.year}${two(t.month)}${two(t.day)}-${two(t.hour)}${two(t.minute)}${two(t.second)}';
+    final target = '${file.path}.unreadable-$stamp';
+    await file.rename(target);
+    for (final suffix in ['-wal', '-shm', '-journal']) {
+      final side = File('${file.path}$suffix');
+      if (side.existsSync()) await side.rename('$target$suffix');
+    }
+    return target;
   }
 }
 

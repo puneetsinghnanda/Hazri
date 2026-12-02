@@ -734,7 +734,16 @@ them through `ShareTargets` (`lib/core/platform/share_targets.dart`).
 `fullBackupContent` that include `user.db*` and Hazri's own shared
 preferences file (`FlutterSharedPreferences.xml`) and nothing else: not
 `content.db`, not caches, and never Firebase's files, which hold the
-install's anonymous sign-in (`01-accounts.md` D5, R12, 2026-12-01). Switching backup off
+install's anonymous sign-in (`01-accounts.md` D5, R12, 2026-12-01).
+Because the backup brings `user.db` back on every reinstall, a damaged one
+would come back every time: `UserDb.open` first runs `PRAGMA quick_check`,
+and a file that fails it, or cannot be opened, is renamed
+`user.db.unreadable-<yyyyMMdd-HHmmss>` with its `-wal`, `-shm` and `-journal`
+files, never deleted, and a clean database is made (owner's concern,
+2026-12-02; `test/core/user_db_unreadable_test.dart`). With a profile, Restore
+on the Profile screen brings back the weekly server backup. The settings file
+needs no guard: Android starts an unreadable one empty, and every JSON value
+Hazri keeps in it is read defensively. Switching backup off
 would lose the diary on a new phone for everybody without a profile.
 
 
