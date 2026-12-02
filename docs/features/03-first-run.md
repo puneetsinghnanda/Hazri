@@ -185,6 +185,17 @@ that are not success:
 The profile is never required: reading, listening, the calendar and the diary
 need none (CLAUDE.md rule 4).
 
+**F11. A restored install does not see first run again** (owner, 2026-12-02,
+chosen over showing it again or restoring only the diary). Android's backup
+restores Hazri's settings file with `user.db` (PRD 1.9, `01-accounts.md`
+R12), and `onboarding_done` is in that file, so a phone that reinstalls Hazri,
+or a new phone on the same Google account, opens on Today with its language,
+reading choices, goals and diary. Clearing the app's data or uninstalling does
+not remove the backup, which lives in the Google account. To see first run
+when testing, use a phone or account with no Hazri backup, or turn off the
+phone's automatic restore of app data (Settings -> Google -> Backup, or System
+-> Backup, by maker) before installing.
+
 ## 3.5 After setup
 
 The first Today (`05-today.md`) carries `Welcome`, the profile banner, the
