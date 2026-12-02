@@ -4748,4 +4748,22 @@ class LEn extends L {
 
   @override
   String get saakhiNew => 'New';
+
+  @override
+  String get storyQuizEyebrow => 'Test yourself';
+
+  @override
+  String get storyQuizTap => 'Tap an answer. It is in the story above.';
+
+  @override
+  String get storyQuizRight => 'Right.';
+
+  @override
+  String get storyQuizWrong => 'Not quite.';
+
+  @override
+  String get storyQuizMore => 'More questions in the Gurmat Quiz';
+
+  @override
+  String get storyQuizPlay => 'Play the quiz';
 }

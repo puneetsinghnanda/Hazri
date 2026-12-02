@@ -8283,6 +8283,42 @@ abstract class L {
   /// In en, this message translates to:
   /// **'New'**
   String get saakhiNew;
+
+  /// No description provided for @storyQuizEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself'**
+  String get storyQuizEyebrow;
+
+  /// No description provided for @storyQuizTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer. It is in the story above.'**
+  String get storyQuizTap;
+
+  /// No description provided for @storyQuizRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right.'**
+  String get storyQuizRight;
+
+  /// No description provided for @storyQuizWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite.'**
+  String get storyQuizWrong;
+
+  /// No description provided for @storyQuizMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More questions in the Gurmat Quiz'**
+  String get storyQuizMore;
+
+  /// No description provided for @storyQuizPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the quiz'**
+  String get storyQuizPlay;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

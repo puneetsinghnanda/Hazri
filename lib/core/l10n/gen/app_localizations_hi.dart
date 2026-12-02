@@ -4724,4 +4724,22 @@ class LHi extends L {
 
   @override
   String get saakhiNew => 'नई';
+
+  @override
+  String get storyQuizEyebrow => 'ख़ुद को परखें';
+
+  @override
+  String get storyQuizTap => 'एक जवाब चुनें। यह ऊपर कहानी में है।';
+
+  @override
+  String get storyQuizRight => 'सही।';
+
+  @override
+  String get storyQuizWrong => 'पूरा सही नहीं।';
+
+  @override
+  String get storyQuizMore => 'गुरमत क्विज़ में और सवाल';
+
+  @override
+  String get storyQuizPlay => 'क्विज़ खेलें';
 }

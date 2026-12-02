@@ -504,6 +504,11 @@ def vichar_entries(arts):
             'minutes': max(1, round(words / 200)), 'place': None, 'facts': facts,
             'layout': layout_of(a), 'label': KIND[a['kind']],
             'image': image_of(a), 'imageCaption': a.get('cap') or a.get('alt'),
+            # docs/vichar-content.md Questions (owner, 2026-12-02): the story's
+            # three questions, of which the app shows one a day, and the
+            # Gurmat Quiz topic its Play the quiz opens.
+            'quiz': [{'question': q, 'options': o, 'answer': r, 'why': w} for q, o, r, w in QUIZ.get(a['slug'], [])],
+            'quizTopic': quiz_topic(a)[0],
         })
     return out
 

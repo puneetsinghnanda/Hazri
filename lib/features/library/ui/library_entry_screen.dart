@@ -16,7 +16,9 @@ import '../../../core/widgets/surfaces.dart';
 import '../../settings/ui/screen_scaffold.dart';
 import '../data/library_repository.dart';
 import '../domain/library_entry.dart';
+import '../domain/vichar_picture.dart';
 import 'library_screen.dart' show kindLabel;
+import 'story_question.dart';
 
 /// One entry (docs/vichar-content.md "Layouts"). The source decides the
 /// layout: a Gurpurab is a calendar card (A), a place is photo-led (B), a day
@@ -24,6 +26,9 @@ import 'library_screen.dart' show kindLabel;
 /// designs 44 and 45. Every layout shows the same text; only the frame differs.
 class LibraryEntryScreen extends ConsumerWidget {
   const LibraryEntryScreen({super.key, required this.id});
+
+  static const pictureKey = Key('entry-picture');
+  static const dateTileKey = Key('entry-date-tile');
 
   final String id;
 
@@ -302,49 +307,72 @@ class _CalendarArticle extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
+                // Option B3 (owner, 2026-12-02, design/review/vichar-article-b-options.png):
+                // the story's picture forms the card's top, and the saffron date
+                // tile sits on its lower edge.
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(color: c.primary, borderRadius: BorderRadius.circular(24)),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Stack(
+                        clipBehavior: Clip.none,
                         children: [
-                          if (day != null) ...[
-                            Container(
-                              width: 64,
-                              height: 72,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text('${day.day}',
-                                      style: HazriText.display26.copyWith(color: c.onPrimary, fontSize: 30, height: 1)),
-                                  Text(dates.monthAbbrUpper(day),
-                                      style: HazriText.eyebrow.copyWith(color: c.kesri, fontSize: 11)),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                          ],
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (eyebrow.isNotEmpty)
-                                  Text(eyebrow, style: HazriText.eyebrow.copyWith(color: c.kesri)),
-                                if (day != null) ...[
-                                  const SizedBox(height: 6),
-                                  Text(dates.longDateWithYear(day),
-                                      style: HazriText.bodySmall.copyWith(color: c.onPrimary.withValues(alpha: 0.75))),
-                                ],
-                              ],
-                            ),
+                          Image.asset(
+                            vicharPictureAssetFor(entry),
+                            key: LibraryEntryScreen.pictureKey,
+                            height: 190,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                            alignment: const Alignment(0, -0.4),
+                            errorBuilder: (_, _, _) => const SizedBox(height: 24, width: double.infinity),
                           ),
+                          if (day != null)
+                            Positioned(
+                              left: 20,
+                              bottom: -34,
+                              child: Container(
+                                key: LibraryEntryScreen.dateTileKey,
+                                width: 66,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  color: c.kesri,
+                                  borderRadius: BorderRadius.circular(18),
+                                  boxShadow: const [BoxShadow(color: Color(0x4D000000), blurRadius: 16, offset: Offset(0, 6))],
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text('${day.day}',
+                                        style: HazriText.display26.copyWith(color: Colors.white, fontSize: 30, height: 1)),
+                                    Text(dates.monthAbbrUpper(day),
+                                        style: HazriText.eyebrow.copyWith(color: Colors.white, fontSize: 11)),
+                                  ],
+                                ),
+                              ),
+                            ),
                         ],
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                      // Beside the tile: the kind of day and the date.
+                      Padding(
+                        padding: EdgeInsets.only(left: day == null ? 0 : 80, top: 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (eyebrow.isNotEmpty) Text(eyebrow, style: HazriText.eyebrow.copyWith(color: c.kesri)),
+                            if (day != null) ...[
+                              const SizedBox(height: 4),
+                              Text(dates.longDateWithYear(day),
+                                  style: HazriText.bodySmall.copyWith(color: c.onPrimary.withValues(alpha: 0.75))),
+                            ],
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 14),
                       Text(entry.title, style: HazriText.display26.copyWith(color: c.onPrimary, height: 1.15)),
@@ -365,6 +393,9 @@ class _CalendarArticle extends ConsumerWidget {
                               style: HazriText.caption.copyWith(color: c.onPrimary)),
                         ),
                       ],
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -396,6 +427,7 @@ class _CalendarArticle extends ConsumerWidget {
                   const SizedBox(height: 10),
                   for (final n in next) _EntryLink(entry: n.$1, date: parseLocalDateKey(n.$2)),
                 ],
+                StoryQuestionCard(entry: entry),
                 const _Corrections(),
                 const SizedBox(height: 16),
                 PrimaryButton(label: l.libraryShare, onPressed: () => _share(entry)),
@@ -467,7 +499,14 @@ class _PhotoArticle extends ConsumerWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    const CustomPaint(painter: _GurdwaraPainter()),
+                    // docs/vichar-content.md (owner, 2026-12-02): the story's own
+                    // picture; the drawing stays as the fallback.
+                    Image.asset(
+                      vicharPictureAssetFor(entry),
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0, -0.4),
+                      errorBuilder: (_, _, _) => const CustomPaint(painter: _GurdwaraPainter()),
+                    ),
                     Positioned(
                       left: 12,
                       right: 12,
@@ -564,6 +603,7 @@ class _PhotoArticle extends ConsumerWidget {
                           ],
                         ),
                       ],
+                      StoryQuestionCard(entry: entry),
                       const _Corrections(),
                       const SizedBox(height: 8),
                     ],
@@ -724,6 +764,21 @@ class _TimelineArticle extends ConsumerWidget {
                         ],
                       ),
                     ),
+                    // docs/vichar-content.md (owner, 2026-12-02): the story's picture.
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 16),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: Image.asset(
+                          vicharPictureAssetFor(entry),
+                          height: 180,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          alignment: const Alignment(0, -0.4),
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        ),
+                      ),
+                    ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
@@ -789,6 +844,7 @@ class _TimelineArticle extends ConsumerWidget {
                       const SizedBox(height: 18),
                       _Facts(facts: entry.facts),
                     ],
+                    StoryQuestionCard(entry: entry),
                     const _Corrections(),
                   ],
                 ),

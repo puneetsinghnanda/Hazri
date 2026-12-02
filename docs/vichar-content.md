@@ -109,6 +109,8 @@ whatever the website uses in Phase 3.
 | `label` | string | The kind of day in words, e.g. `Prakash Purab`: the eyebrow over the title and the first chip. |
 | `image` | string | A Wikimedia Commons photo, `https://commons.wikimedia.org/…` or `upload.wikimedia.org` only. Served, **not loaded by the app**: PRD §8 lists no photo host. |
 | `imageCaption` | string | What the photo shows. The photo-led layout writes it over the picture it draws, so the place is named even though its photo is not shown. |
+| `quiz` | list of `{question, options, answer, why}` | The story's questions (see Questions): four options, `answer` the index of the right one (0-3), `why` the line shown after. A question that is not whole is left out. Optional. |
+| `quizTopic` | string | The Gurmat Quiz topic id the question's Play the quiz opens, e.g. `guru-arjan-dev-ji`. Optional. |
 
 Example:
 
@@ -138,14 +140,32 @@ its JSON wins:
 
 | Layout | For | What it shows | Design |
 |---|---|---|---|
-| `calendar` (A) | Every Gurpurab: Prakash, Gurgaddi, Joti Jot (30 pages) | The date as a tile, the countdown ("In 8 days"), title and opening in a navy card; headings with a kesri bar; the facts; the next two days in the calendar; Share | 107 |
-| `photo` (B) | A story listed under Gurdwaras that has a photo on the website (19) | A drawn Gurdwara at dusk with the place's name over it, kind and topics as chips, the story, previous and next in the calendar | 108 |
-| `timeline` (C) | Everything else: Shaheedi, the days of the Panth, Sangrand, Masya, Puranmashi (53) | A navy band with every date the story is in the calendar (the next in kesri), the opening, then each `## ` section as a step on a line, the first in kesri | 109 |
+| `calendar` (A) | Every Gurpurab: Prakash, Gurgaddi, Joti Jot (30 pages) | Since 2026-12-02, option B3: the story's picture as the card's top with the date as a saffron tile on its lower edge, then the countdown ("In 8 days"), title and opening in the navy card; headings with a kesri bar; the facts; the story's question; the next two days in the calendar; Share | 107, `design/review/vichar-article-b-options.png` |
+| `photo` (B) | A story listed under Gurdwaras that has a photo on the website (19) | The story's picture (since 2026-12-02; the drawn Gurdwara at dusk only if it cannot load) with the place's name over it, kind and topics as chips, the story, the story's question, previous and next in the calendar | 108 |
+| `timeline` (C) | Everything else: Shaheedi, the days of the Panth, Sangrand, Masya, Puranmashi (53) | A navy band with the story's picture (since 2026-12-02) and every date the story is in the calendar (the next in kesri), the opening, then each `## ` section as a step on a line, the first in kesri, then the story's question | 109 |
 
-The same text appears in every layout; only the frame differs. The photo-led
-page draws its picture instead of loading the Commons photo, because the app
-reaches nothing PRD §8 does not list; adding a photo host would be a change to
-§8 and to the privacy screen first.
+The same text appears in every layout; only the frame differs. The picture
+in every layout is the story's own, bundled in `assets/vichar/stories/`
+(`vicharPictureAssetFor`, the same picture as its card in the library); the
+app loads no photo, because it reaches nothing PRD §8 does not list.
+
+## Questions (owner, 2026-12-02)
+
+Every article in the app ends with **one question** from the story's three,
+the same ones the website asks (`tools/site/quiz/*.json`, written from the
+story's own text). The question turns by date (days since 1970 modulo three),
+the same all day, so a reader who comes back tomorrow meets another. A tap
+marks the right answer green and a wrong pick red, says "Right." or "Not
+quite." with the line of why, and offers **Play the quiz**, which opens the
+Gurmat Quiz on the story's topic (`quizTopic`, `quiz_topic` in
+`tools/site/articles.py`). It is answered once, on the phone: nothing is sent
+or counted, and it earns no points.
+
+The questions reach the app inside the story entries (`quiz`, `quizTopic` in
+`functions/src/vichar-entries.json`, written by `python3 tools/site/build.py`),
+so a change to them needs `firebase deploy --only functions`; an entry without
+them shows no question. `test/widget/story_question_test.dart` and
+`functions/test/unit/vichar-quiz.test.ts` hold this.
 
 ## On the phone (owner, 2026-10-19)
 

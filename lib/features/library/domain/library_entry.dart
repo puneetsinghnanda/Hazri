@@ -59,6 +59,8 @@ class LibraryEntry {
     this.label = '',
     this.image,
     this.imageCaption = '',
+    this.quiz = const [],
+    this.quizTopic = '',
   });
 
   final String id;
@@ -97,6 +99,21 @@ class LibraryEntry {
   /// its own picture and names the place with [imageCaption].
   final String? image;
   final String imageCaption;
+
+  /// The story's questions, written from its own text
+  /// (docs/vichar-content.md Questions); the article shows one a day.
+  final List<StoryQuestion> quiz;
+
+  /// The Gurmat Quiz topic the question's Play the quiz opens; empty for none.
+  final String quizTopic;
+
+  /// The day's question: the same all day, the next one tomorrow, so a
+  /// reader who comes back meets another (owner, 2026-12-02).
+  StoryQuestion? questionOn(DateTime day) {
+    if (quiz.isEmpty) return null;
+    final days = DateTime.utc(day.year, day.month, day.day).difference(DateTime.utc(1970)).inDays;
+    return quiz[days % quiz.length];
+  }
 
   /// The body as paragraphs; one that starts "## " is a heading.
   List<String> get paragraphs => body
@@ -166,6 +183,12 @@ class LibraryEntry {
       label: (data['label'] as String?) ?? '',
       image: data['image'] as String?,
       imageCaption: (data['imageCaption'] as String?) ?? '',
+      quiz: [
+        if (data['quiz'] case final List<Object?> raw)
+          for (final q in raw)
+            if (StoryQuestion.fromJson(q) case final StoryQuestion question) question,
+      ],
+      quizTopic: (data['quizTopic'] as String?) ?? '',
     );
   }
 
@@ -175,4 +198,28 @@ class LibraryEntry {
 
   @override
   int get hashCode => id.hashCode;
+}
+
+/// One of a story's questions: four options, the right one, and the line
+/// that says why (docs/vichar-content.md Questions).
+class StoryQuestion {
+  const StoryQuestion({required this.question, required this.options, required this.answer, required this.why});
+
+  final String question;
+  final List<String> options;
+  final int answer;
+  final String why;
+
+  /// Null unless whole: a question, four options, the right one among them.
+  static StoryQuestion? fromJson(Object? data) {
+    if (data is! Map) return null;
+    final q = data['question'];
+    final o = data['options'];
+    final a = data['answer'];
+    final w = data['why'];
+    if (q is! String || o is! List || o.length != 4 || o.any((x) => x is! String) || a is! int || a < 0 || a > 3) {
+      return null;
+    }
+    return StoryQuestion(question: q, options: o.cast<String>(), answer: a, why: w is String ? w : '');
+  }
 }

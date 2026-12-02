@@ -4730,4 +4730,22 @@ class LPa extends L {
 
   @override
   String get saakhiNew => 'ਨਵੀਂ';
+
+  @override
+  String get storyQuizEyebrow => 'ਆਪਣੇ ਆਪ ਨੂੰ ਪਰਖੋ';
+
+  @override
+  String get storyQuizTap => 'ਇੱਕ ਜਵਾਬ ਚੁਣੋ। ਇਹ ਉੱਪਰ ਕਹਾਣੀ ਵਿੱਚ ਹੈ।';
+
+  @override
+  String get storyQuizRight => 'ਸਹੀ।';
+
+  @override
+  String get storyQuizWrong => 'ਪੂਰਾ ਸਹੀ ਨਹੀਂ।';
+
+  @override
+  String get storyQuizMore => 'ਗੁਰਮਤਿ ਕੁਇਜ਼ ਵਿੱਚ ਹੋਰ ਸਵਾਲ';
+
+  @override
+  String get storyQuizPlay => 'ਕੁਇਜ਼ ਖੇਡੋ';
 }
