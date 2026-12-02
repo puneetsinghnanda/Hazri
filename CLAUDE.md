@@ -707,6 +707,19 @@ answers `500 INTERNAL` from the endpoint that needs it.
   no verdict on the cache, and the server logs every `NO_PROFILE` with the
   uid that asked. What sent the first `NO_PROFILE` is not known yet; those
   logs are how to find out.
+- **"No profile found" right after setup was a proxy replaying an old
+  answer** (2026-12-01, found with the phone's profile trace, R14). The
+  server logged the create and then no request at all, while the phone got
+  start-up's "404 NO_PROFILE" back in 0.1 s: the API sent no
+  `Cache-Control`, a 404 may be cached by default, and the owner's
+  connection goes through a proxy. Every API answer now says `no-store` and
+  every request `no-cache` (`01-accounts.md` R15); confirmed fixed by the
+  owner on 2026-12-02 after the Functions deploy. Two lessons: **when the
+  phone and the server disagree, put the two logs side by side before
+  touching code** (a fortnight of client fixes, R1-R13, never touched the
+  cause), and **a fake server that answers from a fixed table cannot fail
+  the way a real one does** (`test/features/profile_after_setup_test.dart`
+  uses one that remembers).
 - **`ScheduledNotificationReceiver` must be declared in the manifest** for
   the plugin path that remains. Its absence once meant no reminder ever
   arrived while `pendingNotificationRequests()` looked healthy, and four
