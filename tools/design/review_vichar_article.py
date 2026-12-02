@@ -105,6 +105,91 @@ def option_c() -> str:
 </div>"""
 
 
+def _body() -> str:
+    return f'<div class="col" style="gap:12px;padding:0 20px">{para(P1)}{h2(H2)}{para(P2)}</div>'
+
+
+def kesri_pill(t: str) -> str:
+    return (f'<div style="background:var(--kesri);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;'
+            f'font-weight:700;letter-spacing:.06em">{t}</div>')
+
+
+def option_b2() -> str:
+    """B2. Edge to edge: the picture under the status bar, the title on it."""
+    return f"""
+<div style="height:360px;position:relative;background:url({PIC}) center 30%/cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,36,.45) 0%,rgba(12,15,36,0) 22%,rgba(12,15,36,0) 45%,rgba(16,20,58,.96) 100%)"></div>
+  <div class="row" style="position:absolute;left:0;right:0;top:0;justify-content:space-between;padding:14px 18px;color:#fff">{icon("back", 22)}<div style="font-size:14.5px;font-weight:700">Vichar</div>{icon("share", 20)}</div>
+  <div class="col" style="position:absolute;left:20px;right:20px;bottom:18px;color:#fff;gap:6px">
+    <div class="row" style="gap:8px">{kesri_pill("PRAKASH PURAB")}<div style="font-size:12.5px;opacity:.9">Friday, 8 May 2026 · 3 min read</div></div>
+    <div class="disp" style="font-size:24px;font-weight:700;line-height:1.18">{TITLE}</div>
+  </div>
+</div>
+<div class="col" style="gap:12px;padding:16px 20px 0">
+  <div style="font-size:15px;line-height:1.5;color:var(--ink);font-weight:600">{DEK}</div>
+  {para(P1)}{h2(H2)}{para(P2)}
+</div>"""
+
+
+def option_b3() -> str:
+    """B3. The date tile sits on the picture's lower edge, half on each."""
+    return f"""{topbar()}
+<div class="col" style="gap:16px">
+  <div style="background:var(--primary);border-radius:24px;color:#fff;margin:0 16px;overflow:hidden">
+    <div style="height:190px;background:url({PIC}) center 30%/cover"></div>
+    <div style="padding:0 18px 18px;position:relative">
+      <div class="row" style="gap:12px;margin-top:-34px;align-items:flex-end;padding-top:0"><div style="display:none"></div>
+        <div class="col" style="width:66px;height:70px;border-radius:18px;background:var(--kesri);align-items:center;justify-content:center;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.3)">
+          <div class="disp" style="font-size:28px;font-weight:700;line-height:1">8</div><div style="font-size:11px;font-weight:700;letter-spacing:.08em">MAY</div></div>
+        <div class="col" style="padding-bottom:2px;padding-top:40px"><div style="font-size:11.5px;font-weight:700;color:#F2A24E;letter-spacing:.08em">PRAKASH PURAB</div>
+        <div style="font-size:13px;opacity:.85">Friday, 8 May 2026</div></div>
+      </div>
+      <div class="disp" style="font-size:22px;font-weight:700;line-height:1.2;margin-top:12px">{TITLE}</div>
+      <div style="font-size:13.5px;opacity:.85;margin-top:6px;line-height:1.45">{DEK}</div>
+    </div>
+  </div>
+  {_body()}
+</div>"""
+
+
+def option_b4() -> str:
+    """B4. The picture fills the whole card; the words sit on it."""
+    return f"""{topbar()}
+<div class="col" style="gap:16px">
+  <div style="margin:0 16px;height:400px;border-radius:24px;position:relative;overflow:hidden;background:url({PIC}) center 25%/cover;color:#fff">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,15,36,.15) 0%,rgba(12,15,36,0) 30%,rgba(16,20,58,.92) 72%)"></div>
+    <div style="position:absolute;left:16px;top:16px">{kesri_pill("8 MAY · PRAKASH PURAB")}</div>
+    <div class="col" style="position:absolute;left:18px;right:18px;bottom:18px;gap:6px">
+      <div class="disp" style="font-size:23px;font-weight:700;line-height:1.18">{TITLE}</div>
+      <div style="font-size:13.5px;opacity:.88;line-height:1.45">{DEK}</div>
+      <div style="font-size:12.5px;opacity:.75">Friday, 8 May 2026 · 3 min read</div>
+    </div>
+  </div>
+  {_body()}
+</div>"""
+
+
+def option_b5() -> str:
+    """B5. A square picture on the left of the card's top, the date beside it."""
+    return f"""{topbar()}
+<div class="col" style="gap:16px">
+  <div style="background:var(--primary);border-radius:24px;padding:16px;color:#fff;margin:0 16px">
+    <div class="row" style="gap:14px;align-items:stretch">
+      <div style="width:128px;height:128px;border-radius:18px;flex:none;background:url({PIC}) center 30%/cover"></div>
+      <div class="col" style="justify-content:center;gap:4px">
+        <div style="font-size:11.5px;font-weight:700;color:#F2A24E;letter-spacing:.08em">PRAKASH PURAB</div>
+        <div class="disp" style="font-size:30px;font-weight:700;line-height:1">8 May</div>
+        <div style="font-size:13px;opacity:.85">Friday · 2026</div>
+        <div class="chip" style="background:rgba(255,255,255,.12);color:#fff;align-self:flex-start;margin-top:6px">3 min read</div>
+      </div>
+    </div>
+    <div class="disp" style="font-size:22px;font-weight:700;line-height:1.2;margin-top:14px">{TITLE}</div>
+    <div style="font-size:13.5px;opacity:.85;margin-top:6px;line-height:1.45">{DEK}</div>
+  </div>
+  {_body()}
+</div>"""
+
+
 def question(answered: bool) -> str:
     q, opts, right, why = Q
     rows = []
@@ -158,6 +243,10 @@ OPTIONS = {
     "A": ("A · Picture under the card", option_a()),
     "B": ("B · Picture in the card", option_b()),
     "C": ("C · Picture beside the text", option_c()),
+    "B2": ("B2 · Edge to edge", option_b2()),
+    "B3": ("B3 · Date on the picture's edge", option_b3()),
+    "B4": ("B4 · Picture fills the card", option_b4()),
+    "B5": ("B5 · Square picture beside the date", option_b5()),
     "end": ("The end: one question", end(False)),
     "end-answered": ("After an answer", end(True)),
 }
