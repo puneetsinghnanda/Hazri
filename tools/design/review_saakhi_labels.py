@@ -191,13 +191,119 @@ def opt(title, text, ph):
     return f'<div class="opt"><h2>{title}</h2><p>{text}</p>{ph}</div>'
 
 
+# ---- E: a bookmark hanging from the cover, the word in the meta line ------
+def e_mark(s, size=1.0):
+    if s["id"] not in NEW and s["id"] not in TRENDING:
+        return ""
+    col = "#D9730D" if s["id"] in NEW else "#B3261E"
+    ic = (SPARK if s["id"] in NEW else FLAME).format(s=int(12 * size))
+    w, h = int(24 * size), int(34 * size)
+    return (f'<div style="position:absolute;right:{int(8*size)}px;top:0;width:{w}px;height:{h}px;background:{col};color:#fff;'
+            f'clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);display:flex;justify-content:center;'
+            f'padding-top:{int(6*size)}px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))">{ic}</div>')
+
+
+def e_meta(s):
+    if s["id"] in NEW:
+        return '<b style="color:#C2620A">New</b> · '
+    if s["id"] in TRENDING:
+        return '<b style="color:#B3261E">Trending</b> · '
+    return ""
+
+
+# ---- F: frosted glass on the picture -------------------------------------
+def f_pill(s, small=False):
+    if s["id"] not in NEW and s["id"] not in TRENDING:
+        return ""
+    ic = (SPARK if s["id"] in NEW else FLAME).format(s=9 if small else 11)
+    word = "New" if s["id"] in NEW else "Trending"
+    pos = "right:5px;top:5px" if small else "left:6px;top:6px"
+    tint = "rgba(255,255,255,.28)" if s["id"] in NEW else "rgba(179,38,30,.55)"
+    return (f'<div style="position:absolute;{pos};display:flex;align-items:center;gap:3px;padding:{"1px 6px" if small else "2px 8px"};'
+            f'border-radius:20px;background:{tint};backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);'
+            f'border:1px solid rgba(255,255,255,.55);color:#fff;font-size:{9.5 if small else 11}px;font-weight:700;'
+            f'text-shadow:0 1px 2px rgba(0,0,0,.4)">{ic}{word}</div>')
+
+
+# ---- G: a ring round the cover, the word on the ring ---------------------
+RING_NEW = "linear-gradient(135deg,#F7B23B,#D9730D 55%,#E0574A)"
+RING_TREND = "linear-gradient(135deg,#FF8A3D,#B3261E)"
+
+
+def g_cover(s, w=78, h=118, radius=14, small=False):
+    flagged = s["id"] in NEW or s["id"] in TRENDING
+    if not flagged:
+        return None
+    ring = RING_NEW if s["id"] in NEW else RING_TREND
+    word = "NEW" if s["id"] in NEW else "TRENDING"
+    col = "#D9730D" if s["id"] in NEW else "#B3261E"
+    return (f'<div style="position:relative;flex:none;width:{w}px;height:{h}px;padding:2.5px;border-radius:{radius+3}px;background:{ring}">'
+            f'<div style="width:100%;height:100%;border-radius:{radius}px;border:2px solid #fff;background:url({s["cover"]}) center/cover"></div>'
+            f'<div style="position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:{col};color:#fff;'
+            f'font-size:{8.5 if small else 9.5}px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:6px;'
+            f'border:2px solid #fff;white-space:nowrap">{word}</div></div>')
+
+
+def g_card(s):
+    ring = g_cover(s)
+    html = card(s)
+    if ring:
+        html = html.replace(cover_html(s), ring, 1)
+    return html
+
+
+def g_minis():
+    out = []
+    for s in SAAKHIS[:3] + [SAAKHIS[5]]:
+        inner = f'<span class="tm">{s["min"]} min</span><div class="nm">{s["en"]}</div>'
+        if s["id"] not in NEW and s["id"] not in TRENDING:
+            out.append(f'<div class="mini" style="background-image:url({s["cover"]})">{inner}</div>')
+            continue
+        ring = RING_NEW if s["id"] in NEW else RING_TREND
+        word = "NEW" if s["id"] in NEW else "TRENDING"
+        col = "#D9730D" if s["id"] in NEW else "#B3261E"
+        out.append(f'<div style="position:relative;flex:none;width:80px;height:118px;padding:2.5px;border-radius:15px;background:{ring}">'
+                   f'<div class="mini" style="width:100%;height:100%;border:2px solid #fff;border-radius:12px;'
+                   f'background-image:url({s["cover"]})">{inner}</div>'
+                   f'<div style="position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:{col};color:#fff;'
+                   f'font-size:8.5px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:6px;'
+                   f'border:2px solid #fff;white-space:nowrap">{word}</div></div>')
+    return "".join(out)
+
+
+# ---- H: the newest as a hero, the word in colour on the others -----------
+def h_phone():
+    s0 = SAAKHIS[0]
+    hero = (f'<div class="card" style="flex-direction:column;gap:0;padding:0;overflow:hidden">'
+            f'<div style="height:150px;background:url({s0["cover"]}) center 30%/cover;position:relative">'
+            f'<div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65))"></div>'
+            f'<div style="position:absolute;left:14px;top:12px;background:#fff;color:#C2620A;font-size:11px;font-weight:700;'
+            f'border-radius:8px;padding:2px 8px;display:flex;gap:4px;align-items:center">{SPARK.format(s=11)}Just added</div>'
+            f'<div style="position:absolute;left:14px;bottom:10px;color:#fff"><div style="font:14px Gur;opacity:.9">{s0["pa"]}</div>'
+            f'<div style="font:21px Play">{s0["en"]}</div></div></div>'
+            f'<div style="display:flex;gap:8px;padding:10px 12px 12px;align-items:center">'
+            f'<div class="chip listen">Listen · {s0["min"]} min</div><div class="chip read">Read</div>'
+            f'<div class="meta" style="margin-left:auto">{s0["pages"]} pages</div></div></div>')
+    rest = "".join(card(s, meta_extra=e_meta(s)) for s in [SAAKHIS[1], SAAKHIS[5], SAAKHIS[2]])
+    return phone(hero + rest, minis(b_mini))
+
+
+def page(title, board):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
+            f'<h1>{title}</h1>'
+            f'<div class="sub">The library as it ships, newest first. Two New (the last added), one Trending '
+            f'(Bhai Lalo, for the picture). Bottom: Today\'s small covers with the same label. '
+            f'In Punjabi and Hindi the words follow the app\'s language (ਨਵੀਂ, ਚਰਚਾ ਵਿੱਚ / नई, चर्चा में).</div>'
+            f'<div class="board">{board}</div></body></html>')
+
+
 def build():
     four = SAAKHIS[:3] + [SAAKHIS[5]]  # two New, one plain, the Trending one
     a = phone("".join(card(s, cover_extra=a_cover(s)) for s in four), minis(a_mini))
     b = phone("".join(card(s, title_extra=b_tag(s)) for s in four), minis(b_mini))
     c = phone("".join(card(s, cover_extra=c_cover(s)) for s in four), minis(c_mini))
     d = d_phone()
-    board = "".join([
+    return page("Saakhis · New and Trending labels", "".join([
         opt("A · Corner ribbon", "A sash across the cover's corner: saffron NEW, red TRENDING. Loud, reads at a glance; "
             "covers a little of the picture.", a),
         opt("B · Tag beside the title", "A small soft pill over the name, off the picture: green ✦ New, "
@@ -206,25 +312,44 @@ def build():
             "white NEW, navy TRENDING with a flame. The picture's face stays clear.", c),
         opt("D · A shelf, no labels on the list", "New and Trending as a row of large covers at the top, "
             "then All saakhis as now. The list itself stays clean; Today uses B's dots.", d),
-    ])
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<h1>Saakhis · New and Trending labels</h1>'
-            f'<div class="sub">The library as it ships, newest first. Two New (the last added), one Trending '
-            f'(Bhai Lalo, for the picture). Bottom: Today\'s small covers with the same label.</div>'
-            f'<div class="board">{board}</div></body></html>')
+    ]))
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "options.html")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(build())
-    png = os.path.join(ROOT, "design", "review", "saakhi-labels-options.png")
+def build_more():
+    four = SAAKHIS[:3] + [SAAKHIS[5]]
+    e = phone("".join(card(s, cover_extra=e_mark(s), meta_extra=e_meta(s)) for s in four),
+              minis(lambda s: e_mark(s, 0.8)))
+    f = phone("".join(card(s, cover_extra=f_pill(s)) for s in four), minis(lambda s: f_pill(s, small=True)))
+    g = phone("".join(g_card(s) for s in four), g_minis())
+    h = h_phone()
+    return page("Saakhis · New and Trending labels, more options", "".join([
+        opt("E · Bookmark", "A ribbon bookmark hangs from the cover's top edge, saffron with ✦ for New, red with a flame "
+            "for Trending; the word itself sits first in the grey line, in colour.", e),
+        opt("F · Frosted glass", "A see-through pill on the picture, blurred behind: clear glass for New, red glass "
+            "for Trending. Modern and light; the picture shows through.", f),
+        opt("G · Ring round the cover", "A warm gradient ring round the cover with the word on the ring, like a "
+            "story you have not seen yet. Saffron for New, red for Trending; the same on Today.", g),
+        opt("H · Newest as a hero", "The newest saakhi as a wide card at the top, Just added. The others say "
+            "New or Trending in colour in their grey line; Today uses B's dots.", h),
+    ]))
+
+
+def shoot(path, png):
     js = (f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();"
           f"const p=await b.newPage({{deviceScaleFactor:2}});await p.goto('file://{path}');await p.waitForTimeout(600);"
           f"await p.screenshot({{path:'{png}',fullPage:true}});await b.close();}})();")
     subprocess.run(["node", "-e", js], check=True)
-    print("wrote", os.path.relpath(path, ROOT), "and", os.path.relpath(png, ROOT))
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for name, html, png in (("options.html", build(), "saakhi-labels-options.png"),
+                            ("more-options.html", build_more(), "saakhi-labels-more-options.png")):
+        path = os.path.join(OUT, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(html)
+        shoot(path, os.path.join(ROOT, "design", "review", png))
+        print("wrote", os.path.relpath(path, ROOT), "and design/review/" + png)
 
 
 if __name__ == "__main__":
