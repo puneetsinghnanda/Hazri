@@ -334,6 +334,64 @@ def build_more():
     ]))
 
 
+# ---- G in other colours (owner, 2026-12-02: "I liked G but color should be different")
+PALETTES = [
+    ("G1 · Navy and gold", "Hazri's own navy for New, gold for Trending: the app bar's colours.",
+     ("linear-gradient(135deg,#4A55A8,#262C63)", "#262C63"), ("linear-gradient(135deg,#F5C451,#C8961E)", "#A87A0C")),
+    ("G2 · Green and saffron", "Fresh green for New, Hazri's saffron for Trending.",
+     ("linear-gradient(135deg,#5BC08A,#2E7A57)", "#2E7A57"), ("linear-gradient(135deg,#F7B23B,#D9730D)", "#D9730D")),
+    ("G3 · Teal and coral", "Cool teal for New, warm coral for Trending; softer than G's red.",
+     ("linear-gradient(135deg,#4FC1D3,#1F7A8C)", "#1F7A8C"), ("linear-gradient(135deg,#FF9A7A,#E0574A)", "#D9483B")),
+    ("G4 · Blue and orange", "A bright sky blue for New, flame orange for Trending: the most contrast.",
+     ("linear-gradient(135deg,#5AA9FF,#2F6FE0)", "#2F6FE0"), ("linear-gradient(135deg,#FFB04A,#F0640F)", "#E0590A")),
+    ("G5 · Violet and pink", "Violet for New, rose pink for Trending; the Instagram feel.",
+     ("linear-gradient(135deg,#A88BFF,#6C4BD8)", "#6C4BD8"), ("linear-gradient(135deg,#FF8FB1,#E0457B)", "#D63B72")),
+    ("G6 · Gold and maroon", "Gold for New, deep maroon for Trending: rich, like a gurdwara's rumala.",
+     ("linear-gradient(135deg,#F5C451,#C8961E)", "#A87A0C"), ("linear-gradient(135deg,#B04A5A,#7A1F2E)", "#7A1F2E")),
+]
+
+
+def ring(s, palette, w, h, radius, small, inner):
+    new, trend = palette
+    if s["id"] in NEW:
+        grad, col, word = new[0], new[1], "NEW"
+    elif s["id"] in TRENDING:
+        grad, col, word = trend[0], trend[1], "TRENDING"
+    else:
+        return f'<div class="{"mini" if small else "cov"}" style="background-image:url({s["cover"]})">{inner}</div>'
+    return (f'<div style="position:relative;flex:none;width:{w}px;height:{h}px;padding:2.5px;border-radius:{radius+3}px;background:{grad}">'
+            f'<div class="{"mini" if small else "cov"}" style="width:100%;height:100%;border:2px solid #fff;border-radius:{radius}px;'
+            f'background-image:url({s["cover"]})">{inner}</div>'
+            f'<div style="position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:{col};color:#fff;'
+            f'font-size:{8.5 if small else 9.5}px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:6px;'
+            f'border:2px solid #fff;white-space:nowrap">{word}</div></div>')
+
+
+def palette_panel(title, text, new, trend):
+    pal = (new, trend)
+    cards = ""
+    for s in (SAAKHIS[0], SAAKHIS[2], SAAKHIS[5]):
+        cards += card(s).replace(cover_html(s), ring(s, pal, 78, 118, 14, False, ""), 1)
+    minis_html = "".join(
+        ring(s, pal, 80, 118, 12, True, f'<span class="tm">{s["min"]} min</span><div class="nm">{s["en"]}</div>')
+        for s in SAAKHIS[:3] + [SAAKHIS[5]])
+    return (f'<div class="opt" style="width:390px"><h2>{title}</h2><p style="min-height:22px">{text}</p>'
+            f'<div style="background:#F4F3F8;border-radius:26px;padding:14px 16px 20px;box-shadow:0 18px 40px rgba(27,29,58,.16)">'
+            f'<div class="list" style="padding:0">{cards}</div>'
+            f'<div class="t" style="font-size:12px;font-weight:700;color:#85879F;letter-spacing:.06em;margin:16px 0 8px">ON TODAY · MORE SAAKHIS</div>'
+            f'<div class="minis">{minis_html}</div></div></div>')
+
+
+def build_colours():
+    panels = [palette_panel(*p) for p in PALETTES]
+    rows = (f'<div class="board" style="margin-bottom:34px">{"".join(panels[:3])}</div>'
+            f'<div class="board">{"".join(panels[3:])}</div>')
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS} body{{width:{3*390+2*30+56}px}}</style></head><body>'
+            f'<h1>Saakhis · option G in six colours</h1>'
+            f'<div class="sub">The ring round the cover with the word on it. Each panel: a New saakhi, a plain one and a '
+            f'Trending one, then Today\'s small covers.</div>{rows}</body></html>')
+
+
 def shoot(path, png):
     js = (f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();"
           f"const p=await b.newPage({{deviceScaleFactor:2}});await p.goto('file://{path}');await p.waitForTimeout(600);"
@@ -344,7 +402,8 @@ def shoot(path, png):
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, html, png in (("options.html", build(), "saakhi-labels-options.png"),
-                            ("more-options.html", build_more(), "saakhi-labels-more-options.png")):
+                            ("more-options.html", build_more(), "saakhi-labels-more-options.png"),
+                            ("g-colours.html", build_colours(), "saakhi-labels-g-colours.png")):
         path = os.path.join(OUT, name)
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(html)
