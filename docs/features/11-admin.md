@@ -20,6 +20,7 @@ the owner.
 | AD2 | Act on reported groups: disable or delete | 4.3 |
 | AD3 | Raise a person's limit of active custom groups when they ask support | 4.4 |
 | AD5 | Add a person by hand: name and city required, email and phone optional (owner, 2026-12-03) | 4.4a |
+| AD6 | The cities people typed by hand, with how many name each (owner, 2026-12-03) | 4.4b |
 | AD4 | See analytics, such as how many people opened the app today | 4.1 |
 
 ## 2. Access
@@ -74,11 +75,16 @@ Figures are counted with `count()` aggregations when the page opens and when the
 
 ### 4.4a Add a person (owner, 2026-12-03)
 
-- An **Add a person** card at the top of People: **Name** and **City** are required (the owner's choice, as in the app), **Email** and **Phone** optional. The city is chosen from the app's own list (`GET /cities`), grouped by country, India first.
+- An **Add a person** card at the top of People: **Name** and **City** are required (the owner's choice, as in the app), **Email** and **Phone** optional. The city is searched as you type over the app's own list, the 92 and every city of 15,000 people or more (`GET /cities?q=`, a word of the name, accents or not, the 92 first then by population, 30 at most, shown as "São Paulo, BR"); or, ticking *The city is not in the list*, its name typed by hand with a time zone (Asia/Kolkata by default) where it shows on the globe (`01-accounts.md` §5.2). Since 2026-12-03 a person added here in any of those cities is on the globe.
 - `POST /people` validates exactly as the app's POST /profile does (`validateProfileInput`): a name, a known city, and an email only if it is a real address. An email somebody already has answers `409 EMAIL_EXISTS`, shown under the field.
 - **Nothing is sent to the person** and no install owns the profile (`ownerUid` = `admin_{profileId}`, no `owners` document; ARCHITECTURE §5.4). The owner chose that the profile need not reach a phone. With an email it is indexed as any other, so the email stays unique, and if the person later sets Hazri up with that email the app finds it taken and offers **Bring back your profile** (the restore link, `01-accounts.md` §8.8), which moves this profile onto their phone.
 - Everyone registered shows it like any profile, with *· added here* beside the name, and **Delete** works on it the same way. `adminAudit` records `ADD_PROFILE` with the name and city, and whether an email and phone were given.
 - `functions/test/emulator/add-person.test.ts` (required fields, no owner and no mail, duplicate email, the restore, delete, admin only); the duplicate check was watched failing with its guard removed.
+
+### 4.4b Typed cities (owner, 2026-12-03)
+
+- A **Typed cities** card on People: every city somebody typed by hand because the list did not have it (`01-accounts.md` §5.2), as typed (one spelling per city and zone, the first written with capitals), its country, its time zone and how many people name it, most first (`GET /people/typed-cities`), so a city typed often can be added to the list. Everyone registered shows a typed city by its typed name (`city` in `/people/all`).
+- `functions/test/emulator/world-cities.test.ts`.
 
 ### 4.5 Announcements (owner, 2026-11-19)
 

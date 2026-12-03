@@ -4,14 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/backend/api_exception.dart';
-import '../../../core/db/content_db.dart';
-import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../settings/ui/screen_scaffold.dart';
 import '../data/profile_api.dart';
 import '../data/profile_controller.dart';
 import '../domain/profile.dart';
+import '../domain/city_choice.dart';
 import '../domain/validators.dart';
 import 'city_field.dart';
 import 'email_sent_screen.dart';
@@ -31,7 +30,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _phone = TextEditingController();
-  String? _cityId;
+  CityChoice? _city;
   bool _submitted = false;
   bool _busy = false;
 
@@ -49,11 +48,10 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
 
   Future<void> _save() async {
     final l = L.of(context);
-    final known = {for (final CityRow c in ref.read(citiesProvider).value ?? const []) c.id};
     setState(() {
       _submitted = true;
       _serverErrors = const {};
-      final e = validateCity(_cityId, known);
+      final e = validateCityChoice(_city);
       _cityError = e == null ? null : ProfileMessages.field(l, e);
     });
     final ok = _form.currentState!.validate();
@@ -66,7 +64,8 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
             // Optional since 2026-11-18: nothing typed sends no email.
             email: normalizeEmail(_email.text).isEmpty ? null : normalizeEmail(_email.text),
             phone: normalizePhone(_phone.text),
-            cityId: _cityId!,
+            cityId: _city!.id,
+            cityName: _city!.typed ? normalizeName(_city!.typedName!) : null,
           );
       await ref.read(profileControllerProvider.notifier).setProfile(p);
       // §8.6 as amended (2026-11-18): the Welcome screen, design 131.
@@ -78,7 +77,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
         case 'VALIDATION_ERROR':
           setState(() {
             _serverErrors = {for (final f in e.fields.entries) f.key: ProfileMessages.serverField(l, f.value)};
-            _cityError = _serverErrors['cityId'];
+            _cityError = _serverErrors['cityId'] ?? _serverErrors['cityName'];
           });
           _form.currentState!.validate();
         case 'EMAIL_EXISTS':
@@ -149,11 +148,11 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
               ),
               const SizedBox(height: 12),
               CityField(
-                cityId: _cityId,
+                city: _city,
                 enabled: !_busy,
                 errorText: _cityError,
-                onChanged: (id) => setState(() {
-                  _cityId = id;
+                onChanged: (choice) => setState(() {
+                  _city = choice;
                   _cityError = null;
                 }),
               ),

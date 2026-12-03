@@ -6107,6 +6107,38 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('core'),
+  );
+  static const VerificationMeta _populationMeta = const VerificationMeta(
+    'population',
+  );
+  @override
+  late final GeneratedColumn<int> population = GeneratedColumn<int>(
+    'population',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _searchMeta = const VerificationMeta('search');
+  @override
+  late final GeneratedColumn<String> search = GeneratedColumn<String>(
+    'search',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -6117,6 +6149,9 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityRow> {
     lat,
     lon,
     tz,
+    kind,
+    population,
+    search,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -6191,6 +6226,24 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityRow> {
     } else if (isInserting) {
       context.missing(_tzMeta);
     }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
+    if (data.containsKey('population')) {
+      context.handle(
+        _populationMeta,
+        population.isAcceptableOrUnknown(data['population']!, _populationMeta),
+      );
+    }
+    if (data.containsKey('search')) {
+      context.handle(
+        _searchMeta,
+        search.isAcceptableOrUnknown(data['search']!, _searchMeta),
+      );
+    }
     return context;
   }
 
@@ -6232,6 +6285,18 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityRow> {
         DriftSqlType.string,
         data['${effectivePrefix}tz'],
       )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      population: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}population'],
+      )!,
+      search: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search'],
+      )!,
     );
   }
 
@@ -6250,6 +6315,15 @@ class CityRow extends DataClass implements Insertable<CityRow> {
   final double lat;
   final double lon;
   final String tz;
+
+  /// `core` (the 92), `geo` (GeoNames, 15,000 people or more, id `g<id>`) or
+  /// `tz` (a time zone's point for a city typed by hand, id `tz:<zone>`),
+  /// 01-accounts §5.2.
+  final String kind;
+  final int population;
+
+  /// `| name | name |`, folded and as written, for the picker's search.
+  final String search;
   const CityRow({
     required this.id,
     required this.nameEn,
@@ -6259,6 +6333,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
     required this.lat,
     required this.lon,
     required this.tz,
+    required this.kind,
+    required this.population,
+    required this.search,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -6271,6 +6348,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
     map['lat'] = Variable<double>(lat);
     map['lon'] = Variable<double>(lon);
     map['tz'] = Variable<String>(tz);
+    map['kind'] = Variable<String>(kind);
+    map['population'] = Variable<int>(population);
+    map['search'] = Variable<String>(search);
     return map;
   }
 
@@ -6284,6 +6364,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
       lat: Value(lat),
       lon: Value(lon),
       tz: Value(tz),
+      kind: Value(kind),
+      population: Value(population),
+      search: Value(search),
     );
   }
 
@@ -6301,6 +6384,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
       lat: serializer.fromJson<double>(json['lat']),
       lon: serializer.fromJson<double>(json['lon']),
       tz: serializer.fromJson<String>(json['tz']),
+      kind: serializer.fromJson<String>(json['kind']),
+      population: serializer.fromJson<int>(json['population']),
+      search: serializer.fromJson<String>(json['search']),
     );
   }
   @override
@@ -6315,6 +6401,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
       'lat': serializer.toJson<double>(lat),
       'lon': serializer.toJson<double>(lon),
       'tz': serializer.toJson<String>(tz),
+      'kind': serializer.toJson<String>(kind),
+      'population': serializer.toJson<int>(population),
+      'search': serializer.toJson<String>(search),
     };
   }
 
@@ -6327,6 +6416,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
     double? lat,
     double? lon,
     String? tz,
+    String? kind,
+    int? population,
+    String? search,
   }) => CityRow(
     id: id ?? this.id,
     nameEn: nameEn ?? this.nameEn,
@@ -6336,6 +6428,9 @@ class CityRow extends DataClass implements Insertable<CityRow> {
     lat: lat ?? this.lat,
     lon: lon ?? this.lon,
     tz: tz ?? this.tz,
+    kind: kind ?? this.kind,
+    population: population ?? this.population,
+    search: search ?? this.search,
   );
   CityRow copyWithCompanion(CitiesCompanion data) {
     return CityRow(
@@ -6349,6 +6444,11 @@ class CityRow extends DataClass implements Insertable<CityRow> {
       lat: data.lat.present ? data.lat.value : this.lat,
       lon: data.lon.present ? data.lon.value : this.lon,
       tz: data.tz.present ? data.tz.value : this.tz,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      population: data.population.present
+          ? data.population.value
+          : this.population,
+      search: data.search.present ? data.search.value : this.search,
     );
   }
 
@@ -6362,14 +6462,28 @@ class CityRow extends DataClass implements Insertable<CityRow> {
           ..write('countryCode: $countryCode, ')
           ..write('lat: $lat, ')
           ..write('lon: $lon, ')
-          ..write('tz: $tz')
+          ..write('tz: $tz, ')
+          ..write('kind: $kind, ')
+          ..write('population: $population, ')
+          ..write('search: $search')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, nameEn, namePa, nameHi, countryCode, lat, lon, tz);
+  int get hashCode => Object.hash(
+    id,
+    nameEn,
+    namePa,
+    nameHi,
+    countryCode,
+    lat,
+    lon,
+    tz,
+    kind,
+    population,
+    search,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6381,7 +6495,10 @@ class CityRow extends DataClass implements Insertable<CityRow> {
           other.countryCode == this.countryCode &&
           other.lat == this.lat &&
           other.lon == this.lon &&
-          other.tz == this.tz);
+          other.tz == this.tz &&
+          other.kind == this.kind &&
+          other.population == this.population &&
+          other.search == this.search);
 }
 
 class CitiesCompanion extends UpdateCompanion<CityRow> {
@@ -6393,6 +6510,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
   final Value<double> lat;
   final Value<double> lon;
   final Value<String> tz;
+  final Value<String> kind;
+  final Value<int> population;
+  final Value<String> search;
   final Value<int> rowid;
   const CitiesCompanion({
     this.id = const Value.absent(),
@@ -6403,6 +6523,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
     this.lat = const Value.absent(),
     this.lon = const Value.absent(),
     this.tz = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.population = const Value.absent(),
+    this.search = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CitiesCompanion.insert({
@@ -6414,6 +6537,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
     required double lat,
     required double lon,
     required String tz,
+    this.kind = const Value.absent(),
+    this.population = const Value.absent(),
+    this.search = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        nameEn = Value(nameEn),
@@ -6432,6 +6558,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
     Expression<double>? lat,
     Expression<double>? lon,
     Expression<String>? tz,
+    Expression<String>? kind,
+    Expression<int>? population,
+    Expression<String>? search,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -6443,6 +6572,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
       if (lat != null) 'lat': lat,
       if (lon != null) 'lon': lon,
       if (tz != null) 'tz': tz,
+      if (kind != null) 'kind': kind,
+      if (population != null) 'population': population,
+      if (search != null) 'search': search,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -6456,6 +6588,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
     Value<double>? lat,
     Value<double>? lon,
     Value<String>? tz,
+    Value<String>? kind,
+    Value<int>? population,
+    Value<String>? search,
     Value<int>? rowid,
   }) {
     return CitiesCompanion(
@@ -6467,6 +6602,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
       lat: lat ?? this.lat,
       lon: lon ?? this.lon,
       tz: tz ?? this.tz,
+      kind: kind ?? this.kind,
+      population: population ?? this.population,
+      search: search ?? this.search,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6498,6 +6636,15 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
     if (tz.present) {
       map['tz'] = Variable<String>(tz.value);
     }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (population.present) {
+      map['population'] = Variable<int>(population.value);
+    }
+    if (search.present) {
+      map['search'] = Variable<String>(search.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -6515,6 +6662,9 @@ class CitiesCompanion extends UpdateCompanion<CityRow> {
           ..write('lat: $lat, ')
           ..write('lon: $lon, ')
           ..write('tz: $tz, ')
+          ..write('kind: $kind, ')
+          ..write('population: $population, ')
+          ..write('search: $search, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -10448,6 +10598,9 @@ typedef $$CitiesTableCreateCompanionBuilder =
       required double lat,
       required double lon,
       required String tz,
+      Value<String> kind,
+      Value<int> population,
+      Value<String> search,
       Value<int> rowid,
     });
 typedef $$CitiesTableUpdateCompanionBuilder =
@@ -10460,6 +10613,9 @@ typedef $$CitiesTableUpdateCompanionBuilder =
       Value<double> lat,
       Value<double> lon,
       Value<String> tz,
+      Value<String> kind,
+      Value<int> population,
+      Value<String> search,
       Value<int> rowid,
     });
 
@@ -10508,6 +10664,21 @@ class $$CitiesTableFilterComposer extends Composer<_$ContentDb, $CitiesTable> {
 
   ColumnFilters<String> get tz => $composableBuilder(
     column: $table.tz,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get population => $composableBuilder(
+    column: $table.population,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get search => $composableBuilder(
+    column: $table.search,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -10560,6 +10731,21 @@ class $$CitiesTableOrderingComposer
     column: $table.tz,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get population => $composableBuilder(
+    column: $table.population,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get search => $composableBuilder(
+    column: $table.search,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CitiesTableAnnotationComposer
@@ -10596,6 +10782,17 @@ class $$CitiesTableAnnotationComposer
 
   GeneratedColumn<String> get tz =>
       $composableBuilder(column: $table.tz, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get population => $composableBuilder(
+    column: $table.population,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get search =>
+      $composableBuilder(column: $table.search, builder: (column) => column);
 }
 
 class $$CitiesTableTableManager
@@ -10634,6 +10831,9 @@ class $$CitiesTableTableManager
                 Value<double> lat = const Value.absent(),
                 Value<double> lon = const Value.absent(),
                 Value<String> tz = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> population = const Value.absent(),
+                Value<String> search = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CitiesCompanion(
                 id: id,
@@ -10644,6 +10844,9 @@ class $$CitiesTableTableManager
                 lat: lat,
                 lon: lon,
                 tz: tz,
+                kind: kind,
+                population: population,
+                search: search,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -10656,6 +10859,9 @@ class $$CitiesTableTableManager
                 required double lat,
                 required double lon,
                 required String tz,
+                Value<String> kind = const Value.absent(),
+                Value<int> population = const Value.absent(),
+                Value<String> search = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CitiesCompanion.insert(
                 id: id,
@@ -10666,6 +10872,9 @@ class $$CitiesTableTableManager
                 lat: lat,
                 lon: lon,
                 tz: tz,
+                kind: kind,
+                population: population,
+                search: search,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

@@ -255,6 +255,8 @@ interface Person {
   profileId: string;
   name: string;
   cityId: string;
+  /** The city in words: the typed name, else the list's (01-accounts §5.2). */
+  city?: string;
   email: string | null;
   emailVerified: boolean;
   phone: string | null;
@@ -272,7 +274,7 @@ function personRow(p: Person): string {
     ? `${esc(p.email)} ${p.emailVerified ? '<span title="Confirmed">✓</span>' : '<span class="muted">(not confirmed)</span>'}`
     : '<span class="muted">—</span>';
   const added = p.addedByAdmin ? ' <span class="muted" title="Added on this website">· added here</span>' : '';
-  return `<tr><td>${esc(p.name)}${added}</td><td>${esc(cityLabel(p.cityId))}</td><td>${email}</td><td>${esc(p.phone ?? '—')}</td>
+  return `<tr><td>${esc(p.name)}${added}</td><td>${esc(p.city ?? cityLabel(p.cityId))}</td><td>${email}</td><td>${esc(p.phone ?? '—')}</td>
     <td>${esc((p.createdAt ?? '').slice(0, 10))}</td><td>${esc(p.lastSeenDay ?? '—')}</td><td>${p.groups.map(esc).join(', ') || '<span class="muted">—</span>'}</td>
     <td><button class="danger" data-delete="${esc(p.profileId)}" data-name="${esc(p.name)}">Delete</button></td></tr>`;
 }
@@ -327,43 +329,67 @@ async function everyone(): Promise<void> {
   await load();
 }
 
-const COUNTRIES: Record<string, string> = {
-  IN: 'India', US: 'United States', CA: 'Canada', GB: 'United Kingdom', AU: 'Australia', PK: 'Pakistan',
-  NZ: 'New Zealand', AE: 'United Arab Emirates',
-};
-
 /** 4.4a (owner, 2026-12-03): add a person. Name and city are required,
- *  email and phone optional; nothing is sent to them. */
+ *  email and phone optional; nothing is sent to them. The city is any of the
+ *  app's (the 92 and every city of 15,000 people or more, searched as you
+ *  type), or one typed by hand and placed at a time zone (01-accounts §5.2). */
 async function addPersonForm(onAdded: () => void): Promise<void> {
   const out = document.getElementById('addperson')!;
-  const { cities } = await api<{ cities: { id: string; country: string }[] }>('GET', '/cities');
-  const byCountry = new Map<string, string[]>();
-  for (const c of cities) byCountry.set(c.country, [...(byCountry.get(c.country) ?? []), c.id]);
-  const order = [...byCountry.keys()].sort((a, b) => (a === 'IN' ? -1 : b === 'IN' ? 1 : (COUNTRIES[a] ?? a).localeCompare(COUNTRIES[b] ?? b)));
-  const options = order
-    .map((k) => `<optgroup label="${esc(COUNTRIES[k] ?? k)}">${byCountry
-      .get(k)!
-      .sort((a, b) => cityLabel(a).localeCompare(cityLabel(b)))
-      .map((id) => `<option value="${esc(id)}">${esc(cityLabel(id))}</option>`)
-      .join('')}</optgroup>`)
+  const { zones } = await api<{ zones: { id: string; country: string }[] }>('GET', '/cities');
+  const zoneOptions = zones
+    .map((z) => z.id.slice(3))
+    .sort()
+    .map((z) => `<option value="tz:${esc(z)}"${z === 'Asia/Kolkata' ? ' selected' : ''}>${esc(z)}</option>`)
     .join('');
   out.innerHTML = `<h3>Add a person</h3>
     <p class="muted">Name and city are required. Nothing is sent to them. With an email, they can bring this profile onto their phone later by setting Hazri up with the same email.</p>
     <div class="row" style="flex-wrap:wrap;align-items:flex-start">
       <label><span>Name *</span><input id="ap-name" size="24" maxlength="60"><small class="error" id="ap-name-err"></small></label>
-      <label><span>City *</span><select id="ap-city"><option value="">Choose a city</option>${options}</select><small class="error" id="ap-cityId-err"></small></label>
+      <label id="ap-listed"><span>City *</span><input id="ap-city" list="ap-city-list" size="28" placeholder="Type to search any city" autocomplete="off"><datalist id="ap-city-list"></datalist><small class="error" id="ap-cityId-err"></small></label>
+      <label id="ap-typed-name" hidden><span>City's name *</span><input id="ap-cityName" size="22" maxlength="60"><small class="error" id="ap-cityName-err"></small></label>
+      <label id="ap-typed-zone" hidden><span>Time zone (where it shows on the globe)</span><select id="ap-zone">${zoneOptions}</select></label>
       <label><span>Email</span><input id="ap-email" type="email" size="26"><small class="error" id="ap-email-err"></small></label>
       <label><span>Phone</span><input id="ap-phone" type="tel" size="16"></label>
       <button id="ap-add" style="align-self:flex-end">Add person</button>
-    </div>`;
+    </div>
+    <label class="small"><input type="checkbox" id="ap-typed"> The city is not in the list: type its name</label>`;
   const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  // What the search showed, label -> id, so the chosen text names one city.
+  const shown = new Map<string, string>();
+  const labelOf = (c: { name: string; country: string }) => `${c.name}, ${c.country}`;
+  let seq = 0;
+  const cityInput = document.getElementById('ap-city') as HTMLInputElement;
+  cityInput.oninput = async () => {
+    const q = cityInput.value.trim();
+    if (shown.has(q)) return;
+    const mine = ++seq;
+    const { cities } = await api<{ cities: { id: string; country: string; name: string }[] }>('GET', `/cities?q=${encodeURIComponent(q)}`);
+    if (mine !== seq) return;
+    shown.clear();
+    for (const c of cities) shown.set(labelOf(c), c.id);
+    document.getElementById('ap-city-list')!.innerHTML = [...shown.keys()].map((k) => `<option value="${esc(k)}"></option>`).join('');
+  };
+  const typedBox = document.getElementById('ap-typed') as HTMLInputElement;
+  typedBox.onchange = () => {
+    document.getElementById('ap-listed')!.hidden = typedBox.checked;
+    document.getElementById('ap-typed-name')!.hidden = !typedBox.checked;
+    document.getElementById('ap-typed-zone')!.hidden = !typedBox.checked;
+  };
   const btn = document.getElementById('ap-add') as HTMLButtonElement;
   btn.onclick = async () => {
-    for (const f of ['name', 'cityId', 'email']) document.getElementById(`ap-${f}-err`)!.textContent = '';
-    const body = { name: val('ap-name'), cityId: val('ap-city'), email: val('ap-email'), phone: val('ap-phone') };
+    for (const f of ['name', 'cityId', 'cityName', 'email']) document.getElementById(`ap-${f}-err`)!.textContent = '';
+    const typed = typedBox.checked;
+    const body = {
+      name: val('ap-name'),
+      cityId: typed ? val('ap-zone') : shown.get(val('ap-city')) ?? '',
+      cityName: typed ? val('ap-cityName') : undefined,
+      email: val('ap-email'),
+      phone: val('ap-phone'),
+    };
     const missing: Record<string, string> = {};
     if (!body.name) missing.name = 'Enter a name';
-    if (!body.cityId) missing.cityId = 'Choose a city';
+    if (typed && !body.cityName) missing.cityName = "Type the city's name";
+    if (!typed && !body.cityId) missing.cityId = 'Choose a city from the list';
     if (Object.keys(missing).length) {
       for (const [k, m] of Object.entries(missing)) document.getElementById(`ap-${k}-err`)!.textContent = m;
       return;
@@ -372,8 +398,7 @@ async function addPersonForm(onAdded: () => void): Promise<void> {
     try {
       await api('POST', '/people', body);
       alert(`${body.name} was added.`);
-      for (const id of ['ap-name', 'ap-email', 'ap-phone']) (document.getElementById(id) as HTMLInputElement).value = '';
-      (document.getElementById('ap-city') as HTMLSelectElement).value = '';
+      for (const id of ['ap-name', 'ap-email', 'ap-phone', 'ap-city', 'ap-cityName']) (document.getElementById(id) as HTMLInputElement).value = '';
       onAdded();
     } catch (e) {
       if (e instanceof ApiError && e.code === 'EMAIL_EXISTS') {
@@ -392,18 +417,34 @@ async function addPersonForm(onAdded: () => void): Promise<void> {
   };
 }
 
+/** 4.4b (owner, 2026-12-03): every city typed by hand, as typed, with how
+ *  many people name it, so one typed often can be added to the list. */
+async function typedCities(): Promise<void> {
+  const out = document.getElementById('typedcities')!;
+  const { cities } = await api<{ cities: { name: string; zone: string; country: string; people: number }[] }>('GET', '/people/typed-cities');
+  out.innerHTML = `<h3>Typed cities</h3>
+    <p class="muted">Cities people typed because the list did not have them. Each shows on the globe at its time zone's point.</p>
+    ${cities.length === 0
+      ? '<p class="muted">None yet.</p>'
+      : `<table><thead><tr><th>City</th><th>Country</th><th>Time zone</th><th>People</th></tr></thead><tbody>${cities
+          .map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.country)}</td><td>${esc(c.zone)}</td><td>${c.people}</td></tr>`)
+          .join('')}</tbody></table>`}`;
+}
+
 async function people(): Promise<void> {
   html(`<h2>People</h2><div class="card"><div class="row"><label><span>Email</span><input id="email" type="email" size="32"></label><button id="find">Look up</button></div><div id="person"></div></div>
     <div class="card" id="addperson"><p class="muted">Loading…</p></div>
-    <div class="card" id="everyone"><p class="muted">Loading…</p></div>`);
+    <div class="card" id="everyone"><p class="muted">Loading…</p></div>
+    <div class="card" id="typedcities"><p class="muted">Loading…</p></div>`);
   void everyone().catch(fail);
+  void typedCities().catch(fail);
   void addPersonForm(() => void everyone().catch(fail)).catch(fail);
   document.getElementById('find')!.onclick = async () => {
     const email = (document.getElementById('email') as HTMLInputElement).value.trim();
     const out = document.getElementById('person')!;
     try {
       const p = (await api<{ person: Record<string, unknown> }>('GET', `/people?email=${encodeURIComponent(email)}`)).person;
-      out.innerHTML = `<table>${['name', 'email', 'cityId', 'emailVerified', 'createdAt', 'lastSeenDay', 'activeCustomGroups', 'groupLimit']
+      out.innerHTML = `<table>${['name', 'email', 'city', 'emailVerified', 'createdAt', 'lastSeenDay', 'activeCustomGroups', 'groupLimit']
         .map((k) => `<tr><th>${k}</th><td>${esc(p[k])}</td></tr>`)
         .join('')}</table>
         <div class="row"><label><span>Set group limit (5–100)</span><input id="limit" type="number" min="5" max="100" value="${esc(p.groupLimit)}"></label><button id="setlimit">Set</button>

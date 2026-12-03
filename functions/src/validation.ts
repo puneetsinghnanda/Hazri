@@ -1,9 +1,11 @@
 // 01-accounts.md §5: normalise first, then validate the normalised value.
 // The server is authoritative; the app runs the same rules.
 import { createHash } from 'node:crypto';
-import { isCityId } from './reference';
+import { isCityId, isTypedCityId } from './reference';
 
 export const NAME_REGEX = new RegExp("^[\\p{L}\\p{M}][\\p{L}\\p{M} .'\\-]{1,49}$", 'u');
+/** A city typed by hand (01-accounts §5.2): letters, digits, spaces and . , ' ( ) -, 2–60. */
+export const CITY_NAME_REGEX = new RegExp("^[\\p{L}\\p{M}\\p{N}][\\p{L}\\p{M}\\p{N} .,'()\\-]{1,59}$", 'u');
 export const EMAIL_REGEX = new RegExp('^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$', 'u');
 
 export const MESSAGES = {
@@ -12,6 +14,7 @@ export const MESSAGES = {
   emailEmpty: 'Please enter your email',
   emailInvalid: 'Please enter a valid email address',
   cityEmpty: 'Please choose your city',
+  cityNameInvalid: "Please type your city's name",
 } as const;
 
 /** Length in Unicode code points (§5 "Length checks count Unicode code points"). */
@@ -66,6 +69,19 @@ export function validateCityId(raw: unknown): string | null {
   return null;
 }
 
+/**
+ * The typed name that goes with a city (01-accounts §5.2): required for a
+ * `tz:` id, whose point is only its time zone's, and dropped (null) for any
+ * other, whose name comes from the list. Normalised as a name is.
+ */
+export function validateCityName(cityId: string, raw: unknown): { value: string | null } | { error: string } {
+  if (!isTypedCityId(cityId)) return { value: null };
+  const name = normalizeName(raw);
+  const n = codePoints(name);
+  if (n < 2 || n > 60 || !CITY_NAME_REGEX.test(name)) return { error: MESSAGES.cityNameInvalid };
+  return { value: name };
+}
+
 export function sha256Hex(s: string): string {
   return createHash('sha256').update(s, 'utf8').digest('hex');
 }
@@ -80,6 +96,8 @@ export interface ProfileInput {
   email: string | null;
   phone: string | null;
   cityId: string;
+  /** The typed name of a `tz:` city, else null (01-accounts §5.2). */
+  cityName: string | null;
 }
 
 /** POST /profile body (§6.2 step 1): every failing field in `fields`. */
@@ -97,6 +115,8 @@ export function validateProfileInput(body: Record<string, unknown>): { value: Pr
   if (e) fields.email = e;
   const c = validateCityId(cityId);
   if (c) fields.cityId = c;
+  const cn = c ? { value: null } : validateCityName(cityId, body.cityName);
+  if ('error' in cn) fields.cityName = cn.error;
   if (Object.keys(fields).length > 0) return { fields };
-  return { value: { name, email: email === '' ? null : email, phone, cityId } };
+  return { value: { name, email: email === '' ? null : email, phone, cityId, cityName: 'value' in cn ? cn.value : null } };
 }

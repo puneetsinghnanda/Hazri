@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/backend/api_exception.dart';
-import '../../../core/db/content_db.dart';
 import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/hazri_colors.dart';
@@ -19,6 +18,7 @@ import '../../settings/ui/screen_scaffold.dart';
 import '../data/profile_api.dart';
 import '../data/profile_controller.dart';
 import '../domain/profile.dart';
+import '../domain/city_choice.dart';
 import '../domain/validators.dart';
 import 'change_email_dialog.dart';
 import 'city_field.dart';
@@ -39,7 +39,7 @@ class ProfileEditScreen extends ConsumerStatefulWidget {
 class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   final _form = GlobalKey<FormState>();
   late final TextEditingController _name;
-  String? _cityId;
+  CityChoice? _city;
   bool _busy = false;
   String? _nameServerError;
 
@@ -48,7 +48,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     super.initState();
     final p = ref.read(profileProvider);
     _name = TextEditingController(text: p?.name ?? '');
-    _cityId = p?.cityId;
+    _city = p?.city;
   }
 
   @override
@@ -60,7 +60,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   bool get _changed {
     final p = ref.read(profileProvider);
     if (p == null) return false;
-    return normalizeName(_name.text) != p.name || _cityId != p.cityId;
+    return normalizeName(_name.text) != p.name || _city != p.city;
   }
 
   Future<void> _save() async {
@@ -75,7 +75,9 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     try {
       final updated = await ref.read(profileApiProvider).update(
             name: name == p.name ? null : name,
-            cityId: _cityId == p.cityId ? null : _cityId,
+            // 01-accounts §5.2: a typed city goes with its name.
+            cityId: _city == null || _city == p.city ? null : _city!.id,
+            cityName: _city == null || _city == p.city || !_city!.typed ? null : normalizeName(_city!.typedName!),
           );
       await ref.read(profileControllerProvider.notifier).setProfile(updated);
       // A new city moves the sunrise in the Amrit Vela message.
@@ -129,8 +131,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               ),
       ),
       children: [
-        if (_cityId != null) ...[
-          _TodayInCity(cityId: _cityId!, savedCityId: p?.cityId),
+        if (_city != null) ...[
+          _TodayInCity(city: _city!, saved: p?.city),
           const SizedBox(height: 14),
         ],
         HazriCard(
@@ -158,11 +160,11 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                 ),
                 const SizedBox(height: 20),
                 CityField(
-                  cityId: _cityId,
+                  city: _city,
                   enabled: !_busy,
                   outlined: true,
                   label: l.profileRowCity,
-                  onChanged: (id) => setState(() => _cityId = id),
+                  onChanged: (choice) => setState(() => _city = choice),
                 ),
                 const SizedBox(height: 20),
                 if (p != null) _EmailRow(profile: p, enabled: !_busy),
@@ -262,10 +264,10 @@ class _EmailRow extends StatelessWidget {
 /// out on the phone as Today does, and where the city was changed, what it
 /// was (design 101).
 class _TodayInCity extends ConsumerWidget {
-  const _TodayInCity({required this.cityId, required this.savedCityId});
+  const _TodayInCity({required this.city, required this.saved});
 
-  final String cityId;
-  final String? savedCityId;
+  final CityChoice city;
+  final CityChoice? saved;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -273,10 +275,11 @@ class _TodayInCity extends ConsumerWidget {
     final l = L.of(context);
     final dates = HazriDates.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    CityRow? find(String? id) => cities.where((x) => x.id == id).firstOrNull;
-    final city = find(cityId);
-    final was = savedCityId != null && savedCityId != cityId ? find(savedCityId) : null;
+    // A city typed by hand has its time zone's point for the sun (§5.2).
+    final row = ref.watch(cityRowProvider(this.city.id)).value;
+    final name = cityChoiceLabel(ref, this.city, lang) ?? '';
+    final was = saved != null && saved != this.city ? cityChoiceLabel(ref, saved, lang) : null;
+    final city = row;
     final today = ref.watch(clockProvider).today();
     final sunrise = city == null ? null : SolarService.sunrise(today, city.lat, city.lon)?.toLocal();
     final sunset = city == null ? null : SolarService.sunset(today, city.lat, city.lon)?.toLocal();
@@ -330,12 +333,12 @@ class _TodayInCity extends ConsumerWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                l.profileEditTodayIn(city == null ? cityId : cityName(city, lang)),
+                l.profileEditTodayIn(name),
                 style: HazriText.bodyStrong.copyWith(fontSize: 15, fontWeight: FontWeight.w700, color: c.ink),
               ),
               if (was != null)
                 HazriChip(
-                  label: l.profileEditChangedFrom(cityName(was, lang)),
+                  label: l.profileEditChangedFrom(was),
                   background: c.kesriSoft,
                   foreground: c.kesriInk,
                   minHeight: 26,

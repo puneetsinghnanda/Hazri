@@ -131,7 +131,7 @@ class _QuizBoardScreenState extends ConsumerState<QuizBoardScreen> {
       place: r.place,
       name: r.you ? l.quizYou : r.name,
       initials: initialsOf(r.name),
-      city: cityName(ref, r.cityId, language),
+      city: cityName(ref, r.cityId, language, typed: r.cityName),
       score: r.score,
       you: r.you,
     );

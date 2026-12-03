@@ -9,6 +9,8 @@ export interface BoardRow {
   place: number;
   displayName: string;
   cityId: string | null;
+  /** The typed name of a `tz:` city (01-accounts §5.2); absent on older rows. */
+  cityName?: string | null;
   score: number;
   memberKey: string;
 }
@@ -36,6 +38,7 @@ export async function buildBoard(db: Firestore, id: string, period: Period, day:
     top.docs.map((d) => ({
       displayName: (d.get('displayName') as string) ?? '',
       cityId: (d.get('cityId') as string | null) ?? null,
+      cityName: (d.get('cityName') as string | null) ?? null,
       score: d.get('score') as number,
       memberKey: d.get('memberKey') as string,
     })),
@@ -67,7 +70,7 @@ export async function backfillAllTime(db: Firestore, now: Date): Promise<boolean
     return false;
   }
   const months = await db.collection('quizScores').where('boardId', '>=', 'm').where('boardId', '<', 'n').get();
-  const sums = new Map<string, { scope: string; memberKey: string; score: number; displayName: string; cityId: string | null; reachedAt: Timestamp }>();
+  const sums = new Map<string, { scope: string; memberKey: string; score: number; displayName: string; cityId: string | null; cityName: string | null; reachedAt: Timestamp }>();
   for (const d of months.docs) {
     const board = d.get('boardId') as string;
     const scope = board.slice(board.indexOf('_') + 1);
@@ -82,6 +85,7 @@ export async function backfillAllTime(db: Firestore, now: Date): Promise<boolean
       score: (was?.score ?? 0) + ((d.get('score') as number) ?? 0),
       displayName: newer ? ((d.get('displayName') as string) ?? '') : was!.displayName,
       cityId: newer ? ((d.get('cityId') as string | null) ?? null) : was!.cityId,
+      cityName: newer ? ((d.get('cityName') as string | null) ?? null) : was!.cityName,
       reachedAt: newer ? reachedAt : was!.reachedAt,
     });
   }
@@ -96,6 +100,7 @@ export async function backfillAllTime(db: Firestore, now: Date): Promise<boolean
         score: r.score,
         displayName: r.displayName,
         cityId: r.cityId,
+        cityName: r.cityName,
         reachedAt: r.reachedAt,
         deleteAt: Timestamp.fromDate(deleteAtOf('all', '')),
       });

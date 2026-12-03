@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/router.dart';
 import '../../../core/backend/api_exception.dart';
-import '../../../core/db/content_db.dart';
-import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/theme/hazri_colors.dart';
@@ -14,6 +12,7 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_mark.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../profile/data/profile_controller.dart';
+import '../../profile/domain/city_choice.dart';
 import '../../profile/domain/validators.dart';
 import '../../profile/ui/city_field.dart';
 import '../../profile/ui/city_picker_sheet.dart';
@@ -37,7 +36,7 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _email = TextEditingController();
-  String? _cityId;
+  CityChoice? _city;
   String? _cityError;
   Map<String, String> _serverErrors = const {};
   bool _submitted = false;
@@ -61,11 +60,10 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
 
   Future<void> _create() async {
     final l = L.of(context);
-    final known = {for (final CityRow c in ref.read(citiesProvider).value ?? const []) c.id};
     setState(() {
       _submitted = true;
       _serverErrors = const {};
-      final e = validateCity(_cityId, known);
+      final e = validateCityChoice(_city);
       _cityError = e == null ? null : ProfileMessages.field(l, e);
     });
     if (!_form.currentState!.validate() || _cityError != null) return;
@@ -75,7 +73,8 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
       final outcome = await ref.read(profileControllerProvider.notifier).create(
             name: normalizeName(_name.text),
             email: email.isEmpty ? null : email,
-            cityId: _cityId!,
+            cityId: _city!.id,
+            cityName: _city!.typed ? normalizeName(_city!.typedName!) : null,
           );
       if (!mounted) return;
       switch (outcome) {
@@ -92,7 +91,7 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
         case 'VALIDATION_ERROR':
           setState(() {
             _serverErrors = {for (final f in e.fields.entries) f.key: ProfileMessages.serverField(l, f.value)};
-            _cityError = _serverErrors['cityId'];
+            _cityError = _serverErrors['cityId'] ?? _serverErrors['cityName'];
           });
           _form.currentState!.validate();
         case 'EMAIL_EXISTS':
@@ -131,7 +130,7 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
               const SizedBox(height: 6),
               Text(l.setupProfileLead, style: HazriText.bodySmall.copyWith(color: c.ink2)),
               const SizedBox(height: 14),
-              _CardPreview(name: _name.text.trim(), cityId: _cityId, email: _email.text.trim()),
+              _CardPreview(name: _name.text.trim(), city: _city, email: _email.text.trim()),
               const SizedBox(height: 14),
               HazriCard(
                 padding: const EdgeInsets.fromLTRB(14, 20, 14, 14),
@@ -150,12 +149,12 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
                       ),
                       const SizedBox(height: 18),
                       CityField(
-                        cityId: _cityId,
+                        city: _city,
                         enabled: !_busy,
                         outlined: true,
                         errorText: _cityError,
-                        onChanged: (id) => setState(() {
-                          _cityId = id;
+                        onChanged: (choice) => setState(() {
+                          _city = choice;
                           _cityError = null;
                         }),
                       ),
@@ -197,10 +196,10 @@ class _SetupProfileStepState extends ConsumerState<SetupProfileStep> {
 /// what has been typed so far: "Your name", "Your city" and "Your email"
 /// until each is filled.
 class _CardPreview extends ConsumerWidget {
-  const _CardPreview({required this.name, required this.cityId, required this.email});
+  const _CardPreview({required this.name, required this.city, required this.email});
 
   final String name;
-  final String? cityId;
+  final CityChoice? city;
   final String email;
 
   @override
@@ -208,8 +207,7 @@ class _CardPreview extends ConsumerWidget {
     final l = L.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     const white = Colors.white;
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    final city = cities.where((x) => x.id == cityId).firstOrNull;
+    final place = cityChoiceLabel(ref, city, lang);
     final line = HazriText.bodySmall.copyWith(color: white.withValues(alpha: 0.85));
     final empty = line.copyWith(color: white.withValues(alpha: 0.55));
     Widget row(String icon, String? text, String placeholder) => Padding(
@@ -263,7 +261,7 @@ class _CardPreview extends ConsumerWidget {
                   color: name.isEmpty ? white.withValues(alpha: 0.55) : white,
                 ),
               ),
-              row(HazriIconData.pin, city == null ? null : cityName(city, lang), l.cardYourCity),
+              row(HazriIconData.pin, place, l.cardYourCity),
               row(HazriIconData.mail, email, l.cardYourEmail),
             ],
           ),

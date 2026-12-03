@@ -961,8 +961,7 @@ class LHi extends L {
   String get cityPickerUseLocation => 'मेरी जगह का उपयोग करें';
 
   @override
-  String get cityPickerNoResults =>
-      'कोई शहर नहीं मिला। पास का कोई बड़ा शहर देखें।';
+  String get cityPickerNoResults => 'कोई शहर नहीं मिला।';
 
   @override
   String get cityPickerNote =>
@@ -1017,7 +1016,7 @@ class LHi extends L {
 
   @override
   String get aboutCityDataBody =>
-      'शहरों के नाम, निर्देशांक और समय-क्षेत्र ऐप में ही हैं और कभी कहीं नहीं भेजे जाते।';
+      'शहरों के नाम, निर्देशांक और समय-क्षेत्र ऐप में ही हैं और कभी कहीं नहीं भेजे जाते। दुनिया के शहर GeoNames (geonames.org) से हैं, CC BY 4.0।';
 
   @override
   String get aboutVicharBody =>
@@ -2814,13 +2813,30 @@ class LHi extends L {
   String get profileErrCityEmpty => 'कृपया अपना शहर चुनें';
 
   @override
+  String get profileErrCityName => 'कृपया अपने शहर का नाम लिखें';
+
+  @override
+  String get cityPickerTypeIt => 'आपका शहर नहीं मिला? उसका नाम लिखें';
+
+  @override
+  String get cityTypedTitle => 'अपना शहर लिखें';
+
+  @override
+  String get cityTypedField => 'आपके शहर का नाम';
+
+  @override
+  String cityTypedNote(String place) {
+    return 'हाज़री आपको ग्लोब पर $place में दिखाती है, जो आपके फ़ोन का समय क्षेत्र है, और सूर्योदय व सूर्यास्त का समय वहीं से निकालती है।';
+  }
+
+  @override
+  String get cityTypedUse => 'यह शहर चुनें';
+
+  @override
   String get profileCityChoose => 'अपना शहर चुनें';
 
   @override
   String get profileCitySearch => 'शहर खोजें';
-
-  @override
-  String get profileCityNearest => 'सूची में नहीं? सबसे नज़दीकी शहर चुनें।';
 
   @override
   String get profileSavedTitle => 'प्रोफ़ाइल सहेजी गई';

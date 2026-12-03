@@ -270,6 +270,9 @@
     "covered_to": "2027-04-13"
   },
   "cities": 92,
+  "world_cities": 33914,
+  "world_cities_merged_into_core": 92,
+  "tz_points": 432,
   "saakhis": [
     {
       "id": "bhai-lalo-malik-bhago",
@@ -329,7 +332,7 @@
     "questions": 340,
     "days": 92
   },
-  "content_version": 14,
-  "source_digest": "a57d723ed694150c",
-  "bytes": 5066752
+  "content_version": 15,
+  "source_digest": "4e1e1d6788022261",
+  "bytes": 10141696
 }

@@ -133,17 +133,23 @@ class ProfileController extends Notifier<ProfileState> {
   /// POST /profile, or, with no connection, keep the details to send at the
   /// next start (F10). An [ApiException] (a wrong field, an email that exists)
   /// is left to the caller.
-  Future<CreateOutcome> create({required String name, String? email, String? phone, required String cityId}) async {
+  Future<CreateOutcome> create({
+    required String name,
+    String? email,
+    String? phone,
+    required String cityId,
+    String? cityName,
+  }) async {
     try {
       _trace('create: sent');
-      final p = await _api.create(name: name, email: email, phone: phone, cityId: cityId);
+      final p = await _api.create(name: name, email: email, phone: phone, cityId: cityId, cityName: cityName);
       _trace('create: made');
       await _prefs.remove(kPending);
       await setProfile(p);
       return ProfileCreated(p);
     } on NetworkException {
       _trace('create: no network, kept on the phone');
-      await _prefs.setString(kPending, jsonEncode({'name': name, 'email': email, 'phone': phone, 'cityId': cityId}));
+      await _prefs.setString(kPending, jsonEncode({'name': name, 'email': email, 'phone': phone, 'cityId': cityId, 'cityName': cityName}));
       return const ProfileKept();
     }
   }
@@ -158,6 +164,7 @@ class ProfileController extends Notifier<ProfileState> {
         email: j['email'] as String?,
         phone: j['phone'] as String?,
         cityId: j['cityId']! as String,
+        cityName: j['cityName'] as String?,
       );
     } on ApiException catch (e) {
       // The details were refused (an email already in use, say): drop them,

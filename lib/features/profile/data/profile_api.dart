@@ -18,17 +18,19 @@ class ProfileApi {
     String? email,
     String? phone,
     required String cityId,
+    String? cityName,
   }) async =>
       _profile(await _api.post('/profile', {
         'name': name,
         'email': ?email,
         'phone': ?phone,
         'cityId': cityId,
+        'cityName': ?cityName,
       }));
 
-  /// §13.8: name and/or city.
-  Future<Profile> update({String? name, String? cityId}) async =>
-      _profile(await _api.patch('/profile', {'name': ?name, 'cityId': ?cityId}));
+  /// §13.8: name and/or city; a city typed by hand carries its name (§5.2).
+  Future<Profile> update({String? name, String? cityId, String? cityName}) async =>
+      _profile(await _api.patch('/profile', {'name': ?name, 'cityId': ?cityId, 'cityName': ?cityName}));
 
   /// §6.3. Returns the cooldown in seconds.
   Future<int> sendVerification() async =>

@@ -30,6 +30,7 @@ abstract final class ProfileMessages {
         FieldError.emailEmpty => l.profileErrEmailEmpty,
         FieldError.emailInvalid => l.profileErrEmailInvalid,
         FieldError.cityEmpty => l.profileErrCityEmpty,
+        FieldError.cityNameInvalid => l.profileErrCityName,
       };
 
   /// A server field message in the reader's language; as sent if unknown.

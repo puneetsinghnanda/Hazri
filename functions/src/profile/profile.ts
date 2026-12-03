@@ -16,6 +16,8 @@ export interface ProfileDoc {
   emailNormalized: string | null;
   phone: string | null;
   cityId: string;
+  /** The name typed for a `tz:` city (01-accounts §5.2); absent or null otherwise. */
+  cityName?: string | null;
   lastSeenDay: string | null;
   emailVerified: boolean;
   emailVerifiedAt: Timestamp | null;
@@ -41,6 +43,8 @@ export interface ProfileDto {
   email: string | null;
   phone: string | null;
   cityId: string;
+  /** The typed name of a `tz:` city, else null (01-accounts §5.2). */
+  cityName: string | null;
   emailVerified: boolean;
   createdAt: string | null;
   /** 13.8: the address waiting to be confirmed, or null. */
@@ -55,6 +59,7 @@ export function profileDto(p: ProfileDoc): ProfileDto {
     email: p.email ?? null,
     phone: p.phone ?? null,
     cityId: p.cityId,
+    cityName: p.cityName ?? null,
     emailVerified: p.emailVerified === true,
     createdAt: toIso(p.createdAt),
     pendingEmail: p.pendingEmail ?? null,

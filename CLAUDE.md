@@ -561,6 +561,13 @@ is true of the code now, then what is live, then what is still open.
   Function through **Brevo** (`BREVO_API_KEY` is a Functions secret, never
   in git; the domain is authenticated in the `hazri.me` zone). Without the
   key the endpoints answer `503 EMAIL_NOT_CONFIGURED` and the app says so.
+  **The city is any of about 34,000** (owner, 2026-12-03, `01-accounts.md`
+  §5.2): the 92 and every GeoNames city of 15,000 people or more in
+  content.db (version 15), searched in the picker; a city it lacks is typed
+  by hand, stored as `tz:<phone zone>` with `cityName`, and drawn at that
+  zone's point. The server counts the 92 plus every city in `cityUse` for the
+  globes, so a person added on the admin website in São Paulo is on it; the
+  admin's People page lists the typed cities.
   No account has a password, there is no sign-in screen, and nothing in
   `lib/` calls a password API -- `test/features/no_password_test.dart` fails
   if one appears.

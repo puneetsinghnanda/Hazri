@@ -140,7 +140,7 @@ describeEmu('Gurmat Quiz', () => {
     expect(me.body.days['2026-10-27']).toBe(140);
 
     const topicDay = await h.as('u1').get(`/api/v1/quiz/board?period=day&scope=${TOPIC}`);
-    expect(topicDay.body.rows).toEqual([{ place: 1, name: 'Harpreet K.', cityId: 'amritsar', score: 40, you: true }]);
+    expect(topicDay.body.rows).toEqual([{ place: 1, name: 'Harpreet K.', cityId: 'amritsar', cityName: null, score: 40, you: true }]);
     expect(topicDay.body.me).toEqual({ score: 40, place: 1 });
     const everyoneWeek = await h.as('u1').get('/api/v1/quiz/board?period=week&scope=all');
     expect(everyoneWeek.body.boardId).toBe('w2026-W44_all');
@@ -165,7 +165,7 @@ describeEmu('Gurmat Quiz', () => {
     await play('u1', 2);
     const all = await h.as('u1').get('/api/v1/quiz/board?period=all&scope=all');
     expect(all.body.boardId).toBe('a_all');
-    expect(all.body.rows).toEqual([{ place: 1, name: 'Harpreet K.', cityId: 'amritsar', score: 60, you: true }]);
+    expect(all.body.rows).toEqual([{ place: 1, name: 'Harpreet K.', cityId: 'amritsar', cityName: null, score: 60, you: true }]);
     const topic = await h.as('u1').get(`/api/v1/quiz/board?period=all&scope=${TOPIC}`);
     expect(topic.body.me).toEqual({ score: 60, place: 1 });
     const month = await h.as('u1').get('/api/v1/quiz/board?period=month&scope=all');
@@ -208,7 +208,7 @@ describeEmu('Gurmat Quiz', () => {
       expect(day.body.rows).toEqual([]);
       for (const period of ['week', 'month']) {
         const b = await h.as('u1').get(`/api/v1/quiz/board?period=${period}&scope=${scope}`);
-        expect(b.body.rows).toEqual([{ place: 1, name: 'Harpreet K.', cityId: 'amritsar', score: 30, you: true }]);
+        expect(b.body.rows).toEqual([{ place: 1, name: 'Harpreet K.', cityId: 'amritsar', cityName: null, score: 30, you: true }]);
         expect(b.body.me).toEqual({ score: 30, place: 1 });
       }
     }

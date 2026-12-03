@@ -12,7 +12,7 @@
     "test": "jest --selectProjects unit",
     "test:emulator": "jest --selectProjects emulator --runInBand",
     "test:all": "jest --runInBand",
-    "gen": "node scripts/gen-notif-strings.mjs && node scripts/gen-cities.mjs && python3 scripts/gen_banis.py",
+    "gen": "node scripts/gen-notif-strings.mjs && python3 scripts/gen_banis.py",
     "serve": "npm run build && firebase emulators:start --only functions,firestore",
     "deploy": "firebase deploy --only functions"
   },

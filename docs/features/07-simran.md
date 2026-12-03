@@ -219,7 +219,7 @@ Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the thr
 | S-7 | Settings simran length | **Decided 2026-10-07:** removed |
 | S-8 | Old "sitting now" and "sat today" | **Decided 2026-10-07:** removed |
 | S-9 | Somebody without a profile | **Decided 2026-10-07:** sees everybody else on the globe, has no orange dot, is not counted, and gets a banner to create a profile (4.4a) |
-| S-10 | The profile's city comes from the app's list of 92 cities | **Decided 2026-10-07:** yes; somebody whose city is not on it picks the nearest. Cities are added through `tools/content_pipeline/cities.json`. |
+| S-10 | The profile's city comes from the app's list of 92 cities | **Decided 2026-10-07:** yes; somebody whose city is not on it picks the nearest. Cities are added through `tools/content_pipeline/cities.json`. **Amended 2026-12-03** (`01-accounts.md` §5.2): the list is the 92 and every city of 15,000 people or more, a city not on it is typed by hand and drawn at the phone's time zone's point, and the snapshot counts the 92 and every other city a profile names (`cityUse`). |
 | S-11 | Connecting lines on the globe | **Decided 2026-10-08:** yes, design 29's threads from your dot to every other (DR6); without a profile, a web joining all the dots (DR7). **Amended 2026-10-17:** the web is drawn with a profile too, and every thread is an arc with light running along it, as on the website (DR8) |
 | S-12 | Dot size on a quiet day | **Decided 2026-10-17:** one person is the size of your dot; dots grow up to 25 people (SZ1). It used to be relative to the largest city, so a single person drew at the maximum |
 | S-13 | Zoom | **Decided 2026-10-17:** pinch and double tap; every city keeps its own dot at every zoom (ZM1–ZM3, SZ1a) |

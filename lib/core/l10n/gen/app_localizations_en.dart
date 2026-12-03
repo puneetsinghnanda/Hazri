@@ -966,8 +966,7 @@ class LEn extends L {
   String get cityPickerUseLocation => 'Use my location';
 
   @override
-  String get cityPickerNoResults =>
-      'No city matched. Try a nearby larger city.';
+  String get cityPickerNoResults => 'No city matched.';
 
   @override
   String get cityPickerNote =>
@@ -1022,7 +1021,7 @@ class LEn extends L {
 
   @override
   String get aboutCityDataBody =>
-      'City names, coordinates and time zones are bundled with the app and never sent anywhere.';
+      'City names, coordinates and time zones are bundled with the app and never sent anywhere. The world\'s cities are from GeoNames (geonames.org), CC BY 4.0.';
 
   @override
   String get aboutVicharBody =>
@@ -2824,13 +2823,30 @@ class LEn extends L {
   String get profileErrCityEmpty => 'Please choose your city';
 
   @override
+  String get profileErrCityName => 'Please type your city\'s name';
+
+  @override
+  String get cityPickerTypeIt => 'Can\'t find your city? Type its name';
+
+  @override
+  String get cityTypedTitle => 'Type your city';
+
+  @override
+  String get cityTypedField => 'Your city\'s name';
+
+  @override
+  String cityTypedNote(String place) {
+    return 'Hazri shows you on the globe at $place, your phone\'s time zone, and works out sunrise and sunset from there.';
+  }
+
+  @override
+  String get cityTypedUse => 'Use this city';
+
+  @override
   String get profileCityChoose => 'Choose your city';
 
   @override
   String get profileCitySearch => 'Search cities';
-
-  @override
-  String get profileCityNearest => 'Not on the list? Choose the nearest city.';
 
   @override
   String get profileSavedTitle => 'Profile saved';

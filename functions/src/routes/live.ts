@@ -42,12 +42,15 @@ const monthOf = (day: string) => day.slice(0, 7);
 export interface LiveJoin {
   name: string;
   cityId: string | null;
+  /** The typed name of a `tz:` city (01-accounts §5.2). */
+  cityName?: string | null;
   at: string;
 }
 
 export interface LiveMemberRow {
   name: string;
   cityId: string | null;
+  cityName: string | null;
   minutesMonth: number;
 }
 
@@ -68,6 +71,7 @@ interface MemberDoc {
   profileId: string;
   name: string;
   cityId: string | null;
+  cityName?: string | null;
   joinedAt: Timestamp;
   minutes: Record<string, number>;
 }
@@ -143,10 +147,11 @@ export function liveRouter(deps: Deps): Router {
           profileId: p.doc.profileId,
           name,
           cityId: p.doc.cityId ?? null,
+          cityName: p.doc.cityName ?? null,
           joinedAt: Timestamp.fromDate(now),
           minutes: {},
         } satisfies MemberDoc);
-        tx.set(db.doc(`liveGroups/${id}`), { joins: [{ name, cityId: p.doc.cityId ?? null, at: now.toISOString() }, ...joins] }, { merge: true });
+        tx.set(db.doc(`liveGroups/${id}`), { joins: [{ name, cityId: p.doc.cityId ?? null, cityName: p.doc.cityName ?? null, at: now.toISOString() }, ...joins] }, { merge: true });
       });
       await invalidateSnapshot(db);
       res.status(200).json({ result: 'JOINED' });
@@ -264,7 +269,7 @@ export async function buildSnapshot(db: Firestore, now: Date): Promise<Record<Li
         .map((d) => d.data() as MemberDoc)
         .sort((a, b) => a.name.localeCompare(b.name))
         .slice(0, MEMBERS_SHOWN)
-        .map((m) => ({ name: m.name, cityId: m.cityId, minutesMonth: m.minutes?.[month] ?? 0 })),
+        .map((m) => ({ name: m.name, cityId: m.cityId, cityName: m.cityName ?? null, minutesMonth: m.minutes?.[month] ?? 0 })),
     };
   }
   return out;

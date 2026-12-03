@@ -962,8 +962,7 @@ class LPa extends L {
   String get cityPickerUseLocation => 'ਮੇਰੀ ਥਾਂ ਵਰਤੋ';
 
   @override
-  String get cityPickerNoResults =>
-      'ਕੋਈ ਸ਼ਹਿਰ ਨਹੀਂ ਮਿਲਿਆ। ਨੇੜੇ ਦਾ ਕੋਈ ਵੱਡਾ ਸ਼ਹਿਰ ਵੇਖੋ।';
+  String get cityPickerNoResults => 'ਕੋਈ ਸ਼ਹਿਰ ਨਹੀਂ ਮਿਲਿਆ।';
 
   @override
   String get cityPickerNote =>
@@ -1018,7 +1017,7 @@ class LPa extends L {
 
   @override
   String get aboutCityDataBody =>
-      'ਸ਼ਹਿਰਾਂ ਦੇ ਨਾਮ, ਨਿਰਦੇਸ਼ਾਂਕ ਅਤੇ ਸਮਾਂ-ਖੇਤਰ ਐਪ ਵਿੱਚ ਹੀ ਹਨ ਅਤੇ ਕਦੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ।';
+      'ਸ਼ਹਿਰਾਂ ਦੇ ਨਾਮ, ਨਿਰਦੇਸ਼ਾਂਕ ਅਤੇ ਸਮਾਂ-ਖੇਤਰ ਐਪ ਵਿੱਚ ਹੀ ਹਨ ਅਤੇ ਕਦੇ ਕਿਤੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ। ਦੁਨੀਆ ਦੇ ਸ਼ਹਿਰ GeoNames (geonames.org) ਤੋਂ ਹਨ, CC BY 4.0।';
 
   @override
   String get aboutVicharBody =>
@@ -2818,13 +2817,30 @@ class LPa extends L {
   String get profileErrCityEmpty => 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਸ਼ਹਿਰ ਚੁਣੋ';
 
   @override
+  String get profileErrCityName => 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਸ਼ਹਿਰ ਦਾ ਨਾਂ ਲਿਖੋ';
+
+  @override
+  String get cityPickerTypeIt => 'ਤੁਹਾਡਾ ਸ਼ਹਿਰ ਨਹੀਂ ਲੱਭਿਆ? ਉਸ ਦਾ ਨਾਂ ਲਿਖੋ';
+
+  @override
+  String get cityTypedTitle => 'ਆਪਣਾ ਸ਼ਹਿਰ ਲਿਖੋ';
+
+  @override
+  String get cityTypedField => 'ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦਾ ਨਾਂ';
+
+  @override
+  String cityTypedNote(String place) {
+    return 'ਹਾਜ਼ਰੀ ਤੁਹਾਨੂੰ ਗਲੋਬ ਉੱਤੇ $place ਵਿਖੇ ਦਿਖਾਉਂਦੀ ਹੈ, ਜੋ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦਾ ਸਮਾਂ ਖੇਤਰ ਹੈ, ਅਤੇ ਸੂਰਜ ਚੜ੍ਹਨ ਤੇ ਡੁੱਬਣ ਦਾ ਸਮਾਂ ਉੱਥੋਂ ਹੀ ਕੱਢਦੀ ਹੈ।';
+  }
+
+  @override
+  String get cityTypedUse => 'ਇਹ ਸ਼ਹਿਰ ਵਰਤੋ';
+
+  @override
   String get profileCityChoose => 'ਆਪਣਾ ਸ਼ਹਿਰ ਚੁਣੋ';
 
   @override
   String get profileCitySearch => 'ਸ਼ਹਿਰ ਲੱਭੋ';
-
-  @override
-  String get profileCityNearest => 'ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ? ਸਭ ਤੋਂ ਨੇੜੇ ਦਾ ਸ਼ਹਿਰ ਚੁਣੋ।';
 
   @override
   String get profileSavedTitle => 'ਪ੍ਰੋਫਾਈਲ ਸੰਭਾਲੀ ਗਈ';

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
-import '../../../core/db/content_db.dart' show CityRow;
 import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/time/date_format.dart';
@@ -193,9 +192,11 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
     _sessionActive = session.active;
     ref.watch(playbackStateProvider); // the sound button follows the player
     final playing = _listener.isPlaying(def.id);
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    final byId = {for (final c in cities) c.id: c};
-    final yourCity = byId[ref.watch(profileProvider)?.cityId];
+    // The listeners' cities and yours, read from content.db as they appear.
+    final byId = ref.watch(cityCacheProvider);
+    final yourCityId = ref.watch(profileProvider)?.cityId;
+    ref.read(cityCacheProvider.notifier).want([...g.cityIds, ?yourCityId]);
+    final yourCity = byId[yourCityId];
     // LS7b: you are in the count for a day after you listen, even before
     // the server's next count, and without a profile.
     final shown = liveShown(
@@ -313,7 +314,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
                     for (final j in g.joins.take(3))
                       Padding(
                         padding: const EdgeInsets.only(left: 12, bottom: 6),
-                        child: _JoinChip(text: l.liveJoinedFrom(j.name, cityName(ref, j.cityId, lang))),
+                        child: _JoinChip(text: l.liveJoinedFrom(j.name, cityName(ref, j.cityId, lang, typed: j.cityName))),
                       ),
                   ],
                   const Spacer(),
@@ -606,7 +607,7 @@ class _GroupSheet extends ConsumerWidget {
                       ListTile(
                         dense: true,
                         title: Text(m.name, style: HazriText.bodyStrong.copyWith(color: c.ink)),
-                        subtitle: Text(cityName(ref, m.cityId, lang),
+                        subtitle: Text(cityName(ref, m.cityId, lang, typed: m.cityName),
                             style: HazriText.caption.copyWith(color: c.ink2)),
                         trailing: Text(l.liveMinutesShort(m.minutesMonth),
                             style: HazriText.captionStrong.copyWith(color: c.ink2)),

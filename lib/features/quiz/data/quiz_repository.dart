@@ -147,10 +147,13 @@ class QuizSubmitResult {
 }
 
 class QuizBoardRow {
-  const QuizBoardRow({required this.place, required this.name, this.cityId, required this.score, this.you = false});
+  const QuizBoardRow({required this.place, required this.name, this.cityId, this.cityName, required this.score, this.you = false});
   final int place;
   final String name;
   final String? cityId;
+
+  /// A city typed by hand comes with its name (01-accounts §5.2).
+  final String? cityName;
   final int score;
   final bool you;
 
@@ -158,6 +161,7 @@ class QuizBoardRow {
     place: (j['place'] as num).toInt(),
     name: (j['name'] as String?) ?? '',
     cityId: j['cityId'] as String?,
+    cityName: j['cityName'] as String?,
     score: (j['score'] as num).toInt(),
     you: j['you'] == true,
   );

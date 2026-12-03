@@ -110,16 +110,52 @@ class ContentRepository {
   Future<List<SourceRow>> sources() =>
       (_db.select(_db.sources)..orderBy([(s) => OrderingTerm(expression: s.kind)])).get();
 
-  Future<List<CityRow>> cities() =>
-      (_db.select(_db.cities)..orderBy([(c) => OrderingTerm(expression: c.nameEn)])).get();
+  /// The 92 cities the picker opens on (01-accounts §5.2), by name.
+  Future<List<CityRow>> cities() => (_db.select(_db.cities)
+        ..where((c) => c.kind.equals('core'))
+        ..orderBy([(c) => OrderingTerm(expression: c.nameEn)]))
+      .get();
 
   Future<CityRow?> city(String id) =>
       (_db.select(_db.cities)..where((c) => c.id.equals(id))).getSingleOrNull();
 
-  /// The first city whose time zone matches [tz], used to pick a sensible
-  /// default during setup.
-  Future<CityRow?> cityForTimeZone(String tz) =>
-      (_db.select(_db.cities)..where((c) => c.tz.equals(tz))).getSingleOrNull();
+  /// The rows for [ids], for the globes' dots and names; ids not in the
+  /// list are left out.
+  Future<List<CityRow>> citiesByIds(Iterable<String> ids) async {
+    final list = ids.toSet().toList();
+    final out = <CityRow>[];
+    for (var i = 0; i < list.length; i += 500) {
+      out.addAll(await (_db.select(_db.cities)..where((c) => c.id.isIn(list.skip(i).take(500)))).get());
+    }
+    return out;
+  }
+
+  /// The picker's search (01-accounts §5.2): every listed city (the 92 and
+  /// the world's of 15,000 people or more, never a time zone's point) whose
+  /// name in any of its languages holds [query]; names starting with it
+  /// first, then the 92, then by population.
+  Future<List<CityRow>> searchCities(String query, {int limit = 60}) async {
+    final q = foldCityQuery(query);
+    if (q.isEmpty) return cities();
+    final e = q.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
+    final rows = await _db.customSelect(
+      "SELECT * FROM city WHERE kind != 'tz' AND search LIKE ?1 ESCAPE '\\' "
+      "ORDER BY (search LIKE ?2 ESCAPE '\\' OR search LIKE ?3 ESCAPE '\\') DESC, "
+      "kind = 'core' DESC, population DESC, name_en LIMIT ?4",
+      variables: [
+        Variable.withString('%$e%'),
+        Variable.withString('%| $e%'),
+        Variable.withString('% $e%'),
+        Variable.withInt(limit),
+      ],
+      readsFrom: {_db.cities},
+    ).get();
+    return [for (final r in rows) _db.cities.map(r.data)];
+  }
+
+  /// Where a city typed by hand is placed: the phone's time zone's point
+  /// (`tz:<zone>`, 01-accounts §5.2), or null when the list has no such zone.
+  Future<CityRow?> cityForTimeZone(String tz) => city('tz:$tz');
 
   Future<List<CalendarEventRow>> calendarEvents() =>
       (_db.select(_db.calendarEvents)..orderBy([(e) => OrderingTerm(expression: e.date)])).get();
@@ -217,9 +253,48 @@ final baniLinesProvider = FutureProvider.family<List<GurbaniLine>, String>(
   (ref, versionId) => ref.watch(contentRepositoryProvider).lines(versionId),
 );
 
+/// The 92 (01-accounts §5.2); a city beyond them is read by id.
 final citiesProvider = FutureProvider<List<CityRow>>(
   (ref) => ref.watch(contentRepositoryProvider).cities(),
 );
+
+/// One city by id, for a name on a card, a board or a list.
+final cityRowProvider = FutureProvider.family<CityRow?, String>(
+  (ref, id) => ref.watch(contentRepositoryProvider).city(id),
+);
+
+/// The cities the globes have asked for, by id: the 92 at once, any other
+/// read when a snapshot names it ([CityCache.want]), so 34,000 rows are
+/// never held for the few that have somebody in them.
+class CityCache extends Notifier<Map<String, CityRow>> {
+  final _asked = <String>{};
+  int _built = 0;
+
+  @override
+  Map<String, CityRow> build() {
+    _asked.clear();
+    _built++;
+    final core = ref.watch(citiesProvider).value ?? const <CityRow>[];
+    return {for (final c in core) c.id: c};
+  }
+
+  /// Reads the rows for [ids] not held yet; the state changes when they come.
+  void want(Iterable<String> ids) {
+    final missing = ids.where((id) => !state.containsKey(id) && _asked.add(id)).toList();
+    if (missing.isEmpty) return;
+    // Read now: a ref may not be used once the 92 have changed under it.
+    final repo = ref.read(contentRepositoryProvider);
+    final built = _built;
+    Future(() async {
+      final rows = await repo.citiesByIds(missing);
+      // A rebuild since (the 92 arrived) asks again for what it needs.
+      if (built != _built || rows.isEmpty) return;
+      state = {...state, for (final r in rows) r.id: r};
+    });
+  }
+}
+
+final cityCacheProvider = NotifierProvider<CityCache, Map<String, CityRow>>(CityCache.new);
 
 final nanakshahiCalendarProvider = FutureProvider<NanakshahiCalendar>(
   (ref) => ref.watch(contentRepositoryProvider).nanakshahiCalendar(),
@@ -258,3 +333,29 @@ final simranTrackProvider = FutureProvider<SimranTrack?>(
 final baniTimingsProvider = FutureProvider.family<BaniTimings?, String>(
   (ref, trackId) => ref.watch(contentRepositoryProvider).timings(trackId),
 );
+
+/// A search typed in the city picker, folded as the pipeline folds the names
+/// it searches: lower case, Latin accents dropped (São -> sao), other
+/// scripts as written (`city_search` in build_content_db.py).
+String foldCityQuery(String s) {
+  final lower = s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+  final b = StringBuffer();
+  for (final r in lower.runes) {
+    final ch = String.fromCharCode(r);
+    b.write(_latinFold[ch] ?? ch);
+  }
+  return b.toString();
+}
+
+const _latinFold = {
+  'á': 'a', 'à': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a', 'ā': 'a', 'ą': 'a',
+  'ç': 'c', 'ć': 'c', 'č': 'c',
+  'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', 'ē': 'e', 'ę': 'e', 'ě': 'e',
+  'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i', 'ī': 'i',
+  'ñ': 'n', 'ń': 'n', 'ň': 'n',
+  'ó': 'o', 'ò': 'o', 'ô': 'o', 'ö': 'o', 'õ': 'o', 'ō': 'o', 'ő': 'o',
+  'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u', 'ū': 'u', 'ů': 'u', 'ű': 'u',
+  'ý': 'y', 'ÿ': 'y', 'ś': 's', 'š': 's', 'ş': 's', 'ș': 's', 'ź': 'z', 'ż': 'z', 'ž': 'z',
+  'ř': 'r', 'ť': 't', 'ț': 't', 'ď': 'd', 'ğ': 'g',
+};
+

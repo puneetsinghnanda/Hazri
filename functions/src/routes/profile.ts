@@ -20,10 +20,12 @@ import {
   normalizeEmail,
   normalizeName,
   validateCityId,
+  validateCityName,
   validateEmail,
   validateName,
   validateProfileInput,
 } from '../validation';
+import { noteCityUse } from '../presence/city-use';
 
 export const COOLDOWN = EMAIL_COOLDOWN_SECONDS;
 
@@ -111,7 +113,7 @@ export function profileRouter(deps: Deps): Router {
       const uid = callerUid(res);
       const v = validateProfileInput(bodyOf(req));
       if ('fields' in v) throw Errors.validation(v.fields);
-      const { name, email, phone, cityId } = v.value;
+      const { name, email, phone, cityId, cityName } = v.value;
       // With no email there is nothing to index, verify or restore by.
       const emailNormalized = email === null ? null : emailNormalizedOf(email);
       const emailHash = emailNormalized === null ? null : emailHashOf(emailNormalized);
@@ -137,6 +139,7 @@ export function profileRouter(deps: Deps): Router {
           emailNormalized,
           phone,
           cityId,
+          cityName,
           lastSeenDay: null,
           emailVerified: false,
           emailVerifiedAt: null,
@@ -150,6 +153,7 @@ export function profileRouter(deps: Deps): Router {
         if (emailHash !== null) tx.set(db.doc(`emailIndex/${emailHash}`), { profileId: profileRef.id, createdAt: now });
         tx.set(db.doc(`owners/${uid}`), { profileId: profileRef.id, createdAt: now });
         if (!adoptionIsEmpty(adoption)) writeAdoption(db, tx, adoption, { name, cityId });
+        noteCityUse(db, tx, cityId);
       });
       // 01-accounts §8.3 R8: which install made which profile, so a phone that
       // later says "No profile found" can be matched to it (anonymous ids only).
@@ -165,7 +169,7 @@ export function profileRouter(deps: Deps): Router {
       const uid = callerUid(res);
       const body = bodyOf(req);
       const fields: Record<string, string> = {};
-      const changes: { name?: string; cityId?: string } = {};
+      const changes: { name?: string; cityId?: string; cityName?: string | null } = {};
       if (body.name !== undefined) {
         const name = normalizeName(body.name);
         const e = validateName(name);
@@ -175,7 +179,13 @@ export function profileRouter(deps: Deps): Router {
       if (body.cityId !== undefined) {
         const e = validateCityId(body.cityId);
         if (e) fields.cityId = e;
-        else changes.cityId = (body.cityId as string).trim();
+        else {
+          changes.cityId = (body.cityId as string).trim();
+          // 01-accounts §5.2: a typed city's name comes with it; a listed one clears it.
+          const n = validateCityName(changes.cityId, body.cityName);
+          if ('error' in n) fields.cityName = n.error;
+          else changes.cityName = n.value;
+        }
       }
       if (Object.keys(fields).length > 0) throw Errors.validation(fields);
       let profileId = '';
@@ -184,7 +194,11 @@ export function profileRouter(deps: Deps): Router {
         profileId = p.doc.profileId;
         const update: Record<string, unknown> = {};
         if (changes.name !== undefined && changes.name !== p.doc.name) update.name = changes.name;
-        if (changes.cityId !== undefined && changes.cityId !== p.doc.cityId) update.cityId = changes.cityId;
+        if (changes.cityId !== undefined && changes.cityId !== p.doc.cityId) {
+          update.cityId = changes.cityId;
+          noteCityUse(db, tx, changes.cityId);
+        }
+        if (changes.cityName !== undefined && changes.cityName !== (p.doc.cityName ?? null)) update.cityName = changes.cityName;
         if (Object.keys(update).length === 0) throw new ApiError(400, 'NOTHING_CHANGED', 'Nothing to change');
         tx.update(p.ref, { ...update, updatedAt: FieldValue.serverTimestamp() });
       });

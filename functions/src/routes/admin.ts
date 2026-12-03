@@ -9,7 +9,8 @@ import type { Deps, VerifiedToken } from '../deps';
 import { ApiError, Errors } from '../errors';
 import { bodyOf, h, param, queryString } from '../http';
 import { adminOwnerUid, indexIsLive, type ProfileDoc } from '../profile/profile';
-import { BANIS, CITIES } from '../reference';
+import { BANIS, CITIES, cityOf, LISTED_CITIES, TIME_ZONES } from '../reference';
+import { noteCityUse } from '../presence/city-use';
 import { goalDto, GoalDoc, GroupDoc } from '../sangat/model';
 import { parseNames, parseTemplate, writeGoalFromTemplate } from '../sangat/goals';
 import { addDays, dayIst, istDayStart, toIso } from '../time';
@@ -428,6 +429,7 @@ export function adminRouter(deps: Deps): Router {
           profileId: p.profileId,
           name: p.name,
           cityId: p.cityId,
+          city: cityLabelOf(p),
           email: p.email ?? null,
           emailVerified: p.emailVerified === true,
           phone: p.phone ?? null,
@@ -471,6 +473,7 @@ export function adminRouter(deps: Deps): Router {
           name: p.name,
           email: p.email,
           cityId: p.cityId,
+          city: cityLabelOf(p),
           emailVerified: p.emailVerified,
           createdAt: toIso(p.createdAt),
           lastSeenDay: p.lastSeenDay ?? null,
@@ -511,7 +514,7 @@ export function adminRouter(deps: Deps): Router {
     h(async (req, res) => {
       const v = validateProfileInput(bodyOf(req));
       if ('fields' in v) throw Errors.validation(v.fields);
-      const { name, email, phone, cityId } = v.value;
+      const { name, email, phone, cityId, cityName } = v.value;
       const emailNormalized = email === null ? null : emailNormalizedOf(email);
       const emailHash = emailNormalized === null ? null : emailHashOf(emailNormalized);
       const profileRef = db.collection('profiles').doc();
@@ -527,6 +530,7 @@ export function adminRouter(deps: Deps): Router {
           emailNormalized,
           phone,
           cityId,
+          cityName,
           lastSeenDay: null,
           emailVerified: false,
           emailVerifiedAt: null,
@@ -539,18 +543,56 @@ export function adminRouter(deps: Deps): Router {
           addedByAdmin: true,
         };
         tx.create(profileRef, doc);
+        noteCityUse(db, tx, cityId);
         if (emailHash !== null) tx.set(db.doc(`emailIndex/${emailHash}`), { profileId: profileRef.id, createdAt: now });
       });
-      await audit(db, by(res), 'ADD_PROFILE', `profiles/${profileRef.id}`, null, { name, cityId, withEmail: email !== null, withPhone: phone !== null });
+      await audit(db, by(res), 'ADD_PROFILE', `profiles/${profileRef.id}`, null, { name, cityId, cityName, withEmail: email !== null, withPhone: phone !== null });
       res.status(201).json({ result: 'PROFILE_ADDED', profileId: profileRef.id, name });
     }),
   );
 
-  // GET /cities: the cities a profile may name, for the Add person form.
+  // GET /cities?q=: the listed cities whose name starts a word with q (the
+  // 92 first, then by population), 30 at most, for the Add person form
+  // (4.4a); without q, the 92. `zones` is every time zone, for a city typed
+  // by hand (01-accounts §5.2).
   r.get(
     `${P}/cities`,
+    h(async (req, res) => {
+      const q = foldName(queryString(req, 'q') ?? '');
+      const found = q === ''
+        ? CITIES
+        : searchable().filter((s) => s.words.some((w) => w.startsWith(q)) || s.folded.startsWith(q)).slice(0, 30).map((s) => s.city);
+      res.json({
+        cities: found.map((c) => ({ id: c.id, country: c.country, name: c.name ?? c.id })),
+        zones: q === '' ? TIME_ZONES.map((z) => ({ id: z.id, country: z.country })) : undefined,
+      });
+    }),
+  );
+
+  // GET /people/typed-cities (4.4b, owner 2026-12-03): every city typed by
+  // hand, as typed, with its country, its time zone and how many people name
+  // it, most first, so a city typed often can be added to the list.
+  r.get(
+    `${P}/people/typed-cities`,
     h(async (_req, res) => {
-      res.json({ cities: CITIES.map((c) => ({ id: c.id, country: c.country, state: c.state })) });
+      const snap = await db
+        .collection('profiles')
+        .where('cityId', '>=', 'tz:')
+        .where('cityId', '<', 'tz;')
+        .select('cityId', 'cityName')
+        .get();
+      const byKey = new Map<string, { name: string; zone: string; country: string; people: number }>();
+      for (const d of snap.docs) {
+        const zone = (d.get('cityId') as string).slice(3);
+        const name = ((d.get('cityName') as string | null) ?? '').trim();
+        const key = `${foldName(name)}|${zone}`;
+        const row = byKey.get(key) ?? { name, zone, country: cityOf(`tz:${zone}`)?.country ?? '', people: 0 };
+        row.people++;
+        // One spelling per city: the first written with capitals, as a place's name is.
+        if (row.name === row.name.toLowerCase() && name !== name.toLowerCase()) row.name = name;
+        byKey.set(key, row);
+      }
+      res.json({ cities: [...byKey.values()].sort((a, b) => b.people - a.people || a.name.localeCompare(b.name)) });
     }),
   );
 
@@ -577,4 +619,26 @@ export function adminRouter(deps: Deps): Router {
   );
 
   return r;
+}
+
+/** Case and accents folded, as the app's search does (São Paulo -> sao paulo). */
+export function foldName(s: string): string {
+  return s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+}
+
+
+let searchCache: { city: (typeof LISTED_CITIES)[number]; folded: string; words: string[] }[] | null = null;
+function searchable() {
+  searchCache ??= LISTED_CITIES.map((city) => {
+    const folded = foldName(city.name ?? '');
+    return { city, folded, words: folded.split(/[\s\-'’.]+/u).filter(Boolean) };
+  });
+  return searchCache;
+}
+
+/** A person's city in words for the admin: the typed name, else the list's (01-accounts §5.2). */
+export function cityLabelOf(p: Pick<ProfileDoc, 'cityId' | 'cityName'>): string {
+  if (p.cityName) return p.cityName;
+  const c = cityOf(p.cityId);
+  return c?.name ?? p.cityId;
 }

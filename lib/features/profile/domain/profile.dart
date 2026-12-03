@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'city_choice.dart';
+
 /// The Profile DTO of `01-accounts.md` §6.0 (ARCHITECTURE §6.1), with
 /// `cityId` (§13 D9) and `pendingEmail` (§13.8).
 @immutable
@@ -10,6 +12,7 @@ class Profile {
     required this.email,
     required this.cityId,
     required this.emailVerified,
+    this.cityName,
     this.phone,
     this.createdAt,
     this.pendingEmail,
@@ -23,11 +26,17 @@ class Profile {
   final String? email;
   final String? phone;
   final String cityId;
+
+  /// The name of a city typed by hand (a `tz:` [cityId], 01-accounts §5.2);
+  /// null for a listed city, whose name comes from content.db.
+  final String? cityName;
   final bool emailVerified;
   final String? createdAt;
 
   /// A verified email's replacement, waiting for its link (§13.8).
   final String? pendingEmail;
+
+  CityChoice get city => CityChoice(cityId, cityName);
 
   factory Profile.fromJson(Map<String, Object?> j) => Profile(
         profileId: j['profileId']! as String,
@@ -35,6 +44,7 @@ class Profile {
         email: j['email'] as String?,
         phone: j['phone'] as String?,
         cityId: j['cityId']! as String,
+        cityName: j['cityName'] as String?,
         emailVerified: j['emailVerified'] == true,
         createdAt: j['createdAt'] as String?,
         pendingEmail: j['pendingEmail'] as String?,
@@ -46,6 +56,7 @@ class Profile {
         'email': email,
         'phone': phone,
         'cityId': cityId,
+        'cityName': cityName,
         'emailVerified': emailVerified,
         'createdAt': createdAt,
         'pendingEmail': pendingEmail,

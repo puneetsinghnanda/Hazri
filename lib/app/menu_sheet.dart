@@ -10,8 +10,6 @@ import '../core/theme/hazri_text.dart';
 import '../core/theme/icon_data.dart';
 import '../core/widgets/app_icon.dart';
 import '../features/today/ui/help_sheet.dart';
-import '../core/db/content_db.dart';
-import '../core/db/content_repository.dart';
 import '../features/badges/data/badge_controller.dart';
 import '../features/badges/ui/badge_widgets.dart';
 import '../features/audio/data/notification_access.dart';
@@ -224,8 +222,7 @@ class _MenuHeader extends ConsumerWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final profile = ref.watch(profileProvider);
     final lang = Localizations.localeOf(context).languageCode;
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    final city = profile == null ? null : cities.where((x) => x.id == profile.cityId).firstOrNull;
+    final city = profile == null ? null : cityChoiceLabel(ref, profile.city, lang);
     final earned = (ref.watch(earnedBadgesProvider).value ?? const []).length;
     const white = Colors.white;
 
@@ -262,7 +259,7 @@ class _MenuHeader extends ConsumerWidget {
                           Text(profile?.name ?? l.profileBannerTitle,
                               style: HazriText.bodyStrong.copyWith(color: white, fontSize: 17)),
                           if (city != null)
-                            Text(cityName(city, lang),
+                            Text(city,
                                 style: HazriText.caption.copyWith(color: white.withValues(alpha: 0.78))),
                         ],
                       ),

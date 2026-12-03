@@ -145,6 +145,8 @@ describe("the group's globe (08-sangat §6.4a, §6.6): every query it runs has i
     const shapes = new Set(log.map((q) => JSON.stringify([q.collectionGroup, q.equals, q.arrayContains, q.ordered])));
     expect(shapes).toEqual(
       new Set([
+        // The cities beyond the 92 that some profile names (01-accounts §5.2): a plain read.
+        JSON.stringify(['cityUse', [], [], []]),
         JSON.stringify(['members', ['status', 'cityId'], [], []]),
         JSON.stringify(['members', ['status', 'cityId', 'lastAddDay'], [], []]),
         JSON.stringify(['members', ['status', 'lastAddDay'], [], []]),

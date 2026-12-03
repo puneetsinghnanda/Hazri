@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/backend/api_exception.dart';
+import '../../../core/db/content_repository.dart';
 import '../../../core/db/user_repository.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/time/clock.dart';
@@ -142,6 +143,9 @@ final groupGlobeDrawingProvider = Provider.family<GroupGlobeDrawing, String>((re
   // GG3: you are on it as a member with a profile; without one, nothing is
   // taken off and there is no orange dot.
   final GroupViewer? viewer = group.isMember && city != null ? (cityId: city, today: today) : null;
+  if (globe != null) {
+    ref.read(cityCacheProvider.notifier).want([...globe.cities.keys, for (final a in globe.recent) ?a.cityId, ?city]);
+  }
   final dots = groupGlobeDots(globe, ref.watch(cityPositionsProvider), viewer: viewer);
   final threads = globeThreads(dots);
   final active = group.isActive && goal.status == 'ACTIVE';

@@ -35,8 +35,8 @@ describeEmu('live sangat', () => {
     // Joining rebuilds the snapshot at once: no two-minute wait (2026-11-19).
     const g = await group('u1', 'mool-mantar');
     expect(g).toMatchObject({ members: 1, joined: true });
-    expect(g.joins).toEqual([{ name: 'Harpreet K.', cityId: 'ludhiana', at: expect.any(String) }]);
-    expect(g.memberRows).toEqual([{ name: 'Harpreet K.', cityId: 'ludhiana', minutesMonth: 0 }]);
+    expect(g.joins).toEqual([{ name: 'Harpreet K.', cityId: 'ludhiana', cityName: null, at: expect.any(String) }]);
+    expect(g.memberRows).toEqual([{ name: 'Harpreet K.', cityId: 'ludhiana', cityName: null, minutesMonth: 0 }]);
     expect((await h.as('u1').post('/api/v1/live/nowhere/join')).status).toBe(404);
     // A day later the name has left the feed; the member stays.
     h.clock.advance(24 * 3600 + 1);

@@ -267,6 +267,15 @@ class Cities extends Table {
   RealColumn get lon => real()();
   TextColumn get tz => text()();
 
+  /// `core` (the 92), `geo` (GeoNames, 15,000 people or more, id `g<id>`) or
+  /// `tz` (a time zone's point for a city typed by hand, id `tz:<zone>`),
+  /// 01-accounts §5.2.
+  TextColumn get kind => text().withDefault(const Constant('core'))();
+  IntColumn get population => integer().withDefault(const Constant(0))();
+
+  /// `| name | name |`, folded and as written, for the picker's search.
+  TextColumn get search => text().withDefault(const Constant(''))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -346,7 +355,7 @@ class ContentDb extends _$ContentDb {
   /// CONTENT_VERSION in tools/content_pipeline/build_content_db.py, or a phone
   /// that already has the app keeps its old copy and never sees new content
   /// (content_db_test holds the two together).
-  static const int expectedVersion = 14;
+  static const int expectedVersion = 15;
 
   /// Copies `assets/content/content.db` into app storage if it is missing or
   /// out of date, and returns the opened database.

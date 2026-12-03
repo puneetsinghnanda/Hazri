@@ -96,15 +96,19 @@ Duration liveOffset(DateTime now, Duration length) {
 /// Somebody who joined, as the feed shows them (LS8).
 @immutable
 class LiveJoin {
-  const LiveJoin({required this.name, this.cityId, this.at});
+  const LiveJoin({required this.name, this.cityId, this.cityName, this.at});
 
   final String name;
   final String? cityId;
+
+  /// A city typed by hand comes with its name (01-accounts §5.2).
+  final String? cityName;
   final DateTime? at;
 
   factory LiveJoin.fromJson(Map<String, Object?> j) => LiveJoin(
         name: '${j['name'] ?? ''}',
         cityId: j['cityId'] as String?,
+        cityName: j['cityName'] as String?,
         at: DateTime.tryParse('${j['at']}'),
       );
 }
@@ -112,15 +116,17 @@ class LiveJoin {
 /// A member row of the group sheet (LS9).
 @immutable
 class LiveMember {
-  const LiveMember({required this.name, this.cityId, this.minutesMonth = 0});
+  const LiveMember({required this.name, this.cityId, this.cityName, this.minutesMonth = 0});
 
   final String name;
   final String? cityId;
+  final String? cityName;
   final int minutesMonth;
 
   factory LiveMember.fromJson(Map<String, Object?> j) => LiveMember(
         name: '${j['name'] ?? ''}',
         cityId: j['cityId'] as String?,
+        cityName: j['cityName'] as String?,
         minutesMonth: (j['minutesMonth'] as num?)?.toInt() ?? 0,
       );
 }

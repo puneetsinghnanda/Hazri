@@ -156,7 +156,7 @@ void main() {
       expect(out, isA<ProfileKept>());
       final sp = await SharedPreferences.getInstance();
       expect(jsonDecode(sp.getString(ProfileController.kPending)!), {
-        'name': 'Harpreet Kaur', 'email': null, 'phone': null, 'cityId': 'ludhiana',
+        'name': 'Harpreet Kaur', 'email': null, 'phone': null, 'cityId': 'ludhiana', 'cityName': null,
       });
     });
 

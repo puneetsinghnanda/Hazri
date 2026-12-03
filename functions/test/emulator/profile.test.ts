@@ -18,6 +18,7 @@ describeEmu('profile (01-accounts §6)', () => {
       email: 'Harpreet@Example.com',
       phone: null,
       cityId: 'amritsar',
+      cityName: null,
       emailVerified: false,
       createdAt: expect.stringMatching(/Z$/),
       pendingEmail: null,

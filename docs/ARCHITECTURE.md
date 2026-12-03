@@ -344,7 +344,7 @@ of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`
 | `vichar` | idx, gurmukhi, meaning_pa, meaning_en | The 200 lines of ਅੱਜ ਦਾ ਵਿਚਾਰ |
 | `nanakshahi_month` | (ns_year, idx) PK, name_en/pa/hi, start_date, days | Nanakshahi 558 and the first month of 559 |
 | `calendar_event` | id, ns_year, date, kind, name_en, name_pa?, name_hi?, ns_label?, default_remind, supplementary, vichar_slug? | 147 events, 52 flagged to remind; `vichar_slug` (content version 12, 2026-11-18) is the Vichar page that tells the event's story, from the `events` each article in `tools/site/articles/` names, and is what Today's calendar card opens |
-| `city` | id, name_en/pa/hi, country_code, lat, lon, tz, **state_code** (added by `07-simran.md` §5.1, here §5.5) | 92 cities; the list a profile's city is chosen from |
+| `city` | id, name_en/pa/hi, country_code, lat, lon, tz, **kind**, **population**, **search** (content version 15, 2026-12-03); state_code is still to come (`07-simran.md` §5.1, here §5.5) | The 92 (`core`), every GeoNames city of 15,000 people or more (`geo`, id `g<geonameid>`, about 33,900) and a point per time zone and link name for a city typed by hand (`tz`, id `tz:<zone>`, 432), `01-accounts.md` §5.2. Index `city_kind` |
 | `quote` | id, gurmukhi, devanagari, roman, attribution_en/pa/hi?, source_id? | Quotations shown in the app |
 | `saakhi` | id PK, sort, json | One row per saakhi (`13-saakhi.md`), resolved by the pipeline from `content/source/saakhi/<id>.json`: titles, pages, lesson, the asset paths, the narration's page starts and meaning cue, and any Gurbani, read from its bani's source file by `ref` or carried with a `checked` record naming the source it was checked against (SK3); a shabad with neither is left out. Read whole with a raw query (`SaakhiRepository`), so drift declares no table for it. `sort` is the order Today and the library show |
 | `quiz_topic` | id PK, category, sort, name_en, name_pa, name_hi, glyph, slug? | The seventeen quiz topics (`14-quiz.md` §3.1). `category`: `gurus`, `gurdwaras`, `banis`, `heroes`, `culture`. `slug` is the Vichar page Know more opens on a day with no event (QZ11) |
@@ -955,7 +955,8 @@ profileId = Firestore auto-generated ID.
 | email                    | string    | no       | Trimmed, as entered (case kept)               |
 | emailNormalized          | string    | no       | Trimmed + lowercased                          |
 | phone                    | string    | yes      | Normalised per Section 5 (§13 D2), or null    |
-| cityId                   | string    | no       | A city ID from the app's city list (§13 D9). Replaces the free-text city. |
+| cityId                   | string    | no       | A city ID from the app's city list (§13 D9): one of the 92, `g<geonameid>`, or `tz:<zone>` for a city typed by hand (`01-accounts.md` §5.2). Replaces the free-text city. |
+| cityName                 | string    | yes      | The name typed for a `tz:` city; null for a listed one (§5.2, 2026-12-03) |
 | lastSeenDay              | string    | yes      | IST day of the last attendance; written only by the attendance call, which leaves updatedAt alone (§13 D10) |
 | emailVerified            | boolean   | no       | false on create                               |
 | emailVerifiedAt          | timestamp | yes      | null until verified                           |
@@ -1080,7 +1081,9 @@ No new collection. Two fields of the profile (`01-accounts.md` §4.1, amended by
 
 One document, rebuilt by the scheduled function `buildGlobeSnapshot` every `GLOBE_SNAPSHOT_SECONDS`:
 
-1. For each city in `cities.json`, two `count()` aggregation queries on `profiles`: `cityId == city` (counted) and `cityId == city && lastSeenDay == today` (live).
+1. For each of the 92 and each other city in `cityUse` (below), two `count()` aggregation queries on `profiles`: `cityId == city` (counted) and `cityId == city && lastSeenDay == today` (live).
+
+*Amended 2026-12-03 (`01-accounts.md` §5.2):* **`cityUse/{id}`** (`{ cityId, lastAt }`, the id with `/` written `~`) notes every city beyond the 92 that a profile has named: written in the same transaction as POST /profile, a PATCH /profile that changes the city, and the admin's POST /people; never removed (a city counted at 0 is left out of the snapshot). A built-in group's globe counts members over the same list. `functions/src/cities.json` is written by `build_content_db.py` (`core`, `world`, `tz`: id, country, English name), so the server accepts every id the app can choose. POST and PATCH /profile and the admin's POST /people take `cityName` with a `tz:` id; `ProfileDto`, quiz board rows and a live group's joins and members carry `cityName`.
 2. Cities with a counted total of 0 are left out.
 3. The result is written as below. It replaces the previous document.
 
@@ -1902,10 +1905,11 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `GET /reports?status=` | Reports, newest first |
 | `PATCH /reports/{reportId}` | `{ status: "DISMISSED" \| "ACTIONED" }` |
 | `GET /people?email=` | The profile of 4.4 |
-| `GET /people/all?after=` | Every profile, newest first, 50 a page: `{ total, people: [ { profileId, name, cityId, email, emailVerified, phone, createdAt, lastSeenDay, groups } ], next }` (11-admin 4.4) |
+| `GET /people/all?after=` | Every profile, newest first, 50 a page: `{ total, people: [ { profileId, name, cityId, city, email, emailVerified, phone, createdAt, lastSeenDay, addedByAdmin, groups } ], next }` (11-admin 4.4); `city` is the typed name or the list's English name |
+| `GET /people/typed-cities` | `{ cities: [{ name, zone, country, people }] }`, every city typed by hand, most people first (11-admin 4.4b) |
 | `PUT /people/{profileId}/group-limit` | `{ limit }` |
 | `POST /people` | `{ name, cityId, email?, phone? }`: adds a person (`11-admin.md` 4.4a, 2026-12-03); `201 { result: "PROFILE_ADDED", profileId, name }`, `400 VALIDATION_ERROR` on `name`, `cityId` or `email`, `409 EMAIL_EXISTS` |
-| `GET /cities` | `{ cities: [{ id, country, state }] }`, for the Add a person form |
+| `GET /cities?q=` | `{ cities: [{ id, country, name }] }`: with `q`, the listed cities with a word of the name starting with it, 30 at most; without, the 92 and `zones: [{ id, country }]`, every `tz:` id, for the Add a person form (11-admin 4.4a) |
 | `DELETE /people/{profileId}` | Deletes the person and everything held about them (`11-admin.md` 4.4, 2026-12-02); `{ result: "PROFILE_DELETED", profileId, name, removed }`, `404` when there is none |
 | `GET /banis` | Bani IDs and names for the goal form |
 

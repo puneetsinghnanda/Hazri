@@ -1770,7 +1770,7 @@ abstract class L {
   /// No description provided for @cityPickerNoResults.
   ///
   /// In en, this message translates to:
-  /// **'No city matched. Try a nearby larger city.'**
+  /// **'No city matched.'**
   String get cityPickerNoResults;
 
   /// No description provided for @cityPickerNote.
@@ -1860,7 +1860,7 @@ abstract class L {
   /// No description provided for @aboutCityDataBody.
   ///
   /// In en, this message translates to:
-  /// **'City names, coordinates and time zones are bundled with the app and never sent anywhere.'**
+  /// **'City names, coordinates and time zones are bundled with the app and never sent anywhere. The world\'s cities are from GeoNames (geonames.org), CC BY 4.0.'**
   String get aboutCityDataBody;
 
   /// No description provided for @aboutVicharBody.
@@ -5025,6 +5025,42 @@ abstract class L {
   /// **'Please choose your city'**
   String get profileErrCityEmpty;
 
+  /// No description provided for @profileErrCityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please type your city\'s name'**
+  String get profileErrCityName;
+
+  /// No description provided for @cityPickerTypeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find your city? Type its name'**
+  String get cityPickerTypeIt;
+
+  /// No description provided for @cityTypedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your city'**
+  String get cityTypedTitle;
+
+  /// No description provided for @cityTypedField.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city\'s name'**
+  String get cityTypedField;
+
+  /// No description provided for @cityTypedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazri shows you on the globe at {place}, your phone\'s time zone, and works out sunrise and sunset from there.'**
+  String cityTypedNote(String place);
+
+  /// No description provided for @cityTypedUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this city'**
+  String get cityTypedUse;
+
   /// No description provided for @profileCityChoose.
   ///
   /// In en, this message translates to:
@@ -5036,12 +5072,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Search cities'**
   String get profileCitySearch;
-
-  /// No description provided for @profileCityNearest.
-  ///
-  /// In en, this message translates to:
-  /// **'Not on the list? Choose the nearest city.'**
-  String get profileCityNearest;
 
   /// No description provided for @profileSavedTitle.
   ///

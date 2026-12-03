@@ -111,7 +111,7 @@ The same rules run in the app (lib/validation/validators.dart) and on the server
 | Name  | Yes      | Trim; collapse runs of whitespace to one space   | 2–50 characters and matches NAME_REGEX               | Empty: Please enter your name · Invalid: Name must be 2–50 letters (spaces, . ' - allowed) |
 | Email | No (since 2026-11-18) | Trim (store); trim + lowercase (emailNormalized); empty → null | Empty, or ≤ 254 characters and matches EMAIL_REGEX | Invalid: Please enter a valid email address |
 | Phone | No       | Remove every character that is not a digit, keeping a leading + if typed; empty → null | Always valid (§13 D2) | none |
-| City  | Yes      | Chosen from the app's city list (§13 D9)          | A known city ID                                      | Empty: Please choose your city                                                             |
+| City  | Yes      | Chosen from the app's city list, or typed by hand (§5.2) | A known city ID; a `tz:` id also needs its name | Empty: Please choose your city · Typed name invalid: Please type your city's name |
 
 Regular expressions (Dart: RegExp(pattern, unicode: true); TypeScript: new RegExp(pattern, "u")):
 
@@ -144,6 +144,53 @@ Rules:
   screen says "No email yet" with the line `profileNoEmailHint` and Add email
   (§8.7); Profile Setup labels the field "Email (optional)" (§8.5); and the
   Profile Saved dialog of §8.6 is replaced by the Welcome screen (design 131).
+
+### 5.2 The city: every city of 15,000 people, and one typed by hand (owner, 2026-12-03)
+
+*Amends D9.* "Please add all these countries and cities", from a map of South
+America, and "allow user to type its city if it is not available in the
+dropdown, that way we will not encounter the case where user says that he
+cannot add the profile because his city is not listed". Chosen: **A with B
+behind it**.
+
+- **CT1 (A, the list).** content.db's `city` table holds the 92 cities
+  (`kind` `core`, their slug ids unchanged) and every city of 15,000 people
+  or more from GeoNames' `cities15000` (about 33,900, `kind` `geo`, id
+  `g<geonameid>`, with GeoNames' own Gurmukhi and Devanagari names where it
+  has them and the English name otherwise), built by
+  `tools/content_pipeline/build_content_db.py` from the vendored
+  `world_cities.json` (`import_world_cities.py`). A GeoNames city that is one
+  of the 92 (the same name within 30 km) is left out and lends the 92 its
+  population. It ships with the app, so the picker works with the radio off.
+- **CT2 (the picker).** It opens on the 92, by name. Typing searches every
+  listed city (never a time zone's point) on `search`, each name folded
+  (lower case, Latin accents dropped) and as written, so `sao` and `são` both
+  find São Paulo: names that start with what was typed first, then the 92,
+  then by population, 60 at most. The phone never holds the 34,000 rows: a
+  globe reads only the cities its snapshot names (`CityCache`).
+- **CT3 (B, typed by hand).** Under the list, and in place of it when nothing
+  matched, **Can't find your city? Type its name** opens a field: the name
+  (2–60 letters, digits, spaces and . , ' ( ) -), a line saying the globe will
+  show it at the phone's time zone's point, and **Use this city**. The id is
+  `tz:<zone>` for the phone's zone (`flutter_timezone`), whose point is
+  zone1970.tab's (the IANA database's own coordinates, `tz_zones.json`, every
+  link name included); a zone the list does not hold falls back to a listed
+  zone with the same offset today, then Asia/Kolkata. Sunrise and sunset come
+  from that point. The profile keeps the name as typed in `cityName`, and it
+  is what Hazri shows for the city everywhere: the profile, the menu, the
+  quiz boards, a live group's joins and members.
+- **CT4 (the server).** `cityId` is any id of `functions/src/cities.json`
+  (written by the same pipeline: the 92, the world's, the zones); a `tz:` id
+  must come with `cityName` (`cityName` field error "Please type your city's
+  name"), and any other id stores `cityName` null. A city beyond the 92 is
+  noted in `cityUse/{id}` with the profile that names it (create, change of
+  city, added on the admin website), and the globe and a built-in group's
+  globe count the 92 and those (`07-simran.md` §5.4), so a person in São
+  Paulo, set up in the app or added on the admin website, is on the globe.
+- **CT5 (the admin).** The admin website's People page lists every typed city
+  as typed, with its country, its zone and how many people name it
+  (`11-admin.md` 4.4b), so one typed often can be added to the list.
+- GeoNames' data is CC BY 4.0: About credits it.
 
 ## 6. Backend REST API
 
@@ -653,7 +700,7 @@ Decided by the owner on 2026-10-05 and confirmed on 2026-10-07; D7, D9, D10 and 
 | D6 | App Link fingerprints | Debug, upload and Play signing SHA-256 | **Release fingerprint only.** CI keeps no debug keystore, so there is no stable debug fingerprint; a debug install gets no App Link and a tapped link opens a browser. |
 | D7 | Launch mode | `singleTop` | **Keep `singleTask`** (decided 2026-10-07), as the app ships it and `test/android/manifest_test.dart` holds it, with the default `taskAffinity` (13.6). A tapped mail link then returns to the running app instead of stacking a new copy on top of it. |
 | D8 | Restore | Profile only; no non-profile data (§12) | **Restore brings back goals and diary entries** (completions and simran sittings) as well as the profile. |
-| D9 | City | Free text, 2–50 letters | **Chosen from the app's city list** and stored as `cityId`, because the Simran globe needs its position and state (`07-simran.md` §5). Mandatory at creation. It changes only through Edit profile (D11). The request and the DTO carry `cityId` where the PRD says `city`. Somebody whose city is not on the list picks the nearest; cities are added through `tools/content_pipeline/cities.json` (`07-simran.md` S-10). |
+| D9 | City | Free text, 2–50 letters | *(Amended 2026-12-03 by §5.2: the list is every city of 15,000 people, and a city not on it is typed by hand.)* **Chosen from the app's city list** and stored as `cityId`, because the Simran globe needs its position and state (`07-simran.md` §5). Mandatory at creation. It changes only through Edit profile (D11). The request and the DTO carry `cityId` where the PRD says `city`. Somebody whose city is not on the list picks the nearest; cities are added through `tools/content_pipeline/cities.json` (`07-simran.md` S-10). |
 | D10 | Attendance | Not in the PRD | **`lastSeenDay`** on the profile, set once a day by `POST /api/v1/presence/attendance` (`07-simran.md` §6.1). That write does not change `updatedAt`, so a daily visit is not mistaken for a profile change. |
 | D11 | Editing | Only an unverified email (6.6); everything else out of scope (§12) | **Edit profile: name, email and city.** The phone number is not editable. See 13.8. |
 | D12 | Sangat memberships | Not in the PRD | **Profile creation adopts the install's Sangat memberships.** Inside the §6.2 transaction, every membership, contribution and cap the caller's uid made without a profile moves to the new profile (`08-sangat.md` MB2). |

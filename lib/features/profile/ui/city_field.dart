@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/db/content_db.dart';
-import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/hazri_colors.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../../../core/theme/icon_data.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../domain/city_choice.dart';
 import 'city_picker_sheet.dart';
 import 'profile_icons.dart';
 
@@ -45,13 +44,14 @@ InputDecoration outlinedFieldDecoration(BuildContext context, String label) {
   );
 }
 
-/// The City field: a picker over the app's city list, never free text
-/// (`01-accounts.md` §13 D9). [outlined] is Edit profile's style (design
-/// 101), with a pin before the city and a search mark after it.
+/// The City field: a picker over the app's city list, with a city typed by
+/// hand behind it (`01-accounts.md` §5.2, owner 2026-12-03). [outlined] is
+/// Edit profile's style (design 101), with a pin before the city and a
+/// search mark after it.
 class CityField extends ConsumerWidget {
   const CityField({
     super.key,
-    required this.cityId,
+    required this.city,
     required this.onChanged,
     this.errorText,
     this.enabled = true,
@@ -59,8 +59,8 @@ class CityField extends ConsumerWidget {
     this.outlined = false,
   });
 
-  final String? cityId;
-  final ValueChanged<String> onChanged;
+  final CityChoice? city;
+  final ValueChanged<CityChoice> onChanged;
   final String? errorText;
   final bool enabled;
 
@@ -73,11 +73,9 @@ class CityField extends ConsumerWidget {
     final c = context.colors;
     final l = L.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    final city = cities.where((x) => x.id == cityId).firstOrNull;
     final text = label ?? l.profileFieldCity;
 
-    final name = city == null ? null : cityName(city, lang);
+    final name = cityChoiceLabel(ref, city, lang);
     final value = name == null
         ? null
         : Text(
@@ -111,12 +109,12 @@ class CityField extends ConsumerWidget {
       onTap: !enabled
           ? null
           : () async {
-              final picked = await showCityPickerSheet(context, selected: cityId);
+              final picked = await showCityPickerSheet(context, selected: city);
               if (picked != null) onChanged(picked);
             },
       child: InputDecorator(
         decoration: decoration,
-        isEmpty: city == null,
+        isEmpty: name == null,
         child: !outlined
             ? value
             : Row(

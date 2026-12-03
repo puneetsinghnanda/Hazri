@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/backend/api_exception.dart';
-import '../../../core/db/content_db.dart';
-import '../../../core/db/content_repository.dart';
 import '../../../core/db/user_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/hazri_colors.dart';
@@ -313,8 +311,7 @@ class _IdentityCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    final city = cities.where((x) => x.id == profile.cityId).firstOrNull;
+    final city = cityChoiceLabel(ref, profile.city, lang);
     final streak = ref.watch(hazriStreakProvider).value ?? HazriStreak.zero;
     final badges = (ref.watch(earnedBadgesProvider).value ?? const []).length;
     final dark = Theme.of(context).brightness == Brightness.dark;
@@ -385,7 +382,7 @@ class _IdentityCard extends ConsumerWidget {
                     style: HazriText.display22.copyWith(fontSize: 30, height: 1.05, color: white),
                   ),
                   const SizedBox(height: 4),
-                  iconLine(HazriIconData.pin, Text(city == null ? profile.cityId : cityName(city, lang), style: line)),
+                  iconLine(HazriIconData.pin, Text(city ?? '', style: line)),
                   iconLine(
                     HazriIconData.mail,
                     profile.email == null
