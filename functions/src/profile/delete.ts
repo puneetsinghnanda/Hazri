@@ -59,13 +59,15 @@ export async function deleteProfile(db: Firestore, profileId: string): Promise<D
   const byField = async (collection: string, field: string, value: string) =>
     (await db.collection(collection).where(field, '==', value).get()).docs.map((d) => d.ref);
 
-  const [contributions, caps, tokens, scores, feedback, announcements] = await Promise.all([
+  const [contributions, caps, tokens, scores, feedback, announcements, ...liveVersions] = await Promise.all([
     byField('contributions', 'memberKey', memberKey),
     byField('contributionCaps', 'memberKey', memberKey),
     byField('verificationTokens', 'profileId', profileId),
     byField('quizScores', 'memberKey', memberKey),
     byField('feedback', 'profileId', profileId),
     db.collection('announcements').select().get(),
+    // 21-live-audio LA11: which recordings this profile downloaded.
+    ...LIVE_GROUPS.map((g) => db.collection(`liveAudio/${g}/versions`).select().get()),
   ]);
   count('contributions', await deleteAll(db, contributions));
   count('contributionCaps', await deleteAll(db, caps));
@@ -87,6 +89,7 @@ export async function deleteProfile(db: Firestore, profileId: string): Promise<D
     ...LIVE_GROUPS.map((g) => db.doc(`liveMembers/${g}_${profileId}`)),
     ...LIVE_GROUPS.map((g) => db.doc(`liveGroups/${g}/listens/${profileId}`)),
     ...announcements.docs.map((a) => db.doc(`announcements/${a.id}/opens/${profileId}`)),
+    ...liveVersions.flatMap((q) => q.docs.map((v) => v.ref.collection('phones').doc(profileId))),
   ];
   const there = singles.length ? await db.getAll(...singles) : [];
   const present = there.filter((d) => d.exists);

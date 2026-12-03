@@ -131,6 +131,44 @@ class LiveMember {
       );
 }
 
+/// The recording uploaded for a live group, as GET /live names it
+/// (21-live-audio LA10): what to fetch and how to check it.
+@immutable
+class LiveAudioInfo {
+  const LiveAudioInfo({
+    required this.version,
+    required this.url,
+    required this.size,
+    required this.sha256,
+    required this.length,
+  });
+
+  final int version;
+  final String url;
+  final int size;
+  final String sha256;
+  final Duration length;
+
+  static LiveAudioInfo? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final v = j['version'];
+    final url = j['url'];
+    final size = j['size'];
+    final sha = j['sha256'];
+    final secs = j['seconds'];
+    if (v is! int || url is! String || size is! int || sha is! String || secs is! num || secs <= 0) return null;
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.scheme != 'https') return null;
+    return LiveAudioInfo(
+      version: v,
+      url: url,
+      size: size,
+      sha256: sha.toLowerCase(),
+      length: Duration(microseconds: (secs * 1000000).round()),
+    );
+  }
+}
+
 /// One live group as GET /live answers it (ARCHITECTURE §6.8).
 @immutable
 class LiveGroupStatus {
@@ -146,6 +184,8 @@ class LiveGroupStatus {
     this.memberRows = const [],
     this.joined = false,
     this.youCounted = false,
+    this.audio,
+    this.audioKnown = false,
   });
 
   final String id;
@@ -164,6 +204,14 @@ class LiveGroupStatus {
   /// The server's count already includes the caller (LS7b).
   final bool youCounted;
 
+  /// The uploaded recording to play, or null for the one in the APK
+  /// (21-live-audio LA1).
+  final LiveAudioInfo? audio;
+
+  /// The answer said which recording, null included: an answer from before
+  /// uploads existed says nothing, and must not drop a kept file (LA4).
+  final bool audioKnown;
+
   LiveGroupStatus copyWith({bool? joined, int? members}) => LiveGroupStatus(
         id: id,
         listening: listening,
@@ -176,6 +224,8 @@ class LiveGroupStatus {
         memberRows: memberRows,
         joined: joined ?? this.joined,
         youCounted: youCounted,
+        audio: audio,
+        audioKnown: audioKnown,
       );
 
   factory LiveGroupStatus.fromJson(Map<String, Object?> j) {
@@ -193,6 +243,8 @@ class LiveGroupStatus {
       memberRows: [for (final e in list('memberRows')) LiveMember.fromJson(e)],
       joined: j['joined'] == true,
       youCounted: j['youCounted'] == true,
+      audio: LiveAudioInfo.fromJson(j['audio']),
+      audioKnown: j.containsKey('audio'),
     );
   }
 }

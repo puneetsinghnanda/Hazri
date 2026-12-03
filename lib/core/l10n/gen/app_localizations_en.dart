@@ -4801,4 +4801,12 @@ class LEn extends L {
 
   @override
   String get storyQuizAgain => 'Try again';
+
+  @override
+  String get privacyPhoneLiveAudio =>
+      'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone';
+
+  @override
+  String get privacyProfileLiveAudio =>
+      'When this phone has downloaded a live group\'s new recording: which one (the group and its version), so Hazri knows how many phones have it';
 }

@@ -2642,5 +2642,9 @@
   "storyQuizScore": "You got {right} of {total} right",
   "storyQuizAgain": "Try again",
   "@storyQuizCount": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
-  "@storyQuizScore": {"placeholders": {"right": {"type": "int"}, "total": {"type": "int"}}}
+  "@storyQuizScore": {"placeholders": {"right": {"type": "int"}, "total": {"type": "int"}}},
+  "privacyPhoneLiveAudio": "A live group's new recording, when Hazri publishes one: downloaded from Hazri's file storage (Firebase Storage), with nothing about you, then kept on this phone",
+  "@privacyPhoneLiveAudio": {"description": "Privacy screen, 21-live-audio LA16"},
+  "privacyProfileLiveAudio": "When this phone has downloaded a live group's new recording: which one (the group and its version), so Hazri knows how many phones have it",
+  "@privacyProfileLiveAudio": {"description": "Privacy screen, 21-live-audio LA16"}
 }

@@ -34,8 +34,10 @@ anybody, not edited in the admin website, and never end:
 | Chaupai Sahib | Jaap | the app's own Chaupai Sahib recitation (`assets/audio/chaupai-sahib.ogg`, owner 2026-11-18), 0.45-211 s, looped at 208.04 s | **The jot in the shield**: a diya's flame under a turning dome of light |
 
 The recordings are the owner's, given to the app as files. None is generated,
-paraphrased or made by a machine (CLAUDE.md rule 3), and none is fetched: they
-ship in the APK under `assets/live/`.
+paraphrased or made by a machine (CLAUDE.md rule 3). They ship in the APK
+under `assets/live/`, and **since 2026-12-03 the owner can replace one from
+the admin website** (`21-live-audio.md`): phones download the new recording,
+keep it and play it, and the bundled one stays underneath as the fallback.
 
 **LS1b. The seam** (owner, 2026-11-18: "make some good transition while
 repeating, so it feels natural"). Each loop is baked by

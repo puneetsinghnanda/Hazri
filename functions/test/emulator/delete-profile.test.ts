@@ -28,6 +28,8 @@ describeEmu('admin: delete a person', () => {
       db.doc(`fcmTokens/${uid}`).set({ profileId, token: 't' }),
       db.doc(`liveMembers/naam-simran_${profileId}`).set({ name: 'X' }),
       db.doc(`liveGroups/naam-simran/listens/${profileId}`).set({ lastAt: 1 }),
+      db.doc('liveAudio/mool-mantar/versions/1').set({ version: 1, state: 'published' }),
+      db.doc(`liveAudio/mool-mantar/versions/1/phones/${profileId}`).set({ day: '2026-12-03' }),
       db.doc(`announcements/a1`).set({ title: { en: 'Hi' } }),
       db.doc(`announcements/a1/opens/${profileId}`).set({ name: 'X' }),
       db.doc(`profiles/${profileId}/backupMeta/manifest`).set({ weeks: 1 }),
@@ -55,6 +57,7 @@ describeEmu('admin: delete a person', () => {
       `contributions/${k}_c1`, `contributionCaps/${k}_g1_2026-12-02`, `badgeFacts/${k}`, `quizPlayers/${k}`,
       `quizScores/all_${k}`, `groupLimits/${gone.profileId}`, 'fcmTokens/u1', `liveMembers/naam-simran_${gone.profileId}`,
       `liveGroups/naam-simran/listens/${gone.profileId}`, `announcements/a1/opens/${gone.profileId}`,
+      `liveAudio/mool-mantar/versions/1/phones/${gone.profileId}`,
       `verificationTokens/tok-${gone.profileId}`,
     ];
     for (const p of paths) expect([p, (await h.db.doc(p).get()).exists]).toEqual([p, false]);

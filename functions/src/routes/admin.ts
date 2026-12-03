@@ -20,7 +20,7 @@ import { deleteGroupEverywhere } from './sangat';
 const notFound = () => Errors.notFound('Not found');
 const PAGE = 50;
 
-async function audit(db: Firestore, by: string, action: string, target: string, before: unknown, after: unknown) {
+export async function audit(db: Firestore, by: string, action: string, target: string, before: unknown, after: unknown) {
   await db.collection('adminAudit').add({
     action,
     target,

@@ -4777,4 +4777,12 @@ class LHi extends L {
 
   @override
   String get storyQuizAgain => 'फिर से करें';
+
+  @override
+  String get privacyPhoneLiveAudio =>
+      'लाइव समूह की नई रिकॉर्डिंग, जब हाज़री कोई जारी करे: हाज़री के फ़ाइल स्टोरेज (Firebase Storage) से डाउनलोड होती है, आपके बारे में कुछ भेजे बिना, फिर इस फ़ोन में रहती है';
+
+  @override
+  String get privacyProfileLiveAudio =>
+      'जब इस फ़ोन ने लाइव समूह की नई रिकॉर्डिंग डाउनलोड कर ली: कौन-सी (समूह और उसका वर्ज़न), ताकि हाज़री जान सके कि कितने फ़ोनों में यह है';
 }

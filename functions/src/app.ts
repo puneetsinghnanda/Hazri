@@ -12,6 +12,7 @@ import { announcementsRouter } from './routes/announcements';
 import { backupRouter } from './routes/backup';
 import { feedbackRouter } from './routes/feedback';
 import { liveRouter } from './routes/live';
+import { liveAudioRouter } from './routes/live-audio';
 import { miscRouter } from './routes/misc';
 import { presenceRouter } from './routes/presence';
 import { profileRouter } from './routes/profile';
@@ -52,6 +53,7 @@ export function createApp(deps: Deps): express.Express {
   app.use(backupRouter(deps));
   app.use(quizRouter(deps));
   app.use(liveRouter(deps));
+  app.use(liveAudioRouter(deps));
   app.use(miscRouter(deps));
   app.use(adminRouter(deps));
   app.use(announcementsRouter(deps));

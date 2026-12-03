@@ -4,6 +4,7 @@ import type { Firestore } from 'firebase-admin/firestore';
 import type { Mailer } from './email/mailer';
 import type { Clock } from './time';
 import type { Messenger } from './notifications/messenger';
+import type { AudioStore } from './live/audio';
 
 export interface VerifiedToken {
   uid: string;
@@ -22,4 +23,6 @@ export interface Deps {
   mailer: Mailer;
   clock: Clock;
   messenger: Messenger;
+  /** Where live groups' uploaded recordings are kept (21-live-audio LA12). */
+  audio?: AudioStore;
 }

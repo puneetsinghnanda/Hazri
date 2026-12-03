@@ -372,6 +372,9 @@ class HazriAudioHandler extends BaseAudioHandler
   Future<void> setSpeed(double speed) => _player.setSpeed(speed);
 
   @override
+  Future<void> setVolume(double volume) => _player.setVolume(volume);
+
+  @override
   Future<void> stop() async {
     _stopSleepTimer();
     _looping = false;

@@ -57,7 +57,10 @@ git history and is not a reference.
    2026-10-27). From 1.0.2, **a message the reader sends** from Send feedback
    (`docs/features/20-feedback.md`, owner 2026-12-02): the message, its kind, the
    email or phone if given, and with a profile the name and city, read only on
-   the admin website. No client touches Firestore:
+   the admin website. From 2026-12-03, **a live group's new recording** is
+   downloaded by every phone from Firebase Storage with nothing about the
+   person, and with a profile the phone says which version it downloaded
+   (`docs/features/21-live-audio.md` LA16). No client touches Firestore:
    everything goes through the `api` Cloud Function. **Firebase Analytics ships in Phase 2 with collection off and
    sends nothing** (`setAnalyticsCollectionEnabled(false)` at start-up), and
    is switched on only in Phase 3. **Crash reports ship from 1.0.2** (owner,
@@ -153,7 +156,14 @@ counted on the phone (`user.db` schema 8, `live_listening`); the Sangat tab
 as two tabs, Discover and My groups. It added the listening mark and "joined
 from" to PRD §8 and the privacy screen. **It needs `firebase deploy --only
 functions` before an APK with it goes out**, or every live page says it is
-waiting. The masters are not in git.
+waiting. The masters are not in git. **Since 2026-12-03 the owner replaces a
+live group's recording from the admin's Live audio page**
+(`docs/features/21-live-audio.md`): the `liveAudioConvert` Function makes
+the loop with `ffmpeg-static`, the file is kept in Firebase Storage
+(`storage.rules`, a new host on PRD §8), every phone downloads, checks and
+plays it with the bundled loop as the fallback, and a phone with a profile
+reports it once, for the admin's Downloaded count. It needs Storage turned
+on in the console and `firebase deploy --only functions,storage`.
 
 **The 23-screen Phase 3 design set is superseded — do not merge it.**
 `claude/eloquent-edison-qsjll0` carries 46 files, `design/html/62-*` to

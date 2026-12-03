@@ -69,6 +69,7 @@ class FakePaathPlayer implements PaathPlayer {
 
   @override
   Future<void> setLoop(PaathTrack track, {required Duration at}) async {
+    if (refuse.contains(track.assetPath)) throw StateError('cannot open ${track.assetPath}');
     setQueueCalls++;
     queued = [track];
     looping = true;
@@ -101,6 +102,15 @@ class FakePaathPlayer implements PaathPlayer {
 
   @override
   Future<void> setSpeed(double s) async => speed = s;
+
+  double volume = 1;
+
+  @override
+  Future<void> setVolume(double v) async => volume = v;
+
+  /// Set by a test: setLoop refuses a file whose path is in here, as a
+  /// player refuses a file it cannot open.
+  final refuse = <String>{};
 }
 
 /// Stands in for the local-notifications plugin, which is not registered in a

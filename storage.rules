@@ -1,0 +1,16 @@
+rules_version = '2';
+// Firebase Storage (21-live-audio.md LA12). Only the live groups' loops are
+// public: every phone downloads them, so anybody may read them. Nothing is
+// written by a client; the api Function writes with the Admin SDK, which
+// these rules do not govern. Everything else, the uploads included, is closed.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /live/{groupId}/{file} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

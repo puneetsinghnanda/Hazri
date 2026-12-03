@@ -81,4 +81,8 @@ abstract interface class PaathPlayer {
   Future<void> seek(Duration position);
 
   Future<void> setSpeed(double speed);
+
+  /// 0 to 1; a live group's recording fades out before a new one starts
+  /// (21-live-audio LA5).
+  Future<void> setVolume(double volume);
 }

@@ -1,9 +1,13 @@
 # 21 · Live audio uploads
 
-**Draft for the owner's approval, 2026-12-03. Nothing here is built.**
-Decided with the owner on 2026-12-03 over three rounds. It changes the three
-live groups of `15-live-sangat.md`: their recording can now be replaced from
-the admin website, and the bundled loop becomes the fallback.
+Decided with the owner on 2026-12-03 over three rounds, approved and **built
+the same day**: `functions/src/live/audio.ts` (the conversion),
+`functions/src/routes/live-audio.ts`, the `liveAudioConvert` Function,
+`storage.rules`, `lib/features/live/data/live_audio.dart`, and the admin's
+Live audio page (`11-admin.md` 4.7). It changes the three live groups of
+`15-live-sangat.md`: their recording can now be replaced from the admin
+website, and the bundled loop becomes the fallback. Schema and API:
+`ARCHITECTURE.md` §5.14a and §6.8.
 
 ---
 
@@ -27,20 +31,26 @@ LS1a stands: the sangat is live, the audio is on the phone.
   version the phone has fetched and checked. The downloaded one always plays
   when there is one; the bundled one plays otherwise.
 - **LA2. A version replaces the one before.** When version N+1 is checked and
-  kept, version N's file is deleted. Until then N keeps playing; if N+1 never
-  arrives, N plays on.
+  kept, it is the one that plays, and version N's file is deleted at the
+  first check after it stops sounding (a looping player may open its file
+  again at each repeat, so a file playing is never deleted). Until N+1 is
+  kept, N plays on.
 - **LA3. Anything wrong falls back to the bundled recording**, at once and in
   silence (CLAUDE.md rule 8): the downloaded file missing, empty, failing its
   checksum at start, or refused by the player. The bad file is deleted and the
-  version is fetched again at the next check (LA6). Nothing is shown to the
-  reader, and the fallback is written to `debugPrint` and the profile trace.
+  version is fetched again at the next check (LA6); refused a second time,
+  not again in that session. Nothing is shown to the reader, and the fallback
+  is written to `debugPrint`.
 - **LA4. Removed on the server, removed on the phone.** When the owner presses
-  **Remove** for a group (LA14), phones that learn of it delete their
-  downloaded file and play the bundled one.
-- **LA5. The switch waits for the loop to come round.** A recording that
-  becomes current while the page is playing takes over at the old loop's next
-  repeat, so nobody hears a cut mid-line. A page opened afterwards starts on
-  the new one. The position stays LS6's: seconds since 00:00 IST modulo the
+  **Remove** for a group (LA14), phones that learn of it play the bundled one
+  and delete their downloaded file. An answer from a server older than this
+  feature, with no `audio` at all, changes nothing on the phone.
+- **LA5. The new recording starts from its beginning.** A recording that
+  becomes current while the page is playing (noticed within 15 seconds) takes
+  over at the moment every phone's copy of it comes round to 0:00 (seconds
+  since 00:00 IST modulo its length), so it is heard from its first word; the
+  old one fades out over the second and a half before. A page opened
+  afterwards starts on the new one. The position stays LS6's, with the
   **playing** recording's length, so every phone on the same version is at the
   same second.
 
@@ -68,17 +78,20 @@ LS1a stands: the sangat is live, the audio is on the phone.
 - **LA10. A version** per upload, in `liveAudio/{groupId}/versions/{n}`:
   the number (1, 2, ...), the file's path in Storage, its size, SHA-256 and
   length in seconds, who uploaded it and when, its state (`draft`,
-  `published`, `retired`), and the original file's name. The group's current
-  version is `liveAudio/{groupId}.current` (a number, or null for the bundled
+  `published`, `retired`, or `converting` and `failed` before it is a draft),
+  and the original file's name. The group's current version is
+  `liveAudio/{groupId}.current` (a number, or null for the bundled
   recording). `GET /live` adds, per group, `audio: {version, url, size,
-  sha256, length}` or `audio: null`, read from the three group documents it
-  already reads (no extra reads per phone).
+  sha256, seconds}` or `audio: null`, carried in the snapshot it already
+  reads (no extra reads per phone); publish and remove rebuild it at once.
 - **LA11. Downloaded count, profiles only** (owner, 2026-12-03). After LA9
   passes, a phone with a profile sends `POST /live/audio-downloaded` with the
   group and the version, **once per version**, retried at the next start if it
-  fails. The server writes `liveAudio/{groupId}/versions/{n}/phones/{uid}`
-  (idempotent: a second report changes nothing) and adds one to the version's
-  `downloaded` and to that IST day's figure. Without a profile nothing is sent.
+  fails. The server writes `liveAudio/{groupId}/versions/{n}/phones/{profileId}`
+  with the IST day (idempotent: a second report changes nothing), and the
+  admin's figures are `count()`s over those, so phones reporting at once never
+  queue on one document. Without a profile nothing is sent. Deleting a
+  profile on the admin website deletes its rows (`11-admin.md` 4.4).
 - **LA12. Storage.** The converted file is kept in the project's Firebase
   Storage bucket at `live/{groupId}/{n}.ogg`, readable by anybody (the files
   are the same recitations every phone plays) and written only by the
@@ -88,14 +101,17 @@ LS1a stands: the sangat is live, the audio is on the phone.
 
 - **LA13. The Live audio page** (`11-admin.md`), one card per group. **Upload**
   takes an MP3 or WAV of **10 MB at most** and **20 seconds to 15 minutes**
-  long. The server converts it as `tools/live/build_loops.py` does the bundled
-  ones: mono Opus 48 kbps in Ogg, at −16 LUFS, the last **3 seconds
-  crossfaded equal-power into the first** so it repeats with no gap. The
-  result is a **draft**, with a player to hear the converted file on repeat
-  before anybody else does.
+  long. The `liveAudioConvert` Function converts it as
+  `tools/live/build_loops.py` does the bundled ones: mono Opus 48 kbps in Ogg,
+  one gain bringing it to −16 LUFS without lifting a peak above −1 dBFS (no
+  compression, no limiter), the last **3 seconds crossfaded equal-power into
+  the first** so it repeats with no gap. The result is a **draft**, with a
+  player to hear the converted file on repeat before anybody else does; a file
+  it cannot read, or one too short or too long, is marked failed with why.
 - **LA14. Publish, Remove, and the list.** **Publish** makes a draft current;
-  the version it replaces becomes `retired` and its file is kept for 30 days,
-  then deleted. **Remove** sets the group back to its bundled recording. Each
+  the version it replaces becomes `retired` and its file is kept for 30 days
+  (and can be published again meanwhile), then deleted at the next publish or
+  remove. **Remove** sets the group back to its bundled recording. Each
   version is listed with when it was published, its length and size, and
   **Downloaded: N** with the figure by day. A draft that is never published can
   be deleted.
@@ -140,23 +156,30 @@ LS1a stands: the sangat is live, the audio is on the phone.
 - **Too big.** Given a 12 MB WAV, then Upload refuses it with "The file must be
   10 MB or less."
 
-## 4. Building it (when approved)
+## 4. How it is built, and what to deploy
 
-- Functions: upload route (admin only), conversion with a bundled `ffmpeg`,
-  Storage write, publish / remove / list, `audio` on `GET /live`,
-  `POST /live/audio-downloaded`; `storage.rules`.
-- App: `LiveAudioStore` (download, check, keep, delete, fall back) behind an
-  interface, the switch at the repeat in the live player, the start-up check,
-  the report.
-- Admin: the Live audio page.
-- Docs: PRD §8, the privacy screen (pa, hi, en), `/privacy`, `15-live-sangat.md`
-  LS1/LS1a/LS6, `11-admin.md`, `ARCHITECTURE.md`.
-- Deploy by hand: Storage enabled in the console, then
-  `firebase deploy --only functions,storage,hosting:admin`, then a new APK.
+- Tests: `functions/test/unit/live-audio.test.ts` (the conversion with the
+  real ffmpeg: the seam is no bigger a step than any inside the loop, watched
+  failing with the crossfade taken out), `functions/test/emulator/live-audio.test.ts`
+  (upload to count), `test/features/live/live_audio_test.dart` (the phone:
+  checksum and inUse guards watched failing).
+- **Deploy by hand, in this order**: Storage turned on in the Firebase
+  console (Build -> Storage, the default bucket
+  `hazri-dfcc1.firebasestorage.app`); `firebase deploy --only
+  functions,storage` (the Functions install `ffmpeg-static`, which fetches its
+  binary during the build); `npm --prefix admin run build && firebase deploy
+  --only hosting:admin`; `firebase deploy --only hosting:public` for
+  `/privacy`. Then a new APK: phones without it keep playing the bundled
+  recordings and never see an upload.
+- The upload reaches the Function through Hosting's `/api/**` rewrite, whose
+  request limit (32 MB) is well over the 10 MB allowed.
 
 ## 5. Open questions (defaults the build follows)
 
 - **LA-1.** Crossfade length: 3 s for every upload (the bundled ones use 2.5-4
   s). The admin could choose it per upload if 3 s ever sounds wrong.
+- **LA-3.** A version replaced while somebody listens is heard to its fade
+  rather than to its own end: the new one starts on the shared clock, so one
+  of the two must give way.
 - **LA-2.** A retired version's file is kept 30 days so a phone still on it is
   never left with nothing to fetch.

@@ -645,6 +645,7 @@ added. The *Phase 2* column is the target.
 | `hazri_banner_closed_v1` | String | — | **New** (2026-10-10). The local date the marked hazri banner was closed on (`05-today.md` T1a) |
 | `live_cache_v1` | String (JSON) | — | **New** (2026-11-18). The last `GET /live` reply (§6.8), shown first on the Sangat tab and a live page (`15-live-sangat.md` LS7) |
 | `live_heard_v1` | String (JSON) | — | **New** (2026-11-19). Group id to when this phone last played it, so it counts itself for a day (LS7b). Never sent |
+| `live_audio_v1` | String (JSON) | — | **New** (2026-12-03). Group id to the downloaded recording kept: `{ version, path, lengthMs, reported }` (`21-live-audio.md` LA1, LA11). The files are in the app's support directory under `live/`, `<group>-<version>.ogg` |
 | `keep_awake_asked_v1` | bool | false | **New** (2026-11-19). The Keep reminders coming sheet was shown once (`02-notifications.md` KA2) |
 | `vichar_card_style` | of_day / folio / dawn / night / phulkari / bold / photo | of_day | **New** (2026-11-25). The last style sent (`16-sharing.md` VC3, VC12) |
 | `vichar_card_size` | status / post / square | status | **New** (2026-11-25). VC10 |
@@ -835,6 +836,9 @@ collection: camelCase fields, server timestamps, rules deny all
 | `liveMinutes/{groupId}_{period}_{shard}` | The sangat's minutes for a day or a month, in ten shards | §5.14 |
 | `liveGroups/{groupId}` | The last five joins, for the feed | §5.14 |
 | `liveSnapshot/current` | What `GET /live` answers, rebuilt at most every 2 minutes | §5.14 |
+| `liveAudio/{groupId}` | The uploaded recording phones play, or none | §5.14a |
+| `liveAudio/{groupId}/versions/{n}` | One upload: its state, file, checksum and length | §5.14a |
+| `liveAudio/{groupId}/versions/{n}/phones/{profileId}` | A profile that downloaded it, and the IST day | §5.14a |
 
 **Retired** (in the earlier design, deployed for test data only, and not to be
 used): `users/{uid}` and its `diary`, the old `groups` member shape with
@@ -1457,7 +1461,7 @@ joined, who is listening and the minutes. The group ids are fixed in
 | `liveGroups/{g}/listens/{profileId}` | `groupId`, `cityId`, `lastAt` | Every mark |
 | `liveMinutes/{g}_{period}_{0-9}` | `groupId`, `period` (an IST day or month), `minutes` | A counted mark adds 5 to a random shard of the day and of the month |
 | `liveGroups/{g}` | `joins: [ { name, cityId, at } ]`, newest first, at most 5; `GET /live` answers only those of the last 24 hours | Join |
-| `liveSnapshot/current` | `builtAt`, `groups: { g: { listening, cities, cityIds (≤ 60), members, minutesToday, minutesMonth, joins (3), memberRows (20, A to Z) } }` | `GET /live`, when older than 120 s |
+| `liveSnapshot/current` | `builtAt`, `groups: { g: { listening, cities, cityIds (≤ 60), members, minutesToday, minutesMonth, joins (3), memberRows (20, A to Z), audio (§5.14a) } }` | `GET /live`, when older than 120 s |
 
 A mark counts the listener for **24 hours** (`LIVE_WINDOW_SECONDS`, owner
 2026-11-19); a mark less than four minutes after the last refreshes `lastAt`
@@ -1472,6 +1476,28 @@ and older than the snapshot, so the app knows whether to add itself (LS7b).
 **Cost.** A thousand listeners: 12 marks an hour each, about 3 writes a
 mark, roughly 300,000 writes a day (LS16). Reading is one document per call
 while the snapshot is fresh.
+
+### 5.14a Live recordings (`21-live-audio.md`, 2026-12-03)
+
+A live group's recording can be replaced from the admin website; the bundled
+loop stays the fallback on every phone. The files are in the project's
+Firebase Storage bucket (`hazri-dfcc1.firebasestorage.app`): the upload at
+`live-uploads/{g}/{n}` (private, deleted once converted) and the loop at
+`live/{g}/{n}.ogg`, which `storage.rules` lets anybody read. Only the
+Functions write, with the Admin SDK.
+
+| Collection | Fields | Written by |
+|---|---|---|
+| `liveAudio/{g}` | `next` (the last version number given), `current` (a version or null), `audio: { version, url, size, sha256, seconds }` or null | Upload (`next`), publish, remove |
+| `liveAudio/{g}/versions/{n}` | `groupId`, `version`, `state` (`converting`, `failed`, `draft`, `published`, `retired`), `failure` (`UNREADABLE`, `TOO_SHORT`, `TOO_LONG`), `fileName`, `uploadedBy`, `uploadedAt`, `path`, `url`, `size`, `sha256`, `seconds`, `publishedAt`, `retiredAt`, `fileDeleted` | Upload (create), `liveAudioConvert`, publish, remove, delete |
+| `liveAudio/{g}/versions/{n}/phones/{profileId}` | `day` (IST), `at` | `POST /live/{g}/audio-downloaded`, once |
+
+The count is a `count()` over `phones`, never a counter on one document, so a
+thousand phones reporting at once write a thousand documents. `buildSnapshot`
+reads `liveAudio/{g}` into each group's `audio` (three reads per rebuild,
+none per phone), and publish and remove set the snapshot's `builtAt` to 0. A
+retired version's file is deleted at the first publish or remove 30 days
+after it was replaced (LA-2), and `fileDeleted` set.
 
 ### 5.15 Announcements (`02-notifications.md` AN1-AN9, 2026-11-19)
 
@@ -1945,10 +1971,16 @@ profile** and answer `404 NO_PROFILE` without one; the app sends nothing then
 
 | Method and path | Body | Does |
 |---|---|---|
-| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile) |
+| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted, audio } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile); `audio` is `{ version, url, size, sha256, seconds }` or null for the bundled recording (§5.14a). Called at app start, once a session, as well as by a live page (`21-live-audio.md` LA6) |
 | `POST /live/{id}/join` | — | Idempotent. Creates the member and puts the join at the head of the feed. `{ result: "JOINED" }` |
 | `POST /live/{id}/leave` | — | Deletes the member. `{ result: "LEFT" }` |
 | `POST /live/{id}/listen` | — | The listening mark, every five minutes while the page plays. `{ result: "COUNTED" \| "TOO_SOON", nextInSeconds: 300 }` |
+| `POST /live/{id}/audio-downloaded` | `{ version }` | With a profile, once the phone has checked the file (LA11). `{ result: "COUNTED" \| "ALREADY_COUNTED" }`; `404` for a version never published |
+| `GET /admin/live-audio` | — | Admin. `{ groups: [ { groupId, current, versions: [ { version, state, failure, fileName, uploadedBy, uploadedAt, publishedAt, retiredAt, seconds, size, url, downloaded, days } ] } ] }`, the last 20 versions each; `days` only for the current one, its last 14 IST days |
+| `POST /admin/live-audio/{id}/upload?name=` | the file (`application/octet-stream`) | Admin. An MP3 or WAV of 10 MB at most: `202 { version, state: "converting" }`; `413 FILE_TOO_LARGE`, `400 NOT_AUDIO`; `503 STORAGE_NOT_CONFIGURED` with no bucket |
+| `POST /admin/live-audio/{id}/versions/{n}/publish` | — | Admin. A draft, or a retired version whose file is kept; the current one is retired. `409 NOT_READY` otherwise |
+| `POST /admin/live-audio/{id}/remove` | — | Admin. Back to the bundled recording |
+| `DELETE /admin/live-audio/{id}/versions/{n}` | — | Admin. A draft or failed version and its files; `409 NOT_A_DRAFT` otherwise |
 
 The app keeps the last `GET /live` in preferences under `live_cache_v1` and
 shows it at once, saying it is waiting when the refresh fails (LS7).
@@ -1989,6 +2021,7 @@ each twice.
 | `sangatMilestone` | Firestore update | Milestone notices at 25/50/75/100 % | §7.2 |
 | `badgeGoalReached` | A goal's `status` becomes `COMPLETED` | Adds the goal to each contributor's `badgeFacts.goalsReached`; joins are counted inside the join transaction | `12-badges.md` SF1–SF2, §5.8 |
 | `buildGlobeSnapshot` | Every `GLOBE_SNAPSHOT_SECONDS` | Rebuilds `presenceSnapshot/current` from `count()` queries on `profiles` | §5.5 |
+| `liveAudioConvert` | A `liveAudio/{g}/versions/{n}` document is created (1 GiB, 1 vCPU, 300 s) | Turns the upload into the loop with `ffmpeg-static`: mono Opus 48 kbps in Ogg, gain to -16 LUFS capped at -1 dBFS peak, the last 3 s crossfaded (quarter sine) into the first; keeps it as a draft with its SHA-256 and length, or marks the version failed. Idempotent: only a version still `converting` is converted | §5.14a (`21-live-audio.md` LA13) |
 
 The earlier list of Functions (`onMemberWrite`, `setRole`, `approveListing`,
 `expirePresence`, `healAdminless` and the rest) belonged to the retired

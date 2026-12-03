@@ -15,6 +15,7 @@ import { h, param } from '../http';
 import { ownerProfileId, requireProfile } from '../profile/profile';
 import { displayNameOf } from '../quiz/model';
 import { dayIst } from '../time';
+import type { LiveAudioDto } from '../live/audio';
 
 export const LIVE_GROUPS = ['naam-simran', 'mool-mantar', 'chaupai-sahib'] as const;
 export type LiveGroupId = (typeof LIVE_GROUPS)[number];
@@ -64,6 +65,9 @@ export interface LiveGroupSnapshot {
   minutesMonth: number;
   joins: LiveJoin[];
   memberRows: LiveMemberRow[];
+  /** The uploaded recording phones play, or null for the one in the app
+   * (21-live-audio LA10). */
+  audio: LiveAudioDto | null;
 }
 
 interface MemberDoc {
@@ -215,7 +219,7 @@ function listenRef(db: Firestore, groupId: string, profileId: string) {
 
 /** Join and leave make the next GET /live rebuild, so a new member shows at
  * once rather than up to two minutes later (owner, 2026-11-19). */
-async function invalidateSnapshot(db: Firestore): Promise<void> {
+export async function invalidateSnapshot(db: Firestore): Promise<void> {
   await db.doc('liveSnapshot/current').set({ builtAt: Timestamp.fromMillis(0) }, { merge: true });
 }
 
@@ -248,11 +252,12 @@ export async function buildSnapshot(db: Firestore, now: Date): Promise<Record<Li
     ]);
     const shardRefs = [day, month].flatMap((period) =>
       Array.from({ length: SHARDS }, (_, s) => db.doc(`liveMinutes/${id}_${period}_${s}`)));
-    const [shards, group, members, count] = await Promise.all([
+    const [shards, group, members, count, audio] = await Promise.all([
       db.getAll(...shardRefs),
       db.doc(`liveGroups/${id}`).get(),
       db.collection('liveMembers').where('groupId', '==', id).limit(MEMBERS_READ).get(),
       db.collection('liveMembers').where('groupId', '==', id).count().get(),
+      db.doc(`liveAudio/${id}`).get(),
     ]);
     const sum = (period: string) =>
       shards.filter((s) => s.exists && s.get('period') === period).reduce((a, s) => a + ((s.get('minutes') as number) ?? 0), 0);
@@ -270,6 +275,7 @@ export async function buildSnapshot(db: Firestore, now: Date): Promise<Record<Li
         .sort((a, b) => a.name.localeCompare(b.name))
         .slice(0, MEMBERS_SHOWN)
         .map((m) => ({ name: m.name, cityId: m.cityId, cityName: m.cityName ?? null, minutesMonth: m.minutes?.[month] ?? 0 })),
+      audio: (audio.get('audio') as LiveAudioDto | null | undefined) ?? null,
     };
   }
   return out;

@@ -42,6 +42,8 @@ class PrivacyScreen extends ConsumerWidget {
           l.privacyPhoneSignIn,
           l.privacyPhoneOther,
           l.privacyPhonePlay,
+          // 21-live-audio LA16: a live group's uploaded recording.
+          l.privacyPhoneLiveAudio,
         ]),
         _Section(title: l.privacyWithProfile, icon: HazriIconData.mail, items: [
           l.privacyProfileDetails,
@@ -54,6 +56,7 @@ class PrivacyScreen extends ConsumerWidget {
           // 15-live-sangat LS15, LS8: the listening mark, and joining.
           l.privacyProfileLive,
           l.privacyProfileLiveJoin,
+          l.privacyProfileLiveAudio,
           // 02-notifications AN1, AN5: announcements and the open report.
           l.privacyProfileAnnouncements,
         ]),

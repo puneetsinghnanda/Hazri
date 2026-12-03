@@ -4783,4 +4783,12 @@ class LPa extends L {
 
   @override
   String get storyQuizAgain => 'ਦੁਬਾਰਾ ਕਰੋ';
+
+  @override
+  String get privacyPhoneLiveAudio =>
+      'ਲਾਈਵ ਗਰੁੱਪ ਦੀ ਨਵੀਂ ਰਿਕਾਰਡਿੰਗ, ਜਦੋਂ ਹਾਜ਼ਰੀ ਕੋਈ ਜਾਰੀ ਕਰੇ: ਹਾਜ਼ਰੀ ਦੀ ਫ਼ਾਈਲ ਸਟੋਰੇਜ (Firebase Storage) ਤੋਂ ਡਾਊਨਲੋਡ ਹੁੰਦੀ ਹੈ, ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਭੇਜੇ ਬਿਨਾਂ, ਫਿਰ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ';
+
+  @override
+  String get privacyProfileLiveAudio =>
+      'ਜਦੋਂ ਇਸ ਫ਼ੋਨ ਨੇ ਲਾਈਵ ਗਰੁੱਪ ਦੀ ਨਵੀਂ ਰਿਕਾਰਡਿੰਗ ਡਾਊਨਲੋਡ ਕਰ ਲਈ: ਕਿਹੜੀ (ਗਰੁੱਪ ਤੇ ਉਸ ਦਾ ਵਰਜ਼ਨ), ਤਾਂ ਜੋ ਹਾਜ਼ਰੀ ਨੂੰ ਪਤਾ ਲੱਗੇ ਕਿ ਕਿੰਨੇ ਫ਼ੋਨਾਂ ਵਿੱਚ ਇਹ ਹੈ';
 }

@@ -8,6 +8,7 @@ import '../core/l10n/gen/app_localizations.dart';
 import '../core/settings/settings_controller.dart';
 import '../core/theme/hazri_theme.dart';
 import '../core/time/clock.dart';
+import '../features/live/data/live_controller.dart';
 import '../features/audio/data/audio_controller.dart';
 import '../features/audio/data/recitation_downloads.dart';
 import '../features/reminders/ui/keep_reminders_card.dart';
@@ -90,6 +91,9 @@ class _HazriAppState extends ConsumerState<HazriApp> with WidgetsBindingObserver
       unawaited(_fetchRecitations(r));
     });
     unawaited(_fetchRecitations());
+    // 21-live-audio LA6: once a session, the live groups' recordings, so a
+    // new one is on the phone before anybody opens the page.
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(ref.read(liveStatusProvider.notifier).refresh()));
     _replan();
   }
 

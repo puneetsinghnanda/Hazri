@@ -1,7 +1,7 @@
 // The Hazri admin website (docs/features/11-admin.md). English only; one user.
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
-import { api, ApiError, Bani, Group, Template } from './api';
+import { api, ApiError, apiUpload, Bani, Group, Template } from './api';
 
 initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY as string,
@@ -814,6 +814,164 @@ async function announcements(): Promise<void> {
   await Promise.all([loadAudience(), loadHistory()]);
 }
 
+// ---------------------------------------------------------------- live audio
+
+/** 21-live-audio.md LA13, LA14. */
+interface LiveVersion {
+  version: number;
+  state: 'converting' | 'failed' | 'draft' | 'published' | 'retired';
+  failure: 'UNREADABLE' | 'TOO_SHORT' | 'TOO_LONG' | null;
+  fileName: string;
+  uploadedBy: string;
+  uploadedAt: string;
+  publishedAt: string | null;
+  retiredAt: string | null;
+  seconds: number | null;
+  size: number | null;
+  url: string | null;
+  downloaded: number;
+  days: { day: string; count: number }[];
+}
+
+interface LiveAudioGroup {
+  groupId: string;
+  current: number | null;
+  versions: LiveVersion[];
+}
+
+const LIVE_NAMES: Record<string, string> = { 'naam-simran': 'Naam Simran', 'mool-mantar': 'Mool Mantar', 'chaupai-sahib': 'Chaupai Sahib' };
+const FAILURES: Record<string, string> = {
+  UNREADABLE: 'The file could not be read as audio.',
+  TOO_SHORT: 'The recording is shorter than 20 seconds.',
+  TOO_LONG: 'The recording is longer than 15 minutes.',
+};
+const MAX_UPLOAD = 10 * 1024 * 1024;
+
+const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+const length = (s: number | null) => (s == null ? '' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`);
+const megabytes = (b: number | null) => (b == null ? '' : `${(b / 1024 / 1024).toFixed(1)} MB`);
+
+function versionRow(g: LiveAudioGroup, v: LiveVersion): string {
+  const state =
+    v.state === 'published'
+      ? '<b>Playing on phones</b>'
+      : v.state === 'draft'
+        ? 'Draft: listen, then publish'
+        : v.state === 'converting'
+          ? 'Converting…'
+          : v.state === 'failed'
+            ? `<span class="error">${esc(FAILURES[v.failure ?? 'UNREADABLE'])}</span>`
+            : `Replaced ${esc(when(v.retiredAt))}`;
+  const player = v.url && (v.state === 'draft' || v.state === 'published' || v.state === 'retired')
+    ? `<audio controls loop preload="none" src="${esc(v.url)}" style="width:100%;max-width:320px"></audio>`
+    : '';
+  const counted = v.state === 'published' || v.state === 'retired'
+    ? `<b>Downloaded: ${v.downloaded.toLocaleString('en-IN')}</b>${v.days.length ? `<br><span class="muted small">${v.days.map((d) => `${esc(d.day.slice(5))}: ${d.count}`).join(' · ')}</span>` : ''}`
+    : '';
+  const actions = [
+    v.state === 'draft' || (v.state === 'retired' && v.url)
+      ? `<button data-publish="${g.groupId}/${v.version}">${v.state === 'draft' ? 'Publish' : 'Publish again'}</button>`
+      : '',
+    v.state === 'draft' || v.state === 'failed' ? `<button class="quiet" data-delete="${g.groupId}/${v.version}">Delete</button>` : '',
+  ].join(' ');
+  return `<tr><td>${v.version}</td>
+    <td>${esc(v.fileName)}<br><span class="muted small">${esc(when(v.uploadedAt))} · ${esc(length(v.seconds))} ${esc(megabytes(v.size))}</span>${player ? `<br>${player}` : ''}</td>
+    <td>${state}${v.publishedAt ? `<br><span class="muted small">Published ${esc(when(v.publishedAt))}</span>` : ''}</td>
+    <td>${counted}</td><td>${actions}</td></tr>`;
+}
+
+async function liveAudio(): Promise<void> {
+  html('<p class="muted">Loading…</p>');
+  let timer: number | undefined;
+  const load = async () => {
+    window.clearTimeout(timer);
+    const { groups } = await api<{ groups: LiveAudioGroup[] }>('GET', '/live-audio');
+    if (!location.hash.startsWith('#/live-audio')) return;
+    html(`<h2>Live audio</h2>
+      <p class="muted">Replace a live group's recording. Every phone downloads the published one and plays it on repeat; a phone that cannot download it keeps what it has, and the recording in the app is always there underneath. Downloaded counts phones with a profile only.</p>
+      <p class="muted small">Upload only a recording you have the right to share. Nothing is generated or changed but its loudness and the fade at the repeat.</p>
+      ${groups
+        .map(
+          (g) => `<div class="card"><div class="row" style="justify-content:space-between;align-items:center">
+            <h3 style="margin:0">${esc(LIVE_NAMES[g.groupId] ?? g.groupId)}</h3>
+            <span class="muted">${g.current === null ? 'Playing: the recording in the app' : `Playing: version ${g.current}`}</span></div>
+            <div class="row" style="align-items:center;margin:12px 0">
+              <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" data-file="${g.groupId}">
+              <button data-upload="${g.groupId}">Upload</button>
+              ${g.current !== null ? `<button class="quiet" data-remove="${g.groupId}">Remove: back to the app's recording</button>` : ''}
+              <span class="muted small" data-note="${g.groupId}">MP3 or WAV, 10 MB at most, 20 seconds to 15 minutes.</span></div>
+            ${g.versions.length
+              ? `<table><thead><tr><th>#</th><th>File</th><th>State</th><th>Phones</th><th></th></tr></thead><tbody>${g.versions.map((v) => versionRow(g, v)).join('')}</tbody></table>`
+              : '<p class="muted">Nothing uploaded yet.</p>'}
+          </div>`,
+        )
+        .join('')}`);
+    const act = (attr: string, ask: (group: string, n: number) => string, fn: (group: string, n: number) => Promise<void>) =>
+      app.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => {
+        b.onclick = async () => {
+          const [group, n] = b.getAttribute(attr)!.split('/');
+          if (!confirm(ask(group, Number(n)))) return;
+          b.disabled = true;
+          try {
+            await fn(group, Number(n));
+            await load();
+          } catch (e) {
+            fail(e);
+            b.disabled = false;
+          }
+        };
+      });
+    act(
+      'data-publish',
+      (group, n) => `Publish version ${n} of ${LIVE_NAMES[group]}? Every phone downloads it and plays it from then on.`,
+      async (group, n) => void (await api('POST', `/live-audio/${group}/versions/${n}/publish`)),
+    );
+    act(
+      'data-delete',
+      (_group, n) => `Delete version ${n}? It was never published.`,
+      async (group, n) => void (await api('DELETE', `/live-audio/${group}/versions/${n}`)),
+    );
+    app.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((b) => {
+      b.onclick = async () => {
+        const group = b.getAttribute('data-remove')!;
+        if (!confirm(`Go back to the recording in the app for ${LIVE_NAMES[group]}? Phones delete the uploaded one at their next check.`)) return;
+        b.disabled = true;
+        try {
+          await api('POST', `/live-audio/${group}/remove`);
+          await load();
+        } catch (e) {
+          fail(e);
+          b.disabled = false;
+        }
+      };
+    });
+    app.querySelectorAll<HTMLButtonElement>('[data-upload]').forEach((b) => {
+      b.onclick = async () => {
+        const group = b.getAttribute('data-upload')!;
+        const input = app.querySelector<HTMLInputElement>(`[data-file="${group}"]`)!;
+        const note = app.querySelector<HTMLElement>(`[data-note="${group}"]`)!;
+        const file = input.files?.[0];
+        if (!file) return void (note.textContent = 'Choose a file first.');
+        if (file.size > MAX_UPLOAD) return void (note.textContent = 'The file must be 10 MB or less.');
+        b.disabled = true;
+        note.textContent = 'Uploading…';
+        try {
+          await apiUpload(`/live-audio/${group}/upload?name=${encodeURIComponent(file.name)}`, file);
+          await load();
+        } catch (e) {
+          note.textContent = e instanceof ApiError ? e.message : String(e);
+          b.disabled = false;
+        }
+      };
+    });
+    // A version converting is looked at again every few seconds until it is done.
+    if (groups.some((g) => g.versions.some((v) => v.state === 'converting'))) {
+      timer = window.setTimeout(() => void load().catch(fail), 4000);
+    }
+  };
+  await load();
+}
+
 // ------------------------------------------------------------------- routing
 
 async function route(): Promise<void> {
@@ -827,6 +985,7 @@ async function route(): Promise<void> {
     else if (hash.startsWith('#/people')) await people();
     else if (hash.startsWith('#/announcements')) await announcements();
     else if (hash.startsWith('#/feedback')) await feedback();
+    else if (hash.startsWith('#/live-audio')) await liveAudio();
     else await dashboard();
   } catch (e) {
     fail(e);

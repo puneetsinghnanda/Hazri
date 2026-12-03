@@ -8379,6 +8379,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Try again'**
   String get storyQuizAgain;
+
+  /// Privacy screen, 21-live-audio LA16
+  ///
+  /// In en, this message translates to:
+  /// **'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone'**
+  String get privacyPhoneLiveAudio;
+
+  /// Privacy screen, 21-live-audio LA16
+  ///
+  /// In en, this message translates to:
+  /// **'When this phone has downloaded a live group\'s new recording: which one (the group and its version), so Hazri knows how many phones have it'**
+  String get privacyProfileLiveAudio;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

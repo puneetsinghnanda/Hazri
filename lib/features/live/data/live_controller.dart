@@ -13,6 +13,7 @@ import '../../audio/data/audio_controller.dart';
 import '../../audio/domain/paath_player.dart';
 import '../../profile/data/profile_controller.dart';
 import '../domain/live_group.dart';
+import 'live_audio.dart';
 
 /// The three live groups as the server last told us (15-live-sangat LS7,
 /// LS8, LS9), from the copy on the phone first, and whether that copy is
@@ -58,6 +59,8 @@ class LiveStatusController extends Notifier<LiveView> {
       final body = await _api.get('/live');
       await ref.read(sharedPreferencesProvider).setString(kCache, jsonEncode(body));
       state = LiveView(_parse(body));
+      // 21-live-audio LA6: a new recording is fetched as soon as it is named.
+      unawaited(ref.read(liveAudioProvider.notifier).sync(state.groups));
     } on NetworkException {
       state = LiveView(state.groups, offline: true);
     } on ApiException catch (e) {
@@ -132,13 +135,25 @@ class LiveListener extends Notifier<String?> {
   static const tick = Duration(seconds: 15);
   static const markEvery = Duration(minutes: 5);
 
+  /// How long the old recording fades before a new one starts (LA5).
+  static const fade = Duration(milliseconds: 1500);
+
   Timer? _timer;
+  Timer? _switch;
   DateTime? _lastTick;
   DateTime? _lastMark;
 
+  /// The recording loaded now, so a pause, a resume and a switch know its
+  /// length (LS6, LA5).
+  LivePlayable? _loaded;
+  String _title = '';
+
   @override
   String? build() {
-    ref.onDispose(() => _timer?.cancel());
+    ref.onDispose(() {
+      _timer?.cancel();
+      _switch?.cancel();
+    });
     return null;
   }
 
@@ -151,28 +166,55 @@ class LiveListener extends Notifier<String?> {
     return p != null && def != null && p.isLooping && p.currentSlug == def.slug && p.isPlaying;
   }
 
-  /// Starts [def]'s loop at the second every other phone is at (LS6).
+  /// What is loaded for [def], when it is: a test reads it.
+  @visibleForTesting
+  LivePlayable? get loaded => _loaded;
+
+  /// Loads [what] for [def] at [at]. A downloaded recording the player
+  /// refuses is dropped and the APK's plays instead, with nothing shown
+  /// (21-live-audio LA3).
+  Future<void> _load(PaathPlayer player, LiveGroupDef def, LivePlayable what, {required Duration at}) async {
+    PaathTrack track(LivePlayable p) => PaathTrack(
+          baniId: def.slug,
+          slug: def.slug,
+          title: _title,
+          nativeTitle: def.gurmukhi,
+          assetPath: p.path,
+          duration: p.length,
+          route: Routes.live(def.id),
+        );
+    try {
+      await player.setLoop(track(what), at: at);
+      _loaded = what;
+      ref.read(liveAudioProvider.notifier).inUse = what.bundled ? null : what.path;
+    } on Object catch (e) {
+      if (what.bundled) rethrow;
+      debugPrint('Hazri: live recording not playable ($e)');
+      await ref.read(liveAudioProvider.notifier).refused(def.id);
+      final bundled = LivePlayable(def.assetPath, def.length);
+      await player.setLoop(track(bundled), at: liveOffset(DateTime.now(), bundled.length));
+      _loaded = bundled;
+      ref.read(liveAudioProvider.notifier).inUse = null;
+    }
+  }
+
+  /// Starts [def]'s loop at the second every other phone is at (LS6): the
+  /// downloaded recording when there is one, else the APK's (LA1).
   Future<void> listen(LiveGroupDef def, {required String title}) async {
     final player = _player;
     if (player == null) return;
-    if (!(player.isLooping && player.currentSlug == def.slug)) {
-      await player.setLoop(
-        PaathTrack(
-          baniId: def.slug,
-          slug: def.slug,
-          title: title,
-          nativeTitle: def.gurmukhi,
-          assetPath: def.assetPath,
-          duration: def.length,
-          route: Routes.live(def.id),
-        ),
-        at: liveOffset(DateTime.now(), def.length),
-      );
+    _title = title;
+    final want = ref.read(liveAudioProvider.notifier).playable(def);
+    if (!(player.isLooping && player.currentSlug == def.slug && _loaded?.path == want.path)) {
+      _switch?.cancel();
+      _switch = null;
+      await _load(player, def, want, at: liveOffset(DateTime.now(), want.length));
       await player.setSpeed(1);
+      await player.setVolume(1);
       _lastMark = null;
     } else {
       // Paused and resumed: back to where the sangat is now.
-      await player.seek(liveOffset(DateTime.now(), def.length));
+      await player.seek(liveOffset(DateTime.now(), _loaded!.length));
     }
     // Not awaited: a player's play() may complete only when the sound stops
     // (just_audio's does), and everything below must happen while it plays.
@@ -186,6 +228,39 @@ class LiveListener extends Notifier<String?> {
     if (last == null || DateTime.now().difference(last) >= markEvery) unawaited(_mark(def.id));
   }
 
+  /// A different recording became current while [def] plays (LA5): it
+  /// starts from its beginning at the moment every phone's copy of it comes
+  /// round to 0:00, the old one fading out over the second and a half before.
+  void _scheduleSwitch(LiveGroupDef def, LivePlayable next) {
+    if (_switch != null) return;
+    final wait = next.length - liveOffset(DateTime.now(), next.length) - fade;
+    _switch = Timer(wait.isNegative ? Duration.zero : wait, () => unawaited(_switchTo(def, next)));
+  }
+
+  @visibleForTesting
+  Future<void> switchNow(LiveGroupDef def) async {
+    _switch?.cancel();
+    _switch = null;
+    await _switchTo(def, ref.read(liveAudioProvider.notifier).playable(def), fadeFor: Duration.zero);
+  }
+
+  Future<void> _switchTo(LiveGroupDef def, LivePlayable next, {Duration fadeFor = fade}) async {
+    _switch = null;
+    final p = _player;
+    if (p == null || state != def.id || !p.isLooping || p.currentSlug != def.slug || !p.isPlaying) return;
+    // Still the one to play: it may have been replaced or removed meanwhile.
+    final want = ref.read(liveAudioProvider.notifier).playable(def);
+    if (want.path != next.path) return;
+    const steps = 10;
+    for (var i = 1; i <= steps && fadeFor > Duration.zero; i++) {
+      await p.setVolume(1 - i / steps);
+      await Future<void>.delayed(fadeFor ~/ steps);
+    }
+    await _load(p, def, next, at: liveOffset(DateTime.now(), next.length));
+    await p.setVolume(1);
+    unawaited(p.play());
+  }
+
   Future<void> pause() async {
     await onTick();
     await _player?.pause();
@@ -196,6 +271,8 @@ class LiveListener extends Notifier<String?> {
     await onTick();
     _timer?.cancel();
     _timer = null;
+    _switch?.cancel();
+    _switch = null;
     final p = _player;
     if (p != null && p.isLooping) await p.stop();
     state = null;
@@ -220,6 +297,8 @@ class LiveListener extends Notifier<String?> {
       return;
     }
     if (!p.isPlaying) return;
+    final next = ref.read(liveAudioProvider.notifier).playable(def);
+    if (_loaded != null && next.path != _loaded!.path) _scheduleSwitch(def, next);
     final secs = now.difference(since).inSeconds.clamp(0, tick.inSeconds * 2);
     await ref.read(userRepositoryProvider).addLiveSeconds(id, secs);
     final last = _lastMark;
