@@ -2808,6 +2808,37 @@ def badge_earned() -> str:
 """
 
 
+def badge_award() -> str:
+    """148: a badge is earned, option F of 2026-12-03: a medal on a kesri
+    ribbon drops in and swings, "New badge earned!" unfurls under it, petals
+    fall once, and design 95's sheet is underneath (12-badges.md AN1, AN4).
+    Drawn at its last frame, with a few petals still falling."""
+    d = BADGES[2][5]
+    sheet = badge_earned().replace(today_backdrop(), "", 1)
+    petals = "".join(
+        f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:50%;'
+        f'background:{c};opacity:.85;transform:rotate({r}deg)"></div>'
+        for x, y, w, h, c, r in [
+            (38, 70, 9, 15, "#F2A24E", 20), (322, 54, 8, 13, "#FBE8D2", -30), (70, 214, 8, 14, "#D9730D", 60),
+            (300, 190, 10, 16, "#F7B76A", -10), (24, 330, 7, 12, "#FFC27E", 40), (350, 300, 8, 14, "#D9730D", 75),
+            (110, 120, 6, 10, "#FBE8D2", -50), (268, 110, 7, 12, "#E8A33A", 15), (330, 410, 7, 12, "#F2A24E", -20),
+            (52, 420, 8, 13, "#F7B76A", 30)])
+    return f"""
+{today_backdrop()}
+<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,rgba(38,44,99,.72),rgba(8,10,26,.9))"></div>
+{petals}
+<div class="col" style="position:absolute;left:50%;top:-10px;width:150px;margin-left:-75px;align-items:center">
+  <svg width="110" height="250" viewBox="0 0 110 150" preserveAspectRatio="none" style="display:block">
+    <path d="M8 0h30l32 150H40z" fill="#D9730D"/><path d="M72 0h30L70 150H40z" fill="#B8560A"/></svg>
+  <div style="margin-top:-26px;border-radius:50%;box-shadow:0 0 0 6px #F7B76A,0 0 0 9px rgba(255,255,255,.25),0 14px 40px rgba(0,0,0,.35)">
+    {emblem(d, 118, True, "none")}</div>
+</div>
+<div class="row" style="position:absolute;left:0;right:0;top:350px;justify-content:center">
+  <div class="disp" style="background:#D9730D;color:#fff;font-weight:800;font-size:20px;padding:8px 26px 6px;
+    line-height:1.1;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.3)">New badge earned!</div></div>
+{sheet}"""
+
+
 def badges_page() -> str:
     """The Badges page: option 2A, two columns, earned in colour (12-badges.md UI2)."""
     cards = ""
@@ -5463,6 +5494,7 @@ SCREENS = [
     ("145-UpdateDownloading", "In-app update — downloading", update_downloading),
     ("146-UpdateReady", "In-app update — downloaded, Restart", update_ready),
     ("147-RateCard", "Rate the app — Google Play's card", rate_card),
+    ("148-BadgeAward", "Badges — a new badge earned, the medal", badge_award),
 ]
 
 

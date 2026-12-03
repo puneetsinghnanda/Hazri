@@ -725,6 +725,7 @@ Screens: 95–99. Data: ARCHITECTURE §3.6, §5.8–5.9, §6.5.*
 
 | Design | Option | Screen |
 |---|---|---|
+| 148 | F | **A badge earned, the medal** (2026-12-03): over the dimmed screen a medal on a kesri ribbon drops in and swings, "New badge earned!" unfolds under it and petals fall once, as the sheet of 95 rises underneath. One light haptic, no sound |
 | 95 | 1C | **A badge earned:** a compact bottom sheet in the app — the badge, "New badge", its name and what it marks, "Your badges n of 10" with the ten (the new one ringed), **Done** and **See all badges**. Once, the next time a non-Gurbani screen is open. **Never a system notification** |
 | 96 | 2A | **Badges:** "n of 10 earned · Hazri on N days", two per row; earned ones in colour with their date, the rest greyed with their name, how to earn them and "Not yet" |
 | 97 | 3B | **One badge:** a full page — "Badge n of 10", the badge, the Earned chip or "Not yet", *What it marks*, *How it is earned* (for Nitnemi the five bani names from `content.db`), previous and next |
@@ -967,8 +968,10 @@ tools/content_pipeline/build_content_db.py`.
   buttons 16 dp, at least 52 dp tall; chips fully round; sheets 28 dp at the
   top; Today's app bar 28 dp at the bottom.
 - **Motion:** 200–250 ms ease-out; the line highlight cross-fades in 150 ms;
-  nothing bouncy or celebratory on a Gurbani screen, and no confetti, sound or
-  vibration for a badge.
+  nothing bouncy or celebratory on a Gurbani screen; a badge earned is the one
+  celebration (design 148, 2026-12-03): a medal drops in and swings, petals
+  fall once, one light haptic, no sound, and the last frame at once with
+  reduce motion (`12-badges.md` AN4).
 - **Theme:** Auto, Light, Dark; every screen is drawn in both.
 - **Icons:** 24 dp outline, 1.8 stroke, round caps.
 
@@ -989,6 +992,7 @@ by `tools/design/check_structure.py`. Appendix A is the full index.
 | 2026-10-08 | Simran | The screen as it ships, with design 29's threads; a web of threads without a profile | 88, 89, 90 |
 | 2026-10-08 | First run | Android's splash only; Welcome option D, "a day with Hazri" | 91–94 |
 | 2026-10-08 | Badges | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header | 95–99 |
+| 2026-12-03 | Badges | A badge earned arrives as option F: the medal on a ribbon, "New badge earned!" and falling petals over the sheet of 95 | 148 |
 | 2026-10-10 | Profile and Sangat | Profile D, identity card and badge shelf (replaces 98); Edit profile C, Today in your city then one card of fields; Sangat C, dashboard tiles with the built-ins as rows; group H, the ring in a navy band, the current goal as a timeline, Sit for the paath | 100–103 |
 
 Screens drawn before their feature file — Goals (19, 47, 42), the Sangat
@@ -1568,7 +1572,8 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 
 | Screen | Title | Status | Note |
 |---|---|---|---|
-| `95-BadgeEarned` | A badge earned | **new** | Option 1C: a bottom sheet over Today with the badge, its name and the set of ten; Done and See all badges. 12-badges.md UI1, UI2 |
+| `95-BadgeEarned` | A badge earned | **current** | Option 1C: a bottom sheet over Today with the badge, its name and the set of ten; Done and See all badges. Since 2026-12-03 it rises under the medal of 148. 12-badges.md UI1, UI2 |
+| `148-BadgeAward` | A badge earned, the medal | **new** | Option F (2026-12-03): a medal on a kesri ribbon drops in and swings, "New badge earned!" unfolds, petals fall once, over the sheet of 95. 12-badges.md AN1, AN4 |
 | `96-Badges` | Badges, all ten | **new** | Option 2A: a two-column grid, earned in colour with the date, the rest greyed with how to earn them. UI3 |
 | `97-BadgeDetail` | One badge, opened | **new** | Option 3B: a full page with what it marks and how it is earned; previous and next. UI4 |
 | `98-ProfileBadges` | Your profile, with badges | superseded | Replaced by 100 |

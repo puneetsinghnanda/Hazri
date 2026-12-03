@@ -3469,6 +3469,9 @@ class LPa extends L {
   String get badgeEarnedSee => 'ਸਾਰੇ ਬੈਜ ਦੇਖੋ';
 
   @override
+  String get badgeAwardBanner => 'ਨਵਾਂ ਬੈਜ ਮਿਲਿਆ!';
+
+  @override
   String get badgeMarksJigyasu => 'ਖੋਜੀ: ਪਹਿਲੀ ਹਾਜ਼ਰੀ';
 
   @override

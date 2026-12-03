@@ -165,10 +165,10 @@ designs are `design/html/95-*` to `99-*`; this section wins where they differ.
 
 ### 7.2 When a badge is earned
 
-- **AN1. One quiet sheet, once** (design 95, option 1C). A badge whose `announcedAt` is null is shown in a bottom sheet the next time the app is on a screen that is not a Gurbani screen (UI7). The sheet is compact: the emblem, the eyebrow `badgeEarnedNew` ("New badge"), the name transliterated and in the reader's script, `badgeMarks{Id}` with the rule, then `badgeEarnedYours` ("Your badges") with `{earned} of 10` and the row of ten emblems, the new one ringed, and two buttons: `badgeEarnedDone` ("Done") and `badgeEarnedSee` ("See all badges"), which opens UI2. `announcedAt` is set when the sheet is shown. It is in the app, never a system notification (AN3, BD-11).
+- **AN1. A medal, then the sheet, once** (design 148, option F, owner 2026-12-03; the sheet is design 95, option 1C). A badge whose `announcedAt` is null is announced the next time the app is on a screen that is not a Gurbani screen (UI7). The sheet is compact: the emblem, the eyebrow `badgeEarnedNew` ("New badge"), the name transliterated and in the reader's script, `badgeMarks{Id}` with the rule, then `badgeEarnedYours` ("Your badges") with `{earned} of 10` and the row of ten emblems, the new one ringed, and two buttons: `badgeEarnedDone` ("Done") and `badgeEarnedSee` ("See all badges"), which opens UI2. Over the dimmed screen above the sheet, **a medal on a kesri ribbon** (the badge's emblem) drops in from the top, swings and settles, and **`badgeAwardBanner` ("New badge earned!")** unfolds under it, while kesri petals fall once; the sheet rises underneath at the same time. The words stay on screen when the motion ends. `announcedAt` is set when the sheet is shown. It is in the app, never a system notification (AN3, BD-11).
 - **AN2. One at a time.** If several are waiting, one sheet shows the highest in the order of Section 2 and marks the rest announced.
 - **AN3. No system notification.** A badge is always earned while the app is open, so the sheet is the announcement. `02-notifications.md` stays a closed list; PRD §4.10's "a badge earned is an in-app sheet".
-- **AN4. No sound, no confetti, no vibration.**
+- **AN4. Once, briefly, and never loud** (owner, 2026-12-03, replacing "no sound, no confetti, no vibration"). The moment lasts 3.4 s: the sheet rises (0-0.45 s), the medal drops (0.25-1.05 s) and swings to rest (0.9-2.5 s), the banner unfolds (1.05-1.5 s), and about forty petals fall and fade by 3.4 s. **No sound.** **One light haptic** as the medal lands (0.85 s). A tap outside the sheet while it moves goes to the last frame; a tap once it rests closes it, as Done does. A phone set to reduce motion sees the last frame at once, with no petals and no haptic. Still never on a Gurbani screen (UI7).
 
 ### 7.3 When badges ship
 
@@ -220,7 +220,9 @@ The badge names themselves are the Gurmukhi, Devanagari and Latin of Section 2, 
 | B-14 | Restore of a profile with 5 badges | Restore finishes | Five badges, original dates, no sheet |
 | B-15 | Three badges earned by one action | — | One sheet, for the highest |
 | B-16 | Reading in the reader | A badge is earned | Nothing shows until the reader is left |
-| B-16a | `ABHYASI` waiting to be announced | Today is shown | The sheet of design 95; See all badges opens the Badges page |
+| B-16a | `ABHYASI` waiting to be announced | Today is shown | The medal and "New badge earned!" of design 148 over the sheet of design 95, one haptic as the medal lands; See all badges opens the Badges page |
+| B-16a2 | The same, with reduce motion on | Today is shown | The last frame at once: medal, banner and sheet, no petals, no haptic |
+| B-16a3 | The medal is still falling | The reader taps above the sheet | The last frame at once; a second tap closes it |
 | B-16b | Four badges earned | The Badges page is opened | Four cards in colour with their dates; six greyed with their names, rules and "Not yet" |
 | B-16c | A greyed badge on the Badges page | Tapped | Its full page, with how it is earned and "Not yet"; no meter |
 | B-16d | Four badges earned | The menu is opened | The ten emblems under the name and city, four in kesri; a tap opens the Badges page |
@@ -232,6 +234,7 @@ The badge names themselves are the Gurmukhi, Devanagari and Latin of Section 2, 
 - [ ] Unit: every rule of 3.2 at its threshold and one below, from rows in an in-memory `user.db`.
 - [ ] Unit: totals, not runs: days far apart reach every threshold (HC3).
 - [ ] Unit: `evaluateBadges()` never deletes or updates a row (NT1); a Diary − below a threshold keeps the badge.
+- [x] Widget: the medal, the banner and the sheet; one haptic as it lands; a tap skips then closes; reduce motion shows the last frame (AN1, AN4, B-16a, `test/widget/badge_award_test.dart`, the haptic and reduce-motion guards watched failing).
 - [ ] Unit: AN2 announces only the highest; LS2 on first run.
 - [ ] Unit: restore merge keeps the earlier `earnedOn` and never announces (BB3, BB4).
 - [ ] Backend (emulator): `badgeGoalReached` idempotent, never writes its trigger, stops at 3; join adds to `joins` once per person per group, stops at 5; `u_` facts adopted on profile creation.
@@ -265,5 +268,5 @@ The badge names themselves are the Gurmukhi, Devanagari and Latin of Section 2, 
 | BD-8 | Satsangi's measure | **Decided 2026-10-08:** people who joined groups you created |
 | BD-9 | Existing users | **Decided 2026-10-08:** past days count; only the highest badge earned is announced |
 | BD-10 | Vichari and meanings | **Decided 2026-10-08:** no condition on meanings; hazri on 365 days |
-| BD-11 | How a badge is announced | **Decided 2026-10-08:** in the app, in a bottom sheet with the badge, its name and details and a button to all badges; never a system notification (AN1–AN4) |
+| BD-11 | How a badge is announced | **Decided 2026-10-08:** in the app, in a bottom sheet with the badge, its name and details and a button to all badges; never a system notification (AN1–AN4). **2026-12-03:** the medal of design 148 over the sheet, option F of eight shown in two rounds (AN1, AN4) |
 | BD-12 | The designs | **Decided 2026-10-08** from four options a screen: the earned sheet 1C (design 95), the Badges page 2A (96), one badge 3B (97), the profile 4B (98), the menu 5C (99). 98 replaces 33 and 99 replaces 37. **2026-10-10:** the profile is design 100 (the badge shelf), replacing 98 |

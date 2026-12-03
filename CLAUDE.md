@@ -188,7 +188,9 @@ counts the five morning banis** (`default_slot` = `morning`), a new badge is
 announced by an **in-app bottom sheet, never a notification**, and the
 screens are designs 95–99 — the sheet (1C), the Badges page (2A), one badge
 (3B), the profile's Badges section (4B, replacing 33) and the menu's navy
-header with the earned set under the name and city (5C, replacing 37).
+header with the earned set under the name and city (5C, replacing 37). Since
+2026-12-03 the sheet rises under a medal that drops in on a kesri ribbon,
+with "New badge earned!" and petals falling once (design 148, AN1, AN4).
 
 **Notifications are built to their specification**
 (`docs/features/02-notifications.md`, 2026-10-07): Amrit Vela at 04:00, a
@@ -270,7 +272,7 @@ each:
 | Diary | 87 | Streak option 2: now and longest |
 | Simran | 88, 89, 90 | The screen as it ships, with design 29's threads; a web of threads without a profile (88 and 89 replaced by 123 and 124, 2026-11-09) |
 | First run | 91, 92, 93, 94 | Android's splash only; Welcome option D, "a day with Hazri" |
-| Badges | 95, 96, 97, 98, 99 | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header |
+| Badges | 95, 96, 97, 98, 99, 148 | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header; since 2026-12-03 the sheet arrives under option F, a medal on a kesri ribbon that drops and swings, "New badge earned!" and petals falling once, one haptic, no sound (148, `12-badges.md` AN1, AN4) |
 | Profile and Sangat (2026-10-10) | 100, 101, 102, 103 | Profile D (identity card and badge shelf, replaces 98), Edit profile C (Today in your city, then one card of fields), Sangat C (dashboard tiles, built-ins as rows), group H (ring in a navy band, timeline, Sit for the paath) |
 | A group's globe (2026-10-17) | 104, 105 | Option C for custom and built-in groups: the goal ring wraps the group's globe, members as counts per city, every dot tied to the ring by a dashed line (GG4a, 2026-10-18), paath of the last hour arriving as light along it (`08-sangat.md` GG1-GG10); replaces 103 and, for a custom group, 31 |
 | Goals as one page (2026-10-19) | 106 | Option C of four: the day as a timeline, every paath at its own time; once a day each, reminders always on and movable (`04-goals.md` GI10, RM1, 7.2); replaces 47 |

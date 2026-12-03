@@ -3474,6 +3474,9 @@ class LEn extends L {
   String get badgeEarnedSee => 'See all badges';
 
   @override
+  String get badgeAwardBanner => 'New badge earned!';
+
+  @override
   String get badgeMarksJigyasu => 'The seeker: the first hazri';
 
   @override

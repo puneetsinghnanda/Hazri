@@ -2004,6 +2004,10 @@
   "badgeEarnedYours": "Your badges",
   "badgeEarnedDone": "Done",
   "badgeEarnedSee": "See all badges",
+  "badgeAwardBanner": "New badge earned!",
+  "@badgeAwardBanner": {
+    "description": "12-badges AN1, design 148: the banner under the medal when a badge is earned"
+  },
   "badgeMarksJigyasu": "The seeker: the first hazri",
   "badgeMarksShardhalu": "Coming back with shardha",
   "badgeMarksAbhyasi": "One who practises: the habit is forming",

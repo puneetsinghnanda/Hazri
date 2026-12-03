@@ -3463,6 +3463,9 @@ class LHi extends L {
   String get badgeEarnedSee => 'सभी बैज देखें';
 
   @override
+  String get badgeAwardBanner => 'नया बैज मिला!';
+
+  @override
   String get badgeMarksJigyasu => 'खोजी: पहली हाज़िरी';
 
   @override

@@ -6136,6 +6136,12 @@ abstract class L {
   /// **'See all badges'**
   String get badgeEarnedSee;
 
+  /// 12-badges AN1, design 148: the banner under the medal when a badge is earned
+  ///
+  /// In en, this message translates to:
+  /// **'New badge earned!'**
+  String get badgeAwardBanner;
+
   /// No description provided for @badgeMarksJigyasu.
   ///
   /// In en, this message translates to:
