@@ -965,8 +965,11 @@ profileId = Firestore auto-generated ID.
 | emailQuota.lastSentAt    | timestamp | yes      | Last verification or restore email queued     |
 | emailQuota.windowStartAt | timestamp | yes      | Start of current 24 h window                  |
 | emailQuota.countInWindow | number    | no       | 0 on create                                   |
+| addedByAdmin             | boolean   | yes      | true for a person added on the admin website  |
 
 *Amended 2026-11-18 (owner): a profile's `email` and `emailNormalized` may be **null** (an email is optional, `01-accounts.md` §5). Such a profile has no `emailIndex` entry; POST /profile/verification-email answers `409 NO_EMAIL`; restore by email cannot find it; and PATCH /profile/email adds one along the unverified path. `ProfileDto.email` is nullable.*
+
+*Amended 2026-12-03 (owner): a person may be **added on the admin website** (`11-admin.md` 4.4a). Their profile has `addedByAdmin: true` and `ownerUid` = `admin_{profileId}`, which no Firebase uid can equal, so no install owns it and there is no `owners` document; with an email it has an `emailIndex` entry like any other, and a restore by that email moves it onto the phone that asks, as for any profile.*
 
 #### 01-accounts §4.2 emailIndex/{emailHash}
 
@@ -1901,6 +1904,8 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `GET /people?email=` | The profile of 4.4 |
 | `GET /people/all?after=` | Every profile, newest first, 50 a page: `{ total, people: [ { profileId, name, cityId, email, emailVerified, phone, createdAt, lastSeenDay, groups } ], next }` (11-admin 4.4) |
 | `PUT /people/{profileId}/group-limit` | `{ limit }` |
+| `POST /people` | `{ name, cityId, email?, phone? }`: adds a person (`11-admin.md` 4.4a, 2026-12-03); `201 { result: "PROFILE_ADDED", profileId, name }`, `400 VALIDATION_ERROR` on `name`, `cityId` or `email`, `409 EMAIL_EXISTS` |
+| `GET /cities` | `{ cities: [{ id, country, state }] }`, for the Add a person form |
 | `DELETE /people/{profileId}` | Deletes the person and everything held about them (`11-admin.md` 4.4, 2026-12-02); `{ result: "PROFILE_DELETED", profileId, name, removed }`, `404` when there is none |
 | `GET /banis` | Bani IDs and names for the goal form |
 

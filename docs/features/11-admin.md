@@ -19,6 +19,7 @@ the owner.
 | AD1 | Set up and run the built-in Sangat groups | 4.2 |
 | AD2 | Act on reported groups: disable or delete | 4.3 |
 | AD3 | Raise a person's limit of active custom groups when they ask support | 4.4 |
+| AD5 | Add a person by hand: name and city required, email and phone optional (owner, 2026-12-03) | 4.4a |
 | AD4 | See analytics, such as how many people opened the app today | 4.1 |
 
 ## 2. Access
@@ -70,6 +71,14 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - **Set group limit** to a number from 5 to 100. Stored in `groupLimits/{profileId}` (`08-sangat.md` §6.5).
 - **Delete** (owner, 2026-12-02, on build 354: "for duplicate and non-active users"), on every row of Everyone registered and on a looked-up profile as *Delete this person*. A confirmation names them and says it cannot be undone. `DELETE /people/{profileId}` (`functions/src/profile/delete.ts`) removes everything held about them: the profile and its backups, `owners/{uid}` (while it still names the profile), its `emailIndex` entries, its group rows (an active one counts the group one fewer), `memberships`, `contributions` and `contributionCaps`, `badgeFacts`, `quizPlayers` and `quizScores` (the boards drop them at their next rebuild), `groupLimits`, `fcmTokens`, its live-group member and listening rows, its announcement opens, its `verificationTokens` and its `feedback`. What it counted into a group's total or the sangat's minutes stays, as when somebody leaves a group (CT6). A custom group it started stays for its other members. Its quiz sessions carry no name and expire after 30 days. The install that owned it has no profile afterwards and may make a new one; the phone's own diary is not touched. `adminAudit` keeps the name and the counts removed, not the data. `functions/test/emulator/delete-profile.test.ts`.
 - **Everyone registered** (owner, 2026-11-19): every profile, newest first, 50 at a time with *Load 50 more*, and how many in all: name, city, email with whether it is confirmed, phone, joined, the last day the app was opened, and the groups they are in. `GET /people/all?after=<profileId>`. Full details, because only the admin's Google account can open the page (AC2).
+
+### 4.4a Add a person (owner, 2026-12-03)
+
+- An **Add a person** card at the top of People: **Name** and **City** are required (the owner's choice, as in the app), **Email** and **Phone** optional. The city is chosen from the app's own list (`GET /cities`), grouped by country, India first.
+- `POST /people` validates exactly as the app's POST /profile does (`validateProfileInput`): a name, a known city, and an email only if it is a real address. An email somebody already has answers `409 EMAIL_EXISTS`, shown under the field.
+- **Nothing is sent to the person** and no install owns the profile (`ownerUid` = `admin_{profileId}`, no `owners` document; ARCHITECTURE §5.4). The owner chose that the profile need not reach a phone. With an email it is indexed as any other, so the email stays unique, and if the person later sets Hazri up with that email the app finds it taken and offers **Bring back your profile** (the restore link, `01-accounts.md` §8.8), which moves this profile onto their phone.
+- Everyone registered shows it like any profile, with *· added here* beside the name, and **Delete** works on it the same way. `adminAudit` records `ADD_PROFILE` with the name and city, and whether an email and phone were given.
+- `functions/test/emulator/add-person.test.ts` (required fields, no owner and no mail, duplicate email, the restore, delete, admin only); the duplicate check was watched failing with its guard removed.
 
 ### 4.5 Announcements (owner, 2026-11-19)
 

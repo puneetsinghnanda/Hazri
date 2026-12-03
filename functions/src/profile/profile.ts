@@ -25,7 +25,15 @@ export interface ProfileDoc {
   emailQuota: { lastSentAt: Timestamp | null; windowStartAt: Timestamp | null; countInWindow: number };
   pendingEmail: string | null;
   pendingEmailNormalized: string | null;
+  /** True for a person added on the admin website (11-admin.md 4.4a): no
+   *  install owns it, and its ownerUid is [adminOwnerUid]'s. */
+  addedByAdmin?: boolean;
 }
+
+/** The ownerUid of a profile added on the admin website: never a Firebase
+ *  uid (those have no underscore), so no install's caller matches it, and
+ *  a restore by email moves it to a real install as for any profile. */
+export const adminOwnerUid = (profileId: string) => `admin_${profileId}`;
 
 export interface ProfileDto {
   profileId: string;

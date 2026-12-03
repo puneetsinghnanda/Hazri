@@ -260,6 +260,7 @@ interface Person {
   phone: string | null;
   createdAt: string | null;
   lastSeenDay: string | null;
+  addedByAdmin?: boolean;
   groups: string[];
 }
 
@@ -270,7 +271,8 @@ function personRow(p: Person): string {
   const email = p.email
     ? `${esc(p.email)} ${p.emailVerified ? '<span title="Confirmed">✓</span>' : '<span class="muted">(not confirmed)</span>'}`
     : '<span class="muted">—</span>';
-  return `<tr><td>${esc(p.name)}</td><td>${esc(cityLabel(p.cityId))}</td><td>${email}</td><td>${esc(p.phone ?? '—')}</td>
+  const added = p.addedByAdmin ? ' <span class="muted" title="Added on this website">· added here</span>' : '';
+  return `<tr><td>${esc(p.name)}${added}</td><td>${esc(cityLabel(p.cityId))}</td><td>${email}</td><td>${esc(p.phone ?? '—')}</td>
     <td>${esc((p.createdAt ?? '').slice(0, 10))}</td><td>${esc(p.lastSeenDay ?? '—')}</td><td>${p.groups.map(esc).join(', ') || '<span class="muted">—</span>'}</td>
     <td><button class="danger" data-delete="${esc(p.profileId)}" data-name="${esc(p.name)}">Delete</button></td></tr>`;
 }
@@ -325,10 +327,77 @@ async function everyone(): Promise<void> {
   await load();
 }
 
+const COUNTRIES: Record<string, string> = {
+  IN: 'India', US: 'United States', CA: 'Canada', GB: 'United Kingdom', AU: 'Australia', PK: 'Pakistan',
+  NZ: 'New Zealand', AE: 'United Arab Emirates',
+};
+
+/** 4.4a (owner, 2026-12-03): add a person. Name and city are required,
+ *  email and phone optional; nothing is sent to them. */
+async function addPersonForm(onAdded: () => void): Promise<void> {
+  const out = document.getElementById('addperson')!;
+  const { cities } = await api<{ cities: { id: string; country: string }[] }>('GET', '/cities');
+  const byCountry = new Map<string, string[]>();
+  for (const c of cities) byCountry.set(c.country, [...(byCountry.get(c.country) ?? []), c.id]);
+  const order = [...byCountry.keys()].sort((a, b) => (a === 'IN' ? -1 : b === 'IN' ? 1 : (COUNTRIES[a] ?? a).localeCompare(COUNTRIES[b] ?? b)));
+  const options = order
+    .map((k) => `<optgroup label="${esc(COUNTRIES[k] ?? k)}">${byCountry
+      .get(k)!
+      .sort((a, b) => cityLabel(a).localeCompare(cityLabel(b)))
+      .map((id) => `<option value="${esc(id)}">${esc(cityLabel(id))}</option>`)
+      .join('')}</optgroup>`)
+    .join('');
+  out.innerHTML = `<h3>Add a person</h3>
+    <p class="muted">Name and city are required. Nothing is sent to them. With an email, they can bring this profile onto their phone later by setting Hazri up with the same email.</p>
+    <div class="row" style="flex-wrap:wrap;align-items:flex-start">
+      <label><span>Name *</span><input id="ap-name" size="24" maxlength="60"><small class="error" id="ap-name-err"></small></label>
+      <label><span>City *</span><select id="ap-city"><option value="">Choose a city</option>${options}</select><small class="error" id="ap-cityId-err"></small></label>
+      <label><span>Email</span><input id="ap-email" type="email" size="26"><small class="error" id="ap-email-err"></small></label>
+      <label><span>Phone</span><input id="ap-phone" type="tel" size="16"></label>
+      <button id="ap-add" style="align-self:flex-end">Add person</button>
+    </div>`;
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  const btn = document.getElementById('ap-add') as HTMLButtonElement;
+  btn.onclick = async () => {
+    for (const f of ['name', 'cityId', 'email']) document.getElementById(`ap-${f}-err`)!.textContent = '';
+    const body = { name: val('ap-name'), cityId: val('ap-city'), email: val('ap-email'), phone: val('ap-phone') };
+    const missing: Record<string, string> = {};
+    if (!body.name) missing.name = 'Enter a name';
+    if (!body.cityId) missing.cityId = 'Choose a city';
+    if (Object.keys(missing).length) {
+      for (const [k, m] of Object.entries(missing)) document.getElementById(`ap-${k}-err`)!.textContent = m;
+      return;
+    }
+    btn.disabled = true;
+    try {
+      await api('POST', '/people', body);
+      alert(`${body.name} was added.`);
+      for (const id of ['ap-name', 'ap-email', 'ap-phone']) (document.getElementById(id) as HTMLInputElement).value = '';
+      (document.getElementById('ap-city') as HTMLSelectElement).value = '';
+      onAdded();
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'EMAIL_EXISTS') {
+        document.getElementById('ap-email-err')!.textContent = 'Somebody already has a profile with this email';
+      } else if (e instanceof ApiError && Object.keys(e.fields).length) {
+        for (const [k, m] of Object.entries(e.fields)) {
+          const el = document.getElementById(`ap-${k}-err`);
+          if (el) el.textContent = String(m);
+        }
+      } else {
+        fail(e);
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
 async function people(): Promise<void> {
   html(`<h2>People</h2><div class="card"><div class="row"><label><span>Email</span><input id="email" type="email" size="32"></label><button id="find">Look up</button></div><div id="person"></div></div>
+    <div class="card" id="addperson"><p class="muted">Loading…</p></div>
     <div class="card" id="everyone"><p class="muted">Loading…</p></div>`);
   void everyone().catch(fail);
+  void addPersonForm(() => void everyone().catch(fail)).catch(fail);
   document.getElementById('find')!.onclick = async () => {
     const email = (document.getElementById('email') as HTMLInputElement).value.trim();
     const out = document.getElementById('person')!;

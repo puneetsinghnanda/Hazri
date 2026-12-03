@@ -8,12 +8,12 @@ import { CUSTOM_GROUPS_ACTIVE_DEFAULT, GROUP_LIMIT_MAX, GROUP_LIMIT_MIN } from '
 import type { Deps, VerifiedToken } from '../deps';
 import { ApiError, Errors } from '../errors';
 import { bodyOf, h, param, queryString } from '../http';
-import type { ProfileDoc } from '../profile/profile';
-import { BANIS } from '../reference';
+import { adminOwnerUid, indexIsLive, type ProfileDoc } from '../profile/profile';
+import { BANIS, CITIES } from '../reference';
 import { goalDto, GoalDoc, GroupDoc } from '../sangat/model';
 import { parseNames, parseTemplate, writeGoalFromTemplate } from '../sangat/goals';
 import { addDays, dayIst, istDayStart, toIso } from '../time';
-import { emailHashOf, emailNormalizedOf, normalizeEmail } from '../validation';
+import { emailHashOf, emailNormalizedOf, normalizeEmail, validateProfileInput } from '../validation';
 import { deleteGroupEverywhere } from './sangat';
 
 const notFound = () => Errors.notFound('Not found');
@@ -433,6 +433,7 @@ export function adminRouter(deps: Deps): Router {
           phone: p.phone ?? null,
           createdAt: toIso(p.createdAt),
           lastSeenDay: p.lastSeenDay ?? null,
+          addedByAdmin: p.addedByAdmin === true,
           groups: (memberships[i]?.exists ? ((memberships[i].get('groupIds') as string[]) ?? []) : []).map(
             (id) => groupName.get(id) ?? id,
           ),
@@ -496,6 +497,60 @@ export function adminRouter(deps: Deps): Router {
       await ref.set({ limit, setBy: by(res), updatedAt: FieldValue.serverTimestamp() });
       await audit(db, by(res), 'SET_GROUP_LIMIT', `groupLimits/${profileId}`, before.exists ? { limit: before.get('limit') } : null, { limit });
       res.json({ result: 'GROUP_LIMIT_SET', profileId, limit });
+    }),
+  );
+
+  // POST /people { name, cityId, email?, phone? } (4.4a, owner 2026-12-03):
+  // the admin adds a person. Name and city are required, as in the app;
+  // email and phone optional. Nothing is sent to the person and no install
+  // owns the profile. With an email it is indexed like any other, so the
+  // email cannot be used twice, and if they later set Hazri up with it the
+  // app offers to bring this profile back (the restore link).
+  r.post(
+    `${P}/people`,
+    h(async (req, res) => {
+      const v = validateProfileInput(bodyOf(req));
+      if ('fields' in v) throw Errors.validation(v.fields);
+      const { name, email, phone, cityId } = v.value;
+      const emailNormalized = email === null ? null : emailNormalizedOf(email);
+      const emailHash = emailNormalized === null ? null : emailHashOf(emailNormalized);
+      const profileRef = db.collection('profiles').doc();
+      await db.runTransaction(async (tx) => {
+        const index = emailHash === null || emailNormalized === null ? null : await indexIsLive(db, tx, emailHash, emailNormalized);
+        if (index?.live) throw new ApiError(409, 'EMAIL_EXISTS', 'Somebody already has a profile with this email');
+        const now = FieldValue.serverTimestamp();
+        const doc: Omit<ProfileDoc, 'createdAt' | 'updatedAt'> & { createdAt: FieldValue; updatedAt: FieldValue } = {
+          profileId: profileRef.id,
+          ownerUid: adminOwnerUid(profileRef.id),
+          name,
+          email,
+          emailNormalized,
+          phone,
+          cityId,
+          lastSeenDay: null,
+          emailVerified: false,
+          emailVerifiedAt: null,
+          createdAt: now,
+          updatedAt: now,
+          restoredAt: null,
+          emailQuota: { lastSentAt: null, windowStartAt: null, countInWindow: 0 },
+          pendingEmail: null,
+          pendingEmailNormalized: null,
+          addedByAdmin: true,
+        };
+        tx.create(profileRef, doc);
+        if (emailHash !== null) tx.set(db.doc(`emailIndex/${emailHash}`), { profileId: profileRef.id, createdAt: now });
+      });
+      await audit(db, by(res), 'ADD_PROFILE', `profiles/${profileRef.id}`, null, { name, cityId, withEmail: email !== null, withPhone: phone !== null });
+      res.status(201).json({ result: 'PROFILE_ADDED', profileId: profileRef.id, name });
+    }),
+  );
+
+  // GET /cities: the cities a profile may name, for the Add person form.
+  r.get(
+    `${P}/cities`,
+    h(async (_req, res) => {
+      res.json({ cities: CITIES.map((c) => ({ id: c.id, country: c.country, state: c.state })) });
     }),
   );
 
