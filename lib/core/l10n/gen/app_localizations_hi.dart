@@ -4788,4 +4788,54 @@ class LHi extends L {
   @override
   String get privacyProfileLiveAudio =>
       'जब इस फ़ोन ने लाइव समूह की नई रिकॉर्डिंग डाउनलोड कर ली: कौन-सी (समूह और उसका वर्ज़न), ताकि हाज़री जान सके कि कितने फ़ोनों में यह है';
+
+  @override
+  String get noorName => 'नूर';
+
+  @override
+  String noorPartOf(int n, int total) {
+    return 'नूर · $total में से $n';
+  }
+
+  @override
+  String get noorAsk => 'नूर से संगत के बारे में सुनें';
+
+  @override
+  String get noorPause => 'रोकें';
+
+  @override
+  String get noorPlay => 'चलाएँ';
+
+  @override
+  String get noorSkip => 'आगे';
+
+  @override
+  String get noorClose => 'टूर बंद करें';
+
+  @override
+  String get noorExample => 'नमूना';
+
+  @override
+  String get noorExampleGroup => 'परिवार का जपुजी साहिब';
+
+  @override
+  String get noorTopic1 => 'संगत में स्वागत है';
+
+  @override
+  String get noorTopic2 => 'तीन लाइव समूह';
+
+  @override
+  String get noorTopic3 => 'सुनना, और कौन जुड़ा';
+
+  @override
+  String get noorTopic4 => 'संगत के अपने समूह';
+
+  @override
+  String get noorTopic5 => 'आपका अपना समूह';
+
+  @override
+  String get noorTopic6 => 'परिवार को आमंत्रित करें';
+
+  @override
+  String get noorTopic7 => 'समूह का ग्लोब';
 }

@@ -22,15 +22,20 @@ import '../data/live_controller.dart';
 import '../domain/live_group.dart';
 import 'live_cards.dart';
 import 'live_scene.dart';
+import '../../noor/ui/noor_spot.dart';
 
 /// A live group's page (15-live-sangat LS5-LS11, designs 127-129): the scene
 /// fills the screen, the recording plays at the sangat's second, the people
 /// joining show down the left, and the group is a sheet pulled up from the
 /// foot. Sit starts a timed sitting with the group's recording (LS10).
 class LiveScreen extends ConsumerStatefulWidget {
-  const LiveScreen({super.key, required this.groupId});
+  const LiveScreen({super.key, required this.groupId, this.preview = false});
 
   final String groupId;
+
+  /// Noor's tour (22-noor NR6): the page as it is, silent. Nothing plays,
+  /// nothing is counted and nothing is asked of the server.
+  final bool preview;
 
   @override
   ConsumerState<LiveScreen> createState() => _LiveScreenState();
@@ -53,6 +58,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
   @override
   void initState() {
     super.initState();
+    if (widget.preview) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(_start());
@@ -86,6 +92,10 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
 
   @override
   void dispose() {
+    if (widget.preview) {
+      super.dispose();
+      return;
+    }
     WidgetsBinding.instance.removeObserver(this);
     _refresh?.cancel();
     // LS6: the sound stops when you leave the page, unless a sitting is open.
@@ -275,11 +285,17 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
                       // Expanded, not Flexible beside a Spacer: the two would
                       // share the width and leave the ⋮ in the middle.
                       Expanded(
-                        child: Text(
-                          waiting ? l.liveWaiting : l.liveListening(shown.listening),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: HazriText.captionStrong.copyWith(color: white),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: NoorSpot(
+                            ids: const {'count'},
+                            child: Text(
+                              waiting ? l.liveWaiting : l.liveListening(shown.listening),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: HazriText.captionStrong.copyWith(color: white),
+                            ),
+                          ),
                         ),
                       ),
                       if (g.joined)
@@ -302,9 +318,12 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
                         const SizedBox(height: 2),
                         Text(_name, style: HazriText.display26.copyWith(color: white, fontSize: 30)),
                         const SizedBox(height: 2),
-                        Text(
-                          waiting ? l.liveWaiting : l.liveCities(shown.cities),
-                          style: HazriText.bodySmall.copyWith(color: dim),
+                        NoorSpot(
+                          ids: const {'from'},
+                          child: Text(
+                            waiting ? l.liveWaiting : l.liveCities(shown.cities),
+                            style: HazriText.bodySmall.copyWith(color: dim),
+                          ),
                         ),
                       ],
                     ),
@@ -314,7 +333,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
                     for (final j in g.joins.take(3))
                       Padding(
                         padding: const EdgeInsets.only(left: 12, bottom: 6),
-                        child: _JoinChip(text: l.liveJoinedFrom(j.name, cityName(ref, j.cityId, lang, typed: j.cityName))),
+                        child: NoorSpot(ids: const {'from'}, child: _JoinChip(text: l.liveJoinedFrom(j.name, cityName(ref, j.cityId, lang, typed: j.cityName)))),
                       ),
                   ],
                   const Spacer(),

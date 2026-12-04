@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../noor/ui/noor_spot.dart';
+
 import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/platform/share_targets.dart';
@@ -47,9 +49,13 @@ String inviteMessage({
 }
 
 class InviteSheet extends ConsumerStatefulWidget {
-  const InviteSheet({super.key, required this.group});
+  const InviteSheet({super.key, required this.group, this.preview});
 
   final SangatGroup group;
+
+  /// Noor's tour (22-noor NR5, NR8): the sheet with this invite, and no
+  /// code asked of the server.
+  final SangatInvite? preview;
 
   @override
   ConsumerState<InviteSheet> createState() => _InviteSheetState();
@@ -63,6 +69,10 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
   @override
   void initState() {
     super.initState();
+    if (widget.preview != null) {
+      _invite = widget.preview;
+      return;
+    }
     _load();
   }
 
@@ -109,7 +119,9 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
             style: HazriText.display22.copyWith(color: c.ink),
           ),
           const SizedBox(height: 12),
-          Wrap(
+          NoorSpot(
+            ids: const {'lang'},
+            child: Wrap(
             alignment: WrapAlignment.center,
             spacing: 6,
             children: [
@@ -126,6 +138,7 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
                 ),
             ],
           ),
+          ),
           const SizedBox(height: 6),
           Text(
             l.sangatInviteAsSent,
@@ -134,7 +147,9 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
           ),
           const SizedBox(height: 10),
           // The message exactly as it will be sent, in a chat bubble.
-          Container(
+          NoorSpot(
+            ids: const {'msg'},
+            child: Container(
             constraints: const BoxConstraints(minHeight: 96),
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             decoration: const BoxDecoration(
@@ -155,10 +170,13 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
                 ? Text(ProfileMessages.of(l, _error!), style: HazriText.body.copyWith(color: const Color(0xFF111B21)))
                 : const Center(child: CircularProgressIndicator()),
           ),
+          ),
           if (_error != null) TextButton(onPressed: _load, child: Text(l.actionRetry)),
           const SizedBox(height: 16),
           if (whatsApp != null) ...[
-            PrimaryButton(
+            NoorSpot(
+              ids: const {'wa'},
+              child: PrimaryButton(
               label: l.sangatInviteWhatsApp,
               background: _whatsAppGreen,
               foreground: Colors.white,
@@ -169,6 +187,7 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
                       if (!sent) await targets.shareSheet(text: message);
                       if (context.mounted) Navigator.of(context).pop();
                     },
+            ),
             ),
             const SizedBox(height: 10),
           ],
@@ -189,7 +208,9 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: PrimaryButton(
+                child: NoorSpot(
+                  ids: const {'code'},
+                  child: PrimaryButton(
                   label: l.sangatInviteCopyCode,
                   icon: HazriIconData.copy,
                   secondary: true,
@@ -199,6 +220,7 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
                           await Clipboard.setData(ClipboardData(text: invite.code));
                           if (context.mounted) ProfileMessages.snack(context, l.groupInviteCopied);
                         },
+                ),
                 ),
               ),
             ],

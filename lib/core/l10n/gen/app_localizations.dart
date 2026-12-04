@@ -8397,6 +8397,102 @@ abstract class L {
   /// In en, this message translates to:
   /// **'When this phone has downloaded a live group\'s new recording: which one (the group and its version), so Hazri knows how many phones have it'**
   String get privacyProfileLiveAudio;
+
+  /// No description provided for @noorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Noor'**
+  String get noorName;
+
+  /// 22-noor, the name tag under the bubble
+  ///
+  /// In en, this message translates to:
+  /// **'Noor · {n} of {total}'**
+  String noorPartOf(int n, int total);
+
+  /// No description provided for @noorAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear Noor explain Sangat'**
+  String get noorAsk;
+
+  /// No description provided for @noorPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get noorPause;
+
+  /// No description provided for @noorPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get noorPlay;
+
+  /// No description provided for @noorSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get noorSkip;
+
+  /// No description provided for @noorClose.
+  ///
+  /// In en, this message translates to:
+  /// **'End the tour'**
+  String get noorClose;
+
+  /// No description provided for @noorExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get noorExample;
+
+  /// No description provided for @noorExampleGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Japji Sahib'**
+  String get noorExampleGroup;
+
+  /// 22-noor NR4: a part's topic, until the owner gives the words Noor says
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Sangat'**
+  String get noorTopic1;
+
+  /// No description provided for @noorTopic2.
+  ///
+  /// In en, this message translates to:
+  /// **'The three live groups'**
+  String get noorTopic2;
+
+  /// No description provided for @noorTopic3.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening, and who has joined'**
+  String get noorTopic3;
+
+  /// No description provided for @noorTopic4.
+  ///
+  /// In en, this message translates to:
+  /// **'The sangat\'s own groups'**
+  String get noorTopic4;
+
+  /// No description provided for @noorTopic5.
+  ///
+  /// In en, this message translates to:
+  /// **'A group of your own'**
+  String get noorTopic5;
+
+  /// No description provided for @noorTopic6.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your family'**
+  String get noorTopic6;
+
+  /// No description provided for @noorTopic7.
+  ///
+  /// In en, this message translates to:
+  /// **'The group\'s globe'**
+  String get noorTopic7;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

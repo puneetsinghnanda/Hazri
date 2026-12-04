@@ -2839,6 +2839,52 @@ def badge_award() -> str:
 {sheet}"""
 
 
+def noor_guide() -> str:
+    """149: Noor explains Sangat, option B6 of 2026-12-03 (22-noor.md): the
+    face in a circle at the foot with the tour's ring, Noor · N of 7, Pause
+    and Skip, × on the ring, the part's caption to its left, the "?" beside
+    the Sangat title, and the widget Noor speaks of lit in gold. Drawn on
+    part 2, the second live card lit. The face is a still from clip S02."""
+    import base64
+    from pathlib import Path
+    face = base64.b64encode((Path(__file__).resolve().parents[2] / "design" / "data" / "noor-face.jpg").read_bytes()).decode()
+    page = sangat_discover()
+    ask = ('<div style="width:26px;height:26px;border-radius:50%;border:2px solid var(--primary);color:var(--primary);'
+           'display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1">?</div>')
+    title = '<div class="disp" style="font-size:24px;font-weight:700;line-height:1.15">Sangat</div>'
+    assert title in page
+    page = page.replace(title, f'<div class="row" style="gap:8px">{title}{ask}</div>', 1)
+    # The second live card lit, as Noor speaks of it.
+    mark = "flex:1;min-width:0;height:236px;border-radius:18px"
+    first = page.index(mark)
+    second = page.index(mark, first + 1)
+    page = page[:second] + mark + ";box-shadow:0 0 0 3px #F5C518,0 0 0 8px rgba(245,197,24,.3)" + page[second + len(mark):]
+    r = 56
+    dash = 2 * 3.14159 * r
+    done = dash * (1 - (1 + 0.45) / 7)
+    noor = f"""
+<div style="position:absolute;left:12px;right:136px;bottom:{78 + 40}px;background:#fff;color:#1B1D3A;border-radius:14px 14px 4px 14px;
+  padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.22)">The three live groups</div>
+<div class="col" style="position:absolute;right:10px;bottom:{78 + 12}px;align-items:center;gap:4px">
+  <div style="position:relative;width:112px;height:112px">
+    <svg width="112" height="112" viewBox="0 0 120 120" style="position:absolute;inset:0;transform:rotate(-90deg)">
+      <circle cx="60" cy="60" r="{r}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="6"/>
+      <circle cx="60" cy="60" r="{r}" fill="none" stroke="#D9730D" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="{dash:.1f}" stroke-dashoffset="{done:.1f}"/></svg>
+    <img alt="Noor" src="data:image/jpeg;base64,{face}" style="position:absolute;left:8px;top:8px;width:96px;height:96px;border-radius:50%;object-fit:cover"/>
+    <div style="position:absolute;top:0;right:0;width:24px;height:24px;border-radius:50%;background:#262C63;color:#fff;
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25)">×</div>
+  </div>
+  <div class="disp" style="font-weight:700;font-size:13px;background:#fff;color:#1B1D3A;border-radius:999px;padding:1px 10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15)">Noor · 2 of 7</div>
+  <div class="row" style="gap:6px">
+    <div style="background:#262C63;color:#fff;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 12px">Pause</div>
+    <div style="background:#D9730D;color:#fff;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 12px">Skip ›</div>
+  </div>
+</div>"""
+    return page + noor
+
+
 def badges_page() -> str:
     """The Badges page: option 2A, two columns, earned in colour (12-badges.md UI2)."""
     cards = ""
@@ -5495,6 +5541,7 @@ SCREENS = [
     ("146-UpdateReady", "In-app update — downloaded, Restart", update_ready),
     ("147-RateCard", "Rate the app — Google Play's card", rate_card),
     ("148-BadgeAward", "Badges — a new badge earned, the medal", badge_award),
+    ("149-NoorGuide", "Noor explains Sangat — the guide over Discover", noor_guide),
 ]
 
 

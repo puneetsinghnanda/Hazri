@@ -24,6 +24,7 @@ behaviour has to survive.
 | 16 | Sharing: the ਅੱਜ ਦਾ ਵਿਚਾਰ card, invites, a calendar day, link previews | [`16-sharing.md`](16-sharing.md) |
 | 17 | In-app updates (option B, built 2026-11-29) | [`17-app-updates.md`](17-app-updates.md) |
 | 18 | Rate the app (4 asks, built 2026-11-29) | [`18-rate-app.md`](18-rate-app.md) |
+| 22 | Noor, the Sangat guide (built 2026-12-04) | [`22-noor.md`](22-noor.md) |
 
 `00-platform.md` holds what they all share: the backend, the data model, and
 the testing rule that comes out of how this went wrong.

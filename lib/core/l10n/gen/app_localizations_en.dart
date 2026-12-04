@@ -4812,4 +4812,54 @@ class LEn extends L {
   @override
   String get privacyProfileLiveAudio =>
       'When this phone has downloaded a live group\'s new recording: which one (the group and its version), so Hazri knows how many phones have it';
+
+  @override
+  String get noorName => 'Noor';
+
+  @override
+  String noorPartOf(int n, int total) {
+    return 'Noor · $n of $total';
+  }
+
+  @override
+  String get noorAsk => 'Hear Noor explain Sangat';
+
+  @override
+  String get noorPause => 'Pause';
+
+  @override
+  String get noorPlay => 'Play';
+
+  @override
+  String get noorSkip => 'Skip';
+
+  @override
+  String get noorClose => 'End the tour';
+
+  @override
+  String get noorExample => 'Example';
+
+  @override
+  String get noorExampleGroup => 'Family Japji Sahib';
+
+  @override
+  String get noorTopic1 => 'Welcome to Sangat';
+
+  @override
+  String get noorTopic2 => 'The three live groups';
+
+  @override
+  String get noorTopic3 => 'Listening, and who has joined';
+
+  @override
+  String get noorTopic4 => 'The sangat\'s own groups';
+
+  @override
+  String get noorTopic5 => 'A group of your own';
+
+  @override
+  String get noorTopic6 => 'Invite your family';
+
+  @override
+  String get noorTopic7 => 'The group\'s globe';
 }

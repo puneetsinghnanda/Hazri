@@ -225,7 +225,9 @@ class TestApp {
       );
     }
 
-    SharedPreferences.setMockInitialValues(prefs);
+    // Noor's tour (22-noor NR1) counts as seen unless a test says it is not,
+    // so it does not start over every Sangat test.
+    SharedPreferences.setMockInitialValues({'noor_sangat_seen_v1': true, ...prefs});
     final sharedPreferences = await SharedPreferences.getInstance();
 
     // Each test gets its own database instances; the warning drift prints when

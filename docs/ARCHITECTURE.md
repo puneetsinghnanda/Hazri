@@ -646,6 +646,7 @@ added. The *Phase 2* column is the target.
 | `live_cache_v1` | String (JSON) | — | **New** (2026-11-18). The last `GET /live` reply (§6.8), shown first on the Sangat tab and a live page (`15-live-sangat.md` LS7) |
 | `live_heard_v1` | String (JSON) | — | **New** (2026-11-19). Group id to when this phone last played it, so it counts itself for a day (LS7b). Never sent |
 | `live_audio_v1` | String (JSON) | — | **New** (2026-12-03). Group id to the downloaded recording kept: `{ version, path, lengthMs, reported }` (`21-live-audio.md` LA1, LA11). The files are in the app's support directory under `live/`, `<group>-<version>.ogg` |
+| `noor_sangat_seen_v1` | bool | false | **New** (2026-12-04). Noor's Sangat tour has started once, so it does not start by itself again (`22-noor.md` NR1). Never sent |
 | `keep_awake_asked_v1` | bool | false | **New** (2026-11-19). The Keep reminders coming sheet was shown once (`02-notifications.md` KA2) |
 | `vichar_card_style` | of_day / folio / dawn / night / phulkari / bold / photo | of_day | **New** (2026-11-25). The last style sent (`16-sharing.md` VC3, VC12) |
 | `vichar_card_size` | status / post / square | status | **New** (2026-11-25). VC10 |

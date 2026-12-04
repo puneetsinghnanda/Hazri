@@ -4794,4 +4794,54 @@ class LPa extends L {
   @override
   String get privacyProfileLiveAudio =>
       'ਜਦੋਂ ਇਸ ਫ਼ੋਨ ਨੇ ਲਾਈਵ ਗਰੁੱਪ ਦੀ ਨਵੀਂ ਰਿਕਾਰਡਿੰਗ ਡਾਊਨਲੋਡ ਕਰ ਲਈ: ਕਿਹੜੀ (ਗਰੁੱਪ ਤੇ ਉਸ ਦਾ ਵਰਜ਼ਨ), ਤਾਂ ਜੋ ਹਾਜ਼ਰੀ ਨੂੰ ਪਤਾ ਲੱਗੇ ਕਿ ਕਿੰਨੇ ਫ਼ੋਨਾਂ ਵਿੱਚ ਇਹ ਹੈ';
+
+  @override
+  String get noorName => 'ਨੂਰ';
+
+  @override
+  String noorPartOf(int n, int total) {
+    return 'ਨੂਰ · $total ਵਿੱਚੋਂ $n';
+  }
+
+  @override
+  String get noorAsk => 'ਨੂਰ ਤੋਂ ਸੰਗਤ ਬਾਰੇ ਸੁਣੋ';
+
+  @override
+  String get noorPause => 'ਰੋਕੋ';
+
+  @override
+  String get noorPlay => 'ਚਲਾਓ';
+
+  @override
+  String get noorSkip => 'ਅੱਗੇ';
+
+  @override
+  String get noorClose => 'ਟੂਰ ਬੰਦ ਕਰੋ';
+
+  @override
+  String get noorExample => 'ਨਮੂਨਾ';
+
+  @override
+  String get noorExampleGroup => 'ਪਰਿਵਾਰ ਦਾ ਜਪੁਜੀ ਸਾਹਿਬ';
+
+  @override
+  String get noorTopic1 => 'ਸੰਗਤ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ';
+
+  @override
+  String get noorTopic2 => 'ਤਿੰਨ ਲਾਈਵ ਗਰੁੱਪ';
+
+  @override
+  String get noorTopic3 => 'ਸੁਣਨਾ, ਅਤੇ ਕੌਣ ਜੁੜਿਆ';
+
+  @override
+  String get noorTopic4 => 'ਸੰਗਤ ਦੇ ਆਪਣੇ ਗਰੁੱਪ';
+
+  @override
+  String get noorTopic5 => 'ਤੁਹਾਡਾ ਆਪਣਾ ਗਰੁੱਪ';
+
+  @override
+  String get noorTopic6 => 'ਪਰਿਵਾਰ ਨੂੰ ਸੱਦਾ ਦਿਓ';
+
+  @override
+  String get noorTopic7 => 'ਗਰੁੱਪ ਦਾ ਗਲੋਬ';
 }

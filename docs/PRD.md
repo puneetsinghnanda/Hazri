@@ -928,6 +928,29 @@ Designed 2026-11-17 and 2026-11-18 with the owner; **built 2026-11-18**.
 
 ---
 
+### 4.23 Noor, the Sangat guide
+
+Designed 2026-12-03 with the owner; **built 2026-12-04**.
+*Rules: `22-noor.md`. Design 149.*
+
+- **Noor** explains the Sangat tab in seven short Punjabi videos the owner
+  made, shown as option B6: the face in a circle at the foot of the screen,
+  an orange ring that fills over the tour, "Noor · N of 7", Pause, Skip and ×.
+  The screen behind moves through Discover, a silent live page, the built-in
+  groups, My groups, the invite sheet and a group's page, lighting what Noor
+  speaks of.
+- **Once, on the first open** of the Sangat tab, at a calm moment (nothing
+  playing, no sheet, no sitting); after that only from the **"?"** beside the
+  Sangat title. Never a notification.
+- **Look only:** taps do nothing but Noor's own controls; nothing joins,
+  nothing is sent, the live group does not play, and the person ends back on
+  the tab they were on. Without a group of their own they see an **example
+  group marked Example**, made on the phone and gone after.
+- The clips are **bundled** (about 5.6 MB), so it plays offline and fetches
+  nothing; whether it was seen is kept on the phone (`noor_sangat_seen_v1`).
+  PRD §8 does not change.
+- Captions name each part until the owner gives the words Noor says.
+
 ## 5. Content and audio
 
 Rule 2 of §0.3 governs all of it: nothing Gurbani-related is written,
@@ -993,6 +1016,7 @@ by `tools/design/check_structure.py`. Appendix A is the full index.
 | 2026-10-08 | First run | Android's splash only; Welcome option D, "a day with Hazri" | 91–94 |
 | 2026-10-08 | Badges | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header | 95–99 |
 | 2026-12-03 | Badges | A badge earned arrives as option F: the medal on a ribbon, "New badge earned!" and falling petals over the sheet of 95 | 148 |
+| 2026-12-03 | Sangat | Noor, a video guide to the Sangat tab, as option B6: once on the first open, then from the "?" | 149 |
 | 2026-10-10 | Profile and Sangat | Profile D, identity card and badge shelf (replaces 98); Edit profile C, Today in your city then one card of fields; Sangat C, dashboard tiles with the built-ins as rows; group H, the ring in a navy band, the current goal as a timeline, Sit for the paath | 100–103 |
 
 Screens drawn before their feature file — Goals (19, 47, 42), the Sangat
@@ -1515,6 +1539,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `127-LiveGroup` | A live group | **new** | Option A, 17 Nov: the scene full screen, joins of the last day down the side, Join, then only the sound and the sleep timer; Leave in the ⋮ (19 Nov). Built 18 Nov, redrawn 27 Nov. 15-live-sangat.md |
 | `128-LiveGroupSheet` | A live group, the group pulled up | **new** | The sheet of 127 open: minutes listened, no goal. Built 18 Nov. 15-live-sangat.md |
 | `129-LiveSitting` | Sitting with a live group | **new** | Option D: the countdown with live today and here today. Built 18 Nov. 15-live-sangat.md |
+| `149-NoorGuide` | Noor explains Sangat | **new** | Option B6 (2026-12-03): Noor's face in a circle at the foot with the tour's ring, Noor · N of 7, Pause and Skip, × on the ring, the part's caption, the "?" beside the title, the widget spoken of lit in gold. Built 4 Dec. 22-noor.md |
 | `102-SangatHome` | Sangat, dashboard tiles | superseded | Replaced by 125 and 126 (18 Nov); ships until they are built |
 | `104-GroupGlobe` | A private group, with its globe | **new** | Option C (owner, 2026-10-17): the goal ring wraps the group's globe, members as counts per city (green today, blue not yet, you orange), threads and arcs as the Simran globe, and every dot tied to the ring's leading edge by a dashed line in its own colour (GG4a, 2026-10-18); total, percentage and the key under the ring; paath of the last hour arriving as light into the ring, and the line below the band. The rest is 103. 08-sangat.md GG1-GG10 |
 | `105-BuiltInGroupGlobe` | A built-in group, with its globe | **new** | Option C for built-in groups too (owner, 2026-10-17): as 104, for Simran Sangat; minutes of Naam Simran in the last hour. 08-sangat.md GG1-GG10 |

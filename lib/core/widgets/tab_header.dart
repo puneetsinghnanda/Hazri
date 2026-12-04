@@ -20,12 +20,16 @@ class TabHeader extends StatelessWidget {
     this.subtitle,
     required this.onMenu,
     this.trailing,
+    this.titleTrailing,
   });
 
   final String title;
   final String? subtitle;
   final VoidCallback onMenu;
   final Widget? trailing;
+
+  /// Beside the title, as Sangat's "?" (22-noor NR3).
+  final Widget? titleTrailing;
 
   @override
   Widget build(BuildContext context) {
@@ -57,14 +61,21 @@ class TabHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: HazriText.display22.copyWith(
-                      color: c.ink,
-                      fontSize: 24,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          title,
+                          style: HazriText.display22.copyWith(
+                            color: c.ink,
+                            fontSize: 24,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (titleTrailing != null) ...[const SizedBox(width: 6), titleTrailing!],
+                    ],
                   ),
                   if (subtitle != null)
                     Text(
