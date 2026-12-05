@@ -759,24 +759,6 @@ abstract class L {
   /// **'Done today ✓'**
   String get simranTileDone;
 
-  /// No description provided for @gurpurabTileToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Today · Gurpurab'**
-  String get gurpurabTileToday;
-
-  /// No description provided for @gurpurabTileTomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Tomorrow · Gurpurab'**
-  String get gurpurabTileTomorrow;
-
-  /// No description provided for @gurpurabTileUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'Gurpurab'**
-  String get gurpurabTileUpcoming;
-
   /// No description provided for @helpSheetTitle.
   ///
   /// In en, this message translates to:
@@ -1743,17 +1725,17 @@ abstract class L {
   /// **'No ads on Gurbani screens · No login · Works offline'**
   String get settingsPrivacySub;
 
-  /// No description provided for @settingsAnalytics.
+  /// No description provided for @settingsCrashReports.
   ///
   /// In en, this message translates to:
-  /// **'Share anonymous usage & crash reports'**
-  String get settingsAnalytics;
+  /// **'Send crash reports'**
+  String get settingsCrashReports;
 
-  /// No description provided for @settingsAnalyticsSub.
+  /// No description provided for @settingsCrashReportsSub.
   ///
   /// In en, this message translates to:
-  /// **'Not collected in this build'**
-  String get settingsAnalyticsSub;
+  /// **'When something goes wrong: where in the app, and the phone model and Android version. Never your name, city or diary.'**
+  String get settingsCrashReportsSub;
 
   /// No description provided for @settingsLicences.
   ///
@@ -1788,7 +1770,7 @@ abstract class L {
   /// No description provided for @cityPickerNoResults.
   ///
   /// In en, this message translates to:
-  /// **'No city matched. Try a nearby larger city.'**
+  /// **'No city matched.'**
   String get cityPickerNoResults;
 
   /// No description provided for @cityPickerNote.
@@ -1878,7 +1860,7 @@ abstract class L {
   /// No description provided for @aboutCityDataBody.
   ///
   /// In en, this message translates to:
-  /// **'City names, coordinates and time zones are bundled with the app and never sent anywhere.'**
+  /// **'City names, coordinates and time zones are bundled with the app and never sent anywhere. The world\'s cities are from GeoNames (geonames.org), CC BY 4.0.'**
   String get aboutCityDataBody;
 
   /// No description provided for @aboutVicharBody.
@@ -2078,30 +2060,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Explore'**
   String get vicharExplore;
-
-  /// No description provided for @vicharShareTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share this Vichar'**
-  String get vicharShareTitle;
-
-  /// No description provided for @vicharShareBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how to send it'**
-  String get vicharShareBody;
-
-  /// No description provided for @vicharShareAsText.
-  ///
-  /// In en, this message translates to:
-  /// **'As text'**
-  String get vicharShareAsText;
-
-  /// No description provided for @vicharShareAsImage.
-  ///
-  /// In en, this message translates to:
-  /// **'As image'**
-  String get vicharShareAsImage;
 
   /// No description provided for @vicharMeaningPa.
   ///
@@ -3360,7 +3318,7 @@ abstract class L {
   /// No description provided for @privacyPhoneContent.
   ///
   /// In en, this message translates to:
-  /// **'Every bani, its audio and the calendar'**
+  /// **'Every bani, its audio and the calendar (Sukhmani Sahib\'s recitation is downloaded once, with nothing about you, then kept)'**
   String get privacyPhoneContent;
 
   /// No description provided for @privacyShowMyName.
@@ -4500,7 +4458,7 @@ abstract class L {
   /// No description provided for @notifKindGoalsSub.
   ///
   /// In en, this message translates to:
-  /// **'At the time you set on each goal'**
+  /// **'At each paath’s time, and an hour later if it is not done'**
   String get notifKindGoalsSub;
 
   /// No description provided for @notifKindCalendar.
@@ -4512,7 +4470,7 @@ abstract class L {
   /// No description provided for @notifKindCalendarSub.
   ///
   /// In en, this message translates to:
-  /// **'On the day: Gurpurabs at 6:00 AM, other days at 7:00 AM'**
+  /// **'The evening before at 8:00 PM, and on the day at 6:30 AM'**
   String get notifKindCalendarSub;
 
   /// No description provided for @notifKindHazri.
@@ -4875,6 +4833,12 @@ abstract class L {
   /// **'days of Hazri in a row'**
   String get todayStreakCaption;
 
+  /// 05-today T12: under the count of hazri days in the strip, when there is no run of two or more.
+  ///
+  /// In en, this message translates to:
+  /// **'of the last 7 days with Hazri'**
+  String get todayStreakWeekCaption;
+
   /// No description provided for @actionAdd.
   ///
   /// In en, this message translates to:
@@ -4902,7 +4866,7 @@ abstract class L {
   /// No description provided for @profileBannerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Add your name and email to personalise the app.'**
+  /// **'Add your name and city to be on the globe with the sangat.'**
   String get profileBannerSubtitle;
 
   /// No description provided for @profileSetupTitle.
@@ -4920,8 +4884,98 @@ abstract class L {
   /// No description provided for @profileFieldEmail.
   ///
   /// In en, this message translates to:
-  /// **'Email *'**
+  /// **'Email (optional)'**
   String get profileFieldEmail;
+
+  /// No description provided for @profileNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'No email yet'**
+  String get profileNoEmail;
+
+  /// No description provided for @profileAddEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Add email'**
+  String get profileAddEmail;
+
+  /// No description provided for @profileNoEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email to keep your diary safe and bring it back on a new phone.'**
+  String get profileNoEmailHint;
+
+  /// No description provided for @setupProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your Hazri card'**
+  String get setupProfileTitle;
+
+  /// No description provided for @setupProfileLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and city put you on the globe with the sangat. An email keeps your diary safe, if you add one.'**
+  String get setupProfileLead;
+
+  /// No description provided for @setupProfileCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my profile'**
+  String get setupProfileCreate;
+
+  /// No description provided for @setupProfileKept.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your details are kept on this phone, and your profile is made when you are back online.'**
+  String get setupProfileKept;
+
+  /// No description provided for @cardYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get cardYourName;
+
+  /// No description provided for @cardYourCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city'**
+  String get cardYourCity;
+
+  /// No description provided for @cardYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email'**
+  String get cardYourEmail;
+
+  /// No description provided for @profileMadeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String profileMadeTitle(String name);
+
+  /// No description provided for @profileMadeConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is made. Would you like to confirm {email}? It is optional, and you can do it later from your profile.'**
+  String profileMadeConfirmBody(String email);
+
+  /// No description provided for @profileMadeNoEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is made. You can add an email any time from your profile, to keep your diary safe.'**
+  String get profileMadeNoEmailBody;
+
+  /// No description provided for @profileMadeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later, go to Today'**
+  String get profileMadeLater;
+
+  /// No description provided for @profileMadeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get profileMadeToday;
 
   /// No description provided for @profileFieldPhone.
   ///
@@ -4971,6 +5025,42 @@ abstract class L {
   /// **'Please choose your city'**
   String get profileErrCityEmpty;
 
+  /// No description provided for @profileErrCityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please type your city\'s name'**
+  String get profileErrCityName;
+
+  /// No description provided for @cityPickerTypeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find your city? Type its name'**
+  String get cityPickerTypeIt;
+
+  /// No description provided for @cityTypedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your city'**
+  String get cityTypedTitle;
+
+  /// No description provided for @cityTypedField.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city\'s name'**
+  String get cityTypedField;
+
+  /// No description provided for @cityTypedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazri shows you on the globe at {place}, your phone\'s time zone, and works out sunrise and sunset from there.'**
+  String cityTypedNote(String place);
+
+  /// No description provided for @cityTypedUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this city'**
+  String get cityTypedUse;
+
   /// No description provided for @profileCityChoose.
   ///
   /// In en, this message translates to:
@@ -4982,12 +5072,6 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Search cities'**
   String get profileCitySearch;
-
-  /// No description provided for @profileCityNearest.
-  ///
-  /// In en, this message translates to:
-  /// **'Not on the list? Choose the nearest city.'**
-  String get profileCityNearest;
 
   /// No description provided for @profileSavedTitle.
   ///
@@ -5424,7 +5508,7 @@ abstract class L {
   /// No description provided for @privacyProfileDetails.
   ///
   /// In en, this message translates to:
-  /// **'Your name, email and city, and your phone number if you give it'**
+  /// **'Your name and city, and your email and phone number if you give them'**
   String get privacyProfileDetails;
 
   /// No description provided for @privacyProfileMail.
@@ -6052,6 +6136,12 @@ abstract class L {
   /// **'See all badges'**
   String get badgeEarnedSee;
 
+  /// 12-badges AN1, design 148: the banner under the medal when a badge is earned
+  ///
+  /// In en, this message translates to:
+  /// **'New badge earned!'**
+  String get badgeAwardBanner;
+
   /// No description provided for @badgeMarksJigyasu.
   ///
   /// In en, this message translates to:
@@ -6664,6 +6754,36 @@ abstract class L {
   /// **'Refresh'**
   String get notifDiagRefresh;
 
+  /// No description provided for @notifDiagProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile checks'**
+  String get notifDiagProfile;
+
+  /// No description provided for @notifDiagProfileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What this phone did about your profile, newest last. Kept only on this phone; copy it to send to support.'**
+  String get notifDiagProfileSub;
+
+  /// No description provided for @notifDiagProfileEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet'**
+  String get notifDiagProfileEmpty;
+
+  /// No description provided for @notifDiagCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get notifDiagCopy;
+
+  /// No description provided for @notifDiagCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get notifDiagCopied;
+
   /// No description provided for @globeTipYou.
   ///
   /// In en, this message translates to:
@@ -6739,7 +6859,7 @@ abstract class L {
   /// No description provided for @quizTakeQuiz.
   ///
   /// In en, this message translates to:
-  /// **'Take the quiz'**
+  /// **'Quiz'**
   String get quizTakeQuiz;
 
   /// No description provided for @quizQuestionOf.
@@ -6940,12 +7060,6 @@ abstract class L {
   /// **'Today'**
   String get quizPeriodToday;
 
-  /// No description provided for @quizPeriodWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Week'**
-  String get quizPeriodWeek;
-
   /// No description provided for @quizPeriodMonth.
   ///
   /// In en, this message translates to:
@@ -6970,12 +7084,6 @@ abstract class L {
   /// **'Top 20 · {count} played today · resets at midnight IST'**
   String quizPlayedToday(int count);
 
-  /// No description provided for @quizPlayedWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Top 20 · {count} played this week · resets Monday at midnight IST'**
-  String quizPlayedWeek(int count);
-
   /// No description provided for @quizPlayedMonth.
   ///
   /// In en, this message translates to:
@@ -6997,20 +7105,8 @@ abstract class L {
   /// No description provided for @quizBoardEmptyToday.
   ///
   /// In en, this message translates to:
-  /// **'Nobody has played this one today yet. Today\'s board starts again at midnight IST; earlier quizzes are on the week\'s and the month\'s.'**
+  /// **'Nobody has played this one today yet. Today\'s board starts again at midnight IST; earlier quizzes are on this month\'s board and on All time.'**
   String get quizBoardEmptyToday;
-
-  /// No description provided for @quizBoardEmptyWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Nobody has played this one this week yet. Earlier quizzes are on the month\'s board.'**
-  String get quizBoardEmptyWeek;
-
-  /// No description provided for @quizSeeWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'See this week'**
-  String get quizSeeWeek;
 
   /// No description provided for @quizSeeMonth.
   ///
@@ -7174,12 +7270,6 @@ abstract class L {
   /// **'today'**
   String get quizPlaceToday;
 
-  /// No description provided for @quizPlaceWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'this week'**
-  String get quizPlaceWeek;
-
   /// No description provided for @quizPlaceMonth.
   ///
   /// In en, this message translates to:
@@ -7287,6 +7377,1122 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Could not open a browser. The page is hazri.me/delete-account'**
   String get privacyDeleteNoBrowser;
+
+  /// No description provided for @sangatTabDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get sangatTabDiscover;
+
+  /// No description provided for @sangatTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups · {count}'**
+  String sangatTabMine(int count);
+
+  /// No description provided for @sangatRunningHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get sangatRunningHeading;
+
+  /// No description provided for @sangatOwnGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own group'**
+  String get sangatOwnGroup;
+
+  /// No description provided for @sangatOwnGroupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Private, by invite only. Set one goal and an end date, and sit together.'**
+  String get sangatOwnGroupSub;
+
+  /// No description provided for @liveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get liveTag;
+
+  /// No description provided for @liveListening.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} listening'**
+  String liveListening(int count);
+
+  /// No description provided for @liveCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Live sangat · always on · {count} cities'**
+  String liveCities(int count);
+
+  /// No description provided for @liveJoinedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined from {city}'**
+  String liveJoinedFrom(String name, String city);
+
+  /// No description provided for @liveJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get liveJoin;
+
+  /// No description provided for @liveJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get liveJoined;
+
+  /// No description provided for @liveSwipeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up for the group'**
+  String get liveSwipeUp;
+
+  /// No description provided for @liveYouAreIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Live, you are in'**
+  String get liveYouAreIn;
+
+  /// No description provided for @liveListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get liveListen;
+
+  /// No description provided for @liveYouListened.
+  ///
+  /// In en, this message translates to:
+  /// **'You listened {minutes} min today'**
+  String liveYouListened(int minutes);
+
+  /// No description provided for @liveMinutesListened.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes listened'**
+  String get liveMinutesListened;
+
+  /// No description provided for @liveSangatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'The sangat today'**
+  String get liveSangatToday;
+
+  /// No description provided for @liveSangatMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'The sangat this month'**
+  String get liveSangatMonth;
+
+  /// No description provided for @liveYoursToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours today'**
+  String get liveYoursToday;
+
+  /// No description provided for @liveYoursMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours this month'**
+  String get liveYoursMonth;
+
+  /// No description provided for @liveWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the sangat…'**
+  String get liveWaiting;
+
+  /// No description provided for @liveKindMeditation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditation'**
+  String get liveKindMeditation;
+
+  /// No description provided for @liveKindJaap.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaap'**
+  String get liveKindJaap;
+
+  /// No description provided for @liveMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members · {count}'**
+  String liveMembers(int count);
+
+  /// No description provided for @liveNoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has joined yet.'**
+  String get liveNoMembers;
+
+  /// No description provided for @liveMinutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String liveMinutesShort(int minutes);
+
+  /// No description provided for @liveLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {group}? You can still listen, and join again at any time.'**
+  String liveLeaveConfirm(String group);
+
+  /// No description provided for @liveJoinNeedsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your Hazri card to join a live group. You can listen without one.'**
+  String get liveJoinNeedsProfile;
+
+  /// No description provided for @liveSit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit'**
+  String get liveSit;
+
+  /// No description provided for @liveSitFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit for {minutes} min'**
+  String liveSitFor(int minutes);
+
+  /// No description provided for @liveSitCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'A sitting counts as Naam Simran, toward hazri and your goal. Listening alone counts toward nothing.'**
+  String get liveSitCounts;
+
+  /// No description provided for @liveSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get liveSound;
+
+  /// No description provided for @liveSoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound off'**
+  String get liveSoundOff;
+
+  /// No description provided for @liveSleepIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops in {minutes} min'**
+  String liveSleepIn(int minutes);
+
+  /// No description provided for @liveSleepOff.
+  ///
+  /// In en, this message translates to:
+  /// **'No sleep timer'**
+  String get liveSleepOff;
+
+  /// No description provided for @liveSittingLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get liveSittingLeft;
+
+  /// No description provided for @liveListeningLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'listening'**
+  String get liveListeningLabel;
+
+  /// No description provided for @liveSatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'sat'**
+  String get liveSatLabel;
+
+  /// No description provided for @privacyProfileLive.
+  ///
+  /// In en, this message translates to:
+  /// **'While a live group plays, a listening mark every five minutes: the group, and your profile\'s city. Your minutes listened are counted on this phone'**
+  String get privacyProfileLive;
+
+  /// No description provided for @privacyProfileLiveJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'If you join a live group: your first name, the first letter of your last name and your city, shown to everybody on its page as having joined, with your minutes there this month'**
+  String get privacyProfileLiveJoin;
+
+  /// No description provided for @quizPeriodAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get quizPeriodAllTime;
+
+  /// No description provided for @quizPlayedAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 20 · {count} have played · never resets'**
+  String quizPlayedAllTime(int count);
+
+  /// No description provided for @quizBoardEmptyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has played this one this month yet. Earlier quizzes are on All time.'**
+  String get quizBoardEmptyMonth;
+
+  /// No description provided for @quizSeeAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'See All time'**
+  String get quizSeeAllTime;
+
+  /// No description provided for @quizPlaceAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'all time'**
+  String get quizPlaceAllTime;
+
+  /// No description provided for @recitationDownloadOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'The recitation is downloaded once. Then it stays on your phone and plays without internet.'**
+  String get recitationDownloadOnce;
+
+  /// No description provided for @recitationDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading · {done} of {total} MB'**
+  String recitationDownloading(String done, String total);
+
+  /// No description provided for @recitationNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Connect once to download the recitation; the text opens without it.'**
+  String get recitationNoInternet;
+
+  /// No description provided for @recitationDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The download did not finish.'**
+  String get recitationDownloadFailed;
+
+  /// No description provided for @keepAwakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep reminders coming'**
+  String get keepAwakeTitle;
+
+  /// No description provided for @keepAwakeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android quietly stops the reminders of apps it thinks are not used. These two settings keep Hazri\'s coming. A family member can do this once.'**
+  String get keepAwakeBody;
+
+  /// No description provided for @keepAwakeUnusedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t pause Hazri'**
+  String get keepAwakeUnusedTitle;
+
+  /// No description provided for @keepAwakeUnusedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off “Pause app activity if unused”'**
+  String get keepAwakeUnusedSub;
+
+  /// No description provided for @keepAwakeBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Hazri run in the background'**
+  String get keepAwakeBatteryTitle;
+
+  /// No description provided for @keepAwakeBatterySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Under Battery, choose “Unrestricted” or “Allow background activity”'**
+  String get keepAwakeBatterySub;
+
+  /// No description provided for @keepAwakeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get keepAwakeOpen;
+
+  /// No description provided for @keepAwakeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get keepAwakeDone;
+
+  /// No description provided for @keepAwakeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get keepAwakeLater;
+
+  /// No description provided for @announcementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message from Hazri'**
+  String get announcementTitle;
+
+  /// No description provided for @announcementOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'This message needs a connection to open. Try again when you are online.'**
+  String get announcementOffline;
+
+  /// No description provided for @notifChannelAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get notifChannelAnnouncements;
+
+  /// No description provided for @notifKindAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get notifKindAnnouncements;
+
+  /// No description provided for @notifKindAnnouncementsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Now and then, a message from Hazri'**
+  String get notifKindAnnouncementsSub;
+
+  /// No description provided for @privacyProfileAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s notification address, language and time zone, so Hazri can send you announcements (switch them off under Notifications); when you open one, that you opened it'**
+  String get privacyProfileAnnouncements;
+
+  /// No description provided for @profileRestoreWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your link'**
+  String get profileRestoreWaitingTitle;
+
+  /// No description provided for @profileRestoreWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a link to {email}. Open it on this phone to bring your profile back. Until you do, there is no profile on this phone.'**
+  String profileRestoreWaitingBody(String email);
+
+  /// No description provided for @profileRestoreLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring back your profile'**
+  String get profileRestoreLostTitle;
+
+  /// No description provided for @profileRestoreLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile was on this phone. We will send a link to {email}; open it here to bring it back.'**
+  String profileRestoreLostBody(String email);
+
+  /// No description provided for @profileRestoreNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a new profile instead'**
+  String get profileRestoreNew;
+
+  /// No description provided for @profileRestoreGone.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no profile for that email any more. You can set up a new one.'**
+  String get profileRestoreGone;
+
+  /// No description provided for @emailSentRestoreUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until you open it, there is no profile on this phone.'**
+  String get emailSentRestoreUntil;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the update…'**
+  String get updateDownloading;
+
+  /// No description provided for @updateDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Update downloaded'**
+  String get updateDownloaded;
+
+  /// No description provided for @updateRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get updateRestart;
+
+  /// No description provided for @menuRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Hazri on Play Store'**
+  String get menuRate;
+
+  /// No description provided for @privacyPhonePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates and the rating card: they go through Google Play on this phone, and Hazri never sees your rating'**
+  String get privacyPhonePlay;
+
+  /// No description provided for @vicharCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a card'**
+  String get vicharCardTitle;
+
+  /// No description provided for @vicharCardTabStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get vicharCardTabStyle;
+
+  /// No description provided for @vicharCardTabWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get vicharCardTabWords;
+
+  /// No description provided for @vicharCardTabSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get vicharCardTabSize;
+
+  /// No description provided for @vicharCardAsText.
+  ///
+  /// In en, this message translates to:
+  /// **'As text'**
+  String get vicharCardAsText;
+
+  /// No description provided for @vicharCardWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get vicharCardWhatsApp;
+
+  /// No description provided for @vicharCardShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get vicharCardShare;
+
+  /// No description provided for @vicharStyleOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Of the day'**
+  String get vicharStyleOfDay;
+
+  /// No description provided for @vicharStyleFolio.
+  ///
+  /// In en, this message translates to:
+  /// **'Folio'**
+  String get vicharStyleFolio;
+
+  /// No description provided for @vicharStyleDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Amrit Vela'**
+  String get vicharStyleDawn;
+
+  /// No description provided for @vicharStyleNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Raat'**
+  String get vicharStyleNight;
+
+  /// No description provided for @vicharStylePhulkari.
+  ///
+  /// In en, this message translates to:
+  /// **'Phulkari'**
+  String get vicharStylePhulkari;
+
+  /// No description provided for @vicharStyleBold.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold'**
+  String get vicharStyleBold;
+
+  /// No description provided for @vicharStylePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get vicharStylePhoto;
+
+  /// No description provided for @vicharStyleResolves.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {style}'**
+  String vicharStyleResolves(String style);
+
+  /// No description provided for @vicharStyleRemembrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembrance'**
+  String get vicharStyleRemembrance;
+
+  /// No description provided for @vicharStylePrakash.
+  ///
+  /// In en, this message translates to:
+  /// **'Prakash Purab'**
+  String get vicharStylePrakash;
+
+  /// No description provided for @vicharWordsGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Greeting'**
+  String get vicharWordsGreeting;
+
+  /// No description provided for @vicharWordsMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get vicharWordsMeaning;
+
+  /// No description provided for @vicharWordsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get vicharWordsFrom;
+
+  /// No description provided for @vicharWordsFromHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, if you like. It stays on this phone.'**
+  String get vicharWordsFromHint;
+
+  /// No description provided for @vicharWordsDateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and day'**
+  String get vicharWordsDateLine;
+
+  /// No description provided for @vicharMeaningPunjabi.
+  ///
+  /// In en, this message translates to:
+  /// **'ਪੰਜਾਬੀ'**
+  String get vicharMeaningPunjabi;
+
+  /// No description provided for @vicharMeaningEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get vicharMeaningEnglish;
+
+  /// No description provided for @vicharMeaningBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get vicharMeaningBoth;
+
+  /// No description provided for @vicharMeaningNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Line only'**
+  String get vicharMeaningNone;
+
+  /// No description provided for @vicharGreetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get vicharGreetNone;
+
+  /// No description provided for @vicharGreetMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning ji'**
+  String get vicharGreetMorning;
+
+  /// No description provided for @vicharGreetFateh.
+  ///
+  /// In en, this message translates to:
+  /// **'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh'**
+  String get vicharGreetFateh;
+
+  /// No description provided for @vicharGreetShaheedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Our salute to the Shaheeds'**
+  String get vicharGreetShaheedi;
+
+  /// No description provided for @vicharGreetPurab.
+  ///
+  /// In en, this message translates to:
+  /// **'Greetings on the Gurpurab'**
+  String get vicharGreetPurab;
+
+  /// No description provided for @vicharFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String vicharFrom(String name);
+
+  /// No description provided for @vicharSizeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get vicharSizeStatus;
+
+  /// No description provided for @vicharSizePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get vicharSizePost;
+
+  /// No description provided for @vicharSizeSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get vicharSizeSquare;
+
+  /// No description provided for @vicharSizeStatusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For WhatsApp Status and stories, with a QR code'**
+  String get vicharSizeStatusHint;
+
+  /// No description provided for @vicharSizePostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a chat or a feed'**
+  String get vicharSizePostHint;
+
+  /// No description provided for @vicharSizeSquareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a group\'s picture or a post'**
+  String get vicharSizeSquareHint;
+
+  /// No description provided for @vicharShareCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Vichar. Read daily on Hazri: {link}'**
+  String vicharShareCaption(String link);
+
+  /// No description provided for @sangatInviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your family'**
+  String get sangatInviteTitle;
+
+  /// No description provided for @sangatInviteOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s do paath together 🙏'**
+  String get sangatInviteOpening;
+
+  /// No description provided for @sangatInviteAsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The message, exactly as it will be sent'**
+  String get sangatInviteAsSent;
+
+  /// No description provided for @sangatInviteWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get sangatInviteWhatsApp;
+
+  /// No description provided for @sangatInviteOtherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get sangatInviteOtherApps;
+
+  /// No description provided for @sangatInviteCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get sangatInviteCopyCode;
+
+  /// No description provided for @notifActionShareFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with family'**
+  String get notifActionShareFamily;
+
+  /// No description provided for @eventCardKickerShaheedi.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaheedi day'**
+  String get eventCardKickerShaheedi;
+
+  /// No description provided for @eventCardKickerJotiJot.
+  ///
+  /// In en, this message translates to:
+  /// **'Joti Jot day'**
+  String get eventCardKickerJotiJot;
+
+  /// No description provided for @eventCardKickerPrakash.
+  ///
+  /// In en, this message translates to:
+  /// **'Prakash Purab'**
+  String get eventCardKickerPrakash;
+
+  /// No description provided for @eventCardKickerGurgaddi.
+  ///
+  /// In en, this message translates to:
+  /// **'Gurgaddi Purab'**
+  String get eventCardKickerGurgaddi;
+
+  /// No description provided for @eventCardKickerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Sikh calendar'**
+  String get eventCardKickerDay;
+
+  /// No description provided for @eventCardFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full story on Hazri'**
+  String get eventCardFoot;
+
+  /// No description provided for @eventCardCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{event}. Remember the day with the sangat on Hazri: {link}'**
+  String eventCardCaption(String event, String link);
+
+  /// No description provided for @todayEventReadStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the story'**
+  String get todayEventReadStory;
+
+  /// No description provided for @todayEventCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sikh calendar'**
+  String get todayEventCalendar;
+
+  /// No description provided for @privacyCrashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get privacyCrashTitle;
+
+  /// No description provided for @privacyCrashWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'When Hazri runs into an error or stops responding: where in the app it happened, Hazri\'s version, the phone\'s make, model and Android version, its free memory and storage, a random installation number, and the app\'s last few steps with your profile, with no name in them. Sent to Firebase Crashlytics, Google\'s crash reporting service.'**
+  String get privacyCrashWhat;
+
+  /// No description provided for @privacyCrashNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never your name, email, city, diary, goals, or anything you type.'**
+  String get privacyCrashNever;
+
+  /// No description provided for @privacyCrashOff.
+  ///
+  /// In en, this message translates to:
+  /// **'On unless you switch it off: Settings, Send crash reports.'**
+  String get privacyCrashOff;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackKindIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'An idea'**
+  String get feedbackKindIdea;
+
+  /// No description provided for @feedbackKindIdeaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Something to add'**
+  String get feedbackKindIdeaSub;
+
+  /// No description provided for @feedbackKindProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Not working'**
+  String get feedbackKindProblem;
+
+  /// No description provided for @feedbackKindProblemSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Something wrong'**
+  String get feedbackKindProblemSub;
+
+  /// No description provided for @feedbackKindMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A message'**
+  String get feedbackKindMessage;
+
+  /// No description provided for @feedbackKindMessageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else'**
+  String get feedbackKindMessageSub;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message'**
+  String get feedbackHint;
+
+  /// No description provided for @feedbackContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone'**
+  String get feedbackContact;
+
+  /// No description provided for @feedbackOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get feedbackOptional;
+
+  /// No description provided for @feedbackContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you would like a reply.'**
+  String get feedbackContactHint;
+
+  /// No description provided for @feedbackContactInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email or a phone number'**
+  String get feedbackContactInvalid;
+
+  /// No description provided for @feedbackSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get feedbackSubmit;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get feedbackSent;
+
+  /// No description provided for @feedbackSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message has reached the Hazri team. Every message is read.'**
+  String get feedbackSentBody;
+
+  /// No description provided for @feedbackBackToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Today'**
+  String get feedbackBackToday;
+
+  /// No description provided for @feedbackAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Send another'**
+  String get feedbackAnother;
+
+  /// No description provided for @feedbackLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent five messages today. You can send more tomorrow.'**
+  String get feedbackLimit;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your message. Try again.'**
+  String get feedbackFailed;
+
+  /// No description provided for @privacyFeedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If you send feedback'**
+  String get privacyFeedbackTitle;
+
+  /// No description provided for @privacyFeedbackWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'When you press Submit: your message, the kind you picked, and the email or phone number if you give one; with a profile, your name and city; Hazri\'s version and the phone\'s model. Read only by the Hazri team.'**
+  String get privacyFeedbackWhat;
+
+  /// No description provided for @saakhiNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get saakhiNew;
+
+  /// No description provided for @storyQuizEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Test yourself'**
+  String get storyQuizEyebrow;
+
+  /// No description provided for @storyQuizTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer. It is in the story above.'**
+  String get storyQuizTap;
+
+  /// No description provided for @storyQuizRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right.'**
+  String get storyQuizRight;
+
+  /// No description provided for @storyQuizWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite.'**
+  String get storyQuizWrong;
+
+  /// No description provided for @storyQuizMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More questions in the Gurmat Quiz'**
+  String get storyQuizMore;
+
+  /// No description provided for @storyQuizPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the quiz'**
+  String get storyQuizPlay;
+
+  /// No description provided for @storyQuizCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String storyQuizCount(int n, int total);
+
+  /// No description provided for @storyQuizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next question'**
+  String get storyQuizNext;
+
+  /// No description provided for @storyQuizSeeScore.
+  ///
+  /// In en, this message translates to:
+  /// **'See your score'**
+  String get storyQuizSeeScore;
+
+  /// No description provided for @storyQuizScore.
+  ///
+  /// In en, this message translates to:
+  /// **'You got {right} of {total} right'**
+  String storyQuizScore(int right, int total);
+
+  /// No description provided for @storyQuizAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get storyQuizAgain;
+
+  /// Privacy screen, 21-live-audio LA16
+  ///
+  /// In en, this message translates to:
+  /// **'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone'**
+  String get privacyPhoneLiveAudio;
+
+  /// Privacy screen, 21-live-audio LA16
+  ///
+  /// In en, this message translates to:
+  /// **'When this phone has downloaded a live group\'s new recording: which one (the group and its version), so Hazri knows how many phones have it'**
+  String get privacyProfileLiveAudio;
+
+  /// No description provided for @noorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Noor'**
+  String get noorName;
+
+  /// 22-noor, the name tag under the bubble
+  ///
+  /// In en, this message translates to:
+  /// **'Noor · {n} of {total}'**
+  String noorPartOf(int n, int total);
+
+  /// No description provided for @noorAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear Noor explain Sangat'**
+  String get noorAsk;
+
+  /// No description provided for @noorPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get noorPause;
+
+  /// No description provided for @noorPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get noorPlay;
+
+  /// No description provided for @noorSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get noorSkip;
+
+  /// No description provided for @noorClose.
+  ///
+  /// In en, this message translates to:
+  /// **'End the tour'**
+  String get noorClose;
+
+  /// No description provided for @noorExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get noorExample;
+
+  /// No description provided for @noorExampleGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Japji Sahib'**
+  String get noorExampleGroup;
+
+  /// 22-noor NR4: a part's topic, until the owner gives the words Noor says
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Sangat'**
+  String get noorTopic1;
+
+  /// No description provided for @noorTopic2.
+  ///
+  /// In en, this message translates to:
+  /// **'The three live groups'**
+  String get noorTopic2;
+
+  /// No description provided for @noorTopic3.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening, and who has joined'**
+  String get noorTopic3;
+
+  /// No description provided for @noorTopic4.
+  ///
+  /// In en, this message translates to:
+  /// **'The sangat\'s own groups'**
+  String get noorTopic4;
+
+  /// No description provided for @noorTopic5.
+  ///
+  /// In en, this message translates to:
+  /// **'A group of your own'**
+  String get noorTopic5;
+
+  /// No description provided for @noorTopic6.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your family'**
+  String get noorTopic6;
+
+  /// No description provided for @noorTopic7.
+  ///
+  /// In en, this message translates to:
+  /// **'The group\'s globe'**
+  String get noorTopic7;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -24,6 +24,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- No advertising ID, ever (PRD §13). -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <!-- The app is held in portrait, which on its own makes Android require
+         a portrait screen and Play keep the app off tablets, Chromebooks and
+         XR headsets (2026-11-18, build 300 refused for review). Portrait is
+         how it is drawn, not something the device must have. -->
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
 
     <application
         android:label="@string/app_name"
@@ -202,6 +207,18 @@
             </intent-filter>
         </receiver>
 
+        <!-- 16-sharing VC14: a card sent straight to WhatsApp is handed over
+             through this provider, from the app's cache, read-only. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.cards"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/card_paths" />
+        </provider>
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
@@ -217,5 +234,9 @@
             <action android:name="android.intent.action.SEND" />
             <data android:mimeType="image/png" />
         </intent>
+        <!-- 16-sharing VC14, 08-sangat IV4b: whether WhatsApp is on the phone,
+             so its button shows only when it can send. -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
     </queries>
 </manifest>

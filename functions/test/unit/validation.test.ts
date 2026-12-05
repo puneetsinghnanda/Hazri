@@ -93,6 +93,44 @@ describe('POST /profile body', () => {
   });
   it('returns the normalised profile', () => {
     const r = validateProfileInput({ name: ' Harpreet  Kaur ', email: ' Harpreet@Example.com ', phone: '98765 43210', cityId: 'amritsar', extra: 1 });
-    expect(r).toEqual({ value: { name: 'Harpreet Kaur', email: 'Harpreet@Example.com', phone: '9876543210', cityId: 'amritsar' } });
+    expect(r).toEqual({ value: { name: 'Harpreet Kaur', email: 'Harpreet@Example.com', phone: '9876543210', cityId: 'amritsar', cityName: null } });
+  });
+  it('takes no email as no email (optional since 2026-11-18), but still refuses a wrong one', () => {
+    expect(validateProfileInput({ name: 'Harpreet Kaur', cityId: 'amritsar' })).toEqual({
+      value: { name: 'Harpreet Kaur', email: null, phone: null, cityId: 'amritsar', cityName: null },
+    });
+    expect(validateProfileInput({ name: 'Harpreet Kaur', email: '  ', cityId: 'amritsar' })).toEqual({
+      value: { name: 'Harpreet Kaur', email: null, phone: null, cityId: 'amritsar', cityName: null },
+    });
+    expect(validateProfileInput({ name: 'Harpreet Kaur', email: 'nope', cityId: 'amritsar' })).toEqual({
+      fields: { email: MESSAGES.emailInvalid },
+    });
+  });
+});
+
+describe('a city from the world list, or typed by hand (01-accounts §5.2)', () => {
+  it('takes a GeoNames city by its id, with no typed name', () => {
+    // São Paulo, from cities15000.
+    expect(validateProfileInput({ name: 'Harpreet Kaur', cityId: 'g3448439', cityName: 'ignored' })).toEqual({
+      value: { name: 'Harpreet Kaur', email: null, phone: null, cityId: 'g3448439', cityName: null },
+    });
+  });
+  it('takes a typed city at its time zone, with its name', () => {
+    expect(validateProfileInput({ name: 'Harpreet Kaur', cityId: 'tz:America/Sao_Paulo', cityName: '  Campinas  do Sul ' })).toEqual({
+      value: { name: 'Harpreet Kaur', email: null, phone: null, cityId: 'tz:America/Sao_Paulo', cityName: 'Campinas do Sul' },
+    });
+    // A link name the phone may report is a city id too.
+    expect('value' in validateProfileInput({ name: 'Harpreet Kaur', cityId: 'tz:Asia/Calcutta', cityName: 'Pind Dadan' })).toBe(true);
+  });
+  it('refuses a typed city with no name, and an id that is not a city', () => {
+    expect(validateProfileInput({ name: 'Harpreet Kaur', cityId: 'tz:America/Sao_Paulo' })).toEqual({
+      fields: { cityName: "Please type your city's name" },
+    });
+    expect(validateProfileInput({ name: 'Harpreet Kaur', cityId: 'tz:Mars/Olympus', cityName: 'Olympus' })).toEqual({
+      fields: { cityId: 'Please choose your city' },
+    });
+    expect(validateProfileInput({ name: 'Harpreet Kaur', cityId: 'g0', cityName: 'x' })).toEqual({
+      fields: { cityId: 'Please choose your city' },
+    });
   });
 });

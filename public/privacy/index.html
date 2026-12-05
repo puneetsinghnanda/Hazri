@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="What Hazri keeps on your phone, what it sends and when, and how to delete it.">
 <title>Privacy policy — Hazri</title>
@@ -20,14 +24,16 @@
 
 <h1>Privacy policy</h1>
 <p class="lede">Hazri is for your own daily practice. Reading a bani, hearing it, seeing the calendar and keeping your diary all happen on your phone and work with no network. Your diary, goals and reading never leave your phone unless you make a profile or join a group. Hazri does fetch the globe on the Simran tab and the Vichar stories from its own server, and those requests carry only the anonymous sign-in.</p>
-<p>Effective 30 October 2026. This policy covers the Hazri app for Android and the website at hazri.me.</p>
+<p>Effective 30 October 2026, updated 3 December 2026. This policy covers the Hazri app for Android and the website at hazri.me.</p>
 
 <h2>What stays on your phone</h2>
 <ul>
   <li>Your diary, streaks and badges</li>
   <li>Your goals, reminders and reading position</li>
-  <li>Every bani, its recitation and the calendar</li>
+  <li>Every bani, its recitation and the calendar. Sukhmani Sahib's recitation is downloaded once from this website, with nothing about you, and then kept on your phone</li>
+  <li>A live group's new recording, when Hazri publishes one: it is downloaded from Hazri's file storage (Firebase Storage), with nothing about you, and then kept on your phone</li>
   <li>The Gurmat Quiz, when you play it without a profile</li>
+  <li>Updates and the rating card, if you installed Hazri from Google Play: both go through the Play Store app on your phone, and Hazri never sees your rating or whether you wrote one</li>
 </ul>
 <p>Uninstalling Hazri removes all of it.</p>
 
@@ -39,14 +45,28 @@
 </div>
 
 <div class="card">
+  <p class="lede"><strong>Unless you switch it off: crash reports</strong></p>
+  <p>When Hazri runs into an error or stops responding, it sends a crash report to Firebase Crashlytics: where in the app it happened, Hazri's version, the phone's make, model and Android version, its free memory and storage, a random installation number, and the app's last few steps with your profile, with no name in them. A report never holds your name, email, city, diary, goals or anything you type. Switch it off in the app under Settings, Send crash reports.</p>
+</div>
+
+<div class="card">
+  <p class="lede"><strong>If you send feedback</strong></p>
+  <p>When you press Submit on Send feedback: your message (at most 255 characters), the kind you picked, and the email or phone number if you give one; with a profile, your name and city; Hazri's version, the phone's model and the app's language. It is read only by the Hazri team, on its own admin page, and is not emailed anywhere.</p>
+</div>
+
+<div class="card">
   <p class="lede"><strong>If you make a profile</strong></p>
   <ul>
-    <li>Your name, email and city (chosen from a list), and your phone number if you give it</li>
-    <li>Emails to that address only: to confirm it, and to bring your profile back on a new phone</li>
+    <li>Your name and city (chosen from a list), and your email and phone number if you give them</li>
+    <li>If you give an email, emails to that address only: to confirm it, and to bring your profile back on a new phone</li>
     <li>Once a day, that you opened the app, which is how your city shows on the globe</li>
     <li>A weekly backup of your goals, what you recited, your simran sittings and your badges, so a restore can bring them back</li>
     <li>When you take a Gurmat Quiz online: its topic and your five answers, scored on the server</li>
     <li>On the quiz leaderboards, which every Hazri user can see: your first name, the first letter of your last name, your city and your quiz points</li>
+    <li>While a live group plays, a listening mark every five minutes: the group, and your profile's city. Your minutes listened are counted on your phone</li>
+    <li>If you join a live group: your first name, the first letter of your last name and your city, shown to everybody on its page as having joined, with your minutes there this month</li>
+    <li>When your phone has downloaded a live group's new recording: which one (the group and its version), so Hazri knows how many phones have it</li>
+    <li>This phone's notification token, language and time zone, so Hazri can send you announcements (you can switch them off under Notifications); when you open one, that you opened it, which Hazri sees with your name and city</li>
   </ul>
 </div>
 
@@ -55,7 +75,7 @@
   <ul>
     <li>Each paath or sitting that counts toward your groups</li>
     <li>Your name, shown only to the members of your groups</li>
-    <li>This phone's notification token, language and time zone, for the group's notifications</li>
+    <li>Your groups, with the notification token above, for the group's notifications</li>
   </ul>
   <p>A group's globe shows how many of its members are in each city, never their names. In a small group, a city with one member can point to that member.</p>
 </div>
@@ -64,21 +84,22 @@
 <ul>
   <li>No ads, and no advertising ID</li>
   <li>No third-party tracking or attribution</li>
-  <li>No analytics: Firebase Analytics is in the app with collection switched off, and it sends nothing</li>
+  <li>No usage analytics: Firebase Analytics is in the app with collection switched off, and it sends nothing</li>
   <li>No location from your phone: your city is one you choose from a list</li>
   <li>Nothing is sold or shared with anyone for advertising or any other purpose</li>
 </ul>
 <p>The globe shows a city and a count, never a name.</p>
 
 <h2>Who handles the data</h2>
-<p>Everything Hazri sends goes to its own server on Google Firebase (Cloud Functions and Firestore, in Mumbai, India). Firebase Cloud Messaging delivers group notifications. Confirmation and restore emails are sent through Brevo. These services process the data only to run Hazri. All of it travels encrypted (HTTPS).</p>
+<p>Everything Hazri sends goes to its own server on Google Firebase (Cloud Functions and Firestore, in Mumbai, India). Firebase Cloud Messaging delivers group notifications, and Firebase Crashlytics receives crash reports. Confirmation and restore emails are sent through Brevo. These services process the data only to run Hazri. All of it travels encrypted (HTTPS).</p>
 
 <h2>How long it is kept</h2>
-<p>Your profile, its backups and your group memberships are kept while your profile exists. Quiz sessions are deleted after 30 days, and leaderboard rows expire on their own after the board's period has passed. Data on your phone is kept until you delete it or uninstall the app.</p>
+<p>Your profile, its backups and your group memberships are kept while your profile exists. Feedback is kept until the Hazri team deletes it, or with your profile when you ask for it to be deleted. Crash reports are kept by Crashlytics for 90 days. Quiz sessions are deleted after 30 days, and leaderboard rows expire on their own after the board's period has passed. Data on your phone is kept until you delete it or uninstall the app.</p>
 
 <h2>Your choices</h2>
 <ul>
   <li>Use Hazri without a profile, and nothing about you leaves the phone except the anonymous sign-in, which also goes with Hazri's own requests for the globe and the Vichar stories.</li>
+  <li>Switch crash reports off in the app under Settings, Send crash reports.</li>
   <li>Leave a group at any time from inside the group.</li>
   <li>Ask for your profile and everything held with it to be deleted: see <a href="/delete-account">Delete your Hazri account</a>.</li>
 </ul>

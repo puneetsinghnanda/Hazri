@@ -10,7 +10,8 @@ import type { DocumentData, DocumentReference, Firestore } from 'firebase-admin/
 import { Timestamp } from 'firebase-admin/firestore';
 import { CUSTOM_GROUP_MAX_MEMBERS, GROUP_ARRIVALS_MAX, GROUP_ARRIVALS_MINUTES, GROUP_GLOBE_SECONDS } from '../config';
 import { inBatches } from '../jobs/globe';
-import { CITIES, isCityId } from '../reference';
+import { citiesToCount } from '../presence/city-use';
+import { isCityId } from '../reference';
 import { dayIst, toIso } from '../time';
 import { amountFor, ItemKind } from './counting';
 import { GoalDoc, GroupDoc, profileIdOfKey } from './model';
@@ -245,10 +246,10 @@ async function customCounts(groupRef: DocumentReference, day: string) {
  * today only where there are any), and one count of everybody who added
  * today for `unplaced`. Batched as buildGlobeSnapshot is.
  */
-async function builtInCounts(groupRef: DocumentReference, g: GroupDoc, day: string) {
+async function builtInCounts(db: Firestore, groupRef: DocumentReference, g: GroupDoc, day: string) {
   const active = groupRef.collection('members').where('status', '==', 'ACTIVE');
   if ((g.memberCount ?? 0) <= 0) return fromCityCounts([], 0, 0);
-  const counts = await inBatches(CITIES, 16, async (c) => {
+  const counts = await inBatches(await citiesToCount(db), 16, async (c) => {
     const inCity = active.where('cityId', '==', c.id);
     const members = (await inCity.count().get()).data().count;
     const today = members > 0 ? (await inCity.where('lastAddDay', '==', day).count().get()).data().count : 0;
@@ -294,7 +295,7 @@ export async function buildGroupGlobe(
   const day = dayIst(now);
   if (!filled) await fillMemberCities(db, groupRef);
   const [counts, recent] = await Promise.all([
-    g.kind === 'BUILT_IN' ? builtInCounts(groupRef, g, day) : customCounts(groupRef, day),
+    g.kind === 'BUILT_IN' ? builtInCounts(db, groupRef, g, day) : customCounts(groupRef, day),
     goal && !ended ? readArrivals(db, groupRef.id, goal, now) : Promise.resolve([] as Arrival[]),
   ]);
   return { goalId: goal?.id ?? g.currentGoalId ?? null, day, ...counts, recent, builtAt: Timestamp.fromDate(now), citiesFilled: true };

@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/api_client.dart';
 import '../../../core/backend/api_exception.dart';
-import '../../../core/db/content_db.dart';
 import '../../../core/db/content_repository.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../profile/data/profile_controller.dart';
@@ -114,10 +113,11 @@ class GlobeController extends Notifier<GlobeState> {
 
 final globeProvider = NotifierProvider<GlobeController, GlobeState>(GlobeController.new);
 
-/// City positions from `content.db`, by id.
+/// City positions from `content.db`, by id: the 92, and any other city a
+/// globe has asked for ([CityCache.want]).
 final cityPositionsProvider = Provider<Map<String, ({double lat, double lon})>>((ref) {
-  final rows = ref.watch(citiesProvider).value ?? const <CityRow>[];
-  return {for (final c in rows) c.id: (lat: c.lat, lon: c.lon)};
+  final rows = ref.watch(cityCacheProvider);
+  return {for (final c in rows.values) c.id: (lat: c.lat, lon: c.lon)};
 });
 
 /// What the painter draws: the dots (§2.1, SZ1), their threads and arcs (DR6
@@ -150,6 +150,8 @@ final globeDrawingProvider = Provider<GlobeDrawing>((ref) {
   final snapshot = ref.watch(globeProvider.select((g) => g.snapshot)) ?? GlobeSnapshot.empty;
   final marked = ref.watch(markedTodayProvider) && snapshot.day == istDay();
   final yourCity = ref.watch(profileProvider.select((p) => p?.cityId));
+  // A city beyond the 92 is read when the snapshot first names it (01-accounts §5.2).
+  ref.read(cityCacheProvider.notifier).want([...snapshot.cities.keys, ?yourCity]);
   final countedLive = yourCity != null &&
       snapshotCountsYou(snapshot, marked: marked, markedAt: ref.watch(markedAtProvider));
   final dots = globeDots(
@@ -171,7 +173,7 @@ final globeDrawingProvider = Provider<GlobeDrawing>((ref) {
 
 /// City names by id, in the app's language, for the tap on a dot (TT1).
 final cityNamesProvider = Provider.family<Map<String, String>, String>((ref, lang) {
-  final rows = ref.watch(citiesProvider).value ?? const <CityRow>[];
+  final rows = ref.watch(cityCacheProvider).values;
   return {
     for (final c in rows)
       c.id: switch (lang) {

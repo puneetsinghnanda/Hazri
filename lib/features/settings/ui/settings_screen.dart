@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/app_version.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/theme/hazri_colors.dart';
@@ -260,10 +261,14 @@ class SettingsScreen extends ConsumerWidget {
                     subtitle: l.settingsPrivacySub,
                     onTap: () => context.push(Routes.privacy),
                   ),
+                  // 19-crash-reports.md CR4: on by default; off stops them at once.
                   SettingsRow(
-                    title: l.settingsAnalytics,
-                    subtitle: l.settingsAnalyticsSub,
-                    trailing: Switch(value: false, onChanged: null),
+                    title: l.settingsCrashReports,
+                    subtitle: l.settingsCrashReportsSub,
+                    trailing: Switch(
+                      value: ref.watch(settingsProvider).crashReportsEnabled,
+                      onChanged: (v) => ref.read(settingsProvider.notifier).setCrashReportsEnabled(v),
+                    ),
                   ),
                   SettingsRow(
                     title: l.settingsLicences,
@@ -273,11 +278,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
 
               const SizedBox(height: 20),
-              Text(
-                l.settingsVersion(appVersion),
-                textAlign: TextAlign.center,
-                style: HazriText.caption.copyWith(color: c.muted),
-              ),
+              if ((ref.watch(appVersionProvider).value ?? '').isNotEmpty)
+                Text(
+                  l.settingsVersion(ref.watch(appVersionProvider).value!),
+                  textAlign: TextAlign.center,
+                  style: HazriText.caption.copyWith(color: c.muted),
+                ),
             ],
           ),
         ),
@@ -285,9 +291,6 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 }
-
-/// Kept in one place so About and Settings agree.
-const String appVersion = '0.1.0';
 
 class _SegmentedRow extends StatelessWidget {
   const _SegmentedRow({

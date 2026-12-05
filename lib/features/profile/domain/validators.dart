@@ -3,9 +3,11 @@
 /// authoritative; these only spare a round trip.
 library;
 
+import 'city_choice.dart';
+
 /// Which message a field shows; the screen turns it into the reader's
 /// language.
-enum FieldError { nameEmpty, nameInvalid, emailEmpty, emailInvalid, cityEmpty }
+enum FieldError { nameEmpty, nameInvalid, emailEmpty, emailInvalid, cityEmpty, cityNameInvalid }
 
 final _nameRegex = RegExp(r"^[\p{L}\p{M}][\p{L}\p{M} .'\-]{1,49}$", unicode: true);
 final _emailRegex = RegExp(r'^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$', unicode: true);
@@ -47,6 +49,24 @@ FieldError? validateEmail(String raw) {
 FieldError? validateCity(String? cityId, Set<String> known) =>
     cityId == null || !known.contains(cityId) ? FieldError.cityEmpty : null;
 
+/// A city typed by hand (01-accounts §5.2), as the server checks it:
+/// letters, digits, spaces and . , ' ( ) -, 2–60, after the name's own
+/// trimming.
+final cityNameRegex = RegExp(r"^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} .,'()\-]{1,59}$", unicode: true);
+
+FieldError? validateCityName(String raw) {
+  final v = normalizeName(raw);
+  final n = v.runes.length;
+  return n < 2 || n > 60 || !cityNameRegex.hasMatch(v) ? FieldError.cityNameInvalid : null;
+}
+
+/// The City field's choice: none, a listed city, or one typed by hand
+/// (which must carry its name).
+FieldError? validateCityChoice(CityChoice? c) {
+  if (c == null) return FieldError.cityEmpty;
+  return c.typed ? validateCityName(c.typedName ?? '') : null;
+}
+
 /// The server's exact messages (`functions/src/validation.ts` MESSAGES),
 /// back to a field error, so a `VALIDATION_ERROR` shows in the reader's
 /// language. Null for a message this build does not know.
@@ -56,5 +76,6 @@ FieldError? fieldErrorFromServer(String message) => switch (message) {
       'Please enter your email' => FieldError.emailEmpty,
       'Please enter a valid email address' => FieldError.emailInvalid,
       'Please choose your city' => FieldError.cityEmpty,
+      "Please type your city's name" => FieldError.cityNameInvalid,
       _ => null,
     };

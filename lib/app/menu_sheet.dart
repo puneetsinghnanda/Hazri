@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,10 +10,10 @@ import '../core/theme/hazri_text.dart';
 import '../core/theme/icon_data.dart';
 import '../core/widgets/app_icon.dart';
 import '../features/today/ui/help_sheet.dart';
-import '../core/db/content_db.dart';
-import '../core/db/content_repository.dart';
 import '../features/badges/data/badge_controller.dart';
 import '../features/badges/ui/badge_widgets.dart';
+import '../features/audio/data/notification_access.dart';
+import '../features/play/data/rate_controller.dart';
 import '../features/profile/data/profile_controller.dart';
 import '../features/profile/ui/city_picker_sheet.dart';
 import '../features/saakhi/data/saakhi_repository.dart';
@@ -107,7 +109,21 @@ class _MenuDrawer extends ConsumerWidget {
                       // 14-quiz.md QZ33: after Saakhis.
                       _Row(icon: _quizIcon, label: l.quizTitle, onTap: () => go(Routes.quiz)),
                       _Row(icon: HazriIconData.book, label: l.libraryTitle, onTap: () => go(Routes.library)),
+                      // Owner, 2026-11-18: the calendar has its own row, after Vichar.
+                      _Row(icon: HazriIconData.calendar, label: l.gurpurabTitle, onTap: () => go(Routes.gurpurab)),
                       _Row(icon: HazriIconData.sparkle, label: l.badgesTitle, onTap: () => go(Routes.badges)),
+                      // 18-rate-app RA5, RA6: the Play Store page, on a Play
+                      // install; using it ends Hazri's own asking (RA4).
+                      if (ref.watch(fromPlayProvider).value ?? false)
+                        _Row(
+                          icon: HazriIconData.star,
+                          label: l.menuRate,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            unawaited(ref.read(rateControllerProvider).rated());
+                            unawaited(ref.read(systemSettingsProvider).openUrl(kPlayListing));
+                          },
+                        ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         child: Divider(height: 1, color: c.rule),
@@ -115,6 +131,8 @@ class _MenuDrawer extends ConsumerWidget {
                       _Row(icon: HazriIconData.bell, label: l.notifTitle, onTap: () => go(Routes.notifications)),
                       _Row(icon: HazriIconData.sliders, label: l.settingsTitle, onTap: () => go(Routes.settings)),
                       _Row(icon: HazriIconData.lock, label: l.privacyDataTitle, onTap: () => go(Routes.privacy)),
+                      // 20-feedback FB1 (owner, 2026-12-02).
+                      _Row(icon: HazriIconData.mail, label: l.feedbackTitle, onTap: () => go(Routes.feedback)),
                       _Row(icon: HazriIconData.book, label: l.settingsAboutCredits, onTap: () => go(Routes.about)),
                       _Row(
                         icon: HazriIconData.help,
@@ -204,8 +222,7 @@ class _MenuHeader extends ConsumerWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final profile = ref.watch(profileProvider);
     final lang = Localizations.localeOf(context).languageCode;
-    final cities = ref.watch(citiesProvider).value ?? const <CityRow>[];
-    final city = profile == null ? null : cities.where((x) => x.id == profile.cityId).firstOrNull;
+    final city = profile == null ? null : cityChoiceLabel(ref, profile.city, lang);
     final earned = (ref.watch(earnedBadgesProvider).value ?? const []).length;
     const white = Colors.white;
 
@@ -242,7 +259,7 @@ class _MenuHeader extends ConsumerWidget {
                           Text(profile?.name ?? l.profileBannerTitle,
                               style: HazriText.bodyStrong.copyWith(color: white, fontSize: 17)),
                           if (city != null)
-                            Text(cityName(city, lang),
+                            Text(city,
                                 style: HazriText.caption.copyWith(color: white.withValues(alpha: 0.78))),
                         ],
                       ),

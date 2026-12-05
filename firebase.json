@@ -3,13 +3,25 @@
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },
+  "storage": {
+    "rules": "storage.rules"
+  },
   "functions": [
     {
       "source": "functions",
       "codebase": "default",
       "runtime": "nodejs22",
-      "ignore": ["node_modules", ".git", "test", "scripts", "*.log", "src"],
-      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+      "ignore": [
+        "node_modules",
+        ".git",
+        "test",
+        "scripts",
+        "*.log",
+        "src"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
     }
   ],
   "hosting": [
@@ -22,6 +34,18 @@
       ],
       "cleanUrls": true,
       "trailingSlash": false,
+      "redirects": [
+        {
+          "source": "/v",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Dvichar_card",
+          "type": 302
+        },
+        {
+          "source": "/e",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Devent_card",
+          "type": 302
+        }
+      ],
       "rewrites": [
         {
           "source": "/api/**",
@@ -40,6 +64,19 @@
         }
       ],
       "headers": [
+        {
+          "source": "/audio/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=86400"
+            },
+            {
+              "key": "Content-Type",
+              "value": "audio/ogg"
+            }
+          ]
+        },
         {
           "source": "**/*.html",
           "headers": [

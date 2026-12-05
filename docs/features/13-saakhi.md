@@ -116,6 +116,22 @@ Two ways in (owner, 2026-10-25, from the options of that day):
 **SK12. Favourite** is a heart on each story page, kept on the phone. It
 marks the saakhi (`user.db` `saakhi_favourites`), and the library shows it.
 
+**SK16. Newest first, the last two New** (owner, 2026-12-02). The library
+and the small covers on Today's card list the saakhis newest first: the
+reverse of the pipeline's order (`SAAKHI_ORDER`, the order they were added).
+The two most recently added (`kNewSaakhiCount`) carry **option G5** (owner,
+2026-12-02, from eight options and six colours, `design/review/saakhi-labels-*.png`,
+drawn by `tools/design/review_saakhi_labels.py`): a violet ring round the
+cover (#A88BFF to #6C4BD8), a thin gap in the card's colour inside it, and
+NEW in the app's language on the ring at the cover's foot, on the library's
+cards, Today's large cover and its small covers alike (`NewRing`). It was a
+saffron corner label, then dark blue on build 354; the owner liked neither.
+**Trending is not built** (owner, 2026-12-02: "Only New for now"); how a
+saakhi would become Trending (chosen by the owner, or counted, which SK7 and
+PRD §8 rule out today) is open. Adding a saakhi moves the label on by itself. The day's
+saakhi still turns by date over the pipeline's order, as SK11 says; only
+the order the rest are listed in changed.
+
 **SK15. Built** (2026-10-25). The reader, the library (design 111), Share,
 the Today card (design 113, option C since 2026-10-27; it was 110) and the
 left drawer (design 112) are in the app. The Today card is shown in elder mode too (owner, 2026-10-27; until then it
@@ -165,6 +181,10 @@ face in light, SK2) and closed the remaining items, except the Punjabi
 narration. The two Gurbani checks stay listed because SK3 asks for them.
 *The Saint-Soldier* and *Why Was the Hut Broken?* became final on
 2026-10-25.
+*The Shield of Ardaas* (ਅਰਦਾਸ ਦੀ ਢਾਲ) became final on 2026-11-30: fifteen
+story pages and the lesson (the owner asked for at least fourteen), the
+owner's Punjabi narration and no English recording yet. Pages 13-16 are at
+the owner's times; pages 1-12 are Claude's estimates (SK-24).
 
 ### Bhai Lalo and Malik Bhago
 
@@ -198,6 +218,27 @@ narration. The two Gurbani checks stay listed because SK3 asks for them.
 | SK-20 | The recording ends before the family question (2:17 to 2:28) | The question shows on screen |
 | SK-21 | Punjabi text is Claude's draft; Punjabi narration | **Closed**: the owner recorded it, 2026-10-27 (`sone_di_khaan`); timings under SK-23 |
 | SK-22 | No shabad | None unless the owner sends one with its Ang |
+
+*The Two Pots of Sweets* (ਮਿਠਿਆਈ ਦੀਆਂ ਦੋ ਹਾਂਡੀਆਂ, Pir Bhikhan Shah) became
+final on 2026-11-30: fifteen story pages and the lesson, the owner's Punjabi
+narration, pages 4-16 at the owner's times.
+
+### The Two Pots of Sweets
+
+| # | Item | Default |
+|---|---|---|
+| SK-27 | Pages 2-3's Punjabi start times are Claude's estimates | The owner corrects any by ear |
+| SK-28 | No English recording | **Open**: an English recording when the owner has one |
+| SK-29 | Mata Gujri Ji's face is shown on the cover and in light on pages 8, 10-12; most images are 3:4, so a phone trims their sides | Accepted by the owner, 2026-11-30 |
+| SK-30 | No shabad (ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ, Ang 1349, was suggested) | None unless the owner sends one with its Ang |
+
+### The Shield of Ardaas
+
+| # | Item | Default |
+|---|---|---|
+| SK-24 | Pages 2-12's Punjabi start times are estimated from each page's share of the text | The owner corrects any by ear |
+| SK-25 | No English recording; Listen with English chosen plays the Punjabi | **Open**: an English recording when the owner has one |
+| SK-26 | The cover and page 1 are wider than 9:16, so a phone trims their sides | Accepted by the owner, 2026-11-30 |
 
 ### The Saint-Soldier
 

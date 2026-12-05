@@ -227,3 +227,15 @@ class Saakhi {
     );
   }
 }
+
+/// SK16 (owner, 2026-12-02): how many of the most recently added saakhis
+/// carry the New label.
+const kNewSaakhiCount = 2;
+
+/// SK16: newest first. The pipeline gives the saakhis in the order they were
+/// added (`SAAKHI_ORDER`), so the newest is the last.
+List<Saakhi> newestFirst(List<Saakhi> all) => all.reversed.toList();
+
+/// SK16: the ids of the [kNewSaakhiCount] most recently added saakhis.
+Set<String> newSaakhiIds(List<Saakhi> all) =>
+    {for (final s in all.skip(all.length > kNewSaakhiCount ? all.length - kNewSaakhiCount : 0)) s.id};

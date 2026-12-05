@@ -147,10 +147,13 @@ class QuizSubmitResult {
 }
 
 class QuizBoardRow {
-  const QuizBoardRow({required this.place, required this.name, this.cityId, required this.score, this.you = false});
+  const QuizBoardRow({required this.place, required this.name, this.cityId, this.cityName, required this.score, this.you = false});
   final int place;
   final String name;
   final String? cityId;
+
+  /// A city typed by hand comes with its name (01-accounts §5.2).
+  final String? cityName;
   final int score;
   final bool you;
 
@@ -158,6 +161,7 @@ class QuizBoardRow {
     place: (j['place'] as num).toInt(),
     name: (j['name'] as String?) ?? '',
     cityId: j['cityId'] as String?,
+    cityName: j['cityName'] as String?,
     score: (j['score'] as num).toInt(),
     you: j['you'] == true,
   );
@@ -219,7 +223,9 @@ class QuizMe {
   }
 }
 
-enum QuizPeriod { day, week, month }
+/// The board periods the app shows: Today, Month and All time (owner,
+/// 2026-11-19; the week's board is still kept by the server for older apps).
+enum QuizPeriod { day, month, all }
 
 /// Calls to `/api/v1/quiz`, and the last answers kept on the phone so the
 /// quiz page, Your numbers and a board open offline (ARCHITECTURE §3.9.4).

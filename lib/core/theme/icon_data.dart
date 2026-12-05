@@ -77,6 +77,9 @@ abstract final class HazriIconData {
   /// `eye` — 24dp outline, stroke 1.8 (design/html)
   static const String eye = '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>';
   /// `sparkle` — 24dp outline, stroke 1.8 (design/html)
+  /// 18-rate-app RA5: Rate Hazri on Play Store.
+  static const String star = '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>';
+
   static const String sparkle = '<path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4"/>';
   /// `share` — 24dp outline, stroke 1.8 (design/html)
   static const String share = '<path d="M12 15V4M8 7.5L12 4l4 3.5"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 5 20h14a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 19 11h-1"/>';

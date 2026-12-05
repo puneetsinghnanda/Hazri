@@ -124,3 +124,40 @@ footer { border-top: 1px solid var(--rule); padding-block: 28px 48px; color: var
   .poster { padding: 24px 20px }
   .dek { font-size: 18px }
 }
+/* The owner's picture for a story (2026-11-30, option A of four in
+   design/review/web-story-picture-*.png): a third of the column, on the
+   right, with the story's opening wrapping round it. */
+figure.art { float: right; width: 34%; margin: 6px 0 14px 24px; border-radius: 16px }
+figure.art img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30% }
+.body::after { content: ""; display: block; clear: both }
+@media (max-width: 600px) { figure.art { width: 42%; margin: 4px 0 10px 14px } }
+
+/* Three questions at the end of a story (owner, 2026-11-30, style A):
+   one at a time, the answer marked, a line of why, then the score. */
+.q { margin-top: 40px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; clear: both }
+.q small { font: 700 12px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--kesriInk) }
+.q h2 { font-size: 26px; margin: 6px 0 0 }
+.q .qsub { color: var(--muted); font-size: 15px; margin-top: 2px }
+.q .qask { font-weight: 600; font-size: 19px; line-height: 1.4; margin-top: 16px }
+.q ol { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px }
+.q li { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--rule); font-size: 16px; font-weight: 500; line-height: 1.35; cursor: pointer }
+.q li:hover { border-color: var(--kesri) }
+.q ol[data-done] li { cursor: default }
+.q li b { width: 28px; height: 28px; border-radius: 14px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--card2); font-size: 13px; color: var(--ink2) }
+.q li.right { border-color: #2E7A57; background: #DCEFE5; color: #1B1D3A } .q li.right b { background: #2E7A57; color: #fff }
+.q li.wrong { border-color: #C2463D; background: #FBE3E1; color: #1B1D3A } .q li.wrong b { background: #C2463D; color: #fff }
+.q li.faded { color: var(--muted); border-color: var(--rule) }
+.q .qwhy { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--card2); font-size: 15px; line-height: 1.5; color: var(--ink2) }
+.q .qwhy strong { color: var(--ink) }
+.q .qrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; flex-wrap: wrap }
+.q .qrow.qtop { justify-content: flex-start }
+.q .qdots { display: flex; gap: 6px } .q .qdots i { width: 26px; height: 6px; border-radius: 3px; background: var(--rule) }
+.q .qdots i.on { background: var(--kesri) } .q .qdots i.ok { background: #2E7A57 } .q .qdots i.no { background: #C2463D }
+.q .qbtn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 14px; border: 0; background: var(--primary); color: #fff; font: 700 15px var(--body); text-decoration: none; cursor: pointer }
+.q .qbtn.kesri { background: var(--kesri); color: #fff }
+.q .qghost { border: 0; background: none; font: 700 15px var(--body); color: var(--kesriInk); cursor: pointer; padding: 8px 4px }
+.q h3.qscore { font-size: 24px; margin: 16px 0 0 }
+.q .qmore { margin-top: 10px }
+@media (max-width: 600px) { .q { padding: 18px 16px } .q h2 { font-size: 22px } .q .qask { font-size: 17px } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .q .qbtn { background: var(--kesri); color: #1C1206 } }
+:root[data-theme="dark"] .q .qbtn { background: var(--kesri); color: #1C1206 }

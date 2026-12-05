@@ -52,7 +52,28 @@ class FakePaathPlayer implements PaathPlayer {
   Future<void> setQueue(List<PaathTrack> tracks, {int startIndex = 0, Duration? at}) async {
     setQueueCalls++;
     queued = tracks;
+    looping = false;
     position = at ?? Duration.zero;
+  }
+
+  bool looping = false;
+
+  @override
+  bool get isLooping => looping;
+
+  /// Set by a test: the loaded recitation has played to its end.
+  bool finished = false;
+
+  @override
+  bool get isFinished => finished;
+
+  @override
+  Future<void> setLoop(PaathTrack track, {required Duration at}) async {
+    if (refuse.contains(track.assetPath)) throw StateError('cannot open ${track.assetPath}');
+    setQueueCalls++;
+    queued = [track];
+    looping = true;
+    position = at;
   }
 
   @override
@@ -71,6 +92,7 @@ class FakePaathPlayer implements PaathPlayer {
   @override
   Future<void> stop() async {
     stopCalls++;
+    looping = false;
     _playing = false;
     queued = [];
   }
@@ -80,6 +102,15 @@ class FakePaathPlayer implements PaathPlayer {
 
   @override
   Future<void> setSpeed(double s) async => speed = s;
+
+  double volume = 1;
+
+  @override
+  Future<void> setVolume(double v) async => volume = v;
+
+  /// Set by a test: setLoop refuses a file whose path is in here, as a
+  /// player refuses a file it cannot open.
+  final refuse = <String>{};
 }
 
 /// Stands in for the local-notifications plugin, which is not registered in a
@@ -194,7 +225,9 @@ class TestApp {
       );
     }
 
-    SharedPreferences.setMockInitialValues(prefs);
+    // Noor's tour (22-noor NR1) counts as seen unless a test says it is not,
+    // so it does not start over every Sangat test.
+    SharedPreferences.setMockInitialValues({'noor_sangat_seen_v1': true, ...prefs});
     final sharedPreferences = await SharedPreferences.getInstance();
 
     // Each test gets its own database instances; the warning drift prints when
@@ -275,6 +308,20 @@ class TestApp {
 /// deliver their first values.
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Pumps until [finder] finds something, letting real time pass between
+/// frames, for up to [timeout] of real time.
+///
+/// [settle] advances only the test's fake clock. A screen that reads
+/// content.db (drift runs its queries for real) can still be loading when the
+/// fake 800 ms are up.
+Future<void> settleUntil(WidgetTester tester, Finder finder, {Duration timeout = const Duration(seconds: 5)}) async {
+  final end = DateTime.now().add(timeout);
+  while (finder.evaluate().isEmpty && DateTime.now().isBefore(end)) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await tester.pump(const Duration(milliseconds: 100));
   }
 }

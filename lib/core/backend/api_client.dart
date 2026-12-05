@@ -73,13 +73,25 @@ class ApiClient {
     Map<String, String>? query, {
     required bool refresh,
   }) async {
-    final token = await _auth.idToken(forceRefresh: refresh);
+    // The sign-in and its token get the same limit as the request: a check
+    // that never ends left a screen on what the app believed before it
+    // (01-accounts R13, 2026-12-01).
+    final String token;
+    try {
+      token = await _auth.idToken(forceRefresh: refresh).timeout(_timeout);
+    } on TimeoutException catch (e) {
+      throw NetworkException(e);
+    }
     final uri = Uri.parse('$_base$path').replace(
       queryParameters: (query == null || query.isEmpty) ? null : query,
     );
     final req = http.Request(method, uri)
       ..headers['Authorization'] = 'Bearer $token'
-      ..headers['Content-Type'] = 'application/json';
+      ..headers['Content-Type'] = 'application/json'
+      // 01-accounts R15: a fresh answer every time. A proxy on the owner's
+      // connection replayed a "404 NO_PROFILE" from before setup after the
+      // profile was made (2026-12-01); the server now says no-store as well.
+      ..headers['Cache-Control'] = 'no-cache';
     if (body != null) req.body = jsonEncode(body);
     try {
       final streamed = await _http.send(req).timeout(_timeout);

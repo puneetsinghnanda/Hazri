@@ -21,6 +21,18 @@ SRC = os.path.join(ROOT, "content", "source")
 OUT = os.path.join(ROOT, "assets", "content", "content.db")
 REPORT = os.path.join(ROOT, "content", "build-report.json")
 AUDIO_DIR = os.path.join(ROOT, "assets", "audio")
+# Recitations downloaded once rather than shipped (tools/audio_pipeline/downloads.json).
+DOWNLOAD_DIR = os.path.join(ROOT, "public", "audio")
+with open(os.path.join(ROOT, "tools", "audio_pipeline", "downloads.json"), encoding="utf-8") as _fh:
+    DOWNLOADED = set(json.load(_fh)["downloads"])
+
+
+def sha256_of(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 TIMINGS_DIR = os.path.join(ROOT, "content", "source", "timings")
 SIMRAN_DIR = os.path.join(ROOT, "content", "source", "simran")
 VERIFIED_FILE = os.path.join(TIMINGS_DIR, "verified.json")
@@ -32,10 +44,11 @@ ARTICLES_DIR = os.path.join(ROOT, "tools", "site", "articles")
 # The quiz's answer key goes to the api Function too, as the Vichar library does
 # (14-quiz.md QZ4): the server draws and scores, the phone shows.
 QUIZ_BANK_OUT = os.path.join(ROOT, "functions", "src", "quiz-bank.json")
+CITIES_OUT = os.path.join(ROOT, "functions", "src", "cities.json")
 # The order Today's row and the library show them in (owner, 2026-10-25).
-SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier"]
+SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier", "the-shield-of-ardaas", "the-two-pots-of-sweets"]
 
-CONTENT_VERSION = 11
+CONTENT_VERSION = 15
 
 # Must match ContentDb.schemaVersion in lib/core/db/content_db.dart.
 DRIFT_SCHEMA_VERSION = 1
@@ -84,7 +97,10 @@ CREATE TABLE voice(id TEXT PRIMARY KEY, name TEXT, credit_en TEXT, credit_pa TEX
 
 CREATE TABLE audio_track(
   id TEXT PRIMARY KEY, bani_version_id TEXT NOT NULL, voice_id TEXT,
-  pack TEXT NOT NULL, file TEXT NOT NULL, duration_ms INTEGER, bytes INTEGER);
+  pack TEXT NOT NULL, file TEXT NOT NULL, duration_ms INTEGER, bytes INTEGER,
+  sha256 TEXT);
+-- pack: 'bundled' (in the APK under assets/audio/) or 'download' (fetched
+-- once from <kSiteBase>/audio/<file> and checked against sha256, PRD §8).
 
 CREATE TABLE timing(audio_track_id TEXT PRIMARY KEY, json TEXT NOT NULL);
 
@@ -112,12 +128,21 @@ CREATE TABLE calendar_event(
   id TEXT PRIMARY KEY, ns_year INTEGER NOT NULL, date TEXT NOT NULL, kind TEXT NOT NULL,
   name_en TEXT NOT NULL, name_pa TEXT, name_hi TEXT,
   ns_label TEXT, default_remind INTEGER NOT NULL DEFAULT 1,
-  supplementary INTEGER NOT NULL DEFAULT 0);
+  supplementary INTEGER NOT NULL DEFAULT 0, vichar_slug TEXT);
 CREATE INDEX calendar_event_date ON calendar_event(date);
 
+-- Cities (01-accounts §5, 2026-12-03): the 92 the app started with (kind
+-- 'core', their own ids), every city of 15,000 people from GeoNames (kind
+-- 'geo', id g<geonameid>), and one point per time zone (kind 'tz', id
+-- tz:<zone>, also under each old name a phone may report) where a city typed
+-- by hand is placed. `search` is the names folded to lower-case ASCII and
+-- the Gurmukhi and Devanagari as written; the picker never lists 'tz' rows.
 CREATE TABLE city(
   id TEXT PRIMARY KEY, name_en TEXT NOT NULL, name_pa TEXT NOT NULL, name_hi TEXT NOT NULL,
-  country_code TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, tz TEXT NOT NULL);
+  country_code TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, tz TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'core', population INTEGER NOT NULL DEFAULT 0,
+  search TEXT NOT NULL DEFAULT '');
+CREATE INDEX city_kind ON city(kind);
 
 CREATE TABLE quote(
   id TEXT PRIMARY KEY, gurmukhi TEXT NOT NULL, devanagari TEXT NOT NULL, roman TEXT NOT NULL,
@@ -534,7 +559,8 @@ def build_audio(con: sqlite3.Connection, report: dict) -> None:
     """
     built = []
     for bani_id, slug in con.execute("SELECT id, slug FROM bani").fetchall():
-        audio = os.path.join(AUDIO_DIR, f"{slug}.m4a")
+        downloaded = slug in DOWNLOADED
+        audio = os.path.join(DOWNLOAD_DIR if downloaded else AUDIO_DIR, f"{slug}.ogg")
         timings = os.path.join(TIMINGS_DIR, f"{slug}.json")
         if not os.path.exists(audio):
             continue
@@ -556,10 +582,10 @@ def build_audio(con: sqlite3.Connection, report: dict) -> None:
 
         track_id = f"{slug}_sgpc"
         con.execute(
-            "INSERT INTO audio_track(id,bani_version_id,voice_id,pack,file,duration_ms,bytes) "
-            "VALUES(?,?,?,?,?,?,?)",
-            (track_id, version_id, None, "nitnem_audio", f"{slug}.m4a",
-             duration_ms, os.path.getsize(audio)),
+            "INSERT INTO audio_track(id,bani_version_id,voice_id,pack,file,duration_ms,bytes,sha256) "
+            "VALUES(?,?,?,?,?,?,?,?)",
+            (track_id, version_id, None, "download" if downloaded else "bundled", f"{slug}.ogg",
+             duration_ms, os.path.getsize(audio), sha256_of(audio) if downloaded else None),
         )
         if timing_json:
             con.execute("INSERT INTO timing(audio_track_id,json) VALUES(?,?)",
@@ -686,6 +712,18 @@ def build_calendar(con: sqlite3.Connection, report: dict) -> None:
     pa_for = {(n["date"], n["en"]): n["pa"] for n in names["names"]}
     seen = set()
 
+    # The Vichar page that tells each event's story (content version 12,
+    # owner 2026-11-18): Today's calendar card opens it. Taken from the
+    # `events` each article in tools/site/articles/ names, by English name,
+    # so it is exact rather than guessed from the date.
+    vichar_for: dict[str, str] = {}
+    for path in sorted(os.listdir(ARTICLES_DIR)):
+        if path.endswith(".json"):
+            with open(os.path.join(ARTICLES_DIR, path), encoding="utf-8") as fh:
+                for a in json.load(fh):
+                    for name in a.get("events", []):
+                        vichar_for[name] = a["slug"]
+
     for i, ev in enumerate(doc["events"]):
         key = (ev["date"], ev["en"])
         pa = pa_for.get(key)
@@ -694,10 +732,10 @@ def build_calendar(con: sqlite3.Connection, report: dict) -> None:
         day_s, month_name, ns_year = ev["nanakshahi"].split()
         con.execute(
             "INSERT INTO calendar_event(id,ns_year,date,kind,name_en,name_pa,name_hi,"
-            "ns_label,default_remind,supplementary) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            "ns_label,default_remind,supplementary,vichar_slug) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
             (f"ev{i:03d}", int(ns_year), ev["date"], ev["type"], ev["en"], pa, None,
              ev["nanakshahi"], 1 if ev.get("remind") else 0,
-             1 if ev.get("supplementary") else 0))
+             1 if ev.get("supplementary") else 0, vichar_for.get(ev["en"])))
 
     unused = sorted(set(pa_for) - seen)
     if unused:
@@ -726,15 +764,93 @@ def build_calendar(con: sqlite3.Connection, report: dict) -> None:
     }
 
 
+def fold(s: str) -> str:
+    """Lower-case ASCII for Latin names (São Paulo -> sao paulo); other scripts as written."""
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFKD", s) if not unicodedata.combining(ch)).lower()
+
+
+def city_search(*names: str) -> str:
+    """`| name | name |`: each name folded and as written in lower case, so a
+    LIKE '%| sao%' finds a name's start whether or not the accent is typed."""
+    seen = []
+    for n in names:
+        for v in (fold(n), n.lower()):
+            if v and v not in seen:
+                seen.append(v)
+    return "| " + " | ".join(seen) + " |"
+
+
+def _km(lat1, lon1, lat2, lon2) -> float:
+    import math
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
+
+
 def build_cities(con: sqlite3.Connection, report: dict) -> None:
-    with open(os.path.join(os.path.dirname(__file__), "cities.json"), encoding="utf-8") as fh:
+    here = os.path.dirname(__file__)
+    with open(os.path.join(here, "cities.json"), encoding="utf-8") as fh:
         cities = json.load(fh)
+    with open(os.path.join(here, "world_cities.json"), encoding="utf-8") as fh:
+        world = json.load(fh)
+    with open(os.path.join(here, "tz_zones.json"), encoding="utf-8") as fh:
+        zones = json.load(fh)
+    # The same place as one of the 92 keeps the 92's id, names and point and
+    # lends it GeoNames' population for ranking: per city of the 92, the one
+    # GeoNames city within 30 km with the same name, else the most populous
+    # whose name contains it or is contained by it (Delhi stays its own city
+    # beside New Delhi; Navi Mumbai beside Mumbai).
+    twin_of = {}
+    for c in cities:
+        near = [w for w in world if w[4] == c["cc"] and _km(w[5], w[6], c["lat"], c["lon"]) < 30]
+        exact = [w for w in near if fold(w[1]) == fold(c["en"])]
+        loose = [w for w in near if fold(w[1]) in fold(c["en"]) or fold(c["en"]) in fold(w[1])]
+        best = max(exact or loose, key=lambda w: w[8], default=None)
+        if best is not None:
+            twin_of[best[0]] = c["id"]
+    core_pop = {cid: next(w[8] for w in world if w[0] == gid) for gid, cid in twin_of.items()}
+    geo_rows = []
+    for gid, name, pa, hi, cc, lat, lon, tz, pop in world:
+        if gid in twin_of:
+            continue
+        geo_rows.append((f"g{gid}", name, pa or name, hi or name, cc, lat, lon, tz, "geo", pop,
+                         city_search(name, pa, hi)))
+    dropped = len(twin_of)
     for c in cities:
         con.execute(
-            "INSERT INTO city(id,name_en,name_pa,name_hi,country_code,lat,lon,tz) "
-            "VALUES(?,?,?,?,?,?,?,?)",
-            (c["id"], c["en"], c["pa"], c["hi"], c["cc"], c["lat"], c["lon"], c["tz"]))
+            "INSERT INTO city(id,name_en,name_pa,name_hi,country_code,lat,lon,tz,kind,population,search) "
+            "VALUES(?,?,?,?,?,?,?,?,'core',?,?)",
+            (c["id"], c["en"], c["pa"], c["hi"], c["cc"], c["lat"], c["lon"], c["tz"],
+             core_pop.get(c["id"], 0), city_search(c["en"], c["pa"], c["hi"])))
+    con.executemany(
+        "INSERT INTO city(id,name_en,name_pa,name_hi,country_code,lat,lon,tz,kind,population,search) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?)", geo_rows)
+    tz_rows = 0
+    for z in zones:
+        label = z["tz"].rsplit("/", 1)[-1].replace("_", " ")
+        for name in [z["tz"], *z["links"]]:
+            con.execute(
+                "INSERT INTO city(id,name_en,name_pa,name_hi,country_code,lat,lon,tz,kind,population,search) "
+                "VALUES(?,?,?,?,?,?,?,?,'tz',0,'')",
+                (f"tz:{name}", label, label, label, z["cc"], z["lat"], z["lon"], z["tz"]))
+            tz_rows += 1
+    # The api Function's copy (functions/src/reference.ts): every id a profile
+    # may carry, with its country and English name (the admin website's search
+    # and labels). `core` is the 92 the globe always counts.
+    server = {
+        "core": [[c["id"], c["cc"], c["en"]] for c in cities],
+        "world": [[r[0], r[4], r[1]] for r in geo_rows],
+        "tz": sorted([[f"tz:{n}", z["cc"], n] for z in zones for n in [z["tz"], *z["links"]]]),
+    }
+    with open(CITIES_OUT, "w", encoding="utf-8") as fh:
+        fh.write("{\n" + ",\n".join(
+            f'"{k}": [\n' + ",\n".join(json.dumps(r, separators=(",", ":")) for r in v) + "\n]"
+            for k, v in server.items()) + "\n}\n")
     report["cities"] = len(cities)
+    report["world_cities"] = len(geo_rows)
+    report["world_cities_merged_into_core"] = dropped
+    report["tz_points"] = tz_rows
 
 
 def saakhi_line(ref: dict, sources: dict) -> dict:
@@ -942,6 +1058,13 @@ def source_digest() -> str:
 
 
 def main() -> int:
+    # CI checks the committed database byte for byte, built on ubuntu-24.04's
+    # SQLite 3.45. Another SQLite lays the same rows out differently, and a
+    # database built with 3.53 failed that check on 2026-11-30 (run of the
+    # fifth and sixth saakhis). Refuse rather than write one CI will reject.
+    if not sqlite3.sqlite_version.startswith("3.45.") and "--any-sqlite" not in sys.argv:
+        sys.exit(f"SQLite {sqlite3.sqlite_version}, not 3.45: CI would reject this content.db. "
+                 "Run with /usr/bin/python3 (ubuntu-24.04), or pass --any-sqlite for a local try.")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     if os.path.exists(OUT):
         os.remove(OUT)

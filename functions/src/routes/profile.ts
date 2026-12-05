@@ -10,7 +10,7 @@ import { deliver, queueMail, QueuedMail } from '../email/outbox';
 import { restoreProfileTemplate, verifyEmailTemplate } from '../email/templates';
 import { ApiError, Errors } from '../errors';
 import { bodyOf, h, localeOf } from '../http';
-import { ProfileDoc, profileDto, quotaDoc, quotaOf, requireProfile } from '../profile/profile';
+import { indexIsLive, ownsLiveProfile, ProfileDoc, profileDto, quotaDoc, quotaOf, requireProfile } from '../profile/profile';
 import { checkEmailQuota } from '../quota';
 import { adoptionIsEmpty, readAdoption, writeAdoption } from '../sangat/adopt';
 import { newToken, TokenPurpose } from '../tokens';
@@ -20,10 +20,12 @@ import {
   normalizeEmail,
   normalizeName,
   validateCityId,
+  validateCityName,
   validateEmail,
   validateName,
   validateProfileInput,
 } from '../validation';
+import { noteCityUse } from '../presence/city-use';
 
 export const COOLDOWN = EMAIL_COOLDOWN_SECONDS;
 
@@ -111,18 +113,23 @@ export function profileRouter(deps: Deps): Router {
       const uid = callerUid(res);
       const v = validateProfileInput(bodyOf(req));
       if ('fields' in v) throw Errors.validation(v.fields);
-      const { name, email, phone, cityId } = v.value;
-      const emailNormalized = emailNormalizedOf(email);
-      const emailHash = emailHashOf(emailNormalized);
+      const { name, email, phone, cityId, cityName } = v.value;
+      // With no email there is nothing to index, verify or restore by.
+      const emailNormalized = email === null ? null : emailNormalizedOf(email);
+      const emailHash = emailNormalized === null ? null : emailHashOf(emailNormalized);
       const profileRef = db.collection('profiles').doc();
       await db.runTransaction(async (tx) => {
-        const ownerSnap = await tx.get(db.doc(`owners/${uid}`));
-        const indexSnap = await tx.get(db.doc(`emailIndex/${emailHash}`));
+        // R9: leftovers of a profile removed by hand do not count.
+        const owner = await ownsLiveProfile(db, tx, uid);
+        const index = emailHash === null || emailNormalized === null ? null : await indexIsLive(db, tx, emailHash, emailNormalized);
         const adoption = await readAdoption(db, tx, uid, profileRef.id);
-        if (ownerSnap.exists) {
+        if (owner.live) {
           throw new ApiError(409, 'PROFILE_ALREADY_EXISTS', 'A profile already exists on this device');
         }
-        if (indexSnap.exists) throw new ApiError(409, 'EMAIL_EXISTS', 'An account with this email already exists');
+        if (index?.live) throw new ApiError(409, 'EMAIL_EXISTS', 'An account with this email already exists');
+        if (owner.ownerDoc || index?.indexDoc) {
+          logger.warn('profile: leftovers replaced', { uid, owner: owner.ownerDoc, emailIndex: index?.indexDoc ?? false });
+        }
         const now = FieldValue.serverTimestamp();
         tx.create(profileRef, {
           profileId: profileRef.id,
@@ -132,6 +139,7 @@ export function profileRouter(deps: Deps): Router {
           emailNormalized,
           phone,
           cityId,
+          cityName,
           lastSeenDay: null,
           emailVerified: false,
           emailVerifiedAt: null,
@@ -142,10 +150,14 @@ export function profileRouter(deps: Deps): Router {
           pendingEmail: null,
           pendingEmailNormalized: null,
         });
-        tx.create(db.doc(`emailIndex/${emailHash}`), { profileId: profileRef.id, createdAt: now });
-        tx.create(db.doc(`owners/${uid}`), { profileId: profileRef.id, createdAt: now });
+        if (emailHash !== null) tx.set(db.doc(`emailIndex/${emailHash}`), { profileId: profileRef.id, createdAt: now });
+        tx.set(db.doc(`owners/${uid}`), { profileId: profileRef.id, createdAt: now });
         if (!adoptionIsEmpty(adoption)) writeAdoption(db, tx, adoption, { name, cityId });
+        noteCityUse(db, tx, cityId);
       });
+      // 01-accounts §8.3 R8: which install made which profile, so a phone that
+      // later says "No profile found" can be matched to it (anonymous ids only).
+      logger.info('profile: created', { uid, profileId: profileRef.id, withEmail: email !== null });
       res.status(201).json({ profile: await readProfileDto(db, profileRef.id) });
     }),
   );
@@ -157,7 +169,7 @@ export function profileRouter(deps: Deps): Router {
       const uid = callerUid(res);
       const body = bodyOf(req);
       const fields: Record<string, string> = {};
-      const changes: { name?: string; cityId?: string } = {};
+      const changes: { name?: string; cityId?: string; cityName?: string | null } = {};
       if (body.name !== undefined) {
         const name = normalizeName(body.name);
         const e = validateName(name);
@@ -167,7 +179,13 @@ export function profileRouter(deps: Deps): Router {
       if (body.cityId !== undefined) {
         const e = validateCityId(body.cityId);
         if (e) fields.cityId = e;
-        else changes.cityId = (body.cityId as string).trim();
+        else {
+          changes.cityId = (body.cityId as string).trim();
+          // 01-accounts §5.2: a typed city's name comes with it; a listed one clears it.
+          const n = validateCityName(changes.cityId, body.cityName);
+          if ('error' in n) fields.cityName = n.error;
+          else changes.cityName = n.value;
+        }
       }
       if (Object.keys(fields).length > 0) throw Errors.validation(fields);
       let profileId = '';
@@ -176,7 +194,11 @@ export function profileRouter(deps: Deps): Router {
         profileId = p.doc.profileId;
         const update: Record<string, unknown> = {};
         if (changes.name !== undefined && changes.name !== p.doc.name) update.name = changes.name;
-        if (changes.cityId !== undefined && changes.cityId !== p.doc.cityId) update.cityId = changes.cityId;
+        if (changes.cityId !== undefined && changes.cityId !== p.doc.cityId) {
+          update.cityId = changes.cityId;
+          noteCityUse(db, tx, changes.cityId);
+        }
+        if (changes.cityName !== undefined && changes.cityName !== (p.doc.cityName ?? null)) update.cityName = changes.cityName;
         if (Object.keys(update).length === 0) throw new ApiError(400, 'NOTHING_CHANGED', 'Nothing to change');
         tx.update(p.ref, { ...update, updatedAt: FieldValue.serverTimestamp() });
       });
@@ -199,6 +221,10 @@ export function profileRouter(deps: Deps): Router {
       let email = '';
       await db.runTransaction(async (tx) => {
         const p = await requireProfile(db, uid, tx);
+        if (p.doc.email === null || p.doc.emailNormalized === null) {
+          throw new ApiError(409, 'NO_EMAIL', 'This profile has no email; add one first');
+        }
+        const address = p.doc.email;
         if (p.doc.emailVerified) throw new ApiError(409, 'EMAIL_ALREADY_VERIFIED', 'Your email is already verified');
         const nowMs = clock.now().getTime();
         const quota = quotaOrThrow(p.doc, nowMs);
@@ -213,8 +239,8 @@ export function profileRouter(deps: Deps): Router {
           nowMs,
         });
         tx.update(p.ref, { emailQuota: quota, updatedAt: FieldValue.serverTimestamp() });
-        email = p.doc.email;
-        sent.q = queueMail(db, tx, p.doc.email, verifyEmailTemplate(p.doc.name, link, locale), {
+        email = address;
+        sent.q = queueMail(db, tx, address, verifyEmailTemplate(p.doc.name, link, locale), {
           template: '7.1-A',
           profileId: p.doc.profileId,
           locale,
@@ -239,15 +265,16 @@ export function profileRouter(deps: Deps): Router {
       const sent: { q: QueuedMail | null } = { q: null };
       let email = '';
       await db.runTransaction(async (tx) => {
-        const owner = await tx.get(db.doc(`owners/${uid}`));
-        if (owner.exists) throw new ApiError(409, 'DEVICE_HAS_PROFILE', 'A profile already exists on this device');
+        if ((await ownsLiveProfile(db, tx, uid)).live) {
+          throw new ApiError(409, 'DEVICE_HAS_PROFILE', 'A profile already exists on this device');
+        }
         const index = await tx.get(db.doc(`emailIndex/${emailHashOf(emailNormalized)}`));
         if (!index.exists) throw new ApiError(404, 'EMAIL_NOT_FOUND', 'No account found for this email');
         const profileRef = db.doc(`profiles/${index.get('profileId') as string}`);
         const snap = await tx.get(profileRef);
         const p = snap.data() as ProfileDoc | undefined;
         // An address only reserved by a pending change (13.8) restores nothing.
-        if (!p || p.emailNormalized !== emailNormalized) {
+        if (!p || p.email === null || p.emailNormalized !== emailNormalized) {
           throw new ApiError(404, 'EMAIL_NOT_FOUND', 'No account found for this email');
         }
         const nowMs = clock.now().getTime();
@@ -271,6 +298,7 @@ export function profileRouter(deps: Deps): Router {
         });
       });
       if (sent.q) await deliver(mailer, sent.q);
+      logger.info('profile: restore link sent', { uid });
       res.status(200).json({ result: 'RESTORE_EMAIL_SENT', email, cooldownSeconds: COOLDOWN });
     }),
   );
@@ -310,8 +338,8 @@ export function profileRouter(deps: Deps): Router {
           if (newIndex.exists) throw new ApiError(409, 'EMAIL_EXISTS', 'An account with this email already exists');
           const quota = quotaOrThrow(p.doc, nowMs);
           const active = await activeTokens(db, tx, profileId);
-          // Writes.
-          tx.delete(db.doc(`emailIndex/${emailHashOf(p.doc.emailNormalized)}`));
+          // Writes. A profile made without an email gets its first here.
+          if (p.doc.emailNormalized !== null) tx.delete(db.doc(`emailIndex/${emailHashOf(p.doc.emailNormalized)}`));
           tx.create(newIndexRef, { profileId, createdAt: now });
           tx.update(p.ref, { email: typed, emailNormalized: newNorm, emailQuota: quota, updatedAt: now });
           for (const t of active) tx.update(t.ref, { status: 'SUPERSEDED' });

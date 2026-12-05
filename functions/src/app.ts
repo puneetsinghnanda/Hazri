@@ -8,7 +8,11 @@ import { ADMIN_ORIGINS } from './config';
 import type { Deps } from './deps';
 import { ApiError, Errors } from './errors';
 import { adminRouter } from './routes/admin';
+import { announcementsRouter } from './routes/announcements';
 import { backupRouter } from './routes/backup';
+import { feedbackRouter } from './routes/feedback';
+import { liveRouter } from './routes/live';
+import { liveAudioRouter } from './routes/live-audio';
 import { miscRouter } from './routes/misc';
 import { presenceRouter } from './routes/presence';
 import { profileRouter } from './routes/profile';
@@ -20,6 +24,17 @@ export function createApp(deps: Deps): express.Express {
   const app = express();
   app.disable('x-powered-by');
   app.set('etag', false);
+
+  // 01-accounts R15 (2026-12-01): nothing between the phone and here may
+  // keep an answer. Every answer is about one caller at one moment, and a
+  // 404 with no Cache-Control may be cached by default: a "404 NO_PROFILE"
+  // from before setup was replayed to a phone after its profile was made,
+  // with no request reaching this server. First, so errors carry it too; a
+  // route that may be kept on the phone (the globe, private) sets its own.
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
 
   // The admin website is a different origin (hazri-admin-d4b72.web.app) calling
   // https://hazri-dfcc1.web.app/api/v1/admin/*.
@@ -37,8 +52,12 @@ export function createApp(deps: Deps): express.Express {
   app.use(sangatRouter(deps));
   app.use(backupRouter(deps));
   app.use(quizRouter(deps));
+  app.use(liveRouter(deps));
+  app.use(liveAudioRouter(deps));
   app.use(miscRouter(deps));
   app.use(adminRouter(deps));
+  app.use(announcementsRouter(deps));
+  app.use(feedbackRouter(deps));
 
   app.use((_req: Request, _res: Response, next: NextFunction) => next(Errors.notFound('No such endpoint')));
 

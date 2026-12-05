@@ -39,6 +39,10 @@ export interface VicharEntryDto {
   /** A Wikimedia Commons photo, https only; null when the article has none. */
   image: string | null;
   imageCaption: string | null;
+  /** The story's questions (docs/vichar-content.md Questions); the app shows one a day. */
+  quiz?: Array<{ question: string; options: string[]; answer: number; why: string }>;
+  /** The Gurmat Quiz topic the article's Play the quiz opens. */
+  quizTopic?: string;
 }
 
 export const VICHAR_LAYOUTS = ['calendar', 'photo', 'timeline'] as const;
@@ -84,7 +88,27 @@ export function vicharEntryDto(id: string, d: Record<string, unknown>): VicharEn
     label: strOrNull(d.label),
     image: httpsOrNull(d.image),
     imageCaption: strOrNull(d.imageCaption),
+    quiz: quizOf(d.quiz),
+    quizTopic: strOrNull(d.quizTopic) ?? undefined,
   };
+}
+
+/** A story's questions, each kept only when whole: four different options and the right one among them. */
+function quizOf(v: unknown): VicharEntryDto['quiz'] {
+  if (!Array.isArray(v)) return undefined;
+  const whole = v.filter(
+    (q): q is { question: string; options: string[]; answer: number; why: string } =>
+      typeof q === 'object' && q !== null &&
+      typeof (q as { question?: unknown }).question === 'string' &&
+      Array.isArray((q as { options?: unknown }).options) &&
+      (q as { options: unknown[] }).options.length === 4 &&
+      (q as { options: unknown[] }).options.every((o) => typeof o === 'string') &&
+      Number.isInteger((q as { answer?: unknown }).answer) &&
+      (q as { answer: number }).answer >= 0 && (q as { answer: number }).answer < 4 &&
+      typeof (q as { why?: unknown }).why === 'string',
+  );
+  // None at all is left out of the answer, not sent as an empty list.
+  return whole.length ? whole : undefined;
 }
 
 /** The bundled story pages, read once at cold start. */
@@ -130,6 +154,8 @@ export function miscRouter(deps: Deps): Router {
         locale: b.locale,
         tz,
         utcOffsetMin: offset,
+        // AN7: the app's Announcements switch; on unless it says off.
+        announcements: b.announcements !== false,
         updatedAt: FieldValue.serverTimestamp(),
       });
       res.json({ result: 'TOKEN_SAVED' });

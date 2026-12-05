@@ -300,7 +300,7 @@ beyond what the feature file says.
 | Simran tab open | Fetch the globe snapshot, then every 2 minutes | `07-simran.md` §4.3 |
 | Sunday 00:00 local + up to 60 min, with a profile and a network | WorkManager job `weekly-backup`; caught up at the next chance if missed | `10-backup.md` BK1–BK2, §8.1 |
 | Local midnight with the app open | Today rolls over: hazri, items in scope, the streak strip, the CTA | `05-today.md` T10 |
-| FCM token refresh, language or time-zone change, with a profile and a group | `POST /devices/fcm-token` | `02-notifications.md` FT2 |
+| FCM token refresh, language or time-zone change, or the Announcements switch, with a profile | `POST /devices/fcm-token` | `02-notifications.md` FT2 |
 
 
 ## 3. Storage on the phone
@@ -327,8 +327,8 @@ Built by `tools/content_pipeline/build_content_db.py` from `content/source/`
 and bundled at `assets/content/content.db`. On first run, and whenever
 `meta.content_version` differs from the stamp file `content.version`, it is
 copied to `getApplicationSupportDirectory()/content.db` and opened read-only
-(`PRAGMA query_only`). Drift `schemaVersion` 1; content version 11 at the time
-of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`, 2026-10-27; 11 the saakhis' Punjabi narration). **Nothing in it is ever written by the app** (rule 3).
+(`PRAGMA query_only`). Drift `schemaVersion` 1; content version 14 at the time
+of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`, 2026-10-27; 11 the saakhis' Punjabi narration; 12 `calendar_event.vichar_slug`, 2026-11-18; 13 was used by two branches for different content, the story links here and the fifth and sixth saakhis there, 2026-11-30; 14 both together, 2026-12-01). **Nothing in it is ever written by the app** (rule 3).
 
 | Table | Columns | Holds |
 |---|---|---|
@@ -338,13 +338,13 @@ of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`
 | `line` | id, bani_version_id, idx, section_label_en/pa/hi?, kind, gurmukhi, devanagari, roman, visraam_json?, word_count, word_align, source_id?, source_ref?, pauri?, ends_pauri? | Every line in three scripts, with pause marks |
 | `meaning` | (line_id, lang, is_alt) PK, text, source_id?, kind, note? | Reviewed meanings; Hindi only for the four banis in Sri Guru Granth Sahib Ji; `kind` `commentary` for the Faridkot teeka |
 | `voice` | id, name?, credit_en/pa/hi? | Empty: the paathi is uncredited until a credit is agreed |
-| `audio_track` | id, bani_version_id, voice_id?, pack, file, duration_ms?, bytes? | One recitation per bani, a file under `assets/audio/` |
+| `audio_track` | id, bani_version_id, voice_id?, pack, file, duration_ms?, bytes?, sha256? | One recitation per bani: `pack` `bundled`, a file under `assets/audio/`, or `download`, fetched once from `<kSiteBase>/audio/<file>` and checked against `sha256` (content version 13, 2026-11-19) |
 | `timing` | audio_track_id PK, json | Line and word timings, verified by ear and locked |
 | `simran_track` | id, file, duration_ms?, bytes?, json | The 5-minute Naam Simran recitation, with its envelope and onsets |
 | `vichar` | idx, gurmukhi, meaning_pa, meaning_en | The 200 lines of ਅੱਜ ਦਾ ਵਿਚਾਰ |
 | `nanakshahi_month` | (ns_year, idx) PK, name_en/pa/hi, start_date, days | Nanakshahi 558 and the first month of 559 |
-| `calendar_event` | id, ns_year, date, kind, name_en, name_pa?, name_hi?, ns_label?, default_remind, supplementary | 147 events, 52 flagged to remind |
-| `city` | id, name_en/pa/hi, country_code, lat, lon, tz, **state_code** (added by `07-simran.md` §5.1, here §5.5) | 92 cities; the list a profile's city is chosen from |
+| `calendar_event` | id, ns_year, date, kind, name_en, name_pa?, name_hi?, ns_label?, default_remind, supplementary, vichar_slug? | 147 events, 52 flagged to remind; `vichar_slug` (content version 12, 2026-11-18) is the Vichar page that tells the event's story, from the `events` each article in `tools/site/articles/` names, and is what Today's calendar card opens |
+| `city` | id, name_en/pa/hi, country_code, lat, lon, tz, **kind**, **population**, **search** (content version 15, 2026-12-03); state_code is still to come (`07-simran.md` §5.1, here §5.5) | The 92 (`core`), every GeoNames city of 15,000 people or more (`geo`, id `g<geonameid>`, about 33,900) and a point per time zone and link name for a city typed by hand (`tz`, id `tz:<zone>`, 432), `01-accounts.md` §5.2. Index `city_kind` |
 | `quote` | id, gurmukhi, devanagari, roman, attribution_en/pa/hi?, source_id? | Quotations shown in the app |
 | `saakhi` | id PK, sort, json | One row per saakhi (`13-saakhi.md`), resolved by the pipeline from `content/source/saakhi/<id>.json`: titles, pages, lesson, the asset paths, the narration's page starts and meaning cue, and any Gurbani, read from its bani's source file by `ref` or carried with a `checked` record naming the source it was checked against (SK3); a shabad with neither is left out. Read whole with a raw query (`SaakhiRepository`), so drift declares no table for it. `sort` is the order Today and the library show |
 | `quiz_topic` | id PK, category, sort, name_en, name_pa, name_hi, glyph, slug? | The seventeen quiz topics (`14-quiz.md` §3.1). `category`: `gurus`, `gurdwaras`, `banis`, `heroes`, `culture`. `slug` is the Vichar page Know more opens on a day with no event (QZ11) |
@@ -352,9 +352,17 @@ of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`
 | `quiz_day` | event_name PK, label_en, label_pa, label_hi, topic_id, slug? | `days.json`: a calendar event's English name as in `calendar_event.name_en`, the card's short label, its topic, and its Vichar page (QZ8, QZ9, QZ11) |
 | `meta` | key, value | `content_version`, `source_digest`, `ik_onkar` |
 
-The audio itself is **bundled in the APK** under `assets/audio/` — AAC-LC,
-mono, 44.1 kHz, about 64 kbps, about 81 MB for the nine banis and the Simran
-recitation. There are no Play asset packs and nothing is streamed. Masters
+The audio is **mono Opus in Ogg, 48 kHz, 48 kbps** (2026-11-19; it was AAC
+64k, about 81 MB). Eight banis and the Simran recitation are **bundled in the
+APK** under `assets/audio/` (about 35 MB). **Sukhmani Sahib is downloaded
+once** (29 MB): `audio_track.pack` is `download`, `bytes` and `sha256` describe
+the file, and the app fetches `<kSiteBase>/audio/<file>` (Firebase Hosting,
+`public/audio/`, cached a day), checks the SHA-256, and keeps it in
+`<app support>/recitations/` for good; a `.part` is written first, so a file
+of the right size is a complete one. It is fetched quietly on Wi-Fi at start
+and when Wi-Fi comes back, or by the download sheet at the first play.
+`tools/audio_pipeline/downloads.json` lists what is downloaded. There are no
+Play asset packs and nothing is streamed. Masters
 live on the `audio-masters` GitHub release (`audio/README.md`).
 
 ### 3.3 `user.db`: goals, goal items, completions and sittings (schema 5)
@@ -568,6 +576,20 @@ empty. Kept on the phone only: it is not in the weekly backup, because
 nothing about a saakhi is counted (SK7).
 
 
+### 3.6b `user.db`: `live_listening` (schema 8, 2026-11-18)
+
+| Field | Type | Nullable | Rule |
+| --- | --- | --- | --- |
+| `groupId` | TEXT (PK with `localDate`) | no | A live group id: `naam-simran`, `mool-mantar`, `chaupai-sahib` |
+| `localDate` | TEXT | no | The phone's local day, `YYYY-MM-DD` |
+| `seconds` | INTEGER | no | Seconds the group's loop played that day, added every 15 s while it sounds |
+
+Minutes listened, yours (`15-live-sangat.md` LS7a): written straight to the
+table by `UserRepository.addLiveSeconds`, without `onChanged`, because
+listening is not hazri, a goal or a badge and nothing has to be re-planned.
+Migration 7 → 8 creates it empty. Kept on the phone only: never sent and not
+in the weekly backup.
+
 ### 3.7 `user.db`: the other tables, and the schema versions
 
 Drift, file `getApplicationDocumentsDirectory()/user.db`. Version 4 on the
@@ -589,6 +611,8 @@ branch today. Besides the tables of §3.3–3.6:
 | 5 | `goals` rebuilt and `goalItems` added; `completions` and `simranSessions` gain `source`, `updatedAt`, `deletedAt`; `goalTicks` folded into completions and sittings and dropped | `04-goals.md` §5.8 (here §3.3) |
 | 5 | `sangatOutbox` | `08-sangat.md` §5.1 (here §3.5) |
 | 6 | `badges` | `12-badges.md` §4.1 (here §3.6) |
+| 7 | `saakhi_favourites` | `13-saakhi.md` SK12 (here §3.6a) |
+| 8 | `live_listening` | `15-live-sangat.md` LS7a (here §3.6b) |
 
 Every migration runs in one transaction and has a test that opens a database
 of the previous version with real-shaped rows and checks them afterwards.
@@ -615,9 +639,20 @@ added. The *Phase 2* column is the target.
 | `speed` | double | 1.0 | Kept |
 | `onboarding_done` | bool | false | Kept |
 | `analytics_enabled` | bool | false | Kept, never written in Phase 2 |
+| `crash_reports_enabled` | bool | true | Settings -> Send crash reports; read by `main()` before Crashlytics is used (`19-crash-reports.md` CR4) |
 | `goal_complete_sheet_shown_on` | date | — | Kept (`04-goals.md` CE1) |
 | `notif_on_amrit_vela`, `notif_on_goal_reminders`, `notif_on_sikh_calendar`, `notif_on_hazri_nudge`, `notif_on_sangat` | bool | true | **New.** One switch per kind, keyed by its channel (`02-notifications.md` CM7) |
 | `hazri_banner_closed_v1` | String | — | **New** (2026-10-10). The local date the marked hazri banner was closed on (`05-today.md` T1a) |
+| `live_cache_v1` | String (JSON) | — | **New** (2026-11-18). The last `GET /live` reply (§6.8), shown first on the Sangat tab and a live page (`15-live-sangat.md` LS7) |
+| `live_heard_v1` | String (JSON) | — | **New** (2026-11-19). Group id to when this phone last played it, so it counts itself for a day (LS7b). Never sent |
+| `live_audio_v1` | String (JSON) | — | **New** (2026-12-03). Group id to the downloaded recording kept: `{ version, path, lengthMs, reported }` (`21-live-audio.md` LA1, LA11). The files are in the app's support directory under `live/`, `<group>-<version>.ogg` |
+| `noor_sangat_seen_v1` | bool | false | **New** (2026-12-04). Noor's Sangat tour has started once, so it does not start by itself again (`22-noor.md` NR1). Never sent |
+| `keep_awake_asked_v1` | bool | false | **New** (2026-11-19). The Keep reminders coming sheet was shown once (`02-notifications.md` KA2) |
+| `vichar_card_style` | of_day / folio / dawn / night / phulkari / bold / photo | of_day | **New** (2026-11-25). The last style sent (`16-sharing.md` VC3, VC12) |
+| `vichar_card_size` | status / post / square | status | **New** (2026-11-25). VC10 |
+| `vichar_card_meaning` | pa / en / both / none | By app language (VC9) | **New** (2026-11-25) |
+| `vichar_card_date_line` | bool | true | **New** (2026-11-25). VC6 |
+| `vichar_card_from` | String, at most 30 characters | empty | **New** (2026-11-25). The sender's name for From; never sent (VC8) |
 | `city_id` | String | `new_delhi` | **Removed.** One city, the profile's; none without a profile (`03-first-run.md` CY1–CY3) |
 | `simran_minutes` | int | 5 | **Removed.** The sitting is 5 minutes or the goal item's minutes (`07-simran.md` S-7) |
 | `exact_alarm_asked` | bool | false | **Removed.** Exact alarms are never asked (`02-notifications.md` DP2) |
@@ -671,15 +706,47 @@ No `user.db` table is added. Every backed-up row already has `id`, `updatedAt` a
 | Key | Meaning | Spec |
 |---|---|---|
 | `profile_cache_v1` | The profile DTO and the uid that owns it (§2.5) | `01-accounts.md` §8.2 |
+| `profile_lost_v1` | `{name, email}` of a profile this phone had and can no longer see; cleared when a profile loads | `01-accounts.md` §8.3 R6 |
+| `restore_pending_v1` | `{email, at}` of a restore link sent and not yet opened; cleared when a profile loads | `01-accounts.md` §8.3 R7 |
+| `profile_trace_v1` | The last 60 profile events, each a local time and a line (a check and its answer, a change of state, the screen opening; the uid's last four characters, never a name, email or city). On the phone only, never sent; shown with Copy on Notifications -> Diagnostics | `01-accounts.md` §8.3 R14 |
 | `snoozed:{reminderId}:{day}` | A goal reminder already snoozed once that day | `02-notifications.md` §6.3 |
 | `quiz_me_v1` | The last `GET /quiz/me` answer, so the quiz page and Your numbers open offline | `14-quiz.md` QZ35 |
 | `quiz_boards_v1` | The last copy of each board shown, keyed by board id, for "Not updated · no connection" | `14-quiz.md` QZ30 |
+| `app_update_checked_v1` | The local date Google Play was last asked for an update (once a day) | `17-app-updates.md` AU1 |
+| `app_update_declined_v1` | The local date No thanks was tapped on Play's update sheet; Play is not asked again for 3 days | `17-app-updates.md` AU3 |
+| `rate_asked_at_v1` | The hazri count the rating card was last asked for at (7, 14, 21, 28) | `18-rate-app.md` RA1 |
+| `rate_asks_v1` | How many times the rating card was asked for, up to 4 | `18-rate-app.md` RA4 |
+| `rate_done_v1` | True once Rate Hazri on Play Store was tapped in the menu; never asked again | `18-rate-app.md` RA5 |
+
+The method channel `app.hazri/play` (`android/.../PlayCore.kt`, 2026-11-29)
+carries `isFromPlay`, `checkUpdate`, `startUpdate`, `completeUpdate` and
+`requestReview` to Google Play Core's `app-update` and `review` libraries,
+and sends `updateState` and `updateAccepted` back. Neither talks to Hazri's
+backend; both talk only to the Play Store app on the phone.
+
+Sharing (`16-sharing.md` VC14, 08-sangat IV4b, 02 CE7; 2026-11-29) adds two
+methods to `app.hazri/system`: `whatsAppPackage` (`com.whatsapp`, else
+`com.whatsapp.w4b`, else null, both named in the manifest's `<queries>`) and
+`shareToPackage` (text, and a card from the cache handed over through the
+`${applicationId}.cards` FileProvider, `res/xml/card_paths.xml`). Dart reaches
+them through `ShareTargets` (`lib/core/platform/share_targets.dart`).
 
 ### 3.10 Android backup
 
 `android:allowBackup="true"` with `dataExtractionRules` and
-`fullBackupContent` that include `user.db*` and the shared preferences and
-exclude `content.db` and caches (`01-accounts.md` D5). Switching backup off
+`fullBackupContent` that include `user.db*` and Hazri's own shared
+preferences file (`FlutterSharedPreferences.xml`) and nothing else: not
+`content.db`, not caches, and never Firebase's files, which hold the
+install's anonymous sign-in (`01-accounts.md` D5, R12, 2026-12-01).
+Because the backup brings `user.db` back on every reinstall, a damaged one
+would come back every time: `UserDb.open` first runs `PRAGMA quick_check`,
+and a file that fails it, or cannot be opened, is renamed
+`user.db.unreadable-<yyyyMMdd-HHmmss>` with its `-wal`, `-shm` and `-journal`
+files, never deleted, and a clean database is made (owner's concern,
+2026-12-02; `test/core/user_db_unreadable_test.dart`). With a profile, Restore
+on the Profile screen brings back the weekly server backup. The settings file
+needs no guard: Android starts an unreadable one empty, and every JSON value
+Hazri keeps in it is read defensively. Switching backup off
 would lose the diary on a new phone for everybody without a profile.
 
 
@@ -757,13 +824,22 @@ collection: camelCase fields, server timestamps, rules deny all
 | `profiles/{profileId}/backupGoals/{goalId}` | Backed-up goal and its items | §5.7 |
 | `profiles/{profileId}/backupWeeks/{weekId}` | Backed-up completions and sittings of a week | §5.7 |
 | `profiles/{profileId}/backupBadges/all` | Backed-up earned badges | §5.9 |
-| `fcmTokens/{uid}` | Device push token, Sangat members only | §5.10 |
+| `fcmTokens/{uid}` | Device push token, every profile (since 2026-11-19) | §5.10 |
+| `announcements/{id}`, `.../opens/{profileId}` | Announcements and who opened each | §5.15 |
 | `sangatNotices/{groupId}_{goalId}_{milestone}` | A milestone notice, sent once | §7.2 |
 | `adminAudit/{autoId}` | Every admin change | `11-admin.md` AC5 |
 | `quizSessions/{sessionId}` | One quiz: its five questions, then its choices and points | §5.13 |
 | `quizPlayers/{memberKey}` | A player's own totals, recent questions and daily count | §5.13 |
 | `quizScores/{boardId}_{memberKey}` | A player's score on one board (a period and a topic, or everyone) | §5.13 |
 | `quizBoards/{boardId}` | One board's top twenty, rebuilt at most every 2 minutes | §5.13 |
+| `liveMembers/{groupId}_{profileId}` | A member of a live group: name as shown, city, joined at, minutes per month | §5.14 |
+| `liveGroups/{groupId}/listens/{profileId}` | The last listening mark: group, city, `lastAt` | §5.14 |
+| `liveMinutes/{groupId}_{period}_{shard}` | The sangat's minutes for a day or a month, in ten shards | §5.14 |
+| `liveGroups/{groupId}` | The last five joins, for the feed | §5.14 |
+| `liveSnapshot/current` | What `GET /live` answers, rebuilt at most every 2 minutes | §5.14 |
+| `liveAudio/{groupId}` | The uploaded recording phones play, or none | §5.14a |
+| `liveAudio/{groupId}/versions/{n}` | One upload: its state, file, checksum and length | §5.14a |
+| `liveAudio/{groupId}/versions/{n}/phones/{profileId}` | A profile that downloaded it, and the IST day | §5.14a |
 
 **Retired** (in the earlier design, deployed for test data only, and not to be
 used): `users/{uid}` and its `diary`, the old `groups` member shape with
@@ -884,7 +960,8 @@ profileId = Firestore auto-generated ID.
 | email                    | string    | no       | Trimmed, as entered (case kept)               |
 | emailNormalized          | string    | no       | Trimmed + lowercased                          |
 | phone                    | string    | yes      | Normalised per Section 5 (§13 D2), or null    |
-| cityId                   | string    | no       | A city ID from the app's city list (§13 D9). Replaces the free-text city. |
+| cityId                   | string    | no       | A city ID from the app's city list (§13 D9): one of the 92, `g<geonameid>`, or `tz:<zone>` for a city typed by hand (`01-accounts.md` §5.2). Replaces the free-text city. |
+| cityName                 | string    | yes      | The name typed for a `tz:` city; null for a listed one (§5.2, 2026-12-03) |
 | lastSeenDay              | string    | yes      | IST day of the last attendance; written only by the attendance call, which leaves updatedAt alone (§13 D10) |
 | emailVerified            | boolean   | no       | false on create                               |
 | emailVerifiedAt          | timestamp | yes      | null until verified                           |
@@ -894,6 +971,11 @@ profileId = Firestore auto-generated ID.
 | emailQuota.lastSentAt    | timestamp | yes      | Last verification or restore email queued     |
 | emailQuota.windowStartAt | timestamp | yes      | Start of current 24 h window                  |
 | emailQuota.countInWindow | number    | no       | 0 on create                                   |
+| addedByAdmin             | boolean   | yes      | true for a person added on the admin website  |
+
+*Amended 2026-11-18 (owner): a profile's `email` and `emailNormalized` may be **null** (an email is optional, `01-accounts.md` §5). Such a profile has no `emailIndex` entry; POST /profile/verification-email answers `409 NO_EMAIL`; restore by email cannot find it; and PATCH /profile/email adds one along the unverified path. `ProfileDto.email` is nullable.*
+
+*Amended 2026-12-03 (owner): a person may be **added on the admin website** (`11-admin.md` 4.4a). Their profile has `addedByAdmin: true` and `ownerUid` = `admin_{profileId}`, which no Firebase uid can equal, so no install owns it and there is no `owners` document; with an email it has an `emailIndex` entry like any other, and a restore by that email moves it onto the phone that asks, as for any profile.*
 
 #### 01-accounts §4.2 emailIndex/{emailHash}
 
@@ -1004,7 +1086,9 @@ No new collection. Two fields of the profile (`01-accounts.md` §4.1, amended by
 
 One document, rebuilt by the scheduled function `buildGlobeSnapshot` every `GLOBE_SNAPSHOT_SECONDS`:
 
-1. For each city in `cities.json`, two `count()` aggregation queries on `profiles`: `cityId == city` (counted) and `cityId == city && lastSeenDay == today` (live).
+1. For each of the 92 and each other city in `cityUse` (below), two `count()` aggregation queries on `profiles`: `cityId == city` (counted) and `cityId == city && lastSeenDay == today` (live).
+
+*Amended 2026-12-03 (`01-accounts.md` §5.2):* **`cityUse/{id}`** (`{ cityId, lastAt }`, the id with `/` written `~`) notes every city beyond the 92 that a profile has named: written in the same transaction as POST /profile, a PATCH /profile that changes the city, and the admin's POST /people; never removed (a city counted at 0 is left out of the snapshot). A built-in group's globe counts members over the same list. `functions/src/cities.json` is written by `build_content_db.py` (`core`, `world`, `tz`: id, country, English name), so the server accepts every id the app can choose. POST and PATCH /profile and the admin's POST /people take `cityName` with a `tz:` id; `ProfileDto`, quiz board rows and a live group's joins and members carry `cityName`.
 2. Cities with a counted total of 0 are left out.
 3. The result is written as below. It replaces the previous document.
 
@@ -1211,8 +1295,8 @@ Arrays of keys, not counters, so a retried write adds nothing twice.
 *Moved here from `docs/features/02-notifications.md` §8.1 on 2026-10-08, word for word. Section numbers and bare references inside it are that file's.*
 
 
-- **FT1.** The app uses `firebase_messaging`. It registers a token only when the person has a profile **and** belongs to at least one group, and removes it when they leave their last group, switch Sangat notifications off, or lose the profile (`markNone()`).
-- **FT2.** `POST /api/v1/devices/fcm-token` with `{ "token": "...", "locale": "pa", "tz": "Asia/Kolkata" }`, also called on `onTokenRefresh`, on a language change and on a time-zone change. `DELETE /api/v1/devices/fcm-token` removes it. Both follow `01-accounts.md` §6.0 and return `404 NO_PROFILE` without a profile.
+- **FT1.** The app uses `firebase_messaging`. It registers a token whenever the person has a profile (since 2026-11-19, for announcements, `02-notifications.md` AN1; until then only with a profile **and** a group), and removes it when they lose the profile (`markNone()`). A token with no group gets no Sangat push: those are picked by `groupIds`.
+- **FT2.** `POST /api/v1/devices/fcm-token` with `{ "token": "...", "locale": "pa", "tz": "Asia/Kolkata", "announcements": true }`, also called on `onTokenRefresh`, on a language change and on a time-zone change. `DELETE /api/v1/devices/fcm-token` removes it. Both follow `01-accounts.md` §6.0 and return `404 NO_PROFILE` without a profile.
 - **FT3.** A profile restore (`01-accounts.md` §6.5) deletes the old uid's token document, so the old phone stops receiving.
 
 `fcmTokens/{uid}`, written only by the `api` function:
@@ -1224,6 +1308,7 @@ Arrays of keys, not counters, so a retried write adds nothing twice.
 | `locale` | string | no | `pa`, `hi` or `en` |
 | `tz` | string | no | IANA time zone of the phone |
 | `utcOffsetMin` | number | no | The zone's current UTC offset in minutes, refreshed with each call, used to find who is at 21:00 |
+| `announcements` | boolean | no | The Announcements switch (AN7); `false` means skip this install. Absent on an older document, read as on |
 | `updatedAt` | timestamp | no | Server timestamp |
 
 Index: `utcOffsetMin` ascending, for the hourly dispatcher.
@@ -1278,8 +1363,17 @@ and an install without a profile sends nothing to the quiz. Days, weeks and
 months are IST (QZ21).
 
 **Board ids.** `{period}{key}_{scope}`: period `d` with `YYYY-MM-DD`, `w`
-with the ISO week `YYYY-Www`, `m` with `YYYY-MM`; scope `all` or a topic id.
-For example `d2026-10-27_guru-ram-das-ji`, `w2026-W44_all`, `m2026-10_all`.
+with the ISO week `YYYY-Www`, `m` with `YYYY-MM`, `a` (All time, 2026-11-19)
+with no key; scope `all` or a topic id. For example
+`d2026-10-27_guru-ram-das-ji`, `w2026-W44_all`, `m2026-10_all`, `a_all`.
+The app shows Today, Month and All time; the week's boards are still written
+for apps from before 2026-11-19. An All time row's `deleteAt` is 2200-01-01.
+
+**`quizMeta/allTime`**: `{ startedAt, doneAt, rows }`. The first read of an
+All time board creates it and fills every player's `a_` rows once from the
+month boards (a month's rows are kept 400 days), each the sum of their month
+scores; from then on every submission raises the `a_` rows as it raises the
+others. Created with `create()`, so the fill runs once however many ask.
 
 #### `quizSessions/{sessionId}` (auto id)
 
@@ -1352,6 +1446,97 @@ For example `d2026-10-27_guru-ram-das-ji`, `w2026-W44_all`, `m2026-10_all`.
   `quizPlayers/p_{profileId}` and that member's scores on the current
   boards.
 
+### 5.14 Live sangat (`15-live-sangat.md`, 2026-11-18)
+
+Three always-on groups whose recordings are bundled in the app
+(`assets/live/`, built by `tools/live/build_loops.py` with the seam
+crossfaded into the file) and played at `(seconds since 00:00 IST) mod
+length` on every phone (LS6). The server streams nothing: it keeps who
+joined, who is listening and the minutes. The group ids are fixed in
+`functions/src/routes/live.ts` (`LIVE_GROUPS`) and in
+`lib/features/live/domain/live_group.dart`.
+
+| Collection | Fields | Written by |
+|---|---|---|
+| `liveMembers/{g}_{profileId}` | `groupId`, `profileId`, `name` (first name and initial), `cityId`, `joinedAt`, `minutes: { "YYYY-MM": n }` | Join (create), leave (delete), a counted mark (adds 5 to the month) |
+| `liveGroups/{g}/listens/{profileId}` | `groupId`, `cityId`, `lastAt` | Every mark |
+| `liveMinutes/{g}_{period}_{0-9}` | `groupId`, `period` (an IST day or month), `minutes` | A counted mark adds 5 to a random shard of the day and of the month |
+| `liveGroups/{g}` | `joins: [ { name, cityId, at } ]`, newest first, at most 5; `GET /live` answers only those of the last 24 hours | Join |
+| `liveSnapshot/current` | `builtAt`, `groups: { g: { listening, cities, cityIds (≤ 60), members, minutesToday, minutesMonth, joins (3), memberRows (20, A to Z), audio (§5.14a) } }` | `GET /live`, when older than 120 s |
+
+A mark counts the listener for **24 hours** (`LIVE_WINDOW_SECONDS`, owner
+2026-11-19); a mark less than four minutes after the last refreshes `lastAt`
+and adds no minutes. The marks live under their group, so the snapshot needs
+**no composite index**: per group, a `count()` of marks with `lastAt` in the
+last day (one read per thousand), and the newest 300 for the cities.
+**Join and leave set the snapshot's `builtAt` to 0**, so the next `GET /live`
+rebuilds and a new member shows at once. `GET /live` also answers
+`youCounted` per group: whether the caller's own mark is inside the window
+and older than the snapshot, so the app knows whether to add itself (LS7b).
+
+**Cost.** A thousand listeners: 12 marks an hour each, about 3 writes a
+mark, roughly 300,000 writes a day (LS16). Reading is one document per call
+while the snapshot is fresh.
+
+### 5.14a Live recordings (`21-live-audio.md`, 2026-12-03)
+
+A live group's recording can be replaced from the admin website; the bundled
+loop stays the fallback on every phone. The files are in the project's
+Firebase Storage bucket (`hazri-dfcc1.firebasestorage.app`): the upload at
+`live-uploads/{g}/{n}` (private, deleted once converted) and the loop at
+`live/{g}/{n}.ogg`, which `storage.rules` lets anybody read. Only the
+Functions write, with the Admin SDK.
+
+| Collection | Fields | Written by |
+|---|---|---|
+| `liveAudio/{g}` | `next` (the last version number given), `current` (a version or null), `audio: { version, url, size, sha256, seconds }` or null | Upload (`next`), publish, remove |
+| `liveAudio/{g}/versions/{n}` | `groupId`, `version`, `state` (`converting`, `failed`, `draft`, `published`, `retired`), `failure` (`UNREADABLE`, `TOO_SHORT`, `TOO_LONG`), `fileName`, `uploadedBy`, `uploadedAt`, `path`, `url`, `size`, `sha256`, `seconds`, `publishedAt`, `retiredAt`, `fileDeleted` | Upload (create), `liveAudioConvert`, publish, remove, delete |
+| `liveAudio/{g}/versions/{n}/phones/{profileId}` | `day` (IST), `at` | `POST /live/{g}/audio-downloaded`, once |
+
+The count is a `count()` over `phones`, never a counter on one document, so a
+thousand phones reporting at once write a thousand documents. `buildSnapshot`
+reads `liveAudio/{g}` into each group's `audio` (three reads per rebuild,
+none per phone), and publish and remove set the snapshot's `builtAt` to 0. A
+retired version's file is deleted at the first publish or remove 30 days
+after it was replaced (LA-2), and `fileDeleted` set.
+
+### 5.15 Announcements (`02-notifications.md` AN1-AN9, 2026-11-19)
+
+`announcements/{id}`, written only by the `api` function when the admin sends one:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `title`, `body`, `message` | map `{pa, hi, en}` of string | As written; an empty language falls back (AN3) |
+| `createdAt` | timestamp | When it was sent |
+| `createdBy` | string | The admin's email |
+| `sent`, `failed` | number | FCM's answers at sending |
+| `optedOut` | number | Installs with a profile skipped because the switch is off |
+| `opened` | number | Incremented with each first open |
+| `byLang` | map `{pa, hi, en}` of number | How many were sent each language |
+| `testTo` | string, absent | A test's email, lower case (AN10); absent for a real send |
+
+`announcements/{id}/opens/{profileId}`: `name` (first name and initial), `fullName`, `cityId`, `at`. One per profile, written in a transaction with the increment, so a second tap counts nothing.
+
+Pref `announcements_on_v1` (bool, default true) on the phone holds the switch.
+
+### 5.16 Feedback (`20-feedback.md`, 2026-12-02)
+
+`feedback/{autoId}`, written only by the `api` function from `POST /feedback`,
+read only by the admin page:
+
+| Field | Type | Rule |
+| --- | --- | --- |
+| `kind` | string | `idea`, `problem` or `message` |
+| `message` | string | 1-255 code points, trimmed (FB2) |
+| `contact` | string or null | An email or phone number as typed, at most 100 characters (FB3) |
+| `name`, `cityId`, `profileId` | string or null | From the caller's profile at sending, never from the body; null without one (FB4) |
+| `appVersion`, `device`, `language` | string or null | As the app sent them (FB5) |
+| `createdAt` | timestamp | Server time |
+
+`feedbackQuota/{uid}`: `{ day, count }`, the IST day and how many that install
+has sent on it; the sixth in a day is refused (FB6). Ordered by `createdAt`
+alone, so no composite index.
+
 ## 6. The API
 
 One HTTPS Cloud Function, `api` (Express, `asia-south1`), reached through the
@@ -1359,6 +1544,15 @@ Hosting rewrite `/api/**`. Every request carries the install's Firebase ID
 token (`Authorization: Bearer`); the admin routes additionally require the
 admin's Google token (`11-admin.md` AC3). The common rules — errors, rate
 limits, the 401 retry, timeouts — are `01-accounts.md` §6.0, here in §6.1.
+
+**No answer may be cached** (`01-accounts.md` R15, 2026-12-01). Every
+response carries `Cache-Control: no-store`, set before any route so errors
+carry it too; `GET /presence/globe` alone sets `private, max-age=60`, which a
+shared cache may not keep either. Every request from the app carries
+`Cache-Control: no-cache`. Without them a proxy on the owner's connection
+replayed a "404 NO_PROFILE" from before setup after the profile was made,
+with no request reaching the server, and could as well hand one person's
+answer to another.
 
 | Area | Endpoints | Here |
 |---|---|---|
@@ -1369,6 +1563,7 @@ limits, the 401 retry, timeouts — are `01-accounts.md` §6.0, here in §6.1.
 | Badges | `GET /badges/sangat` | §6.5 |
 | Quiz | `POST /quiz/sessions`, `POST /quiz/sessions/{id}/answers`, `GET /quiz/board`, `GET /quiz/me` | §6.7 |
 | Devices | `POST` and `DELETE /devices/fcm-token` | §5.10 |
+| Feedback | `POST /feedback`, `GET /admin/feedback` | §6.10 |
 | Admin | `/admin/*` | §6.6 |
 
 ### 6.1 Profile, tokens and the common rules
@@ -1737,7 +1932,12 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `GET /reports?status=` | Reports, newest first |
 | `PATCH /reports/{reportId}` | `{ status: "DISMISSED" \| "ACTIONED" }` |
 | `GET /people?email=` | The profile of 4.4 |
+| `GET /people/all?after=` | Every profile, newest first, 50 a page: `{ total, people: [ { profileId, name, cityId, city, email, emailVerified, phone, createdAt, lastSeenDay, addedByAdmin, groups } ], next }` (11-admin 4.4); `city` is the typed name or the list's English name |
+| `GET /people/typed-cities` | `{ cities: [{ name, zone, country, people }] }`, every city typed by hand, most people first (11-admin 4.4b) |
 | `PUT /people/{profileId}/group-limit` | `{ limit }` |
+| `POST /people` | `{ name, cityId, email?, phone? }`: adds a person (`11-admin.md` 4.4a, 2026-12-03); `201 { result: "PROFILE_ADDED", profileId, name }`, `400 VALIDATION_ERROR` on `name`, `cityId` or `email`, `409 EMAIL_EXISTS` |
+| `GET /cities?q=` | `{ cities: [{ id, country, name }] }`: with `q`, the listed cities with a word of the name starting with it, 30 at most; without, the 92 and `zones: [{ id, country }]`, every `tz:` id, for the Add a person form (11-admin 4.4a) |
+| `DELETE /people/{profileId}` | Deletes the person and everything held about them (`11-admin.md` 4.4, 2026-12-02); `{ result: "PROFILE_DELETED", profileId, name, removed }`, `404` when there is none |
 | `GET /banis` | Bani IDs and names for the goal form |
 
 Errors: `403 NOT_ADMIN`, `404 NOT_FOUND`, `400 VALIDATION_ERROR`, `409 CONFIRM_MISMATCH`.
@@ -1755,7 +1955,7 @@ content pipeline with `content.db` (QZ4).
 |---|---|---|---|
 | `POST /sessions` | `{ topicId, bankVersion }` | Counts the session against the day (QZ22), draws five questions (QZ13) from the bank as of `bankVersion`, stores the session. Returns `{ sessionId, questionIds, expiresAt }` | `400 VALIDATION_ERROR` (unknown topic), `404 NO_PROFILE`, `429 QUIZ_DAILY_LIMIT` |
 | `POST /sessions/{id}/answers` | `{ choices: ["A", …] }`, five | Marks the choices, records the points (§5.13 "What writes them"). Returns `{ correct: [5 bools], points, totalPoints, placeToday }`, `placeToday` on the topic's day board. A second call returns the first answer and writes nothing | `404 SESSION_NOT_FOUND` (also another player's), `409 SESSION_TOO_FAST` (under 10 s), `409 SESSION_EXPIRED` (over 30 min), `400 VALIDATION_ERROR` |
-| `GET /board?period=day\|week\|month&scope=all\|{topicId}` | — | The current board, rebuilt first when older than 120 s (§5.13). Returns `{ boardId, builtAt, played, rows: [ { place, name, cityId, score, you } ], me: { score, place } }`; `you` marks the caller's row; `me` is null without a profile or a score | `400 VALIDATION_ERROR` |
+| `GET /board?period=day\|week\|month\|all&scope=all\|{topicId}` | — | The current board, rebuilt first when older than 120 s (§5.13). Returns `{ boardId, builtAt, played, rows: [ { place, name, cityId, score, you } ], me: { score, place } }`; `you` marks the caller's row; `me` is null without a profile or a score | `400 VALIDATION_ERROR` |
 | `GET /me` | — | `{ points, attempts, topics, days, places: { day, week, month } }`; `days` covers this month and last; `places` on the Everyone boards | `404 NO_PROFILE` |
 
 **Cost.** A session: 2 reads, 2 writes. A submission: 3 to 8 reads, 2 to 8
@@ -1763,6 +1963,47 @@ writes, plus one `count()` for `placeToday`. A board: 1 read while it is
 fresh; a rebuild is one query of 20 and one `count()`; the caller's place is
 1 read and one `count()`. `/me`: 1 read and three `count()`s. A thousand
 players taking three quizzes a day is about 30,000 writes a day.
+
+### 6.8 Live sangat (`15-live-sangat.md`)
+
+Under `/api/v1/live`, following `01-accounts.md` §6.0. Writes **need a
+profile** and answer `404 NO_PROFILE` without one; the app sends nothing then
+(LS15, S-6). An unknown group answers `404 NOT_FOUND`.
+
+| Method and path | Body | Does |
+|---|---|---|
+| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted, audio } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile); `audio` is `{ version, url, size, sha256, seconds }` or null for the bundled recording (§5.14a). Called at app start, once a session, as well as by a live page (`21-live-audio.md` LA6) |
+| `POST /live/{id}/join` | — | Idempotent. Creates the member and puts the join at the head of the feed. `{ result: "JOINED" }` |
+| `POST /live/{id}/leave` | — | Deletes the member. `{ result: "LEFT" }` |
+| `POST /live/{id}/listen` | — | The listening mark, every five minutes while the page plays. `{ result: "COUNTED" \| "TOO_SOON", nextInSeconds: 300 }` |
+| `POST /live/{id}/audio-downloaded` | `{ version }` | With a profile, once the phone has checked the file (LA11). `{ result: "COUNTED" \| "ALREADY_COUNTED" }`; `404` for a version never published |
+| `GET /admin/live-audio` | — | Admin. `{ groups: [ { groupId, current, versions: [ { version, state, failure, fileName, uploadedBy, uploadedAt, publishedAt, retiredAt, seconds, size, url, downloaded, days } ] } ] }`, the last 20 versions each; `days` only for the current one, its last 14 IST days |
+| `POST /admin/live-audio/{id}/upload?name=` | the file (`application/octet-stream`) | Admin. An MP3 or WAV of 10 MB at most: `202 { version, state: "converting" }`; `413 FILE_TOO_LARGE`, `400 NOT_AUDIO`; `503 STORAGE_NOT_CONFIGURED` with no bucket |
+| `POST /admin/live-audio/{id}/versions/{n}/publish` | — | Admin. A draft, or a retired version whose file is kept; the current one is retired. `409 NOT_READY` otherwise |
+| `POST /admin/live-audio/{id}/remove` | — | Admin. Back to the bundled recording |
+| `DELETE /admin/live-audio/{id}/versions/{n}` | — | Admin. A draft or failed version and its files; `409 NOT_A_DRAFT` otherwise |
+
+The app keeps the last `GET /live` in preferences under `live_cache_v1` and
+shows it at once, saying it is waiting when the refresh fails (LS7).
+
+
+### 6.9 Announcements (`02-notifications.md` AN1-AN9)
+
+| Method and path | Who | Does |
+| --- | --- | --- |
+| `GET /admin/announcements/audience` | Admin | `{ reach, optedOut, byLang }`, before sending |
+| `POST /admin/announcements` | Admin | `{ title, body, message }`, each `{ pa, hi, en }`, and for a test `testEmail` and `testLang` (AN10: `404` no such profile, `409 NO_DEVICE` no phone); sends at once; `201 { announcement }`; `400 VALIDATION` over a limit or with no title or text in any language |
+| `GET /admin/announcements` | Admin | The last 50, newest first, with their counts |
+| `GET /admin/announcements/{id}/opens` | Admin | `{ opens: [{ name, cityId, at }] }`, newest first, up to 500 |
+| `GET /announcements/{id}?lang=` | Any signed-in install | `{ id, title, body, message, createdAt }` in that language |
+| `POST /announcements/{id}/opened` | With a profile | Records the open once; `{ result: "COUNTED" | "ALREADY" }` |
+
+### 6.10 Feedback (`20-feedback.md`, 2026-12-02)
+
+| Method and path | Who | Does |
+| --- | --- | --- |
+| `POST /feedback` | Any signed-in install | `{ kind, message, contact?, appVersion?, device?, language? }`; `201 { result: "FEEDBACK_SENT", id }`; `400 VALIDATION_ERROR` naming `kind`, `message` or `contact`; `429 RATE_LIMITED` with `retryAfterSeconds` to 00:00 IST after five in a day |
+| `GET /admin/feedback?after=` | Admin | `{ total, messages: [{ id, kind, message, contact, name, cityId, appVersion, device, language, createdAt }], next }`, newest first, 100 a page |
 
 ## 7. Scheduled and triggered Functions
 
@@ -1781,6 +2022,7 @@ each twice.
 | `sangatMilestone` | Firestore update | Milestone notices at 25/50/75/100 % | §7.2 |
 | `badgeGoalReached` | A goal's `status` becomes `COMPLETED` | Adds the goal to each contributor's `badgeFacts.goalsReached`; joins are counted inside the join transaction | `12-badges.md` SF1–SF2, §5.8 |
 | `buildGlobeSnapshot` | Every `GLOBE_SNAPSHOT_SECONDS` | Rebuilds `presenceSnapshot/current` from `count()` queries on `profiles` | §5.5 |
+| `liveAudioConvert` | A `liveAudio/{g}/versions/{n}` document is created (1 GiB, 1 vCPU, 300 s) | Turns the upload into the loop with `ffmpeg-static`: mono Opus 48 kbps in Ogg, gain to -16 LUFS capped at -1 dBFS peak, the last 3 s crossfaded (quarter sine) into the first; keeps it as a draft with its SHA-256 and length, or marks the version failed. Idempotent: only a version still `converting` is converted | §5.14a (`21-live-audio.md` LA13) |
 
 The earlier list of Functions (`onMemberWrite`, `setRole`, `approveListing`,
 `expirePresence`, `healAdminless` and the rest) belonged to the retired

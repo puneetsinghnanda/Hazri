@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../noor/ui/noor_spot.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
@@ -234,7 +236,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> with WidgetsBindingOb
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  _GroupBand(group: g, menu: _menuButton(g), onBack: _back),
+                  GroupBand(group: g, menu: _menuButton(g), onBack: _back),
                   // The first card overlaps the band by 28 dp, as on Today.
                   Transform.translate(
                     offset: const Offset(0, -28),
@@ -248,7 +250,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> with WidgetsBindingOb
                             if (!ended) GroupArrivalsLine(groupId: g.groupId, simran: goal.isSimran),
                             _Timeline(group: g, goal: goal),
                             const SizedBox(height: 10),
-                            _Figures(group: g, goal: goal),
+                            GroupFigures(group: g, goal: goal),
                             if (g.isMember && !ended) ...[const SizedBox(height: 10), SitForButton(goal: goal)],
                           ],
                           if (widget.offerShare && shareBelow) ...[
@@ -312,8 +314,8 @@ class _BandSquare extends StatelessWidget {
 
 /// Design 103's band: back, the name over "Built-in group · N members", the
 /// menu; the ring with total of target and the percentage; the goal.
-class _GroupBand extends ConsumerWidget {
-  const _GroupBand({required this.group, required this.menu, required this.onBack});
+class GroupBand extends ConsumerWidget {
+  const GroupBand({super.key, required this.group, required this.menu, required this.onBack});
 
   final SangatGroup group;
   final Widget menu;
@@ -379,10 +381,14 @@ class _GroupBand extends ConsumerWidget {
           // GG1: the goal ring wraps the group's globe in place of the big
           // number; the total, the percentage and the key sit under it.
           Center(
-            child: GroupGlobeRing(
+            child: NoorSpot(
+              ids: const {'ring', 'globe'},
+              circle: true,
+              child: GroupGlobeRing(
               groupId: group.groupId,
               progress: goal == null ? 0 : (goal.pct / 100).clamp(0.0, 1.0),
               colour: accent,
+            ),
             ),
           ),
           if (goal != null) ...[
@@ -558,8 +564,8 @@ class _Timeline extends StatelessWidget {
 
 /// Design 103: the sangat today (the server's), yours today (this phone's,
 /// from `user.db`) and yours toward the goal (your member row).
-class _Figures extends ConsumerWidget {
-  const _Figures({required this.group, required this.goal});
+class GroupFigures extends ConsumerWidget {
+  const GroupFigures({super.key, required this.group, required this.goal});
 
   final SangatGroup group;
   final SangatGoal goal;

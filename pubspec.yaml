@@ -1,7 +1,7 @@
 name: hazri
 description: "Hazri — Mark your Hazri to Waheguru."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.2+1
 
 environment:
   sdk: ^3.9.0
@@ -21,6 +21,8 @@ dependencies:
 
   # Data
   drift: ^2.23.1
+  # Opened directly only to check a restored user.db can be read (PRD 1.9).
+  sqlite3: ^3.5.2
   sqlite3_flutter_libs: ^0.5.28
   path_provider: ^2.1.5
   path: ^1.9.0
@@ -52,9 +54,14 @@ dependencies:
   # guess at (design 49).
   connectivity_plus: ^6.1.0
   http: ^1.6.0
+  crypto: ^3.0.6
   app_links: ^7.2.2
   workmanager: ^0.10.10
   firebase_messaging: ^16.7.0
+  package_info_plus: ^9.0.1
+  qr_flutter: ^4.1.0
+  firebase_crashlytics: ^5.4.1
+  video_player: ^2.14.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -76,9 +83,14 @@ flutter:
     - assets/licences/
     - assets/saakhi/
     - assets/vichar/
+    - assets/vichar/stories/
+    - assets/live/
+    - assets/noor/
     - assets/saakhi/anand-bhaya-meri-maaye/
     - assets/saakhi/bhai-lalo-malik-bhago/
     - assets/saakhi/the-saint-soldier/
+    - assets/saakhi/the-shield-of-ardaas/
+    - assets/saakhi/the-two-pots-of-sweets/
     - assets/saakhi/why-was-the-hut-broken/
   fonts:
     - family: Mukta

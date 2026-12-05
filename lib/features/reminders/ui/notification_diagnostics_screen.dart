@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -8,6 +9,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/time/date_format.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../audio/data/notification_access.dart';
+import '../../profile/data/profile_trace.dart';
 import '../../../core/platform/alarm_probe.dart';
 import '../../settings/ui/screen_scaffold.dart';
 import '../data/reminder_service.dart';
@@ -155,9 +157,53 @@ class NotificationDiagnosticsScreen extends ConsumerWidget {
             onPressed: () => ref.read(alarmProbeProvider).openBatterySettings(),
           ),
         ],
+        // 01-accounts R14: the profile trace, to copy and send.
+        const _ProfileTraceSection(),
         const SizedBox(height: 10),
         TextButton(onPressed: () => ref.invalidate(_diagnosisProvider), child: Text(l.notifDiagRefresh)),
         Text(l.notifNoAds, style: HazriText.caption.copyWith(color: c.muted)),
+      ],
+    );
+  }
+}
+
+/// 01-accounts R14: what this phone did about its profile, with Copy.
+class _ProfileTraceSection extends ConsumerStatefulWidget {
+  const _ProfileTraceSection();
+
+  @override
+  ConsumerState<_ProfileTraceSection> createState() => _ProfileTraceSectionState();
+}
+
+class _ProfileTraceSectionState extends ConsumerState<_ProfileTraceSection> {
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final l = L.of(context);
+    final lines = ref.read(profileTraceProvider).lines;
+    return SettingsSection(
+      title: l.notifDiagProfile,
+      children: [
+        SettingsRow(title: l.notifDiagProfileSub),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+          child: SelectableText(
+            lines.isEmpty ? l.notifDiagProfileEmpty : lines.join('\n'),
+            style: HazriText.caption.copyWith(color: c.ink2, fontFamily: 'monospace', fontSize: 11),
+          ),
+        ),
+        if (lines.isNotEmpty)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: lines.join('\n')));
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.notifDiagCopied)));
+                setState(() {});
+              },
+              child: Text(l.notifDiagCopy),
+            ),
+          ),
       ],
     );
   }

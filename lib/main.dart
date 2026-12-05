@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'features/about/ui/licences_screen.dart' show registerDataLicences;
 import 'core/backend/backend.dart';
+import 'core/backend/crash_reporter.dart';
 import 'core/backend/firebase_backend.dart';
 import 'core/db/content_db.dart';
 import 'core/db/content_repository.dart';
@@ -38,6 +39,14 @@ Future<void> main() async {
   final backend = FirebaseBackend();
   await backend.start();
 
+  // Crash reports (19-crash-reports.md CR1, CR4): on unless the reader
+  // switched them off, and live before anything else opens, so an error in
+  // opening the diary or the content is reported too.
+  final prefs = await SharedPreferences.getInstance();
+  if (backend.isUp) crashReporter = FirebaseCrashReporter();
+  await crashReporter.setEnabled(prefs.getBool(SettingsController.kCrashReports) ?? true);
+  installCrashHandlers(crashReporter);
+
   // The weekly backup's background entry point (10-backup §8.1).
   var backupScheduler = const NoBackupScheduler() as BackupScheduler;
   if (backend.isUp) {
@@ -49,7 +58,6 @@ Future<void> main() async {
     }
   }
 
-  final prefs = await SharedPreferences.getInstance();
   final contentDb = await ContentDb.open();
   final userDb = await UserDb.open();
   final reminders = ReminderService();
@@ -74,6 +82,7 @@ Future<void> main() async {
         reminderServiceProvider.overrideWithValue(reminders),
         audioHandlerProvider.overrideWithValue(audio),
         backendProvider.overrideWithValue(backend),
+        crashReporterProvider.overrideWithValue(crashReporter),
         backupSchedulerProvider.overrideWithValue(backupScheduler),
         if (backend.isUp)
           pushTokensProvider.overrideWithValue(FirebasePushTokens()),

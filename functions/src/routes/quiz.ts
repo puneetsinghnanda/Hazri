@@ -25,6 +25,7 @@ const RECENT_KEPT = 10; // the last two attempts' five questions (QZ13)
 interface PlayerDoc {
   displayName: string;
   cityId: string | null;
+  cityName?: string | null;
   points: number;
   attempts: number;
   topics: Record<string, number>;
@@ -58,7 +59,7 @@ function emptyPlayer(displayName: string, cityId: string | null): PlayerDoc {
   return { displayName, cityId, points: 0, attempts: 0, topics: {}, days: {}, recent: {}, today: { day: '', sessions: 0 } };
 }
 
-/** The scores an attempt feeds: its topic's and everyone's, for its day, week and month. */
+/** The scores an attempt feeds: its topic's and everyone's, for its day, week, month and all time. */
 function scoreIds(day: string, topic: string, memberKey: string): Array<{ id: string; period: Period; scope: string }> {
   const out = [];
   for (const scope of [topic, ALL]) for (const period of PERIODS) out.push({ id: `${boardId(period, day, scope)}_${memberKey}`, period, scope });
@@ -114,6 +115,7 @@ export function quizRouter(deps: Deps): Router {
           ...player,
           displayName: displayNameOf(profile.doc.name),
           cityId: profile.doc.cityId ?? null,
+          cityName: profile.doc.cityName ?? null,
           recent: { ...player.recent, [topicId]: [...ids, ...(player.recent[topicId] ?? [])].slice(0, RECENT_KEPT) },
           today: { day: today, sessions: sessions + 1 },
           updatedAt: FieldValue.serverTimestamp(),
@@ -157,6 +159,7 @@ export function quizRouter(deps: Deps): Router {
         const { correct, points } = score(s.questionIds, choices);
         const name = displayNameOf(profile.doc.name);
         const cityId = profile.doc.cityId ?? null;
+        const cityName = profile.doc.cityName ?? null;
         const player = await readPlayer(tx, db, key, name, cityId);
         const feeds = scoreIds(s.dayIst, s.topicId, key);
         const dayTopicRef = db.doc(`quizScores/${feeds[0].id}`);
@@ -173,6 +176,7 @@ export function quizRouter(deps: Deps): Router {
           ...player,
           displayName: name,
           cityId,
+          cityName,
           points: totalPoints,
           attempts: player.attempts + 1,
           topics: { ...player.topics, [s.topicId]: (player.topics[s.topicId] ?? 0) + points },
@@ -189,6 +193,7 @@ export function quizRouter(deps: Deps): Router {
               score: before + Math.max(delta, 0),
               displayName: name,
               cityId,
+              cityName,
               reachedAt: Timestamp.fromDate(now),
               deleteAt: Timestamp.fromDate(deleteAtOf(f.period, s.dayIst)),
             });
@@ -219,7 +224,7 @@ export function quizRouter(deps: Deps): Router {
       const period = req.query.period;
       const scope = req.query.scope;
       const fields: Record<string, string> = {};
-      if (period !== 'day' && period !== 'week' && period !== 'month') fields.period = 'day, week or month';
+      if (period !== 'day' && period !== 'week' && period !== 'month' && period !== 'all') fields.period = 'day, week, month or all';
       if (scope !== ALL && !isTopic(scope)) fields.scope = 'all or a topic';
       if (Object.keys(fields).length > 0) throw Errors.validation(fields);
       const now = clock.now();
@@ -246,6 +251,7 @@ export function quizRouter(deps: Deps): Router {
           place: r.place,
           name: r.displayName,
           cityId: r.cityId,
+          cityName: r.cityName ?? null,
           score: r.score,
           you: key !== null && r.memberKey === key,
         })),
@@ -267,7 +273,7 @@ export function quizRouter(deps: Deps): Router {
       const lastMonth = addDays(`${today.slice(0, 7)}-01`, -1).slice(0, 7);
       const days: Record<string, number> = {};
       for (const [d, n] of Object.entries(p.days ?? {})) if (d.startsWith(today.slice(0, 7)) || d.startsWith(lastMonth)) days[d] = n;
-      const places: Record<Period, number | null> = { day: null, week: null, month: null };
+      const places: Record<Period, number | null> = { day: null, week: null, month: null, all: null };
       await Promise.all(
         PERIODS.map(async (period) => {
           const id = boardId(period, today, ALL);

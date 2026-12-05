@@ -5,8 +5,9 @@ import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
+import { getStorage } from 'firebase-admin/storage';
 import { defineSecret } from 'firebase-functions/params';
-import { onDocumentUpdated } from 'firebase-functions/v2/firestore';
+import { onDocumentCreated, onDocumentUpdated } from 'firebase-functions/v2/firestore';
 import { onRequest } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { createApp } from './app';
@@ -16,6 +17,7 @@ import { runBadgeGoalReached } from './jobs/badges';
 import { runBuildGlobeSnapshot } from './jobs/globe';
 import { runSangatDispatch, runSangatMilestone } from './jobs/notify';
 import { runQuizProfileSync } from './jobs/quiz';
+import { bucketStore, runLiveAudioConvert } from './live/audio';
 import { runSangatProfileSync, runSangatRollover, runSangatTotals } from './jobs/sangat';
 import { FcmMessenger } from './notifications/messenger';
 import { systemClock } from './time';
@@ -26,6 +28,13 @@ db.settings({ ignoreUndefinedProperties: true });
 
 const brevoApiKey = defineSecret(BREVO_SECRET_NAME);
 const messenger = new FcmMessenger(() => getMessaging());
+// The project's default bucket (21-live-audio LA12), opened on first use.
+const audio = bucketStore({
+  get name() {
+    return getStorage().bucket().name;
+  },
+  file: (p: string) => getStorage().bucket().file(p),
+});
 
 /** The one HTTPS Function: Express under /api/v1, behind the Hosting rewrite /api/**. */
 export const api = onRequest(
@@ -36,7 +45,19 @@ export const api = onRequest(
     mailer: new BrevoMailer(() => brevoApiKey.value()),
     clock: systemClock,
     messenger,
+    audio,
   }),
+);
+
+/** An upload's version was created: make its loop (21-live-audio LA13). Its
+ * own trigger is the create, so the update it writes never runs it again. */
+export const liveAudioConvert = onDocumentCreated(
+  { ...FUNCTION_DEFAULTS, document: 'liveAudio/{groupId}/versions/{version}', memory: '1GiB', cpu: 1, timeoutSeconds: 300 },
+  async (event) => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const ffmpeg = require('ffmpeg-static') as string;
+    await runLiveAudioConvert(db, audio, ffmpeg, event.params.groupId, Number(event.params.version));
+  },
 );
 
 /** Every minute: built-in goals' shards into `total` (08-sangat §7.14). */

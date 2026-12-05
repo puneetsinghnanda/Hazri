@@ -8,7 +8,11 @@ import '../core/l10n/gen/app_localizations.dart';
 import '../core/settings/settings_controller.dart';
 import '../core/theme/hazri_theme.dart';
 import '../core/time/clock.dart';
+import '../features/live/data/live_controller.dart';
 import '../features/audio/data/audio_controller.dart';
+import '../features/audio/data/recitation_downloads.dart';
+import '../features/reminders/ui/keep_reminders_card.dart';
+import '../core/db/content_repository.dart' show audioTracksProvider;
 import '../features/reminders/ui/exact_alarm_card.dart';
 import '../features/hazri/data/hazri_controller.dart';
 import '../features/hazri/ui/goal_complete_sheet.dart';
@@ -21,6 +25,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import '../features/simran/data/presence_repository.dart';
 import '../features/badges/data/badge_controller.dart';
 import '../features/badges/ui/badge_widgets.dart';
+import '../features/play/data/app_update_controller.dart';
+import '../features/play/data/rate_controller.dart';
 import '../features/simran/data/simran_controller.dart';
 import 'router.dart';
 
@@ -42,6 +48,10 @@ class _HazriAppState extends ConsumerState<HazriApp> with WidgetsBindingObserver
     // screen, never over the reader or a running Simran sitting.
     final router = ref.read(routerProvider);
     router.routerDelegate.addListener(_announceBadge);
+    router.routerDelegate.addListener(_askKeepAwake);
+    // 17-app-updates AU1, AU6 and 18-rate-app RA2: at a calm moment on Today.
+    router.routerDelegate.addListener(_playMomentSoon);
+    ref.read(appUpdateControllerProvider);
     ref.listenManual(pendingBadgeProvider, (_, _) => _announceBadge());
     ref.listenManual(simranSessionProvider, (_, s) {
       if (!s.active) _announceBadge();
@@ -74,12 +84,80 @@ class _HazriAppState extends ConsumerState<HazriApp> with WidgetsBindingObserver
       }
     });
     _online = Connectivity().onConnectivityChanged.listen((r) {
-      if (!r.contains(ConnectivityResult.none)) unawaited(ref.read(outboxSenderProvider).send());
+      if (!r.contains(ConnectivityResult.none)) {
+        unawaited(ref.read(outboxSenderProvider).send());
+        _recheckProfile();
+      }
+      unawaited(_fetchRecitations(r));
     });
+    unawaited(_fetchRecitations());
+    // 21-live-audio LA6: once a session, the live groups' recordings, so a
+    // new one is on the phone before anybody opens the page.
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(ref.read(liveStatusProvider.notifier).refresh()));
     _replan();
   }
 
   StreamSubscription<List<ConnectivityResult>>? _online;
+
+  /// On Wi-Fi, the recitations the app downloads (Sukhmani Sahib) are
+  /// fetched quietly, so most people never see the download sheet (owner,
+  /// 2026-11-19). Nothing happens on mobile data.
+  Future<void> _fetchRecitations([List<ConnectivityResult>? network]) async {
+    try {
+      final net = network ?? await Connectivity().checkConnectivity();
+      final rows = (await ref.read(audioTracksProvider.future)).values;
+      await ref.read(recitationDownloadsProvider.notifier).fetchOnWifi(net, rows);
+    } on Object catch (e) {
+      debugPrint('Hazri: no recitation fetch ($e)');
+    }
+  }
+
+  /// 01-accounts R11: when the app comes back and when the phone is online
+  /// again.
+  void _recheckProfile() => unawaited(ref.read(profileControllerProvider.notifier).recheckIfUnsure());
+
+  Timer? _playTimer;
+
+  /// A short wait, so a badge or goal sheet that is about to show goes first
+  /// and a route change in progress has settled.
+  void _playMomentSoon() {
+    _playTimer?.cancel();
+    _playTimer = Timer(const Duration(seconds: 2), () => unawaited(_playMoment()));
+  }
+
+  /// AU6, RA2: Today on screen, nothing over it, nothing playing or sitting,
+  /// no badge waiting.
+  bool _calm() {
+    if (!mounted) return false;
+    final path = ref.read(routerProvider).routerDelegate.currentConfiguration.uri.path;
+    if (path != Routes.today || !ref.read(settingsProvider).onboardingDone) return false;
+    if (ref.read(playbackStateProvider).value?.playing ?? false) return false;
+    if (ref.read(simranSessionProvider).active) return false;
+    if (ref.read(pendingBadgeProvider) != null) return false;
+    return !(rootNavigatorKey.currentState?.canPop() ?? false);
+  }
+
+  Future<void> _playMoment() async {
+    if (!_calm()) return;
+    await ref.read(appUpdateControllerProvider.notifier).maybeCheck(calm: _calm());
+    final days = (await ref.read(badgeControllerProvider).counts()).hazriDays;
+    await ref.read(rateControllerProvider).maybeAsk(calm: _calm(), hazriDays: days);
+  }
+
+  bool _keepAwakeTried = false;
+
+  /// KA2: once, on the first tab after setup, the settings that keep
+  /// reminders coming, when one of them is still to switch.
+  void _askKeepAwake() {
+    if (_keepAwakeTried) return;
+    final path = ref.read(routerProvider).routerDelegate.currentConfiguration.uri.path;
+    if (!Routes.tabs.contains(path) || !ref.read(settingsProvider).onboardingDone) return;
+    _keepAwakeTried = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = rootNavigatorKey.currentContext;
+      if (context != null && context.mounted) unawaited(maybeShowKeepAwakeSheet(context, ref));
+    });
+  }
 
   void _announceBadge() {
     final badge = ref.read(pendingBadgeProvider);
@@ -98,6 +176,7 @@ class _HazriAppState extends ConsumerState<HazriApp> with WidgetsBindingObserver
   @override
   void dispose() {
     _online?.cancel();
+    _playTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -106,7 +185,13 @@ class _HazriAppState extends ConsumerState<HazriApp> with WidgetsBindingObserver
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Coming back to the app is the cheapest moment to notice that the day, the
     // time zone or the sunrise has moved on (PRD 1.10).
+    // 17-app-updates AU5: leaving Hazri with an update downloaded installs it.
+    if (state == AppLifecycleState.paused) {
+      unawaited(ref.read(appUpdateControllerProvider.notifier).onBackground());
+    }
     if (state == AppLifecycleState.resumed) {
+      _playMomentSoon();
+      _recheckProfile();
       // Back from Android's "Alarms & reminders" (DP2): read it again, and
       // the re-plan below schedules exact alarms from now on.
       ref.invalidate(exactAlarmsAllowedProvider);

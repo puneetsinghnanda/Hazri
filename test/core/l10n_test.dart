@@ -78,6 +78,11 @@ void main() {
       'diaryCountTimes',
       // 05-today §5.7a: the number alone.
       'todayStreakDays',
+      // 16-sharing VC9, VC14: a brand name, and each meaning named in its
+      // own language, as the language picker does.
+      'vicharCardWhatsApp',
+      'vicharMeaningPunjabi',
+      'vicharMeaningEnglish',
     };
     var identical = 0;
     for (final key in keys(en)) {

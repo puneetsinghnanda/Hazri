@@ -148,13 +148,16 @@ export async function runSangatRollover(
  * (lastSeenDay, email, quota), so those cost no query.
  */
 export function profileSyncChange(
-  before: { name?: unknown; cityId?: unknown } | undefined,
-  after: { name?: unknown; cityId?: unknown } | undefined,
-): { name?: string; cityId?: string } | null {
+  before: { name?: unknown; cityId?: unknown; cityName?: unknown } | undefined,
+  after: { name?: unknown; cityId?: unknown; cityName?: unknown } | undefined,
+): { name?: string; cityId?: string; cityName?: string | null } | null {
   if (!after) return null;
-  const change: { name?: string; cityId?: string } = {};
+  const change: { name?: string; cityId?: string; cityName?: string | null } = {};
   if (typeof after.name === 'string' && before?.name !== after.name) change.name = after.name;
   if (typeof after.cityId === 'string' && before?.cityId !== after.cityId) change.cityId = after.cityId;
+  // 01-accounts §5.2: a typed city's name travels with it (null for a listed one).
+  const nameOf = (x: unknown) => (typeof x === 'string' ? x : null);
+  if (nameOf(before?.cityName) !== nameOf(after.cityName)) change.cityName = nameOf(after.cityName);
   return Object.keys(change).length > 0 ? change : null;
 }
 

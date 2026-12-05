@@ -8,7 +8,7 @@ import '../../../core/theme/hazri_text.dart';
 import '../../../core/widgets/surfaces.dart';
 
 import '../../settings/ui/screen_scaffold.dart';
-import 'vichar_share.dart';
+import 'make_card_screen.dart';
 
 /// The Vichar in full: the line, and its meaning in both languages.
 class VicharScreen extends ConsumerWidget {
@@ -50,7 +50,7 @@ class VicharScreen extends ConsumerWidget {
         const SizedBox(height: 18),
         PrimaryButton(
           label: l.shareCardShare,
-          onPressed: () => showVicharShareSheet(context, vichar),
+          onPressed: () => openMakeCard(context, vichar),
         ),
       ],
     );

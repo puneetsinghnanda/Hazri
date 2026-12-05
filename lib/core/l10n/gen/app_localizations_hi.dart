@@ -368,15 +368,6 @@ class LHi extends L {
   String get simranTileDone => 'आज हो गया ✓';
 
   @override
-  String get gurpurabTileToday => 'आज · गुरपुरब';
-
-  @override
-  String get gurpurabTileTomorrow => 'कल · गुरपुरब';
-
-  @override
-  String get gurpurabTileUpcoming => 'गुरपुरब';
-
-  @override
   String get helpSheetTitle => 'हाज़िरी कैसे काम करती है';
 
   @override
@@ -946,10 +937,11 @@ class LHi extends L {
       'गुरबाणी वाले पन्नों पर कोई विज्ञापन नहीं · कोई लॉगिन नहीं · बिना इंटरनेट चलती है';
 
   @override
-  String get settingsAnalytics => 'गुमनाम उपयोग और क्रैश रिपोर्ट साझा करें';
+  String get settingsCrashReports => 'क्रैश रिपोर्ट भेजें';
 
   @override
-  String get settingsAnalyticsSub => 'इस बिल्ड में कुछ इकट्ठा नहीं होता';
+  String get settingsCrashReportsSub =>
+      'जब कुछ गड़बड़ हो: ऐप में कहाँ, और फ़ोन का मॉडल व एंड्रॉइड वर्ज़न। आपका नाम, शहर या डायरी कभी नहीं।';
 
   @override
   String get settingsLicences => 'ओपन-सोर्स लाइसेंस';
@@ -969,8 +961,7 @@ class LHi extends L {
   String get cityPickerUseLocation => 'मेरी जगह का उपयोग करें';
 
   @override
-  String get cityPickerNoResults =>
-      'कोई शहर नहीं मिला। पास का कोई बड़ा शहर देखें।';
+  String get cityPickerNoResults => 'कोई शहर नहीं मिला।';
 
   @override
   String get cityPickerNote =>
@@ -1025,7 +1016,7 @@ class LHi extends L {
 
   @override
   String get aboutCityDataBody =>
-      'शहरों के नाम, निर्देशांक और समय-क्षेत्र ऐप में ही हैं और कभी कहीं नहीं भेजे जाते।';
+      'शहरों के नाम, निर्देशांक और समय-क्षेत्र ऐप में ही हैं और कभी कहीं नहीं भेजे जाते। दुनिया के शहर GeoNames (geonames.org) से हैं, CC BY 4.0।';
 
   @override
   String get aboutVicharBody =>
@@ -1136,18 +1127,6 @@ class LHi extends L {
 
   @override
   String get vicharExplore => 'और देखें';
-
-  @override
-  String get vicharShareTitle => 'यह विचार साझा करें';
-
-  @override
-  String get vicharShareBody => 'भेजने का तरीका चुनें';
-
-  @override
-  String get vicharShareAsText => 'पाठ के रूप में';
-
-  @override
-  String get vicharShareAsImage => 'छवि के रूप में';
 
   @override
   String get vicharMeaningPa => 'पंजाबी में';
@@ -1828,7 +1807,8 @@ class LHi extends L {
   String get privacyPhoneProgress => 'पढ़ने की जगह और संकल्प';
 
   @override
-  String get privacyPhoneContent => 'हर बाणी, उसका पाठ और कैलेंडर';
+  String get privacyPhoneContent =>
+      'हर बाणी, उसका पाठ और कैलेंडर (सुखमनी साहिब का पाठ एक बार डाउनलोड होता है, आपके बारे में कुछ भेजे बिना, फिर फ़ोन में रहता है)';
 
   @override
   String get privacyShowMyName => 'ग्रुपों में मेरा नाम दिखाएँ';
@@ -2501,14 +2481,15 @@ class LHi extends L {
   String get notifKindGoals => 'लक्ष्य के रिमाइंडर';
 
   @override
-  String get notifKindGoalsSub => 'हर लक्ष्य पर आपके रखे समय पर';
+  String get notifKindGoalsSub =>
+      'हर पाठ के समय पर, और न हुआ हो तो एक घंटे बाद फिर';
 
   @override
   String get notifKindCalendar => 'गुरपुरब और सिख दिवस';
 
   @override
   String get notifKindCalendarSub =>
-      'उसी दिन: गुरपुरब सुबह 6:00, अन्य दिवस सुबह 7:00';
+      'एक दिन पहले शाम 8:00 बजे, और उसी दिन सुबह 6:30 बजे';
 
   @override
   String get notifKindHazri => 'हाज़री की याद';
@@ -2724,6 +2705,9 @@ class LHi extends L {
   String get todayStreakCaption => 'लगातार हाज़िरी के दिन';
 
   @override
+  String get todayStreakWeekCaption => 'पिछले 7 दिनों में हाज़िरी वाले दिन';
+
+  @override
   String get actionAdd => 'जोड़ें';
 
   @override
@@ -2739,7 +2723,7 @@ class LHi extends L {
 
   @override
   String get profileBannerSubtitle =>
-      'ऐप को अपना बनाने के लिए अपना नाम और ईमेल जोड़ें।';
+      'संगत के साथ ग्लोब पर आने के लिए अपना नाम और शहर जोड़ें।';
 
   @override
   String get profileSetupTitle => 'प्रोफ़ाइल बनाएँ';
@@ -2748,7 +2732,60 @@ class LHi extends L {
   String get profileFieldName => 'नाम *';
 
   @override
-  String get profileFieldEmail => 'ईमेल *';
+  String get profileFieldEmail => 'ईमेल (वैकल्पिक)';
+
+  @override
+  String get profileNoEmail => 'अभी कोई ईमेल नहीं';
+
+  @override
+  String get profileAddEmail => 'ईमेल जोड़ें';
+
+  @override
+  String get profileNoEmailHint =>
+      'ईमेल जोड़ें ताकि आपकी डायरी सुरक्षित रहे और नए फ़ोन पर वापस आ सके।';
+
+  @override
+  String get setupProfileTitle => 'अपना हाज़री कार्ड बनाएँ';
+
+  @override
+  String get setupProfileLead =>
+      'आपका नाम और शहर आपको संगत के साथ ग्लोब पर लाते हैं। ईमेल जोड़ें तो आपकी डायरी सुरक्षित रहती है।';
+
+  @override
+  String get setupProfileCreate => 'मेरी प्रोफ़ाइल बनाएँ';
+
+  @override
+  String get setupProfileKept =>
+      'कनेक्शन नहीं है। आपके विवरण इस फ़ोन पर रखे गए हैं, और ऑनलाइन होते ही प्रोफ़ाइल बन जाएगी।';
+
+  @override
+  String get cardYourName => 'आपका नाम';
+
+  @override
+  String get cardYourCity => 'आपका शहर';
+
+  @override
+  String get cardYourEmail => 'आपका ईमेल';
+
+  @override
+  String profileMadeTitle(String name) {
+    return 'स्वागत है, $name';
+  }
+
+  @override
+  String profileMadeConfirmBody(String email) {
+    return 'आपकी प्रोफ़ाइल बन गई है। क्या आप $email की पुष्टि करना चाहेंगे? यह वैकल्पिक है, और बाद में प्रोफ़ाइल से भी हो सकता है।';
+  }
+
+  @override
+  String get profileMadeNoEmailBody =>
+      'आपकी प्रोफ़ाइल बन गई है। डायरी सुरक्षित रखने के लिए आप कभी भी प्रोफ़ाइल से ईमेल जोड़ सकते हैं।';
+
+  @override
+  String get profileMadeLater => 'बाद में, आज पर चलें';
+
+  @override
+  String get profileMadeToday => 'आज पर चलें';
 
   @override
   String get profileFieldPhone => 'फ़ोन (वैकल्पिक)';
@@ -2776,13 +2813,30 @@ class LHi extends L {
   String get profileErrCityEmpty => 'कृपया अपना शहर चुनें';
 
   @override
+  String get profileErrCityName => 'कृपया अपने शहर का नाम लिखें';
+
+  @override
+  String get cityPickerTypeIt => 'आपका शहर नहीं मिला? उसका नाम लिखें';
+
+  @override
+  String get cityTypedTitle => 'अपना शहर लिखें';
+
+  @override
+  String get cityTypedField => 'आपके शहर का नाम';
+
+  @override
+  String cityTypedNote(String place) {
+    return 'हाज़री आपको ग्लोब पर $place में दिखाती है, जो आपके फ़ोन का समय क्षेत्र है, और सूर्योदय व सूर्यास्त का समय वहीं से निकालती है।';
+  }
+
+  @override
+  String get cityTypedUse => 'यह शहर चुनें';
+
+  @override
   String get profileCityChoose => 'अपना शहर चुनें';
 
   @override
   String get profileCitySearch => 'शहर खोजें';
-
-  @override
-  String get profileCityNearest => 'सूची में नहीं? सबसे नज़दीकी शहर चुनें।';
 
   @override
   String get profileSavedTitle => 'प्रोफ़ाइल सहेजी गई';
@@ -3031,7 +3085,7 @@ class LHi extends L {
 
   @override
   String get privacyProfileDetails =>
-      'आपका नाम, ईमेल और शहर, और फ़ोन नंबर अगर आप देते हैं';
+      'आपका नाम और शहर, और ईमेल व फ़ोन नंबर अगर आप देते हैं';
 
   @override
   String get privacyProfileMail =>
@@ -3409,6 +3463,9 @@ class LHi extends L {
   String get badgeEarnedSee => 'सभी बैज देखें';
 
   @override
+  String get badgeAwardBanner => 'नया बैज मिला!';
+
+  @override
   String get badgeMarksJigyasu => 'खोजी: पहली हाज़िरी';
 
   @override
@@ -3784,6 +3841,22 @@ class LHi extends L {
   String get notifDiagRefresh => 'रीफ़्रेश करें';
 
   @override
+  String get notifDiagProfile => 'प्रोफ़ाइल जाँचें';
+
+  @override
+  String get notifDiagProfileSub =>
+      'इस फ़ोन ने आपकी प्रोफ़ाइल के बारे में क्या किया, सबसे नया अंत में। केवल इसी फ़ोन पर रखा जाता है; सहायता को भेजने के लिए कॉपी करें।';
+
+  @override
+  String get notifDiagProfileEmpty => 'अभी कुछ दर्ज नहीं';
+
+  @override
+  String get notifDiagCopy => 'कॉपी करें';
+
+  @override
+  String get notifDiagCopied => 'कॉपी हो गया';
+
+  @override
   String get globeTipYou => 'आप यहाँ हैं';
 
   @override
@@ -3835,7 +3908,7 @@ class LHi extends L {
   String get quizKnowMore => 'और जानें';
 
   @override
-  String get quizTakeQuiz => 'क्विज़ दें';
+  String get quizTakeQuiz => 'क्विज़';
 
   @override
   String quizQuestionOf(int n, int total) {
@@ -3954,9 +4027,6 @@ class LHi extends L {
   String get quizPeriodToday => 'आज';
 
   @override
-  String get quizPeriodWeek => 'सप्ताह';
-
-  @override
   String get quizPeriodMonth => 'महीना';
 
   @override
@@ -3968,11 +4038,6 @@ class LHi extends L {
   @override
   String quizPlayedToday(int count) {
     return 'शीर्ष 20 · आज $count ने खेली · भारतीय समय आधी रात को नया';
-  }
-
-  @override
-  String quizPlayedWeek(int count) {
-    return 'शीर्ष 20 · इस सप्ताह $count ने खेली · सोमवार भारतीय समय आधी रात को नया';
   }
 
   @override
@@ -3988,14 +4053,7 @@ class LHi extends L {
 
   @override
   String get quizBoardEmptyToday =>
-      'आज अभी किसी ने यह क्विज़ नहीं खेला। आज का बोर्ड आधी रात (IST) को फिर से शुरू होता है; पहले के क्विज़ हफ़्ते और महीने के बोर्ड पर हैं।';
-
-  @override
-  String get quizBoardEmptyWeek =>
-      'इस हफ़्ते अभी किसी ने यह क्विज़ नहीं खेला। पहले के क्विज़ महीने के बोर्ड पर हैं।';
-
-  @override
-  String get quizSeeWeek => 'यह हफ़्ता देखें';
+      'आज अभी किसी ने यह क्विज़ नहीं खेला। आज का बोर्ड आधी रात (IST) को फिर से शुरू होता है; पहले के क्विज़ इस महीने के और अब तक के बोर्ड पर हैं।';
 
   @override
   String get quizSeeMonth => 'यह महीना देखें';
@@ -4088,9 +4146,6 @@ class LHi extends L {
   String get quizPlaceToday => 'आज';
 
   @override
-  String get quizPlaceWeek => 'इस सप्ताह';
-
-  @override
   String get quizPlaceMonth => 'इस महीने';
 
   @override
@@ -4157,4 +4212,630 @@ class LHi extends L {
   @override
   String get privacyDeleteNoBrowser =>
       'ब्राउज़र नहीं खुल सका। पेज है hazri.me/delete-account';
+
+  @override
+  String get sangatTabDiscover => 'खोजें';
+
+  @override
+  String sangatTabMine(int count) {
+    return 'मेरे समूह · $count';
+  }
+
+  @override
+  String get sangatRunningHeading => 'चल रहे';
+
+  @override
+  String get sangatOwnGroup => 'अपना समूह';
+
+  @override
+  String get sangatOwnGroupSub =>
+      'निजी, केवल न्योते से। एक लक्ष्य और अंतिम तारीख़ रखें, और साथ बैठें।';
+
+  @override
+  String get liveTag => 'लाइव';
+
+  @override
+  String liveListening(int count) {
+    return '$count सुन रहे';
+  }
+
+  @override
+  String liveCities(int count) {
+    return 'लाइव संगत · सदा चालू · $count शहर';
+  }
+
+  @override
+  String liveJoinedFrom(String name, String city) {
+    return '$name $city से जुड़े';
+  }
+
+  @override
+  String get liveJoin => 'जुड़ें';
+
+  @override
+  String get liveJoined => 'जुड़े हुए';
+
+  @override
+  String get liveSwipeUp => 'समूह के लिए ऊपर स्वाइप करें';
+
+  @override
+  String get liveYouAreIn => 'लाइव, जिनमें आप हैं';
+
+  @override
+  String get liveListen => 'सुनें';
+
+  @override
+  String liveYouListened(int minutes) {
+    return 'आज आपने $minutes मिनट सुना';
+  }
+
+  @override
+  String get liveMinutesListened => 'सुने गए मिनट';
+
+  @override
+  String get liveSangatToday => 'आज संगत';
+
+  @override
+  String get liveSangatMonth => 'इस महीने संगत';
+
+  @override
+  String get liveYoursToday => 'आपके आज';
+
+  @override
+  String get liveYoursMonth => 'आपके इस महीने';
+
+  @override
+  String get liveWaiting => 'संगत की प्रतीक्षा…';
+
+  @override
+  String get liveKindMeditation => 'ध्यान';
+
+  @override
+  String get liveKindJaap => 'जाप';
+
+  @override
+  String liveMembers(int count) {
+    return 'सदस्य · $count';
+  }
+
+  @override
+  String get liveNoMembers => 'अभी कोई नहीं जुड़ा।';
+
+  @override
+  String liveMinutesShort(int minutes) {
+    return '$minutes मिनट';
+  }
+
+  @override
+  String liveLeaveConfirm(String group) {
+    return '$group छोड़ना है? आप फिर भी सुन सकते हैं, और कभी भी फिर से जुड़ सकते हैं।';
+  }
+
+  @override
+  String get liveJoinNeedsProfile =>
+      'लाइव समूह से जुड़ने के लिए अपना हाज़री कार्ड बनाएँ। सुनने के लिए इसकी ज़रूरत नहीं।';
+
+  @override
+  String get liveSit => 'बैठें';
+
+  @override
+  String liveSitFor(int minutes) {
+    return '$minutes मिनट बैठें';
+  }
+
+  @override
+  String get liveSitCounts =>
+      'बैठना नाम सिमरन के रूप में गिना जाता है, हाज़री और आपके लक्ष्य की ओर। केवल सुनना किसी में नहीं गिना जाता।';
+
+  @override
+  String get liveSound => 'आवाज़';
+
+  @override
+  String get liveSoundOff => 'आवाज़ बंद';
+
+  @override
+  String liveSleepIn(int minutes) {
+    return '$minutes मिनट में रुकेगा';
+  }
+
+  @override
+  String get liveSleepOff => 'कोई स्लीप टाइमर नहीं';
+
+  @override
+  String get liveSittingLeft => 'बाकी';
+
+  @override
+  String get liveListeningLabel => 'सुन रहे';
+
+  @override
+  String get liveSatLabel => 'बैठे';
+
+  @override
+  String get privacyProfileLive =>
+      'जब कोई लाइव समूह चलता है, हर पाँच मिनट सुनने का निशान: समूह, और आपकी प्रोफ़ाइल का शहर। आपके सुने मिनट इस फ़ोन पर गिने जाते हैं';
+
+  @override
+  String get privacyProfileLiveJoin =>
+      'अगर आप लाइव समूह से जुड़ते हैं: आपका पहला नाम, आख़िरी नाम का पहला अक्षर और शहर, उसके पन्ने पर सबको जुड़े हुए के रूप में दिखते हैं, इस महीने वहाँ आपके मिनटों के साथ';
+
+  @override
+  String get quizPeriodAllTime => 'अब तक';
+
+  @override
+  String quizPlayedAllTime(int count) {
+    return 'शीर्ष 20 · $count ने खेली · कभी नया नहीं होता';
+  }
+
+  @override
+  String get quizBoardEmptyMonth =>
+      'इस महीने अभी किसी ने यह क्विज़ नहीं खेला। पहले के क्विज़ अब तक के बोर्ड पर हैं।';
+
+  @override
+  String get quizSeeAllTime => 'अब तक का बोर्ड देखें';
+
+  @override
+  String get quizPlaceAllTime => 'अब तक';
+
+  @override
+  String get recitationDownloadOnce =>
+      'पाठ की आवाज़ एक बार डाउनलोड होती है। फिर यह आपके फ़ोन में रहती है और इंटरनेट के बिना चलती है।';
+
+  @override
+  String recitationDownloading(String done, String total) {
+    return 'डाउनलोड हो रहा है · $total में से $done MB';
+  }
+
+  @override
+  String get recitationNoInternet =>
+      'इंटरनेट नहीं है। पाठ की आवाज़ डाउनलोड करने के लिए एक बार जुड़ें; पाठ इसके बिना भी खुलता है।';
+
+  @override
+  String get recitationDownloadFailed => 'डाउनलोड पूरा नहीं हुआ।';
+
+  @override
+  String get keepAwakeTitle => 'रिमाइंडर आते रहें';
+
+  @override
+  String get keepAwakeBody =>
+      'Android उन ऐप्स के रिमाइंडर चुपचाप बंद कर देता है जो उसे इस्तेमाल में नहीं लगते। ये दो सेटिंग हाज़री के रिमाइंडर जारी रखती हैं। परिवार का कोई सदस्य एक बार यह कर सकता है।';
+
+  @override
+  String get keepAwakeUnusedTitle => 'हाज़री को न रोकें';
+
+  @override
+  String get keepAwakeUnusedSub =>
+      '“इस्तेमाल न होने पर ऐप गतिविधि रोकें” बंद करें';
+
+  @override
+  String get keepAwakeBatteryTitle => 'हाज़री को बैकग्राउंड में चलने दें';
+
+  @override
+  String get keepAwakeBatterySub =>
+      'बैटरी में “कोई प्रतिबंध नहीं” या “बैकग्राउंड गतिविधि की अनुमति” चुनें';
+
+  @override
+  String get keepAwakeOpen => 'खोलें';
+
+  @override
+  String get keepAwakeDone => 'हो गया';
+
+  @override
+  String get keepAwakeLater => 'अभी नहीं';
+
+  @override
+  String get announcementTitle => 'हाज़री की ओर से संदेश';
+
+  @override
+  String get announcementOffline =>
+      'यह संदेश खोलने के लिए इंटरनेट चाहिए। जुड़ने पर फिर कोशिश करें।';
+
+  @override
+  String get notifChannelAnnouncements => 'घोषणाएँ';
+
+  @override
+  String get notifKindAnnouncements => 'घोषणाएँ';
+
+  @override
+  String get notifKindAnnouncementsSub => 'कभी-कभी, हाज़री की ओर से एक संदेश';
+
+  @override
+  String get privacyProfileAnnouncements =>
+      'आपके फ़ोन का सूचना पता, भाषा और समय-क्षेत्र, ताकि हाज़री आपको घोषणाएँ भेज सके (सूचनाओं में बंद कर सकते हैं); जब आप कोई खोलते हैं, कि आपने उसे खोला';
+
+  @override
+  String get profileRestoreWaitingTitle => 'आपके लिंक की प्रतीक्षा';
+
+  @override
+  String profileRestoreWaitingBody(String email) {
+    return 'हमने $email पर एक लिंक भेजा है। अपनी प्रोफ़ाइल वापस लाने के लिए इसे इसी फ़ोन पर खोलें। जब तक आप नहीं खोलते, इस फ़ोन पर कोई प्रोफ़ाइल नहीं है।';
+  }
+
+  @override
+  String get profileRestoreLostTitle => 'अपनी प्रोफ़ाइल वापस लाएँ';
+
+  @override
+  String profileRestoreLostBody(String email) {
+    return 'आपकी प्रोफ़ाइल इस फ़ोन पर थी। हम $email पर एक लिंक भेजेंगे; उसे वापस लाने के लिए इसे यहीं खोलें।';
+  }
+
+  @override
+  String get profileRestoreNew => 'इसके बजाय नई प्रोफ़ाइल बनाएँ';
+
+  @override
+  String get profileRestoreGone =>
+      'उस ईमेल की अब कोई प्रोफ़ाइल नहीं है। आप नई बना सकते हैं।';
+
+  @override
+  String get emailSentRestoreUntil =>
+      'जब तक आप इसे नहीं खोलते, इस फ़ोन पर कोई प्रोफ़ाइल नहीं है।';
+
+  @override
+  String get updateDownloading => 'अपडेट डाउनलोड हो रहा है…';
+
+  @override
+  String get updateDownloaded => 'अपडेट डाउनलोड हो गया';
+
+  @override
+  String get updateRestart => 'फिर से चालू करें';
+
+  @override
+  String get menuRate => 'प्ले स्टोर पर हाज़िरी को रेट करें';
+
+  @override
+  String get privacyPhonePlay =>
+      'अपडेट और रेटिंग: ये इस फ़ोन पर गूगल प्ले के ज़रिए होते हैं, और हाज़िरी आपकी रेटिंग कभी नहीं देखती';
+
+  @override
+  String get vicharCardTitle => 'कार्ड बनाएँ';
+
+  @override
+  String get vicharCardTabStyle => 'रूप';
+
+  @override
+  String get vicharCardTabWords => 'शब्द';
+
+  @override
+  String get vicharCardTabSize => 'आकार';
+
+  @override
+  String get vicharCardAsText => 'टेक्स्ट में';
+
+  @override
+  String get vicharCardWhatsApp => 'WhatsApp';
+
+  @override
+  String get vicharCardShare => 'शेयर करें';
+
+  @override
+  String get vicharStyleOfDay => 'आज का';
+
+  @override
+  String get vicharStyleFolio => 'पत्रा';
+
+  @override
+  String get vicharStyleDawn => 'अमृत वेला';
+
+  @override
+  String get vicharStyleNight => 'रात';
+
+  @override
+  String get vicharStylePhulkari => 'फुलकारी';
+
+  @override
+  String get vicharStyleBold => 'गाढ़ा';
+
+  @override
+  String get vicharStylePhoto => 'तस्वीर';
+
+  @override
+  String vicharStyleResolves(String style) {
+    return 'आज: $style';
+  }
+
+  @override
+  String get vicharStyleRemembrance => 'स्मरण';
+
+  @override
+  String get vicharStylePrakash => 'प्रकाश पर्व';
+
+  @override
+  String get vicharWordsGreeting => 'शुभकामना';
+
+  @override
+  String get vicharWordsMeaning => 'अर्थ';
+
+  @override
+  String get vicharWordsFrom => 'की ओर से';
+
+  @override
+  String get vicharWordsFromHint =>
+      'चाहें तो अपना नाम। यह इसी फ़ोन पर रहता है।';
+
+  @override
+  String get vicharWordsDateLine => 'तारीख़ और दिन';
+
+  @override
+  String get vicharMeaningPunjabi => 'ਪੰਜਾਬੀ';
+
+  @override
+  String get vicharMeaningEnglish => 'English';
+
+  @override
+  String get vicharMeaningBoth => 'दोनों';
+
+  @override
+  String get vicharMeaningNone => 'सिर्फ़ पंक्ति';
+
+  @override
+  String get vicharGreetNone => 'कोई नहीं';
+
+  @override
+  String get vicharGreetMorning => 'शुभ प्रभात जी';
+
+  @override
+  String get vicharGreetFateh => 'वाहिगुरु जी का खालसा, वाहिगुरु जी की फ़तह';
+
+  @override
+  String get vicharGreetShaheedi => 'शहीदों को कोटि कोटि प्रणाम';
+
+  @override
+  String get vicharGreetPurab => 'गुरपुरब की लख लख बधाइयाँ';
+
+  @override
+  String vicharFrom(String name) {
+    return '$name की ओर से';
+  }
+
+  @override
+  String get vicharSizeStatus => 'स्टेटस';
+
+  @override
+  String get vicharSizePost => 'पोस्ट';
+
+  @override
+  String get vicharSizeSquare => 'वर्गाकार';
+
+  @override
+  String get vicharSizeStatusHint =>
+      'WhatsApp स्टेटस और स्टोरी के लिए, QR कोड के साथ';
+
+  @override
+  String get vicharSizePostHint => 'चैट या फ़ीड के लिए';
+
+  @override
+  String get vicharSizeSquareHint => 'ग्रुप या पोस्ट के लिए';
+
+  @override
+  String vicharShareCaption(String link) {
+    return 'आज का विचार। हर रोज़ हाज़री पर पढ़ें: $link';
+  }
+
+  @override
+  String get sangatInviteTitle => 'परिवार को बुलाएँ';
+
+  @override
+  String get sangatInviteOpening => 'आइए मिलकर पाठ करें 🙏';
+
+  @override
+  String get sangatInviteAsSent => 'संदेश, जैसा यह भेजा जाएगा';
+
+  @override
+  String get sangatInviteWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String get sangatInviteOtherApps => 'अन्य ऐप';
+
+  @override
+  String get sangatInviteCopyCode => 'कोड कॉपी करें';
+
+  @override
+  String get notifActionShareFamily => 'परिवार के साथ शेयर करें';
+
+  @override
+  String get eventCardKickerShaheedi => 'शहीदी दिवस';
+
+  @override
+  String get eventCardKickerJotiJot => 'ज्योति ज्योत दिवस';
+
+  @override
+  String get eventCardKickerPrakash => 'प्रकाश पर्व';
+
+  @override
+  String get eventCardKickerGurgaddi => 'गुरगद्दी पर्व';
+
+  @override
+  String get eventCardKickerDay => 'सिख कैलेंडर में';
+
+  @override
+  String get eventCardFoot => 'पूरी कहानी हाज़री पर पढ़ें';
+
+  @override
+  String eventCardCaption(String event, String link) {
+    return '$event। हाज़री पर संगत के साथ दिन याद करें: $link';
+  }
+
+  @override
+  String get todayEventReadStory => 'कहानी पढ़ें';
+
+  @override
+  String get todayEventCalendar => 'सिख कैलेंडर';
+
+  @override
+  String get privacyCrashTitle => 'क्रैश रिपोर्ट';
+
+  @override
+  String get privacyCrashWhat =>
+      'जब हाज़री में कोई गड़बड़ी हो या वह रुक जाए: ऐप में कहाँ हुआ, हाज़री का वर्ज़न, फ़ोन की कंपनी, मॉडल और एंड्रॉइड वर्ज़न, खाली मेमोरी और स्टोरेज, एक बेतरतीब इंस्टॉल नंबर, और प्रोफ़ाइल के साथ ऐप के आख़िरी कुछ कदम, बिना किसी नाम के। गूगल की सेवा Firebase Crashlytics को भेजी जाती हैं।';
+
+  @override
+  String get privacyCrashNever =>
+      'आपका नाम, ईमेल, शहर, डायरी, लक्ष्य या आपका लिखा कुछ भी कभी नहीं।';
+
+  @override
+  String get privacyCrashOff =>
+      'चालू रहती हैं जब तक आप बंद न करें: सेटिंग्स, क्रैश रिपोर्ट भेजें।';
+
+  @override
+  String get feedbackTitle => 'सुझाव भेजें';
+
+  @override
+  String get feedbackKindIdea => 'एक सुझाव';
+
+  @override
+  String get feedbackKindIdeaSub => 'कुछ जोड़ने के लिए';
+
+  @override
+  String get feedbackKindProblem => 'काम नहीं कर रहा';
+
+  @override
+  String get feedbackKindProblemSub => 'कुछ गड़बड़ है';
+
+  @override
+  String get feedbackKindMessage => 'एक संदेश';
+
+  @override
+  String get feedbackKindMessageSub => 'और कुछ भी';
+
+  @override
+  String get feedbackHint => 'अपना संदेश लिखें';
+
+  @override
+  String get feedbackContact => 'ईमेल या फ़ोन';
+
+  @override
+  String get feedbackOptional => 'वैकल्पिक';
+
+  @override
+  String get feedbackContactHint => 'सिर्फ़ अगर आप जवाब चाहते हैं।';
+
+  @override
+  String get feedbackContactInvalid => 'ईमेल या फ़ोन नंबर लिखें';
+
+  @override
+  String get feedbackSubmit => 'भेजें';
+
+  @override
+  String get feedbackSent => 'धन्यवाद';
+
+  @override
+  String get feedbackSentBody =>
+      'आपका संदेश हाज़री टीम तक पहुँच गया है। हर संदेश पढ़ा जाता है।';
+
+  @override
+  String get feedbackBackToday => 'आज पर वापस';
+
+  @override
+  String get feedbackAnother => 'और भेजें';
+
+  @override
+  String get feedbackLimit =>
+      'आप आज पाँच संदेश भेज चुके हैं। कल और भेज सकते हैं।';
+
+  @override
+  String get feedbackFailed => 'संदेश नहीं भेजा जा सका। फिर से कोशिश करें।';
+
+  @override
+  String get privacyFeedbackTitle => 'अगर आप सुझाव भेजें';
+
+  @override
+  String get privacyFeedbackWhat =>
+      'जब आप भेजें दबाते हैं: आपका संदेश, चुनी हुई किस्म, और ईमेल या फ़ोन नंबर अगर आप दें; प्रोफ़ाइल हो तो आपका नाम और शहर; हाज़री का वर्ज़न और फ़ोन का मॉडल। सिर्फ़ हाज़री टीम पढ़ती है।';
+
+  @override
+  String get saakhiNew => 'नई';
+
+  @override
+  String get storyQuizEyebrow => 'ख़ुद को परखें';
+
+  @override
+  String get storyQuizTap => 'एक जवाब चुनें। यह ऊपर कहानी में है।';
+
+  @override
+  String get storyQuizRight => 'सही।';
+
+  @override
+  String get storyQuizWrong => 'पूरा सही नहीं।';
+
+  @override
+  String get storyQuizMore => 'गुरमत क्विज़ में और सवाल';
+
+  @override
+  String get storyQuizPlay => 'क्विज़ खेलें';
+
+  @override
+  String storyQuizCount(int n, int total) {
+    return 'सवाल $n / $total';
+  }
+
+  @override
+  String get storyQuizNext => 'अगला सवाल';
+
+  @override
+  String get storyQuizSeeScore => 'अपना नतीजा देखें';
+
+  @override
+  String storyQuizScore(int right, int total) {
+    return '$total में से $right सही';
+  }
+
+  @override
+  String get storyQuizAgain => 'फिर से करें';
+
+  @override
+  String get privacyPhoneLiveAudio =>
+      'लाइव समूह की नई रिकॉर्डिंग, जब हाज़री कोई जारी करे: हाज़री के फ़ाइल स्टोरेज (Firebase Storage) से डाउनलोड होती है, आपके बारे में कुछ भेजे बिना, फिर इस फ़ोन में रहती है';
+
+  @override
+  String get privacyProfileLiveAudio =>
+      'जब इस फ़ोन ने लाइव समूह की नई रिकॉर्डिंग डाउनलोड कर ली: कौन-सी (समूह और उसका वर्ज़न), ताकि हाज़री जान सके कि कितने फ़ोनों में यह है';
+
+  @override
+  String get noorName => 'नूर';
+
+  @override
+  String noorPartOf(int n, int total) {
+    return 'नूर · $total में से $n';
+  }
+
+  @override
+  String get noorAsk => 'नूर से संगत के बारे में सुनें';
+
+  @override
+  String get noorPause => 'रोकें';
+
+  @override
+  String get noorPlay => 'चलाएँ';
+
+  @override
+  String get noorSkip => 'आगे';
+
+  @override
+  String get noorClose => 'टूर बंद करें';
+
+  @override
+  String get noorExample => 'नमूना';
+
+  @override
+  String get noorExampleGroup => 'परिवार का जपुजी साहिब';
+
+  @override
+  String get noorTopic1 => 'संगत में स्वागत है';
+
+  @override
+  String get noorTopic2 => 'तीन लाइव समूह';
+
+  @override
+  String get noorTopic3 => 'सुनना, और कौन जुड़ा';
+
+  @override
+  String get noorTopic4 => 'संगत के अपने समूह';
+
+  @override
+  String get noorTopic5 => 'आपका अपना समूह';
+
+  @override
+  String get noorTopic6 => 'परिवार को आमंत्रित करें';
+
+  @override
+  String get noorTopic7 => 'समूह का ग्लोब';
 }

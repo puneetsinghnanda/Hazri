@@ -95,6 +95,40 @@ function feature() {
     <svg width="400" height="200" style="position:absolute;left:520px;top:30px" viewBox="0 0 400 200"><path d="M10 170 C 120 40, 220 200, 330 60" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="3 18" stroke-linecap="round"/></svg>
     ${phone(b, 270, 690, 70, frameB)}</div>`;
 }
+// ---- the two feature graphics of 2026-11-29 -----------------------------------
+// The Simran tab, Discover, the Saakhis and a quiz question. A: style B as the
+// rest of the listing, the four phones fanned. B: the night sky of the live
+// sangat and Simran, the phones rising from the foot. Nothing important within
+// 20 px of an edge, and the words large enough to read as a thumbnail.
+const fourPhones = (w, xs, ys, rot, z) => {
+  const [simran, discover, saakhi, quiz] = cfg.features.screens;
+  return [discover, simran, quiz, saakhi].map((n, k) =>
+    phone(n, w, xs[k], ys[k], frameB, `transform:rotate(${rot[k]}deg);z-index:${z[k]}`)).join('');
+};
+function featureA() {
+  const f = cfg.features.a;
+  const caps = f.title.toUpperCase().replace(f.key.toUpperCase(), ring(f.key.toUpperCase()));
+  return `<div class="stage" style="width:1024px;height:500px;color:${INK};background:radial-gradient(90% 90% at 40% 40%, #FFFFFF, #ECEDF2)">
+    <div style="position:absolute;left:56px;top:62px;display:flex;align-items:center;gap:12px">${mark(46, NAVY, KESRI)}<span style="font-size:34px;font-weight:700">Hazri</span></div>
+    <h1 class="disp" style="position:absolute;left:56px;top:138px;width:470px;font-size:68px;line-height:1.02;font-weight:900;letter-spacing:-.02em">${caps}</h1>
+    <p style="position:absolute;left:56px;top:342px;width:430px;font-size:25px;line-height:1.35;color:#3a3d5c">${f.sub}</p>
+    ${fourPhones(158, [508, 622, 736, 846], [118, 66, 82, 140], [-8, -3, 3, 8], [1, 2, 3, 4])}</div>`;
+}
+function featureB() {
+  const f = cfg.features.b;
+  const stars = Array.from({ length: 70 }, (_, i) => {
+    const x = (i * 197) % 1024, y = (i * 113) % 300, r = (i % 3) * .4 + .6;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${.25 + (i % 5) * .12}"/>`;
+  }).join('');
+  return `<div class="stage" style="width:1024px;height:500px;color:#fff;background:linear-gradient(180deg,#070A1E 0%,#10143A 45%,#232659 78%,#5E3550 100%)">
+    <svg width="1024" height="500" style="position:absolute;inset:0">${stars}</svg>
+    <div style="position:absolute;left:0;right:0;bottom:-120px;height:260px;background:radial-gradient(50% 60% at 70% 100%, rgba(242,162,78,.55), transparent 70%)"></div>
+    <div style="position:absolute;left:56px;top:70px;display:flex;align-items:center;gap:12px">${mark(46, '#fff', '#F2A24E')}<span style="font-size:34px;font-weight:700">Hazri</span>
+      <span style="margin-left:10px;display:inline-flex;align-items:center;gap:7px;background:#E5484D;border-radius:7px;padding:4px 10px;font-size:15px;font-weight:800;letter-spacing:.1em"><span style="width:8px;height:8px;border-radius:50%;background:#fff"></span>LIVE</span></div>
+    <h1 class="disp" style="position:absolute;left:56px;top:146px;width:450px;font-size:58px;line-height:1.05;font-weight:900;letter-spacing:-.02em">${f.title}</h1>
+    <p style="position:absolute;left:56px;top:330px;width:420px;font-size:24px;line-height:1.35;color:#C6C5DD">${f.sub}</p>
+    ${fourPhones(150, [506, 622, 738, 854], [170, 104, 124, 186], [0, 0, 0, 0], [1, 2, 3, 4])}</div>`;
+}
 // ---- the developer page ------------------------------------------------------
 // Play Console -> Settings -> Developer page. The developer is Puneet Singh
 // Nanda, for every app, so the monogram is the one that outlives Hazri; the
@@ -125,7 +159,10 @@ function devHeader() {
 
 (async () => {
   const browser = await chromium.launch();
-  const names = new Set([...cfg.slides.map((s) => s.screen), ...cfg.feature.screens]);
+  // `node tools/store/build.js features` draws only the two feature graphics.
+  const only = process.argv[2] === 'features';
+  const names = new Set(only ? cfg.features.screens
+    : [...cfg.slides.map((s) => s.screen), ...cfg.feature.screens, ...cfg.features.screens]);
   const raw = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
   for (const n of names) {
     await raw.goto(file('design', 'html', n + '.html'));
@@ -143,6 +180,9 @@ function devHeader() {
     console.log(rel);
   };
   fs.mkdirSync(out, { recursive: true });
+  await render(featureA(), 1024, 500, 'feature-graphic-a.png');
+  await render(featureB(), 1024, 500, 'feature-graphic-b.png');
+  if (only) { await browser.close(); return; }
   for (let i = 0; i < cfg.slides.length; i++) await render(slide(cfg.slides[i], i), 1080, 1920, `screenshot-${i + 1}.png`);
   await render(feature(), 1024, 500, 'feature-graphic.png');
   fs.mkdirSync(path.join(out, 'developer'), { recursive: true });

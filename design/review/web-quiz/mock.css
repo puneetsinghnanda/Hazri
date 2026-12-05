@@ -1,0 +1,38 @@
+/* Mock-up only: four ways to end a story with three questions (owner, 2026-11-30). */
+.q { margin-top: 40px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); padding: 22px 24px; clear: both }
+.q small { font: 700 12px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--kesriInk) }
+.q h2 { font-size: 26px; margin-top: 6px }
+.q .sub { color: var(--muted); font-size: 15px; margin-top: 2px }
+.q .ask { font-weight: 600; font-size: 19px; line-height: 1.4; margin-top: 16px }
+.q ol { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px }
+.q li { display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--rule); font-size: 16px; font-weight: 500; line-height: 1.35 }
+.q li b { width: 28px; height: 28px; border-radius: 14px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--card2); font-size: 13px; color: var(--ink2) }
+.q li.right { border-color: #2E7A57; background: #DCEFE5 } .q li.right b { background: #2E7A57; color: #fff }
+.q li.wrong { border-color: #C2463D; background: #FBE3E1 } .q li.wrong b { background: #C2463D; color: #fff }
+.q li.faded { color: var(--muted) }
+.q .why { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: var(--card2); font-size: 15px; line-height: 1.5; color: var(--ink2) }
+.q .why strong { color: #2E7A57 }
+.q .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; flex-wrap: wrap }
+.q .dots { display: flex; gap: 6px } .q .dots i { width: 26px; height: 6px; border-radius: 3px; background: var(--rule) }
+.q .dots i.on { background: var(--kesri) } .q .dots i.ok { background: #2E7A57 } .q .dots i.no { background: #C2463D }
+.q .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none }
+.q .btn.kesri { background: var(--kesri) }
+.q .ghost { font-weight: 700; color: var(--kesriInk); font-size: 15px }
+/* B: all three in a list */
+.q.list .item { padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--rule) }
+.q.list .item:first-of-type { border-top: 0; margin-top: 4px; padding-top: 0 }
+/* C: navy panel like the poster */
+.q.navy { background: linear-gradient(160deg,#10143A,#262C63); color: #F3F1FA; box-shadow: none }
+.q.navy small { color: var(--sun) } .q.navy .sub { color: #C6C5DD }
+.q.navy ol { grid-template-columns: 1fr 1fr }
+.q.navy li { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #F3F1FA }
+.q.navy li b { background: rgba(255,255,255,.12); color: #F3F1FA }
+.q.navy li.right { background: rgba(46,122,87,.35); border-color: #6CCB9C } .q.navy li.right b { background: #6CCB9C; color: #10143A }
+.q.navy .why { background: rgba(255,255,255,.08); color: #E0DFF0 } .q.navy .why strong { color: #6CCB9C }
+.q.navy .btn { background: var(--sun); color: #1C1206 }
+@media (max-width: 600px) { .q.navy ol { grid-template-columns: 1fr } .q { padding: 18px 16px } }
+/* D: a teaser that opens */
+.q.tease { display: flex; gap: 16px; align-items: center; background: var(--kesriSoft) }
+.q.tease .ico { width: 56px; height: 56px; border-radius: 16px; background: var(--kesri); color: #fff; flex: none; display: flex; align-items: center; justify-content: center; font: 700 26px var(--display) }
+.q.tease .txt { flex: 1 }
+.label { font: 700 13px var(--body); letter-spacing: .06em; color: var(--muted); margin: 26px 0 -26px; text-transform: uppercase }

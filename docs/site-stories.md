@@ -18,6 +18,31 @@ now shows each day's whole story and links "Read the full story" to its page.
 `tools/site/categories.json` (a list of page slugs per topic). They show as links under each title and on the
 index, and each has its own page at `/gurpurab/topic/<topic>`. The build fails if a page has no topic.
 
+**Three questions at the end of each story** (owner, 2026-11-30, style A of
+four, `design/review/web-quiz-{desk,phone}.png`). Every page ends with a box,
+Test yourself: one question at a time, four options, the right one marked
+green and a wrong pick red, a line of why, then the score out of three, Try
+again, and **Play the Gurmat Quiz in Hazri**, which opens the quiz on the
+topic nearest the story straight in Hazri on an Android phone that has it (an
+`intent://` address for `/q/<topic>` on the App Link host) and the Play Store
+everywhere else, never the `/q/` page in between (owner, 2026-11-30). The topic is chosen by `quiz_topic` in `articles.py` (the Guru the slug names, Sri Guru Granth Sahib Ji, the Five Takhts, Historic Gurdwaras, Sikh
+Banis, Sikh Heroes for a shaheedi or birth anniversary, Sikh Culture for the
+monthly days, else Sikh History).
+
+- The questions are **written from the story's own text**, so every answer is
+  on the page above it, and are kept in `tools/site/quiz/*.json` as
+  `{"<slug>": [[question, [four options], index of the right one, why], ...]}`.
+  The build fails if a page has no three or an option list is not four
+  different options.
+- They are **not from the app's quiz bank**: that bank's answers are scored
+  by the server for the leaderboards and must not be printed on a public page.
+- The box is a few lines of the page's own script and **records nothing and
+  sends nothing**; without JavaScript it says the questions need it.
+- No question quotes Gurbani. Like the stories, the 306 questions want a reader
+  who knows the history: `design/review/web-quiz/story-questions.xlsx` lists
+  them all with the right answer shaded and a column for notes, and a change
+  is made in the JSON and rebuilt.
+
 **What the pages are not.** None of them quotes Gurbani, and no picture is of
 a Guru (CLAUDE.md rule 3): the photographs are of places. The history is
 written from widely accepted accounts and the calendar's own stories; where
