@@ -43,13 +43,13 @@
       ]
     },
     {
-      "screen": "89-SimranSitting.dark",
+      "screen": "124-SimranCountsSitting.dark",
       "title": "Simran with the world",
       "key": "world",
       "sub": "See the sangat in Simran right now, city by city. Never by name.",
       "chips": [
         "You",
-        "Live now",
+        "Live today",
         "Here today"
       ],
       "tone": "night"
@@ -99,7 +99,7 @@
       "screen": "22-GurpurabCalendar.light",
       "title": "Every Gurpurab",
       "key": "Gurpurab",
-      "sub": "Reminders on the morning of Gurpurabs and Sikh days.",
+      "sub": "A reminder the evening before each Gurpurab and Sikh day, and on the morning.",
       "pop": [
         16,
         68,
