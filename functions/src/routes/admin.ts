@@ -1,5 +1,6 @@
 // Admin endpoints (11-admin §5, ARCHITECTURE §6.6), all under /api/v1/admin,
 // admin-only (AC3). Every change writes adminAudit (AC5).
+import { deleteProfile } from '../profile/delete';
 import { Router } from 'express';
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { AggregateField, FieldPath, FieldValue, Timestamp } from 'firebase-admin/firestore';
@@ -7,18 +8,19 @@ import { CUSTOM_GROUPS_ACTIVE_DEFAULT, GROUP_LIMIT_MAX, GROUP_LIMIT_MIN } from '
 import type { Deps, VerifiedToken } from '../deps';
 import { ApiError, Errors } from '../errors';
 import { bodyOf, h, param, queryString } from '../http';
-import type { ProfileDoc } from '../profile/profile';
-import { BANIS } from '../reference';
+import { adminOwnerUid, indexIsLive, type ProfileDoc } from '../profile/profile';
+import { BANIS, CITIES, cityOf, LISTED_CITIES, TIME_ZONES } from '../reference';
+import { noteCityUse } from '../presence/city-use';
 import { goalDto, GoalDoc, GroupDoc } from '../sangat/model';
 import { parseNames, parseTemplate, writeGoalFromTemplate } from '../sangat/goals';
 import { addDays, dayIst, istDayStart, toIso } from '../time';
-import { emailHashOf, emailNormalizedOf, normalizeEmail } from '../validation';
+import { emailHashOf, emailNormalizedOf, normalizeEmail, validateProfileInput } from '../validation';
 import { deleteGroupEverywhere } from './sangat';
 
 const notFound = () => Errors.notFound('Not found');
 const PAGE = 50;
 
-async function audit(db: Firestore, by: string, action: string, target: string, before: unknown, after: unknown) {
+export async function audit(db: Firestore, by: string, action: string, target: string, before: unknown, after: unknown) {
   await db.collection('adminAudit').add({
     action,
     target,
@@ -60,6 +62,9 @@ async function currentGoal(db: Firestore, groupId: string, g: GroupDoc) {
   const s = await db.doc(`groups/${groupId}/goals/${g.currentGoalId}`).get();
   return s.exists ? { id: s.id, doc: s.data() as GoalDoc } : null;
 }
+
+/** People listed a page at a time (GET /people/all). */
+const PEOPLE_PAGE = 50;
 
 export function adminRouter(deps: Deps): Router {
   const { db, clock } = deps;
@@ -393,6 +398,53 @@ export function adminRouter(deps: Deps): Router {
     }),
   );
 
+  // GET /people/all?after=<profileId>: every registered person, newest
+  // first, 50 a page (owner, 2026-11-19: "see all the users who registered").
+  // Full details, for the one admin only: name, city, email and whether it
+  // is confirmed, phone, joined, the last IST day the app was opened, and the
+  // groups they are in. No index: a single orderBy on createdAt.
+  r.get(
+    `${P}/people/all`,
+    h(async (req, res) => {
+      const after = queryString(req, 'after');
+      let q = db.collection('profiles').orderBy('createdAt', 'desc').limit(PEOPLE_PAGE);
+      if (after) {
+        const cursor = await db.doc(`profiles/${after}`).get();
+        if (!cursor.exists) throw Errors.validation({ after: 'Not a profile' });
+        q = q.startAfter(cursor);
+      }
+      const [page, total] = await Promise.all([q.get(), db.collection('profiles').count().get()]);
+      const profiles = page.docs.map((d) => d.data() as ProfileDoc);
+      const memberships = profiles.length
+        ? await db.getAll(...profiles.map((p) => db.doc(`memberships/p_${p.profileId}`)))
+        : [];
+      const groupIds = [...new Set(memberships.flatMap((m) => (m.exists ? ((m.get('groupIds') as string[]) ?? []) : [])))];
+      const groupDocs = groupIds.length ? await db.getAll(...groupIds.map((id) => db.doc(`groups/${id}`))) : [];
+      const groupName = new Map(
+        groupDocs.filter((g) => g.exists).map((g) => [g.id, ((g.get('names') as { en?: string } | undefined)?.en ?? (g.get('name') as string)) ?? g.id]),
+      );
+      res.json({
+        total: total.data().count,
+        people: profiles.map((p, i) => ({
+          profileId: p.profileId,
+          name: p.name,
+          cityId: p.cityId,
+          city: cityLabelOf(p),
+          email: p.email ?? null,
+          emailVerified: p.emailVerified === true,
+          phone: p.phone ?? null,
+          createdAt: toIso(p.createdAt),
+          lastSeenDay: p.lastSeenDay ?? null,
+          addedByAdmin: p.addedByAdmin === true,
+          groups: (memberships[i]?.exists ? ((memberships[i].get('groupIds') as string[]) ?? []) : []).map(
+            (id) => groupName.get(id) ?? id,
+          ),
+        })),
+        next: profiles.length === PEOPLE_PAGE ? profiles[profiles.length - 1].profileId : null,
+      });
+    }),
+  );
+
   // GET /people?email= (4.4)
   r.get(
     `${P}/people`,
@@ -421,6 +473,7 @@ export function adminRouter(deps: Deps): Router {
           name: p.name,
           email: p.email,
           cityId: p.cityId,
+          city: cityLabelOf(p),
           emailVerified: p.emailVerified,
           createdAt: toIso(p.createdAt),
           lastSeenDay: p.lastSeenDay ?? null,
@@ -450,6 +503,113 @@ export function adminRouter(deps: Deps): Router {
     }),
   );
 
+  // POST /people { name, cityId, email?, phone? } (4.4a, owner 2026-12-03):
+  // the admin adds a person. Name and city are required, as in the app;
+  // email and phone optional. Nothing is sent to the person and no install
+  // owns the profile. With an email it is indexed like any other, so the
+  // email cannot be used twice, and if they later set Hazri up with it the
+  // app offers to bring this profile back (the restore link).
+  r.post(
+    `${P}/people`,
+    h(async (req, res) => {
+      const v = validateProfileInput(bodyOf(req));
+      if ('fields' in v) throw Errors.validation(v.fields);
+      const { name, email, phone, cityId, cityName } = v.value;
+      const emailNormalized = email === null ? null : emailNormalizedOf(email);
+      const emailHash = emailNormalized === null ? null : emailHashOf(emailNormalized);
+      const profileRef = db.collection('profiles').doc();
+      await db.runTransaction(async (tx) => {
+        const index = emailHash === null || emailNormalized === null ? null : await indexIsLive(db, tx, emailHash, emailNormalized);
+        if (index?.live) throw new ApiError(409, 'EMAIL_EXISTS', 'Somebody already has a profile with this email');
+        const now = FieldValue.serverTimestamp();
+        const doc: Omit<ProfileDoc, 'createdAt' | 'updatedAt'> & { createdAt: FieldValue; updatedAt: FieldValue } = {
+          profileId: profileRef.id,
+          ownerUid: adminOwnerUid(profileRef.id),
+          name,
+          email,
+          emailNormalized,
+          phone,
+          cityId,
+          cityName,
+          lastSeenDay: null,
+          emailVerified: false,
+          emailVerifiedAt: null,
+          createdAt: now,
+          updatedAt: now,
+          restoredAt: null,
+          emailQuota: { lastSentAt: null, windowStartAt: null, countInWindow: 0 },
+          pendingEmail: null,
+          pendingEmailNormalized: null,
+          addedByAdmin: true,
+        };
+        tx.create(profileRef, doc);
+        noteCityUse(db, tx, cityId);
+        if (emailHash !== null) tx.set(db.doc(`emailIndex/${emailHash}`), { profileId: profileRef.id, createdAt: now });
+      });
+      await audit(db, by(res), 'ADD_PROFILE', `profiles/${profileRef.id}`, null, { name, cityId, cityName, withEmail: email !== null, withPhone: phone !== null });
+      res.status(201).json({ result: 'PROFILE_ADDED', profileId: profileRef.id, name });
+    }),
+  );
+
+  // GET /cities?q=: the listed cities whose name starts a word with q (the
+  // 92 first, then by population), 30 at most, for the Add person form
+  // (4.4a); without q, the 92. `zones` is every time zone, for a city typed
+  // by hand (01-accounts §5.2).
+  r.get(
+    `${P}/cities`,
+    h(async (req, res) => {
+      const q = foldName(queryString(req, 'q') ?? '');
+      const found = q === ''
+        ? CITIES
+        : searchable().filter((s) => s.words.some((w) => w.startsWith(q)) || s.folded.startsWith(q)).slice(0, 30).map((s) => s.city);
+      res.json({
+        cities: found.map((c) => ({ id: c.id, country: c.country, name: c.name ?? c.id })),
+        zones: q === '' ? TIME_ZONES.map((z) => ({ id: z.id, country: z.country })) : undefined,
+      });
+    }),
+  );
+
+  // GET /people/typed-cities (4.4b, owner 2026-12-03): every city typed by
+  // hand, as typed, with its country, its time zone and how many people name
+  // it, most first, so a city typed often can be added to the list.
+  r.get(
+    `${P}/people/typed-cities`,
+    h(async (_req, res) => {
+      const snap = await db
+        .collection('profiles')
+        .where('cityId', '>=', 'tz:')
+        .where('cityId', '<', 'tz;')
+        .select('cityId', 'cityName')
+        .get();
+      const byKey = new Map<string, { name: string; zone: string; country: string; people: number }>();
+      for (const d of snap.docs) {
+        const zone = (d.get('cityId') as string).slice(3);
+        const name = ((d.get('cityName') as string | null) ?? '').trim();
+        const key = `${foldName(name)}|${zone}`;
+        const row = byKey.get(key) ?? { name, zone, country: cityOf(`tz:${zone}`)?.country ?? '', people: 0 };
+        row.people++;
+        // One spelling per city: the first written with capitals, as a place's name is.
+        if (row.name === row.name.toLowerCase() && name !== name.toLowerCase()) row.name = name;
+        byKey.set(key, row);
+      }
+      res.json({ cities: [...byKey.values()].sort((a, b) => b.people - a.people || a.name.localeCompare(b.name)) });
+    }),
+  );
+
+  // DELETE /people/{profileId} (4.4, owner 2026-12-02): a person and
+  // everything held about them, for duplicates, inactive profiles and
+  // deletion requests. The audit keeps the name and what went, not the data.
+  r.delete(
+    `${P}/people/:profileId`,
+    h(async (req, res) => {
+      const profileId = param(req, 'profileId');
+      const report = await deleteProfile(db, profileId);
+      if (!report) throw notFound();
+      await audit(db, by(res), 'DELETE_PROFILE', `profiles/${profileId}`, { name: report.name }, { removed: report.removed });
+      res.json({ result: 'PROFILE_DELETED', ...report });
+    }),
+  );
+
   // GET /banis: for the goal form (4.2), from content.db.
   r.get(
     `${P}/banis`,
@@ -459,4 +619,26 @@ export function adminRouter(deps: Deps): Router {
   );
 
   return r;
+}
+
+/** Case and accents folded, as the app's search does (São Paulo -> sao paulo). */
+export function foldName(s: string): string {
+  return s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+}
+
+
+let searchCache: { city: (typeof LISTED_CITIES)[number]; folded: string; words: string[] }[] | null = null;
+function searchable() {
+  searchCache ??= LISTED_CITIES.map((city) => {
+    const folded = foldName(city.name ?? '');
+    return { city, folded, words: folded.split(/[\s\-'’.]+/u).filter(Boolean) };
+  });
+  return searchCache;
+}
+
+/** A person's city in words for the admin: the typed name, else the list's (01-accounts §5.2). */
+export function cityLabelOf(p: Pick<ProfileDoc, 'cityId' | 'cityName'>): string {
+  if (p.cityName) return p.cityName;
+  const c = cityOf(p.cityId);
+  return c?.name ?? p.cityId;
 }

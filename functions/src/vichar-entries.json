@@ -30,7 +30,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Nankana_Sahib_Janam_Asthan.jpg?width=1280",
-  "imageCaption": "Gurdwara Janam Asthan, Nankana Sahib, where Sri Guru Nanak Dev Ji was born"
+  "imageCaption": "Gurdwara Janam Asthan, Nankana Sahib, where Sri Guru Nanak Dev Ji was born",
+  "quiz": [
+   {
+    "question": "In which year was Sri Guru Nanak Dev Ji born?",
+    "options": [
+     "1469",
+     "1504",
+     "1539",
+     "1563"
+    ],
+    "answer": 0,
+    "why": "The Prakash Purab marks his birth in 1469."
+   },
+   {
+    "question": "What did Guru Nanak Dev Ji say when he came out of the river Vein after three days?",
+    "options": [
+     "That he would travel to Mecca",
+     "That there is no Hindu and no Muslim, only people of the one Creator",
+     "That Bhai Lehna would succeed him",
+     "That Kartarpur should be founded"
+    ],
+    "answer": 1,
+    "why": "His first words were that there is no Hindu and no Muslim, only people of the one Creator."
+   },
+   {
+    "question": "Where did Guru Nanak Dev Ji spend his last years, farming the land?",
+    "options": [
+     "Sultanpur Lodhi",
+     "Nankana Sahib",
+     "Kartarpur on the Ravi",
+     "Khadur Sahib"
+    ],
+    "answer": 2,
+    "why": "He spent his last years at Kartarpur on the Ravi, farming and leading the sangat in kirtan and langar."
+   }
+  ],
+  "quizTopic": "guru-nanak-dev-ji"
  },
  {
   "id": "prakash-purab-guru-angad-dev-ji",
@@ -64,7 +100,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Gurdwara_Sri_Darbar_Sahib_in_Khadur_Sahib%2C_as_published_in_the_Mahan_Kosh_%281930%29.jpg?width=1280",
-  "imageCaption": "Gurdwara Darbar Sahib, Khadur Sahib, as published in the Mahan Kosh in 1930"
+  "imageCaption": "Gurdwara Darbar Sahib, Khadur Sahib, as published in the Mahan Kosh in 1930",
+  "quiz": [
+   {
+    "question": "What was Sri Guru Angad Dev Ji's name before he became Guru?",
+    "options": [
+     "Bhai Jetha",
+     "Gobind Rai",
+     "Tyag Mal",
+     "Bhai Lehna"
+    ],
+    "answer": 3,
+    "why": "He was born Bhai Lehna at Matte di Sarai."
+   },
+   {
+    "question": "Which town did Guru Angad Dev Ji make the centre of the Sikh faith?",
+    "options": [
+     "Khadur Sahib",
+     "Kartarpur",
+     "Goindwal Sahib",
+     "Amritsar"
+    ],
+    "answer": 0,
+    "why": "As Guru, he made Khadur Sahib the centre of the Sikh faith."
+   },
+   {
+    "question": "Who made langar a daily practice together with Guru Angad Dev Ji?",
+    "options": [
+     "Bibi Bhani Ji",
+     "Mata Khivi Ji",
+     "Mata Gujri Ji",
+     "Bebe Nanaki Ji"
+    ],
+    "answer": 1,
+    "why": "With Mata Khivi Ji, he made langar a daily practice in which everyone ate as equals."
+   }
+  ],
+  "quizTopic": "guru-angad-dev-ji"
  },
  {
   "id": "prakash-purab-guru-amar-das-ji",
@@ -98,7 +170,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Janam_Asthan_Guru_Amar_Das.jpg?width=1280",
-  "imageCaption": "Gurdwara Janam Asthan Guru Amar Das Ji at Basarke, near Amritsar"
+  "imageCaption": "Gurdwara Janam Asthan Guru Amar Das Ji at Basarke, near Amritsar",
+  "quiz": [
+   {
+    "question": "At what age did Sri Guru Amar Das Ji become Guru?",
+    "options": [
+     "Eighteen",
+     "Forty-five",
+     "Sixty",
+     "Seventy-three"
+    ],
+    "answer": 3,
+    "why": "He became Guru at seventy-three: it is never too late to give oneself to the Guru."
+   },
+   {
+    "question": "How many steps does the baoli at Goindwal Sahib have?",
+    "options": [
+     "Twenty-two",
+     "Forty",
+     "Eighty-four",
+     "One hundred and eight"
+    ],
+    "answer": 2,
+    "why": "He built the baoli, a step-well of eighty-four steps."
+   },
+   {
+    "question": "Which bani did Guru Amar Das Ji compose, recited at every Anand Karaj?",
+    "options": [
+     "Anand Sahib",
+     "Sukhmani Sahib",
+     "Jaap Sahib",
+     "Rehras Sahib"
+    ],
+    "answer": 0,
+    "why": "He composed Anand Sahib, recited in the Nitnem and at every Anand Karaj."
+   }
+  ],
+  "quizTopic": "guru-amar-das-ji"
  },
  {
   "id": "prakash-purab-guru-ram-das-ji",
@@ -131,7 +239,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amrit_Sarovar%2C_Harmandir_Sahib.jpg?width=1280",
-  "imageCaption": "The Amrit Sarovar at Sri Harmandir Sahib, dug at the wish of Sri Guru Ram Das Ji"
+  "imageCaption": "The Amrit Sarovar at Sri Harmandir Sahib, dug at the wish of Sri Guru Ram Das Ji",
+  "quiz": [
+   {
+    "question": "Where was Sri Guru Ram Das Ji born?",
+    "options": [
+     "Goindwal Sahib",
+     "Chuna Mandi, Lahore",
+     "Basarke",
+     "Kiratpur Sahib"
+    ],
+    "answer": 1,
+    "why": "He was born Bhai Jetha Ji in Chuna Mandi, Lahore."
+   },
+   {
+    "question": "What was Amritsar first called when Guru Ram Das Ji founded it?",
+    "options": [
+     "Kartarpur",
+     "Chakk Nanaki",
+     "Ramdaspur",
+     "Guru Ki Wadali"
+    ],
+    "answer": 2,
+    "why": "He founded the town of Ramdaspur, later called Amritsar."
+   },
+   {
+    "question": "Which of Guru Ram Das Ji's banis is at the heart of the Anand Karaj?",
+    "options": [
+     "Japji Sahib",
+     "Sukhmani Sahib",
+     "Anand Sahib",
+     "The Laavan"
+    ],
+    "answer": 3,
+    "why": "His bani includes the Laavan, the four hymns around which the Anand Karaj is performed."
+   }
+  ],
+  "quizTopic": "guru-ram-das-ji"
  },
  {
   "id": "prakash-purab-guru-arjan-dev-ji",
@@ -165,7 +309,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Bibi_Bhani.jpg?width=1280",
-  "imageCaption": "Gurdwara Bibi Bhani Ji, remembering the mother of Sri Guru Arjan Dev Ji"
+  "imageCaption": "Gurdwara Bibi Bhani Ji, remembering the mother of Sri Guru Arjan Dev Ji",
+  "quiz": [
+   {
+    "question": "Where was Sri Guru Arjan Dev Ji born?",
+    "options": [
+     "Goindwal Sahib",
+     "Amritsar",
+     "Kartarpur",
+     "Tarn Taran"
+    ],
+    "answer": 0,
+    "why": "He was born in 1563 at Goindwal Sahib, the youngest son of Sri Guru Ram Das Ji and Bibi Bhani Ji."
+   },
+   {
+    "question": "Why was Sri Harmandir Sahib given a door on every side?",
+    "options": [
+     "To let in more light",
+     "As a sign that it was open to everyone",
+     "To face the four Takhts",
+     "To let the sangat leave quickly"
+    ],
+    "answer": 1,
+    "why": "He set it lower than the land around it, with a door on every side, as a sign that it was open to everyone."
+   },
+   {
+    "question": "Who wrote down the Adi Granth as its scribe?",
+    "options": [
+     "Baba Budha Ji",
+     "Bhai Mani Singh Ji",
+     "Bhai Gurdas Ji",
+     "Bhai Mardana Ji"
+    ],
+    "answer": 2,
+    "why": "With Bhai Gurdas Ji as scribe, he gathered the bani of the first four Gurus, added his own, and included the Bhagats."
+   }
+  ],
+  "quizTopic": "guru-arjan-dev-ji"
  },
  {
   "id": "prakash-purab-guru-hargobind-sahib-ji",
@@ -198,7 +378,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What did Guru Hargobind Sahib Ji's two swords stand for?",
+    "options": [
+     "Victory and peace",
+     "The Khalsa and the sangat",
+     "Amritsar and Lahore",
+     "Miri and Piri"
+    ],
+    "answer": 3,
+    "why": "One sword was for Miri, worldly authority, and one for Piri, spiritual authority."
+   },
+   {
+    "question": "How many kings were freed with Guru Hargobind Sahib Ji from the fort of Gwalior?",
+    "options": [
+     "Twelve",
+     "Forty",
+     "Fifty-two",
+     "One hundred"
+    ],
+    "answer": 2,
+    "why": "He refused to leave unless the fifty-two kings imprisoned with him were freed, remembered at Bandi Chhor Divas."
+   },
+   {
+    "question": "Which town did Guru Hargobind Sahib Ji found on the Sutlej in his last years?",
+    "options": [
+     "Anandpur Sahib",
+     "Kiratpur Sahib",
+     "Paonta Sahib",
+     "Tarn Taran"
+    ],
+    "answer": 1,
+    "why": "In his last years he founded Kiratpur Sahib on the Sutlej."
+   }
+  ],
+  "quizTopic": "guru-hargobind-sahib-ji"
  },
  {
   "id": "prakash-purab-guru-harkrishan-sahib-ji",
@@ -231,7 +447,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Sarovar_at_Gurudwara_Bangla_Sahib%2C_Delhi.jpg?width=1280",
-  "imageCaption": "The sarovar at Gurdwara Bangla Sahib, Delhi"
+  "imageCaption": "The sarovar at Gurdwara Bangla Sahib, Delhi",
+  "quiz": [
+   {
+    "question": "At what age did Sri Guru Harkrishan Sahib Ji become Guru?",
+    "options": [
+     "Five",
+     "Eight",
+     "Nine",
+     "Eleven"
+    ],
+    "answer": 0,
+    "why": "He became Guru at the age of five and is remembered as the Bal Guru."
+   },
+   {
+    "question": "Who answered the proud pandit at Panjokhra on the Guru's behalf?",
+    "options": [
+     "Raja Jai Singh",
+     "Ram Rai",
+     "Bhai Makhan Shah",
+     "Chhajju, a water-carrier"
+    ],
+    "answer": 3,
+    "why": "The Guru asked a passing water-carrier, Chhajju, to answer, and the pandit was humbled."
+   },
+   {
+    "question": "Which gurdwara in Delhi stands where the Guru served the sick?",
+    "options": [
+     "Gurdwara Bangla Sahib",
+     "Gurdwara Sis Ganj Sahib",
+     "Gurdwara Rakab Ganj Sahib",
+     "Gurdwara Majnu Ka Tilla"
+    ],
+    "answer": 0,
+    "why": "The bungalow of Raja Jai Singh, where he served the sick, is now Gurdwara Bangla Sahib."
+   }
+  ],
+  "quizTopic": "guru-har-krishan-ji"
  },
  {
   "id": "prakash-purab-guru-tegh-bahadur-ji",
@@ -265,7 +517,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was Sri Guru Tegh Bahadur Ji's name as a child?",
+    "options": [
+     "Gobind Rai",
+     "Tyag Mal",
+     "Bhai Jetha",
+     "Bhai Lehna"
+    ],
+    "answer": 1,
+    "why": "He was named Tyag Mal, master of renunciation."
+   },
+   {
+    "question": "Who recognised Guru Tegh Bahadur Ji as the true Guru at Bakala?",
+    "options": [
+     "Baba Budha Ji",
+     "Bhai Gurdas Ji",
+     "Bhai Makhan Shah Lubana",
+     "Bhai Mati Das Ji"
+    ],
+    "answer": 2,
+    "why": "The trader Bhai Makhan Shah Lubana recognised him and climbed onto a roof to announce it."
+   },
+   {
+    "question": "Which town did Guru Tegh Bahadur Ji found as Chakk Nanaki?",
+    "options": [
+     "Baba Bakala",
+     "Kiratpur Sahib",
+     "Patna Sahib",
+     "Anandpur Sahib"
+    ],
+    "answer": 3,
+    "why": "He founded Chakk Nanaki, which grew into Anandpur Sahib."
+   }
+  ],
+  "quizTopic": "guru-tegh-bahadur-ji"
  },
  {
   "id": "prakash-purab-guru-gobind-singh-ji",
@@ -298,7 +586,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Takht_Sri_Patna_Sahib.jpg?width=1280",
-  "imageCaption": "Takht Sri Harimandir Ji, Patna Sahib, the birthplace of Sri Guru Gobind Singh Ji"
+  "imageCaption": "Takht Sri Harimandir Ji, Patna Sahib, the birthplace of Sri Guru Gobind Singh Ji",
+  "quiz": [
+   {
+    "question": "Where was Sri Guru Gobind Singh Ji born?",
+    "options": [
+     "Patna",
+     "Anandpur Sahib",
+     "Paonta Sahib",
+     "Amritsar"
+    ],
+    "answer": 0,
+    "why": "He was born Gobind Rai at Patna, in Bihar; Takht Sri Harimandir Ji, Patna Sahib, marks the place."
+   },
+   {
+    "question": "In which year did Guru Gobind Singh Ji create the Khalsa?",
+    "options": [
+     "1675",
+     "1699",
+     "1704",
+     "1708"
+    ],
+    "answer": 1,
+    "why": "On Vaisakhi in 1699 he created the Khalsa."
+   },
+   {
+    "question": "To whom did Guru Gobind Singh Ji pass the Guruship before his Joti Jot at Nanded?",
+    "options": [
+     "His eldest son",
+     "Baba Banda Singh Bahadur",
+     "Sri Guru Granth Sahib Ji and the Guru Khalsa Panth",
+     "The Panj Pyare alone"
+    ],
+    "answer": 2,
+    "why": "Before his Joti Jot in 1708 he passed the Guruship to Sri Guru Granth Sahib Ji and the Guru Khalsa Panth."
+   }
+  ],
+  "quizTopic": "guru-gobind-singh-ji"
  },
  {
   "id": "pehla-prakash-purab-guru-granth-sahib-ji",
@@ -332,7 +656,43 @@
   "layout": "calendar",
   "label": "Prakash Purab",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Harmandir_Sahib%2C_Amritsar%2C_India.jpg?width=1280",
-  "imageCaption": "Sri Harmandir Sahib, Amritsar, where the Adi Granth was first installed in 1604"
+  "imageCaption": "Sri Harmandir Sahib, Amritsar, where the Adi Granth was first installed in 1604",
+  "quiz": [
+   {
+    "question": "In which year was the Adi Granth first installed in Sri Harmandir Sahib?",
+    "options": [
+     "1577",
+     "1604",
+     "1606",
+     "1708"
+    ],
+    "answer": 1,
+    "why": "The Pehla Prakash Purab remembers its first installation in 1604."
+   },
+   {
+    "question": "How is the bani in the Adi Granth arranged?",
+    "options": [
+     "By raag, the musical measures",
+     "By length",
+     "By the Guru who wrote it",
+     "By date of writing"
+    ],
+    "answer": 0,
+    "why": "It was arranged by raag, the musical measures in which the bani is sung."
+   },
+   {
+    "question": "Who was appointed the first granthi of Sri Harmandir Sahib?",
+    "options": [
+     "Bhai Gurdas Ji",
+     "Baba Budha Ji",
+     "Bhai Mani Singh Ji",
+     "Bhai Mardana Ji"
+    ],
+    "answer": 1,
+    "why": "Baba Budha Ji carried the Granth on his head and was appointed the first granthi."
+   }
+  ],
+  "quizTopic": "sri-guru-granth-sahib-ji"
  },
  {
   "id": "gurgaddi-purab-guru-angad-dev-ji",
@@ -365,7 +725,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Darbar_Sahib_Kartarpur_g.jpg?width=1280",
-  "imageCaption": "Gurdwara Darbar Sahib, Kartarpur, where Bhai Lehna Ji received the Guruship"
+  "imageCaption": "Gurdwara Darbar Sahib, Kartarpur, where Bhai Lehna Ji received the Guruship",
+  "quiz": [
+   {
+    "question": "Where did Guru Nanak Dev Ji pass the Guruship to Bhai Lehna Ji?",
+    "options": [
+     "Khadur Sahib",
+     "Sultanpur Lodhi",
+     "Kartarpur on the Ravi",
+     "Goindwal Sahib"
+    ],
+    "answer": 2,
+    "why": "In 1539 at Kartarpur on the banks of the Ravi."
+   },
+   {
+    "question": "What did Guru Nanak Dev Ji place before Bhai Lehna Ji when he bowed to him?",
+    "options": [
+     "A sword and a shield",
+     "A seli and a turban",
+     "A pothi and a rumala",
+     "A coconut and five paise"
+    ],
+    "answer": 3,
+    "why": "He placed a coconut and five paise before Bhai Lehna Ji and bowed to him."
+   },
+   {
+    "question": "What does the name Angad come from?",
+    "options": [
+     "Ang, a limb of the Guru's own body",
+     "Anand, bliss",
+     "Amrit, nectar",
+     "Angan, a courtyard"
+    ],
+    "answer": 0,
+    "why": "He named him Angad, from ang, a limb of his own body."
+   }
+  ],
+  "quizTopic": "guru-angad-dev-ji"
  },
  {
   "id": "gurgaddi-purab-guru-amar-das-ji",
@@ -394,7 +790,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Historical_photograph_of_Gurdwara_Sri_Khadur_Sahib%2C_ca.1920%27s._Published_in_the_1930_first_edition_of_Mahan_Kosh_by_Kahn_Singh_Nabha.jpg?width=1280",
-  "imageCaption": "Gurdwara Sri Khadur Sahib in the 1920s, from the first edition of the Mahan Kosh"
+  "imageCaption": "Gurdwara Sri Khadur Sahib in the 1920s, from the first edition of the Mahan Kosh",
+  "quiz": [
+   {
+    "question": "What did Amar Das Ji carry for the Guru every day before dawn?",
+    "options": [
+     "Wood for the langar",
+     "Water from the river Beas",
+     "Grass for the horses",
+     "Flowers for the darbar"
+    ],
+    "answer": 1,
+    "why": "He walked to the Beas, filled a pitcher and carried it back for the Guru's bath."
+   },
+   {
+    "question": "What did Guru Angad Dev Ji call Amar Das Ji after the weaver's wife mocked him?",
+    "options": [
+     "The bravest of Sikhs",
+     "The master of the langar",
+     "The home of the homeless",
+     "The light of Goindwal"
+    ],
+    "answer": 2,
+    "why": "He called him the home of the homeless, the honour of those without honour."
+   },
+   {
+    "question": "When Datu kicked him from his seat, what did Guru Amar Das Ji ask?",
+    "options": [
+     "Why Datu was angry",
+     "To be taken to Khadur Sahib",
+     "For the sangat to punish Datu",
+     "Whether his old bones had hurt Datu's foot"
+    ],
+    "answer": 3,
+    "why": "He asked whether his old bones had hurt Datu's foot, and quietly left for Basarke."
+   }
+  ],
+  "quizTopic": "guru-amar-das-ji"
  },
  {
   "id": "gurgaddi-purab-guru-ram-das-ji",
@@ -427,7 +859,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_Goindwal_Sahib.jpg?width=1280",
-  "imageCaption": "The Baoli Sahib at Goindwal, where Bhai Jetha Ji served Sri Guru Amar Das Ji"
+  "imageCaption": "The Baoli Sahib at Goindwal, where Bhai Jetha Ji served Sri Guru Amar Das Ji",
+  "quiz": [
+   {
+    "question": "What did Guru Amar Das Ji ask his two sons-in-law to build again and again?",
+    "options": [
+     "Platforms by the river",
+     "Steps for the baoli",
+     "Walls of the langar hall",
+     "A sarovar"
+    ],
+    "answer": 0,
+    "why": "He asked them to build platforms by the river and pulled them down each time."
+   },
+   {
+    "question": "What does the name Ram Das mean?",
+    "options": [
+     "Gift of God",
+     "Servant of God",
+     "Light of God",
+     "Home of God"
+    ],
+    "answer": 1,
+    "why": "Guru Amar Das Ji gave him the name Ram Das, servant of God."
+   },
+   {
+    "question": "Whom did Guru Ram Das Ji choose as the next Guru?",
+    "options": [
+     "His eldest son, Prithi Chand",
+     "Bhai Gurdas Ji",
+     "His youngest son, Arjan Dev Ji",
+     "Baba Budha Ji"
+    ],
+    "answer": 2,
+    "why": "Before his passing he chose his youngest son, Arjan Dev Ji."
+   }
+  ],
+  "quizTopic": "guru-ram-das-ji"
  },
  {
   "id": "gurgaddi-purab-guru-arjan-dev-ji",
@@ -461,7 +929,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Temple_Amritsar_Sarovar.JPG?width=1280",
-  "imageCaption": "Sri Harmandir Sahib, completed by Sri Guru Arjan Dev Ji"
+  "imageCaption": "Sri Harmandir Sahib, completed by Sri Guru Arjan Dev Ji",
+  "quiz": [
+   {
+    "question": "How old was Guru Arjan Dev Ji when he became Guru?",
+    "options": [
+     "Eleven",
+     "Eighteen",
+     "Twenty-five",
+     "Thirty"
+    ],
+    "answer": 1,
+    "why": "Arjan Dev Ji was eighteen when the Guruship passed to him in 1581."
+   },
+   {
+    "question": "Who hid the first two letters Arjan Dev Ji wrote from Lahore?",
+    "options": [
+     "Prithi Chand",
+     "Dhir Mal",
+     "Datu",
+     "Ram Rai"
+    ],
+    "answer": 0,
+    "why": "His eldest brother, Prithi Chand, intercepted them and kept them hidden."
+   },
+   {
+    "question": "What are Arjan Dev Ji's letters of longing remembered as?",
+    "options": [
+     "The Laavan",
+     "The Shabad Hazare",
+     "Sukhmani Sahib",
+     "The Barah Maha"
+    ],
+    "answer": 1,
+    "why": "These letters are remembered as the Shabad Hazare, which many Sikhs recite each day."
+   }
+  ],
+  "quizTopic": "guru-arjan-dev-ji"
  },
  {
   "id": "gurgaddi-purab-guru-hargobind-sahib-ji",
@@ -494,7 +998,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Akal_Takht_and_Harmandir_Sahib%2C_Amritsar%2C_Punjab%2C_India.jpg?width=1280",
-  "imageCaption": "Sri Akal Takht Sahib and Sri Harmandir Sahib, Amritsar"
+  "imageCaption": "Sri Akal Takht Sahib and Sri Harmandir Sahib, Amritsar",
+  "quiz": [
+   {
+    "question": "How old was Guru Hargobind Sahib Ji when he became Guru?",
+    "options": [
+     "Five",
+     "Nine",
+     "Eleven",
+     "Fourteen"
+    ],
+    "answer": 2,
+    "why": "He became the sixth Guru in 1606, still a boy of eleven."
+   },
+   {
+    "question": "What did Guru Hargobind Sahib Ji ask to be done with the seli brought by Baba Budha Ji?",
+    "options": [
+     "Burned",
+     "Worn under his robe",
+     "Given to the sangat",
+     "Placed in the treasury"
+    ],
+    "answer": 3,
+    "why": "He asked that it be placed in the treasury and wore two swords instead."
+   },
+   {
+    "question": "What was Sri Akal Takht Sahib first called?",
+    "options": [
+     "The Akal Bunga",
+     "Guru Ka Mahal",
+     "Darbar Sahib",
+     "Thara Sahib"
+    ],
+    "answer": 0,
+    "why": "He built a raised platform, the Akal Bunga, now Sri Akal Takht Sahib."
+   }
+  ],
+  "quizTopic": "guru-hargobind-sahib-ji"
  },
  {
   "id": "gurgaddi-purab-guru-har-rai-sahib-ji",
@@ -523,7 +1063,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiratpur_Gurudwara.jpg?width=1280",
-  "imageCaption": "Kiratpur Sahib, where Sri Guru Har Rai Sahib Ji received the Guruship"
+  "imageCaption": "Kiratpur Sahib, where Sri Guru Har Rai Sahib Ji received the Guruship",
+  "quiz": [
+   {
+    "question": "How was Guru Har Rai Sahib Ji related to Guru Hargobind Sahib Ji?",
+    "options": [
+     "His son",
+     "His grandson",
+     "His nephew",
+     "His brother"
+    ],
+    "answer": 1,
+    "why": "Guru Hargobind Sahib Ji entrusted the Guruship to his grandson, the son of Baba Gurditta Ji."
+   },
+   {
+    "question": "What saddened the young Har Rai Ji in the garden?",
+    "options": [
+     "A broken branch",
+     "A wounded bird",
+     "Rose petals his robe had knocked down",
+     "A dry well"
+    ],
+    "answer": 2,
+    "why": "His robe caught a rose bush and some petals fell; he learned to gather his robe so it harms nothing."
+   },
+   {
+    "question": "Whom did Guru Har Rai Sahib Ji send medicine to, despite past hostility?",
+    "options": [
+     "Raja Jai Singh",
+     "Aurangzeb",
+     "Prithi Chand",
+     "Dara Shikoh"
+    ],
+    "answer": 3,
+    "why": "He sent medicine that healed Dara Shikoh, the son of Shah Jahan."
+   }
+  ],
+  "quizTopic": "guru-har-rai-ji"
  },
  {
   "id": "gurgaddi-purab-guru-harkrishan-sahib-ji",
@@ -556,7 +1132,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Patalpuri%2C_in_Kiratpur%2C_Punjab%2C_India.jpg?width=1280",
-  "imageCaption": "Kiratpur Sahib on the Sutlej, where the Guruship passed to Sri Guru Harkrishan Sahib Ji"
+  "imageCaption": "Kiratpur Sahib on the Sutlej, where the Guruship passed to Sri Guru Harkrishan Sahib Ji",
+  "quiz": [
+   {
+    "question": "Why did Guru Har Rai Sahib Ji refuse to see Ram Rai again?",
+    "options": [
+     "He changed a word of the Guru's bani to please the court",
+     "He had left Kiratpur",
+     "He had fought his brother",
+     "He refused to go to Delhi"
+    ],
+    "answer": 0,
+    "why": "Ram Rai altered a line of Guru Nanak Dev Ji's bani, and the Guru said the bani could not be altered for anyone."
+   },
+   {
+    "question": "How long did Guru Harkrishan Sahib Ji's Guruship last?",
+    "options": [
+     "Under three years",
+     "About eight years",
+     "Twelve years",
+     "Twenty years"
+    ],
+    "answer": 0,
+    "why": "His Guruship lasted under three years."
+   },
+   {
+    "question": "Which town grew around Ram Rai's dera in the hills?",
+    "options": [
+     "Kiratpur",
+     "Paonta",
+     "Dehradun",
+     "Anandpur"
+    ],
+    "answer": 2,
+    "why": "Ram Rai settled in the hills, where the town of Dehradun grew around his dera."
+   }
+  ],
+  "quizTopic": "guru-har-krishan-ji"
  },
  {
   "id": "gurgaddi-purab-guru-tegh-bahadur-ji",
@@ -590,7 +1202,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baba_Bakala_Darbar_Sahib.jpg?width=1280",
-  "imageCaption": "Gurdwara Darbar Sahib, Baba Bakala, where the ninth Guru was recognised"
+  "imageCaption": "Gurdwara Darbar Sahib, Baba Bakala, where the ninth Guru was recognised",
+  "quiz": [
+   {
+    "question": "What did Guru Harkrishan Sahib Ji say about his successor?",
+    "options": [
+     "Look to Anandpur",
+     "Ask Baba Budha Ji",
+     "The Guru is the Granth",
+     "Baba Bakale: the Baba is at Bakala"
+    ],
+    "answer": 3,
+    "why": "He said only two words: Baba Bakale, the Baba is at Bakala."
+   },
+   {
+    "question": "How many coins had Makhan Shah vowed to offer the Guru?",
+    "options": [
+     "Five",
+     "Fifty-two",
+     "Two hundred",
+     "Five hundred"
+    ],
+    "answer": 3,
+    "why": "He vowed five hundred gold coins and placed two before each claimant."
+   },
+   {
+    "question": "What did Makhan Shah call out from the roof?",
+    "options": [
+     "Bole so nihal",
+     "Guru ladho re: I have found the Guru",
+     "Waheguru ji ka Khalsa",
+     "Satnam"
+    ],
+    "answer": 1,
+    "why": "He called to the sangat: Guru ladho re, I have found the Guru."
+   }
+  ],
+  "quizTopic": "guru-tegh-bahadur-ji"
  },
  {
   "id": "gurgaddi-purab-guru-gobind-singh-ji",
@@ -623,7 +1271,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Takht_Kesgarh_Sahib%2C_Anandpur_Sahib%2C_Punjab%2C_India%2C_ca.1952_01.jpg?width=1280",
-  "imageCaption": "Takht Sri Kesgarh Sahib, Anandpur Sahib, in about 1952"
+  "imageCaption": "Takht Sri Kesgarh Sahib, Anandpur Sahib, in about 1952",
+  "quiz": [
+   {
+    "question": "Who led the Kashmiri Pandits who came to Anandpur Sahib for help?",
+    "options": [
+     "Raja Jai Singh",
+     "Bhai Mati Das",
+     "Pandit Kirpa Ram of Mattan",
+     "Bhai Jaita Ji"
+    ],
+    "answer": 2,
+    "why": "A group of Kashmiri Pandits, led by Pandit Kirpa Ram of Mattan, asked the Guru for help."
+   },
+   {
+    "question": "Who carried Guru Tegh Bahadur Sahib Ji's head to Anandpur Sahib?",
+    "options": [
+     "Bhai Daya Singh Ji",
+     "Baba Budha Ji",
+     "Bhai Mani Singh Ji",
+     "Bhai Jaita Ji"
+    ],
+    "answer": 3,
+    "why": "After the shaheedi at Chandni Chowk, Bhai Jaita Ji carried the Guru's head to Anandpur Sahib."
+   },
+   {
+    "question": "At which Takht is this day especially marked?",
+    "options": [
+     "Takht Sri Kesgarh Sahib",
+     "Sri Akal Takht Sahib",
+     "Takht Sri Patna Sahib",
+     "Takht Sri Damdama Sahib"
+    ],
+    "answer": 0,
+    "why": "The day is marked especially at Takht Sri Kesgarh Sahib in Anandpur Sahib."
+   }
+  ],
+  "quizTopic": "guru-gobind-singh-ji"
  },
  {
   "id": "gurta-gaddi-diwas-guru-granth-sahib-ji",
@@ -657,7 +1341,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Takht_Shri_Hazoor_Sahib_Gurudwara_Nanded.JPG?width=1280",
-  "imageCaption": "Takht Sachkhand Sri Hazur Sahib, Nanded"
+  "imageCaption": "Takht Sachkhand Sri Hazur Sahib, Nanded",
+  "quiz": [
+   {
+    "question": "Where did Guru Gobind Singh Ji confer the Guruship on Sri Guru Granth Sahib Ji?",
+    "options": [
+     "Anandpur Sahib",
+     "Nanded, on the Godavari",
+     "Damdama Sahib",
+     "Amritsar"
+    ],
+    "answer": 1,
+    "why": "In 1708 at Nanded, on the banks of the Godavari."
+   },
+   {
+    "question": "Whose bani was added to the scripture at Damdama Sahib in 1706?",
+    "options": [
+     "Sri Guru Gobind Singh Ji's",
+     "Bhai Gurdas Ji's",
+     "Sri Guru Tegh Bahadur Sahib Ji's",
+     "Baba Farid Ji's"
+    ],
+    "answer": 2,
+    "why": "The shabads and saloks of Sri Guru Tegh Bahadur Sahib Ji were added, with Bhai Mani Singh Ji as scribe."
+   },
+   {
+    "question": "How many angs does Sri Guru Granth Sahib Ji have?",
+    "options": [
+     "1084",
+     "1430",
+     "1604",
+     "1708"
+    ],
+    "answer": 1,
+    "why": "Its 1430 angs hold the bani of six Gurus and of Bhagats and saints."
+   }
+  ],
+  "quizTopic": "sri-guru-granth-sahib-ji"
  },
  {
   "id": "guru-khalsa-panj-pyare-chamkaur-sahib",
@@ -691,7 +1411,43 @@
   "layout": "calendar",
   "label": "Gurgaddi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_shri_garhi_sahib_Chamkaur_sahib_-_panoramio.jpg?width=1280",
-  "imageCaption": "Gurdwara Garhi Sahib, Chamkaur Sahib, on the site of the mud fortress"
+  "imageCaption": "Gurdwara Garhi Sahib, Chamkaur Sahib, on the site of the mud fortress",
+  "quiz": [
+   {
+    "question": "What did the five Singhs at Chamkaur Sahib ask the Guru to do?",
+    "options": [
+     "Leave the fortress to live and lead the Panth",
+     "Fight to the last",
+     "Surrender with honour",
+     "Send for help from Anandpur"
+    ],
+    "answer": 0,
+    "why": "Standing as the Panj Pyare, they asked him to leave so he could live to lead the Panth."
+   },
+   {
+    "question": "On whom did the Guru place his kalgi and dress?",
+    "options": [
+     "Bhai Daya Singh Ji",
+     "Bhai Sangat Singh Ji",
+     "Baba Ajit Singh Ji",
+     "Bhai Man Singh Ji"
+    ],
+    "answer": 1,
+    "why": "He placed his kalgi and dress on Bhai Sangat Singh Ji, who resembled him."
+   },
+   {
+    "question": "What kind of fortress did the Guru and the Singhs shelter in at Chamkaur?",
+    "options": [
+     "A stone fort",
+     "A hill cave",
+     "A mud garhi",
+     "A walled gurdwara"
+    ],
+    "answer": 2,
+    "why": "They took shelter in a mud fortress, a garhi, surrounded by a far larger army."
+   }
+  ],
+  "quizTopic": "sikh-history"
  },
  {
   "id": "joti-jot-purab-guru-nanak-dev-ji",
@@ -725,7 +1481,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Darbar_Sahib_Kartarpur_%2CPakistan_03.jpg?width=1280",
-  "imageCaption": "Gurdwara Darbar Sahib, Kartarpur, where Sri Guru Nanak Dev Ji spent his last years"
+  "imageCaption": "Gurdwara Darbar Sahib, Kartarpur, where Sri Guru Nanak Dev Ji spent his last years",
+  "quiz": [
+   {
+    "question": "What does joti jot mean?",
+    "options": [
+     "A festival of lamps",
+     "A night of kirtan",
+     "The last Ardas",
+     "Light merging into light"
+    ],
+    "answer": 3,
+    "why": "Sikhs speak of the passing of a Guru as joti jot, light merging into light."
+   },
+   {
+    "question": "What did Guru Nanak Dev Ji ask his Hindu and Muslim followers to place beside him?",
+    "options": [
+     "Flowers",
+     "Lamps",
+     "Sheets",
+     "Pothis"
+    ],
+    "answer": 0,
+    "why": "He asked each group to place flowers on either side of him; in the morning both were fresh."
+   },
+   {
+    "question": "Since when can pilgrims from India visit Kartarpur without a visa?",
+    "options": [
+     "1947",
+     "1999",
+     "2019",
+     "2008"
+    ],
+    "answer": 2,
+    "why": "The Kartarpur Corridor opened in 2019."
+   }
+  ],
+  "quizTopic": "guru-nanak-dev-ji"
  },
  {
   "id": "joti-jot-purab-guru-angad-dev-ji",
@@ -755,7 +1547,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_a_Sikh_congregation_at_the_Katha_Asthan_in_Tarn_Taran%2C_circa_late_19th_or_early_20th_century.jpg?width=1280",
-  "imageCaption": "A Sikh congregation at a katha in Tarn Taran district, around 1900"
+  "imageCaption": "A Sikh congregation at a katha in Tarn Taran district, around 1900",
+  "quiz": [
+   {
+    "question": "Where did Guru Angad Dev Ji complete his life on earth?",
+    "options": [
+     "Kartarpur",
+     "Goindwal Sahib",
+     "Khadur Sahib",
+     "Basarke"
+    ],
+    "answer": 2,
+    "why": "He completed his life at Khadur Sahib, near the river Beas, in 1552."
+   },
+   {
+    "question": "Who is the only woman named in Sri Guru Granth Sahib Ji?",
+    "options": [
+     "Bibi Bhani Ji",
+     "Bibi Amro Ji",
+     "Bebe Nanaki Ji",
+     "Mata Khivi Ji"
+    ],
+    "answer": 3,
+    "why": "Mata Khivi Ji is named in a Vaar by Bhai Satta and Bhai Balvand praising the kheer of her kitchen."
+   },
+   {
+    "question": "What did Guru Angad Dev Ji keep at Khadur Sahib for the young men?",
+    "options": [
+     "An akhara for wrestling",
+     "A library",
+     "A stable of horses",
+     "A school of music"
+    ],
+    "answer": 0,
+    "why": "He encouraged wrestling and fitness and kept an akhara at Khadur Sahib."
+   }
+  ],
+  "quizTopic": "guru-angad-dev-ji"
  },
  {
   "id": "joti-jot-purab-guru-amar-das-ji",
@@ -789,7 +1617,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Baoli_Sahib%2C_Goindwal_Sahib.jpg?width=1280",
-  "imageCaption": "Gurdwara Baoli Sahib, Goindwal, built by Sri Guru Amar Das Ji"
+  "imageCaption": "Gurdwara Baoli Sahib, Goindwal, built by Sri Guru Amar Das Ji",
+  "quiz": [
+   {
+    "question": "About how old was Guru Amar Das Ji when he completed his life on earth?",
+    "options": [
+     "Seventy-three",
+     "Eighty",
+     "Ninety-five",
+     "One hundred"
+    ],
+    "answer": 2,
+    "why": "He passed at Goindwal Sahib at the age of about ninety-five."
+   },
+   {
+    "question": "Into how many manjis did Guru Amar Das Ji divide the community?",
+    "options": [
+     "Five",
+     "Twelve",
+     "Twenty-two",
+     "Eighty-four"
+    ],
+    "answer": 2,
+    "why": "He divided the growing community into twenty-two manjis."
+   },
+   {
+    "question": "What did Guru Amar Das Ji ask the sangat to do instead of weeping for him?",
+    "options": [
+     "Keep silence",
+     "Light lamps",
+     "Hold a fast",
+     "Sing kirtan"
+    ],
+    "answer": 3,
+    "why": "He asked that no one weep for him, but that kirtan be sung instead."
+   }
+  ],
+  "quizTopic": "guru-amar-das-ji"
  },
  {
   "id": "joti-jot-purab-guru-ram-das-ji",
@@ -823,7 +1687,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Gurdwara_Baoli_Sahib%2C_Goindwal%2C_circa_late_19th_or_early_20th_century.jpg?width=1280",
-  "imageCaption": "Gurdwara Baoli Sahib, Goindwal, around 1900"
+  "imageCaption": "Gurdwara Baoli Sahib, Goindwal, around 1900",
+  "quiz": [
+   {
+    "question": "About how long was Guru Ram Das Ji the Guru?",
+    "options": [
+     "Seven years",
+     "Two years",
+     "Twenty-two years",
+     "Thirty-eight years"
+    ],
+    "answer": 0,
+    "why": "He was forty-seven and had been Guru for about seven years."
+   },
+   {
+    "question": "Craftsmen of how many trades did Guru Ram Das Ji invite to settle in Amritsar?",
+    "options": [
+     "Twelve",
+     "Twenty-two",
+     "Fifty-two",
+     "Eighty-four"
+    ],
+    "answer": 2,
+    "why": "He invited traders and craftsmen of fifty-two trades; Guru Bazaar still stands."
+   },
+   {
+    "question": "What was Amritsar called before Ramdaspur?",
+    "options": [
+     "Kartarpur",
+     "Chakk Nanaki",
+     "Guru Ka Chakk",
+     "Talwandi"
+    ],
+    "answer": 2,
+    "why": "The town was first called Guru Ka Chakk, then Ramdaspur, and grew into Amritsar."
+   }
+  ],
+  "quizTopic": "guru-ram-das-ji"
  },
  {
   "id": "joti-jot-purab-guru-hargobind-sahib-ji",
@@ -852,7 +1752,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Patalpuri_Sahib_Kiratpur_India.jpg?width=1280",
-  "imageCaption": "Gurdwara Patalpuri Sahib, Kiratpur, where the last rites of Sri Guru Hargobind Sahib Ji took place"
+  "imageCaption": "Gurdwara Patalpuri Sahib, Kiratpur, where the last rites of Sri Guru Hargobind Sahib Ji took place",
+  "quiz": [
+   {
+    "question": "Where did Guru Hargobind Sahib Ji complete his life on earth?",
+    "options": [
+     "Amritsar",
+     "Kartarpur",
+     "Gwalior",
+     "Kiratpur Sahib"
+    ],
+    "answer": 3,
+    "why": "He passed at Kiratpur Sahib, on the banks of the Sutlej, in 1644."
+   },
+   {
+    "question": "How many battles of defence did Guru Hargobind Sahib Ji fight?",
+    "options": [
+     "Two",
+     "Four",
+     "Seven",
+     "Fourteen"
+    ],
+    "answer": 1,
+    "why": "He fought four battles of defence against Mughal forces."
+   },
+   {
+    "question": "Which gurdwara at Kiratpur marks where his last rites took place?",
+    "options": [
+     "Gurdwara Bangla Sahib",
+     "Gurdwara Patalpuri Sahib",
+     "Gurdwara Bala Sahib",
+     "Gurdwara Sis Ganj Sahib"
+    ],
+    "answer": 1,
+    "why": "Gurdwara Patalpuri Sahib, on the bank of the Sutlej."
+   }
+  ],
+  "quizTopic": "guru-hargobind-sahib-ji"
  },
  {
   "id": "joti-jot-purab-guru-har-rai-sahib-ji",
@@ -885,7 +1821,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Charan_Kamal%2C_Kiratpur_Sahib%2C_Punjab.jpg?width=1280",
-  "imageCaption": "Gurdwara Charan Kamal, Kiratpur Sahib"
+  "imageCaption": "Gurdwara Charan Kamal, Kiratpur Sahib",
+  "quiz": [
+   {
+    "question": "What did Guru Har Rai Sahib Ji keep at Kiratpur Sahib besides gardens?",
+    "options": [
+     "A mint",
+     "A fort",
+     "A dispensary of herbal medicines",
+     "A printing press"
+    ],
+    "answer": 2,
+    "why": "He kept gardens, a small zoo and a dispensary of herbal medicines open to anyone."
+   },
+   {
+    "question": "What did the Guru say when he sent herbs to heal Dara Shikoh?",
+    "options": [
+     "Medicine is for Sikhs first",
+     "Enemies must be forgiven once",
+     "The emperor must come himself",
+     "A tree gives shade even to the one who cuts it"
+    ],
+    "answer": 3,
+    "why": "He said that a tree gives shade even to the one who cuts it."
+   },
+   {
+    "question": "Which ruling families later descended from Phul, whom the Guru blessed?",
+    "options": [
+     "Patiala, Nabha and Jind",
+     "Kapurthala and Faridkot",
+     "Lahore and Multan",
+     "Amber and Jaipur"
+    ],
+    "answer": 0,
+    "why": "From Phul the ruling families of Patiala, Nabha and Jind later descended."
+   }
+  ],
+  "quizTopic": "guru-har-rai-ji"
  },
  {
   "id": "joti-jot-purab-guru-harkrishan-sahib-ji",
@@ -919,7 +1891,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Front_view_of_Gurudwara_Bangla_Sahib%2C_Delhi.jpg?width=1280",
-  "imageCaption": "Gurdwara Bangla Sahib, Delhi, the bungalow where Sri Guru Harkrishan Sahib Ji stayed"
+  "imageCaption": "Gurdwara Bangla Sahib, Delhi, the bungalow where Sri Guru Harkrishan Sahib Ji stayed",
+  "quiz": [
+   {
+    "question": "Whose bungalow did Guru Harkrishan Sahib Ji stay at in Delhi?",
+    "options": [
+     "Dara Shikoh's",
+     "Raja Jai Singh of Amber's",
+     "Ram Rai's",
+     "Bhai Makhan Shah's"
+    ],
+    "answer": 1,
+    "why": "Raja Jai Singh of Amber offered his bungalow, where Gurdwara Bangla Sahib now stands."
+   },
+   {
+    "question": "What did the Guru give to the sick in Delhi?",
+    "options": [
+     "Herbal medicine",
+     "Food from the langar",
+     "Water from the well at the bungalow",
+     "Ash from a fire"
+    ],
+    "answer": 2,
+    "why": "He comforted the sick of every faith and gave them water from the well at the bungalow."
+   },
+   {
+    "question": "Where on the Yamuna did his last rites take place?",
+    "options": [
+     "At Chandni Chowk",
+     "At Majnu Ka Tilla",
+     "At Rakab Ganj",
+     "Where Gurdwara Bala Sahib stands"
+    ],
+    "answer": 3,
+    "why": "His last rites took place on the bank of the Yamuna, where Gurdwara Bala Sahib now stands."
+   }
+  ],
+  "quizTopic": "guru-har-krishan-ji"
  },
  {
   "id": "joti-jot-purab-guru-gobind-singh-ji",
@@ -952,7 +1960,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hazur_Sahib%2C_Nanded%2C_Maharashtra%2C_September_2012.jpg?width=1280",
-  "imageCaption": "Takht Sachkhand Sri Hazur Sahib, Nanded, where Sri Guru Gobind Singh Ji completed his life"
+  "imageCaption": "Takht Sachkhand Sri Hazur Sahib, Nanded, where Sri Guru Gobind Singh Ji completed his life",
+  "quiz": [
+   {
+    "question": "Whom did Guru Gobind Singh Ji meet at Nanded and send to Punjab?",
+    "options": [
+     "Madho Das Bairagi, who became Banda Singh",
+     "Bhai Mani Singh",
+     "Baba Deep Singh",
+     "Bhai Daya Singh"
+    ],
+    "answer": 0,
+    "why": "The ascetic Madho Das Bairagi became his Sikh, took the name Banda Singh, and was sent to lead the Khalsa."
+   },
+   {
+    "question": "What made the Guru's stitched wound open again?",
+    "options": [
+     "A fall from his horse",
+     "Drawing a heavy bow",
+     "A second attack",
+     "A long journey"
+    ],
+    "answer": 1,
+    "why": "The wound opened again when the Guru drew a heavy bow."
+   },
+   {
+    "question": "Which Takht stands where Guru Gobind Singh Ji passed?",
+    "options": [
+     "Takht Sri Kesgarh Sahib",
+     "Takht Sri Damdama Sahib",
+     "Takht Sachkhand Sri Hazur Sahib",
+     "Takht Sri Patna Sahib"
+    ],
+    "answer": 2,
+    "why": "Takht Sachkhand Sri Hazur Sahib, one of the five Takhts, stands at the place."
+   }
+  ],
+  "quizTopic": "guru-gobind-singh-ji"
  },
  {
   "id": "bhai-mardana-ji-akal-chalana",
@@ -986,7 +2030,43 @@
   "layout": "calendar",
   "label": "Joti Jot",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What instrument did Bhai Mardana Ji play?",
+    "options": [
+     "The tabla",
+     "The sarangi",
+     "The dhol",
+     "The rabab"
+    ],
+    "answer": 3,
+    "why": "He carried the rabab and set the Guru's bani to music."
+   },
+   {
+    "question": "How much older was Bhai Mardana Ji than Guru Nanak Dev Ji?",
+    "options": [
+     "About ten years",
+     "Two years",
+     "Twenty years",
+     "He was younger"
+    ],
+    "answer": 0,
+    "why": "Born in 1459, he was about ten years older than the Guru."
+   },
+   {
+    "question": "What were Bhai Mardana Ji's descendants, who sang kirtan for centuries, called?",
+    "options": [
+     "The dhadis",
+     "The rababis",
+     "The ragis",
+     "The granthis"
+    ],
+    "answer": 1,
+    "why": "His descendants, the rababis, kept singing kirtan at Sikh shrines for centuries."
+   }
+  ],
+  "quizTopic": "sikh-history"
  },
  {
   "id": "shaheedi-purab-guru-arjan-dev-ji",
@@ -1020,7 +2100,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Dera_Sahib_Lahore.jpg?width=1280",
-  "imageCaption": "Gurdwara Dera Sahib, Lahore, beside the place where Sri Guru Arjan Dev Ji was martyred"
+  "imageCaption": "Gurdwara Dera Sahib, Lahore, beside the place where Sri Guru Arjan Dev Ji was martyred",
+  "quiz": [
+   {
+    "question": "In which city was Sri Guru Arjan Dev Ji martyred?",
+    "options": [
+     "Delhi",
+     "Sirhind",
+     "Lahore",
+     "Amritsar"
+    ],
+    "answer": 2,
+    "why": "He was martyred in Lahore in 1606, the first Guru to give his life."
+   },
+   {
+    "question": "Who offered to intervene for the Guru, and was asked not to?",
+    "options": [
+     "Khusrau",
+     "Bhai Gurdas Ji",
+     "Baba Budha Ji",
+     "Mian Mir"
+    ],
+    "answer": 3,
+    "why": "The saint Mian Mir offered to intervene; the Guru accepted the Divine Will as sweet."
+   },
+   {
+    "question": "Why do Sikhs set up chhabeels on this day?",
+    "options": [
+     "Because the Guru was tortured in the burning summer heat",
+     "To mark Vaisakhi",
+     "To collect offerings",
+     "To welcome Nagar Kirtans"
+    ],
+    "answer": 0,
+    "why": "Because the Guru was tortured in the heat of summer, Sikhs serve cold sweetened water to every passer-by."
+   }
+  ],
+  "quizTopic": "guru-arjan-dev-ji"
  },
  {
   "id": "shaheedi-purab-guru-tegh-bahadur-ji",
@@ -1054,7 +2170,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_Sis_Ganj_Sahib_in_Old_Delhi_03.jpg?width=1280",
-  "imageCaption": "Gurdwara Sis Ganj Sahib, Chandni Chowk, where Sri Guru Tegh Bahadur Sahib Ji was martyred"
+  "imageCaption": "Gurdwara Sis Ganj Sahib, Chandni Chowk, where Sri Guru Tegh Bahadur Sahib Ji was martyred",
+  "quiz": [
+   {
+    "question": "What do Sikhs call Sri Guru Tegh Bahadur Sahib Ji?",
+    "options": [
+     "Bal Guru",
+     "Hind di Chadar, the shield of India",
+     "Sacha Padshah of Delhi",
+     "Guru of the Khalsa"
+    ],
+    "answer": 1,
+    "why": "He gave his life for the right of others to practise their faith, and is remembered as Hind di Chadar."
+   },
+   {
+    "question": "Who took the Guru's body home and set the house alight to cremate it?",
+    "options": [
+     "Bhai Jaita Ji",
+     "Bhai Dyala Ji",
+     "Bhai Lakhi Shah Vanjara",
+     "Bhai Makhan Shah"
+    ],
+    "answer": 2,
+    "why": "Bhai Lakhi Shah Vanjara took the body to his house and set it alight."
+   },
+   {
+    "question": "Which gurdwara marks the place of the Guru's martyrdom?",
+    "options": [
+     "Gurdwara Rakab Ganj Sahib",
+     "Gurdwara Bangla Sahib",
+     "Gurdwara Bala Sahib",
+     "Gurdwara Sis Ganj Sahib"
+    ],
+    "answer": 3,
+    "why": "Gurdwara Sis Ganj Sahib marks the martyrdom; Rakab Ganj Sahib the cremation."
+   }
+  ],
+  "quizTopic": "guru-tegh-bahadur-ji"
  },
  {
   "id": "shaheedi-bhai-mati-das-sati-das-dyala-ji",
@@ -1087,7 +2239,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_Sis_Ganj_Sahib_in_Old_Delhi_02.jpg?width=1280",
-  "imageCaption": "Gurdwara Sis Ganj Sahib, Delhi, near which the three Sikhs were martyred"
+  "imageCaption": "Gurdwara Sis Ganj Sahib, Delhi, near which the three Sikhs were martyred",
+  "quiz": [
+   {
+    "question": "What was Bhai Mati Das Ji's service to the Guru?",
+    "options": [
+     "Diwan, the Guru's steward",
+     "Scribe of Persian",
+     "Rababi",
+     "Granthi"
+    ],
+    "answer": 0,
+    "why": "Bhai Mati Das Ji was the Guru's diwan; his brother Bhai Sati Das Ji wrote Persian."
+   },
+   {
+    "question": "What did Bhai Mati Das Ji recite while he was sawn apart?",
+    "options": [
+     "Sukhmani Sahib",
+     "Japji Sahib",
+     "Anand Sahib",
+     "Rehras Sahib"
+    ],
+    "answer": 1,
+    "why": "He recited Japji Sahib as long as he could."
+   },
+   {
+    "question": "How was Bhai Dyala Ji put to death?",
+    "options": [
+     "Sawn apart",
+     "Burned in oiled cotton",
+     "Boiled alive in a cauldron",
+     "Beheaded"
+    ],
+    "answer": 2,
+    "why": "Bhai Dyala Ji was boiled alive in a cauldron."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-bhai-jaita-ji-bhai-jivan-singh",
@@ -1120,7 +2308,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_Sisganj_Sahib.JPG?width=1280",
-  "imageCaption": "Gurdwara Sis Ganj Sahib, Anandpur Sahib, where the Guru's head was cremated"
+  "imageCaption": "Gurdwara Sis Ganj Sahib, Anandpur Sahib, where the Guru's head was cremated",
+  "quiz": [
+   {
+    "question": "What did Bhai Jaita Ji carry from Delhi to Anandpur Sahib?",
+    "options": [
+     "The Guru's sword",
+     "A letter from the Guru",
+     "The Adi Granth",
+     "The Guru's head"
+    ],
+    "answer": 3,
+    "why": "In the confusion of a storm he took up the Guru's head and carried it in secret to Anandpur Sahib."
+   },
+   {
+    "question": "What did Guru Gobind Singh Ji say when he received him?",
+    "options": [
+     "Rangrete Guru ke bete",
+     "Waheguru ji ka Khalsa",
+     "Guru ladho re",
+     "Sat Sri Akal"
+    ],
+    "answer": 0,
+    "why": "He blessed him with the words Rangrete Guru ke bete, the Rangretas are the Guru's own sons."
+   },
+   {
+    "question": "Where did Bhai Jivan Singh Ji fall fighting in 1704?",
+    "options": [
+     "Sirhind",
+     "Chamkaur Sahib",
+     "Muktsar",
+     "Anandpur Sahib"
+    ],
+    "answer": 1,
+    "why": "He fell fighting at Chamkaur Sahib, holding back the Mughal army."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "saka-chamkaur-sahib",
@@ -1152,7 +2376,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Sri_Katalgarh_Sahib.JPG?width=1280",
-  "imageCaption": "Gurdwara Qatalgarh Sahib, Chamkaur, where the elder Sahibzade fell"
+  "imageCaption": "Gurdwara Qatalgarh Sahib, Chamkaur, where the elder Sahibzade fell",
+  "quiz": [
+   {
+    "question": "Which two Sahibzade gave their lives at Chamkaur Sahib?",
+    "options": [
+     "Baba Zorawar Singh Ji and Baba Fateh Singh Ji",
+     "Baba Ajit Singh Ji and Baba Fateh Singh Ji",
+     "Baba Ajit Singh Ji and Baba Jujhar Singh Ji",
+     "Baba Jujhar Singh Ji and Baba Zorawar Singh Ji"
+    ],
+    "answer": 2,
+    "why": "The two elder Sahibzade, Baba Ajit Singh Ji and Baba Jujhar Singh Ji, fell at Chamkaur."
+   },
+   {
+    "question": "In what groups did the Singhs go out of the garhi to fight?",
+    "options": [
+     "Groups of two",
+     "All together",
+     "Groups of ten",
+     "Groups of five"
+    ],
+    "answer": 3,
+    "why": "With few weapons left, the Singhs went out in groups of five."
+   },
+   {
+    "question": "Which gurdwara marks where the Sahibzade and the Singhs fell?",
+    "options": [
+     "Gurdwara Qatalgarh Sahib",
+     "Gurdwara Garhi Sahib",
+     "Gurdwara Fatehgarh Sahib",
+     "Gurdwara Jyoti Sarup"
+    ],
+    "answer": 0,
+    "why": "Gurdwara Qatalgarh Sahib marks the place; Gurdwara Garhi Sahib the fortress."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "shaheedi-bhai-sangat-singh-ji",
@@ -1185,7 +2445,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chamkaur_Sahib.jpg?width=1280",
-  "imageCaption": "Chamkaur Sahib, Rupnagar district, Punjab"
+  "imageCaption": "Chamkaur Sahib, Rupnagar district, Punjab",
+  "quiz": [
+   {
+    "question": "Why did Bhai Sangat Singh Ji stay in the garhi in the Guru's place?",
+    "options": [
+     "He was wounded",
+     "So the army would believe the Guru was still inside",
+     "To guard the Granth",
+     "He refused to leave"
+    ],
+    "answer": 1,
+    "why": "He stayed so the army outside would believe the Guru was still within."
+   },
+   {
+    "question": "What did the Guru place on Bhai Sangat Singh Ji?",
+    "options": [
+     "His seli",
+     "His sword and shield",
+     "His kalgi and dress",
+     "A rumala"
+    ],
+    "answer": 2,
+    "why": "He placed his kalgi, the plume he wore, and his dress on Bhai Sangat Singh Ji."
+   },
+   {
+    "question": "Toward which forest did the Guru get away?",
+    "options": [
+     "The Lakhi jungle",
+     "The Kup forest",
+     "The Shivalik forest",
+     "The Machhiwara forest"
+    ],
+    "answer": 3,
+    "why": "The hours gained let the Guru get away towards the Machhiwara forest."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "saka-sirhind-chhote-sahibzade-mata-gujri-ji",
@@ -1221,7 +2517,43 @@
   "layout": "photo",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Fatehgarh_Sahib.jpg?width=1280",
-  "imageCaption": "Gurdwara Fatehgarh Sahib, Sirhind, where the younger Sahibzade were martyred"
+  "imageCaption": "Gurdwara Fatehgarh Sahib, Sirhind, where the younger Sahibzade were martyred",
+  "quiz": [
+   {
+    "question": "Who betrayed Mata Gujri Ji and the youngest Sahibzade?",
+    "options": [
+     "Gangu, their former cook",
+     "Wazir Khan",
+     "Sucha Nand",
+     "Moti Ram Mehra"
+    ],
+    "answer": 0,
+    "why": "Their former cook, Gangu, sheltered them at Saheri and betrayed them for a reward."
+   },
+   {
+    "question": "Who protested at Sirhind that children should not be punished for their father?",
+    "options": [
+     "Diwan Todar Mal",
+     "Sher Mohammad Khan, the Nawab of Malerkotla",
+     "Bhai Moti Ram Mehra",
+     "Pir Budhu Shah"
+    ],
+    "answer": 1,
+    "why": "The Nawab of Malerkotla's protest is still honoured as the haa da naara."
+   },
+   {
+    "question": "How did Diwan Todar Mal buy the land for the cremation?",
+    "options": [
+     "With a horse and a sword",
+     "With his house in Sirhind",
+     "By covering it with gold coins",
+     "With a year's harvest"
+    ],
+    "answer": 2,
+    "why": "He bought the land by covering it with gold coins."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-baba-banda-singh-bahadur",
@@ -1254,7 +2586,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was Banda Singh Bahadur's name as an ascetic at Nanded?",
+    "options": [
+     "Lachhman Das",
+     "Sukha Das",
+     "Ram Das",
+     "Madho Das"
+    ],
+    "answer": 3,
+    "why": "Born Lachhman Dev, he became the ascetic Madho Das."
+   },
+   {
+    "question": "Where did Banda Singh Bahadur defeat Wazir Khan in 1710?",
+    "options": [
+     "Chappar Chiri",
+     "Samana",
+     "Gurdas Nangal",
+     "Lohgarh"
+    ],
+    "answer": 0,
+    "why": "In May 1710 he defeated Wazir Khan at Chappar Chiri and took Sirhind."
+   },
+   {
+    "question": "What did Banda Singh Bahadur do with the zamindari system?",
+    "options": [
+     "Strengthened it",
+     "Abolished it, giving land to those who tilled it",
+     "Gave it to the misls",
+     "Left it unchanged"
+    ],
+    "answer": 1,
+    "why": "He abolished the zamindari system and gave land to those who tilled it."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-purab-bhai-mani-singh-ji",
@@ -1288,7 +2656,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was Bhai Mani Singh Ji's work at Damdama Sahib in 1706?",
+    "options": [
+     "Building the Takht",
+     "Leading the Khalsa army",
+     "Scribe of Sri Guru Granth Sahib Ji",
+     "Teaching gatka"
+    ],
+    "answer": 2,
+    "why": "He wrote out Sri Guru Granth Sahib Ji as the Guru dictated, adding the bani of Sri Guru Tegh Bahadur Sahib Ji."
+   },
+   {
+    "question": "Who sent Bhai Mani Singh Ji to Amritsar as granthi?",
+    "options": [
+     "Baba Deep Singh Ji",
+     "Mata Sahib Kaur Ji",
+     "Banda Singh Bahadur",
+     "Mata Sundari Ji"
+    ],
+    "answer": 3,
+    "why": "After the Guru, Mata Sundari Ji sent him to Amritsar as granthi of Sri Harmandir Sahib."
+   },
+   {
+    "question": "For which festival did Bhai Mani Singh Ji ask permission for Sikhs to gather?",
+    "options": [
+     "Diwali",
+     "Hola Mohalla",
+     "Vaisakhi",
+     "Maghi"
+    ],
+    "answer": 0,
+    "why": "He sought permission for Sikhs to gather at Amritsar for Diwali in 1738."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "bhai-taru-singh-ji",
@@ -1322,7 +2726,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "Where was Bhai Taru Singh Ji born?",
+    "options": [
+     "Pahuwind",
+     "Poohla, near Amritsar",
+     "Lil",
+     "Kariala"
+    ],
+    "answer": 1,
+    "why": "He was born in 1720 at Poohla, a village near Amritsar."
+   },
+   {
+    "question": "What did Bhai Taru Singh Ji do that led to his arrest?",
+    "options": [
+     "Fought in a misl",
+     "Refused to pay tax",
+     "Shared food and shelter with Singhs in hiding",
+     "Rebuilt a gurdwara"
+    ],
+    "answer": 2,
+    "why": "He quietly gave food and shelter to the Singhs hiding in the forests."
+   },
+   {
+    "question": "What did Bhai Taru Singh Ji answer when told his kes would be cut?",
+    "options": [
+     "That he would pay a fine",
+     "That he would ask the Guru",
+     "That he would leave Punjab",
+     "That his hair would go with his scalp"
+    ],
+    "answer": 3,
+    "why": "He answered that his hair would go with his scalp, and asked for no other mercy."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "baba-deep-singh-ji",
@@ -1357,7 +2797,43 @@
   "layout": "photo",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Gurdwara_Shaheed_Baba_Deep_Singh_Ji%2C_Amritsar%2C_by_Jasleen_Kaur%2C_11_December_2008.jpg?width=1280",
-  "imageCaption": "Gurdwara Shaheed Baba Deep Singh Ji, Amritsar, at the place where he fell"
+  "imageCaption": "Gurdwara Shaheed Baba Deep Singh Ji, Amritsar, at the place where he fell",
+  "quiz": [
+   {
+    "question": "Which misl did Baba Deep Singh Ji lead?",
+    "options": [
+     "The Shaheedan Misl",
+     "The Ahluwalia Misl",
+     "The Ramgarhia Misl",
+     "The Sukerchakia Misl"
+    ],
+    "answer": 0,
+    "why": "He led the Shaheedan Misl, its members sworn to give their lives for the Panth."
+   },
+   {
+    "question": "What was the centre of learning at Damdama Sahib remembered as?",
+    "options": [
+     "The Akal Bunga",
+     "The Guru Ki Kashi",
+     "The Darbar Sahib",
+     "The Thara Sahib"
+    ],
+    "answer": 1,
+    "why": "He taught at the centre of learning at Damdama Sahib, remembered as the Guru Ki Kashi."
+   },
+   {
+    "question": "How old was Baba Deep Singh Ji when he set out for Amritsar in 1757?",
+    "options": [
+     "Fifty",
+     "Sixty",
+     "Seventy-five",
+     "Ninety"
+    ],
+    "answer": 2,
+    "why": "Then seventy-five, he vowed to celebrate Diwali at Amritsar."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "shaheedi-baba-gurbakhsh-singh-ji",
@@ -1391,7 +2867,43 @@
   "layout": "photo",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_baba_Gurbax_singh_shahid.JPG?width=1280",
-  "imageCaption": "Gurdwara Shaheed Ganj Baba Gurbakhsh Singh Ji, behind Sri Akal Takht Sahib"
+  "imageCaption": "Gurdwara Shaheed Ganj Baba Gurbakhsh Singh Ji, behind Sri Akal Takht Sahib",
+  "quiz": [
+   {
+    "question": "About how many Singhs stayed with Baba Gurbakhsh Singh Ji to defend Sri Harmandir Sahib?",
+    "options": [
+     "Five",
+     "Thirty",
+     "Three hundred",
+     "Three thousand"
+    ],
+    "answer": 1,
+    "why": "He and about thirty Singhs stayed, knowing they could not win."
+   },
+   {
+    "question": "Who wrote of the few Sikhs who came out to face Abdali's army?",
+    "options": [
+     "Qazi Nur Muhammad",
+     "Bhai Gurdas",
+     "Jahangir",
+     "Mian Mir"
+    ],
+    "answer": 0,
+    "why": "The Persian chronicler Qazi Nur Muhammad, who travelled with Abdali's army."
+   },
+   {
+    "question": "Where is Gurdwara Shaheed Ganj Baba Gurbakhsh Singh Ji?",
+    "options": [
+     "At Gohalwar",
+     "Behind Sri Akal Takht Sahib",
+     "At Kup Rohira",
+     "At Tarn Taran"
+    ],
+    "answer": 1,
+    "why": "It stands behind Sri Akal Takht Sahib, where they were cremated."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "wadda-ghallughara-kup-rohira",
@@ -1425,7 +2937,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What does Wadda Ghallughara mean?",
+    "options": [
+     "The great victory",
+     "The great march",
+     "The great holocaust",
+     "The great council"
+    ],
+    "answer": 2,
+    "why": "The Wadda Ghallughara, the great holocaust, took place on 5 February 1762."
+   },
+   {
+    "question": "Who led the Khalsa that formed a ring around the caravan?",
+    "options": [
+     "Baba Deep Singh and Banda Singh",
+     "Bhai Mani Singh and Bhai Taru Singh",
+     "Jassa Singh Ramgarhia and Baghel Singh",
+     "Jassa Singh Ahluwalia and Charat Singh Sukerchakia"
+    ],
+    "answer": 3,
+    "why": "Jassa Singh Ahluwalia and Charat Singh Sukerchakia led the Khalsa that ringed the caravan."
+   },
+   {
+    "question": "How soon did the Khalsa rule Sirhind after the Wadda Ghallughara?",
+    "options": [
+     "Within two years",
+     "Within ten years",
+     "After fifty years",
+     "Never"
+    ],
+    "answer": 0,
+    "why": "Within months the Khalsa regrouped, and within two years they ruled Sirhind."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-bhai-subeg-singh-bhai-shahbaz-singh",
@@ -1454,7 +3002,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was the charkhri?",
+    "options": [
+     "A spinning wheel for cotton",
+     "A wheel set with blades",
+     "A water wheel at a well",
+     "A prayer wheel"
+    ],
+    "answer": 1,
+    "why": "Father and son were put to death on the charkhri, a wheel set with blades."
+   },
+   {
+    "question": "To whom did the Khalsa give the title of Nawab, carried by Bhai Subeg Singh?",
+    "options": [
+     "Jassa Singh Ahluwalia",
+     "Baba Deep Singh",
+     "Kapur Singh",
+     "Charat Singh"
+    ],
+    "answer": 2,
+    "why": "The Khalsa conferred the title on Kapur Singh, remembered as Nawab Kapur Singh."
+   },
+   {
+    "question": "How old was Bhai Shahbaz Singh when he was arrested?",
+    "options": [
+     "About twelve",
+     "About eighteen",
+     "About twenty-five",
+     "About thirty"
+    ],
+    "answer": 1,
+    "why": "He was a bright boy of about eighteen, studying with a qazi."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "saka-nankana-sahib-1921",
@@ -1488,7 +3072,43 @@
   "layout": "photo",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Gurdwara_Janam_Asthan_in_Nankana_Sahib%2C_Pakistan._05.jpg?width=1280",
-  "imageCaption": "Gurdwara Janam Asthan, Nankana Sahib, the site of the saka"
+  "imageCaption": "Gurdwara Janam Asthan, Nankana Sahib, the site of the saka",
+  "quiz": [
+   {
+    "question": "Which mahant controlled Gurdwara Janam Asthan in 1921?",
+    "options": [
+     "Mahant Narain Das",
+     "Mahant Sunder Das",
+     "Mahant Kirpa Ram",
+     "Mahant Hari Das"
+    ],
+    "answer": 0,
+    "why": "Mahant Narain Das was notorious for the misconduct at the shrine."
+   },
+   {
+    "question": "Who led the peaceful jatha into the gurdwara?",
+    "options": [
+     "Bhai Dalip Singh Ji",
+     "Bhai Lachhman Singh Dharowali",
+     "Master Tara Singh",
+     "Bhai Kartar Singh"
+    ],
+    "answer": 1,
+    "why": "The jatha was led by Bhai Lachhman Singh Dharowali."
+   },
+   {
+    "question": "Which law followed from the Gurdwara Reform Movement in 1925?",
+    "options": [
+     "The Punjab Land Act",
+     "The Anand Marriage Act",
+     "The Sikh Gurdwaras Act",
+     "The Government of India Act"
+    ],
+    "answer": 2,
+    "why": "The reform movement led to the Sikh Gurdwaras Act of 1925."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "shaheedi-kartar-singh-sarabha",
@@ -1521,7 +3141,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "How old was Kartar Singh Sarabha when he was hanged?",
+    "options": [
+     "Nineteen",
+     "Twenty-three",
+     "Twenty-nine",
+     "Thirty-five"
+    ],
+    "answer": 0,
+    "why": "He was hanged in Lahore on 16 November 1915, aged nineteen."
+   },
+   {
+    "question": "Which party did Kartar Singh Sarabha join in America?",
+    "options": [
+     "The Ghadar Party",
+     "The Akali Dal",
+     "The Naujawan Bharat Sabha",
+     "The Indian National Congress"
+    ],
+    "answer": 0,
+    "why": "He joined the Ghadar Party when it was founded in 1913."
+   },
+   {
+    "question": "Who later kept Kartar Singh Sarabha's photograph as his guide?",
+    "options": [
+     "Udham Singh",
+     "Bhagat Singh",
+     "Lala Lajpat Rai",
+     "Master Tara Singh"
+    ],
+    "answer": 1,
+    "why": "Bhagat Singh kept his photograph and spoke of him as his guide."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-udham-singh",
@@ -1554,7 +3210,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jallianwala_Bagh_Memorial_in_Amritsar.jpg?width=1280",
-  "imageCaption": "The Jallianwala Bagh memorial, Amritsar"
+  "imageCaption": "The Jallianwala Bagh memorial, Amritsar",
+  "quiz": [
+   {
+    "question": "Where did Udham Singh grow up?",
+    "options": [
+     "At Sunam with his parents",
+     "In Lahore Central Jail",
+     "At the Central Khalsa Orphanage, Amritsar",
+     "In London"
+    ],
+    "answer": 2,
+    "why": "He and his brother were raised at the Central Khalsa Orphanage in Amritsar."
+   },
+   {
+    "question": "What name did Udham Singh give at his trial?",
+    "options": [
+     "Bhagat Singh",
+     "Kartar Singh",
+     "Sher Singh",
+     "Ram Mohammad Singh Azad"
+    ],
+    "answer": 3,
+    "why": "He gave his name as Ram Mohammad Singh Azad, joining the names of India's faiths."
+   },
+   {
+    "question": "Where were Udham Singh's remains cremated in 1974?",
+    "options": [
+     "Sunam",
+     "Amritsar",
+     "Lahore",
+     "Delhi"
+    ],
+    "answer": 0,
+    "why": "His remains were brought back to India and cremated at Sunam."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-bhagat-singh",
@@ -1583,7 +3275,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "With whom was Bhagat Singh hanged on 23 March 1931?",
+    "options": [
+     "Batukeshwar Dutt and Kartar Singh",
+     "Sukhdev and Rajguru",
+     "Udham Singh and Sukhdev",
+     "Lala Lajpat Rai and Rajguru"
+    ],
+    "answer": 1,
+    "why": "He was hanged with Sukhdev Thapar and Shivaram Rajguru."
+   },
+   {
+    "question": "Where is Bhagat Singh's family's ancestral home?",
+    "options": [
+     "Sunam",
+     "Sarabha",
+     "Khatkar Kalan",
+     "Hussainiwala"
+    ],
+    "answer": 2,
+    "why": "Born at Banga, his family's ancestral home was Khatkar Kalan in Punjab."
+   },
+   {
+    "question": "Where does the National Martyrs Memorial stand?",
+    "options": [
+     "Jallianwala Bagh",
+     "Khatkar Kalan",
+     "Lahore",
+     "Hussainiwala, on the Sutlej"
+    ],
+    "answer": 3,
+    "why": "Their bodies were cremated near Hussainiwala, where the memorial now stands."
+   }
+  ],
+  "quizTopic": "sikh-banis"
  },
  {
   "id": "shaheedi-saka-paonta-sahib",
@@ -1617,7 +3345,43 @@
   "layout": "photo",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GURUDWARA_SRI_PAONTA_SAHIB.jpg?width=1280",
-  "imageCaption": "Gurdwara Sri Paonta Sahib, Sirmaur, Himachal Pradesh"
+  "imageCaption": "Gurdwara Sri Paonta Sahib, Sirmaur, Himachal Pradesh",
+  "quiz": [
+   {
+    "question": "On which river does Paonta Sahib stand?",
+    "options": [
+     "The Yamuna",
+     "The Sutlej",
+     "The Beas",
+     "The Ravi"
+    ],
+    "answer": 0,
+    "why": "Paonta Sahib stands on the banks of the Yamuna, in Sirmaur district."
+   },
+   {
+    "question": "How many poets did Guru Gobind Singh Ji gather at Paonta Sahib?",
+    "options": [
+     "Twelve",
+     "Twenty-two",
+     "Fifty-two",
+     "One hundred"
+    ],
+    "answer": 2,
+    "why": "He gathered fifty-two poets at his court; the Kavi Darbar Asthan still stands."
+   },
+   {
+    "question": "Who fought beside the Sikhs at Bhangani in 1688?",
+    "options": [
+     "Banda Singh Bahadur",
+     "The Raja of Sirmaur",
+     "Pir Budhu Shah and his sons",
+     "The Nawab of Malerkotla"
+    ],
+    "answer": 2,
+    "why": "Pir Budhu Shah and his sons and disciples fought beside the Sikhs, who won."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "ghallughara-1984-akal-takht-sahib",
@@ -1651,7 +3415,43 @@
   "layout": "photo",
   "label": "Shaheedi",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GURUDWARA_SRI_AKAL_TAKHT_SAHIB.jpg?width=1280",
-  "imageCaption": "Sri Akal Takht Sahib, Amritsar, rebuilt after 1984"
+  "imageCaption": "Sri Akal Takht Sahib, Amritsar, rebuilt after 1984",
+  "quiz": [
+   {
+    "question": "What do Sikhs call the events of June 1984?",
+    "options": [
+     "The Wadda Ghallughara",
+     "The Saka Nankana",
+     "The Chhota Ghallughara",
+     "The Teeja Ghallughara"
+    ],
+    "answer": 3,
+    "why": "Sikhs remember it as the Teeja Ghallughara, the Third Great Massacre."
+   },
+   {
+    "question": "During which Gurpurab did the operation begin?",
+    "options": [
+     "The Shaheedi Gurpurab of Sri Guru Arjan Dev Ji",
+     "The Prakash Purab of Guru Nanak Dev Ji",
+     "Vaisakhi",
+     "Bandi Chhor Divas"
+    ],
+    "answer": 0,
+    "why": "It began during the Shaheedi Gurpurab of Sri Guru Arjan Dev Ji, when the complex was full of pilgrims."
+   },
+   {
+    "question": "How was Sri Akal Takht Sahib rebuilt?",
+    "options": [
+     "By the government",
+     "By kar seva of the Panth",
+     "By the army",
+     "It was never rebuilt"
+    ],
+    "answer": 1,
+    "why": "Sri Akal Takht Sahib was later rebuilt by kar seva of the Panth."
+   }
+  ],
+  "quizTopic": "five-takhts"
  },
  {
   "id": "sant-jarnail-singh-ji-khalsa-bhindranwale",
@@ -1681,7 +3481,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "Which seminary did Sant Jarnail Singh Ji head from 1977?",
+    "options": [
+     "The Shiromani Akali Dal",
+     "The Khalsa College",
+     "The Damdami Taksal",
+     "The Chief Khalsa Diwan"
+    ],
+    "answer": 2,
+    "why": "He studied at, and in 1977 became head of, the Damdami Taksal."
+   },
+   {
+    "question": "What did he urge young Sikhs to do in his village preaching?",
+    "options": [
+     "Join the army",
+     "Learn Persian",
+     "Move to the cities",
+     "Take Amrit, keep their kes and give up alcohol and drugs"
+    ],
+    "answer": 3,
+    "why": "He urged young Sikhs to take Amrit, keep their kes and give up alcohol and drugs."
+   },
+   {
+    "question": "Where are the Damdami Taksal's headquarters?",
+    "options": [
+     "Mehta Chowk",
+     "Anandpur Sahib",
+     "Talwandi Sabo",
+     "Amritsar"
+    ],
+    "answer": 0,
+    "why": "The days are observed especially at the Damdami Taksal headquarters at Mehta Chowk."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-sant-harchand-singh-longowal",
@@ -1714,7 +3550,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "Which campaign did Sant Harchand Singh Longowal lead from 1982?",
+    "options": [
+     "The Jaito Morcha",
+     "The Dharam Yudh Morcha",
+     "The Punjabi Suba Morcha",
+     "The Guru Ka Bagh Morcha"
+    ],
+    "answer": 1,
+    "why": "From 1982 he led the Dharam Yudh Morcha."
+   },
+   {
+    "question": "With whom did he sign the Punjab Accord in July 1985?",
+    "options": [
+     "Indira Gandhi",
+     "Zail Singh",
+     "Rajiv Gandhi",
+     "V. P. Singh"
+    ],
+    "answer": 2,
+    "why": "He and Prime Minister Rajiv Gandhi signed the Punjab Accord on 24 July 1985."
+   },
+   {
+    "question": "Where was Sant Longowal killed?",
+    "options": [
+     "At Longowal",
+     "In Chandigarh",
+     "In Amritsar",
+     "At a gurdwara in Sherpur, near Sangrur"
+    ],
+    "answer": 3,
+    "why": "He was shot dead while addressing a gathering at a gurdwara in Sherpur."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "shaheedi-bhai-beant-singh",
@@ -1747,7 +3619,43 @@
   "layout": "timeline",
   "label": "Shaheedi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "On which date does the SGPC calendar keep Bhai Beant Singh's shaheedi?",
+    "options": [
+     "6 June",
+     "31 October",
+     "20 August",
+     "1 November"
+    ],
+    "answer": 1,
+    "why": "The SGPC's Nanakshahi calendar keeps 31 October."
+   },
+   {
+    "question": "Where is the Wall of Truth, which remembers those killed in November 1984?",
+    "options": [
+     "At Sri Akal Takht Sahib",
+     "At Gurdwara Rakab Ganj Sahib, Delhi",
+     "At Jallianwala Bagh",
+     "At Anandpur Sahib"
+    ],
+    "answer": 1,
+    "why": "Many Sikhs remember the innocent killed in November 1984 at the Wall of Truth at Gurdwara Rakab Ganj Sahib."
+   },
+   {
+    "question": "Where is the day observed with Ardas, according to the SGPC?",
+    "options": [
+     "At Patna Sahib",
+     "At Hazur Sahib",
+     "At Sri Akal Takht Sahib",
+     "At Damdama Sahib"
+    ],
+    "answer": 2,
+    "why": "The day is observed with Ardas at Sri Akal Takht Sahib."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "sahibzada-baba-ajit-singh-ji",
@@ -1776,7 +3684,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_shri_Chamkaur_sahib_-_panoramio.jpg?width=1280",
-  "imageCaption": "Chamkaur Sahib, where Baba Ajit Singh Ji gave his life"
+  "imageCaption": "Chamkaur Sahib, where Baba Ajit Singh Ji gave his life",
+  "quiz": [
+   {
+    "question": "Where was Sahibzada Baba Ajit Singh Ji born?",
+    "options": [
+     "Anandpur Sahib",
+     "Kiratpur Sahib",
+     "Patna Sahib",
+     "Paonta Sahib"
+    ],
+    "answer": 3,
+    "why": "He was born at Paonta Sahib in 1687 to Mata Sundari Ji."
+   },
+   {
+    "question": "Where did the young Baba Ajit Singh Ji lead a band of Singhs in 1700?",
+    "options": [
+     "To Nuh, to recover what was robbed from a sangat",
+     "To Delhi, to meet the emperor",
+     "To Sirhind, to fight Wazir Khan",
+     "To Lahore, for a wedding"
+    ],
+    "answer": 0,
+    "why": "He led Singhs to Nuh, where Ranghars had robbed a sangat, and recovered what was taken."
+   },
+   {
+    "question": "About how old was Baba Ajit Singh Ji when he fell at Chamkaur?",
+    "options": [
+     "Fourteen",
+     "Eighteen",
+     "Twenty-two",
+     "Twenty-five"
+    ],
+    "answer": 1,
+    "why": "He fell fighting at Chamkaur, aged about eighteen."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "sahibzada-baba-jujhar-singh-ji",
@@ -1805,7 +3749,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_shri_damdama_sahib%2C_chamkaur_sahib_-_panoramio.jpg?width=1280",
-  "imageCaption": "Gurdwara Damdama Sahib, Chamkaur Sahib"
+  "imageCaption": "Gurdwara Damdama Sahib, Chamkaur Sahib",
+  "quiz": [
+   {
+    "question": "Who was the mother of Sahibzada Baba Jujhar Singh Ji?",
+    "options": [
+     "Mata Sundari Ji",
+     "Mata Gujri Ji",
+     "Mata Jito Ji",
+     "Mata Sahib Kaur Ji"
+    ],
+    "answer": 2,
+    "why": "He was born at Anandpur Sahib in 1691 to Mata Jito Ji."
+   },
+   {
+    "question": "What does the name Jujhar mean?",
+    "options": [
+     "One who prays",
+     "One who fights to the last",
+     "One who serves",
+     "One who wins"
+    ],
+    "answer": 1,
+    "why": "His name means one who fights to the last."
+   },
+   {
+    "question": "About how old was Baba Jujhar Singh Ji at Chamkaur?",
+    "options": [
+     "Nine",
+     "Fourteen",
+     "Eighteen",
+     "Twenty"
+    ],
+    "answer": 1,
+    "why": "The boy, about fourteen, fought his way into the enemy ranks before he fell."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "sahibzada-baba-zorawar-singh-ji",
@@ -1834,7 +3814,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fatehgarh_Sahib_as_seen_from_%28thanda_buhrj%29.jpg?width=1280",
-  "imageCaption": "Fatehgarh Sahib seen from the Thanda Burj, where the younger Sahibzade were held"
+  "imageCaption": "Fatehgarh Sahib seen from the Thanda Burj, where the younger Sahibzade were held",
+  "quiz": [
+   {
+    "question": "Who largely raised Sahibzada Baba Zorawar Singh Ji?",
+    "options": [
+     "Mata Sahib Kaur Ji",
+     "His grandmother, Mata Gujri Ji",
+     "Bhai Mani Singh Ji",
+     "Mata Sundari Ji"
+    ],
+    "answer": 1,
+    "why": "He was raised largely by his grandmother, Mata Gujri Ji, who taught the children the bani."
+   },
+   {
+    "question": "What was the cold tower at Sirhind called?",
+    "options": [
+     "The Garhi",
+     "The Qila Mubarak",
+     "The Thanda Burj",
+     "The Bunga"
+    ],
+    "answer": 2,
+    "why": "They were held in the cold Thanda Burj."
+   },
+   {
+    "question": "Whose grandsons did Baba Zorawar Singh Ji say they were, before Wazir Khan?",
+    "options": [
+     "Guru Hargobind Sahib Ji's",
+     "Baba Budha Ji's",
+     "Guru Har Rai Sahib Ji's",
+     "Guru Tegh Bahadur Sahib Ji's"
+    ],
+    "answer": 3,
+    "why": "He answered that they were the grandsons of Guru Tegh Bahadur and would not abandon their faith."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "sahibzada-baba-fateh-singh-ji",
@@ -1863,7 +3879,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sarovar_%28sacred_pool%29_at_Fatehgarh_Sahib_Gurdwara%2C_Punjab%2C_India.jpg?width=1280",
-  "imageCaption": "The sarovar at Gurdwara Fatehgarh Sahib, named after Baba Fateh Singh Ji"
+  "imageCaption": "The sarovar at Gurdwara Fatehgarh Sahib, named after Baba Fateh Singh Ji",
+  "quiz": [
+   {
+    "question": "Which town is named after Sahibzada Baba Fateh Singh Ji?",
+    "options": [
+     "Fatehgarh Sahib",
+     "Fatehabad",
+     "Fatehpur",
+     "Fatehgarh Churian"
+    ],
+    "answer": 0,
+    "why": "The town of Fatehgarh Sahib is named after him."
+   },
+   {
+    "question": "In which year was Baba Fateh Singh Ji born?",
+    "options": [
+     "1687",
+     "1691",
+     "1696",
+     "1699"
+    ],
+    "answer": 3,
+    "why": "He was born at Anandpur Sahib in 1699, the year the Khalsa was created."
+   },
+   {
+    "question": "What did the Government of India name 26 December in 2022?",
+    "options": [
+     "Sahibzade Divas",
+     "Shaheedi Divas",
+     "Veer Bal Diwas",
+     "Khalsa Divas"
+    ],
+    "answer": 2,
+    "why": "In 2022 the Government of India named 26 December Veer Bal Diwas."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "bhai-daya-singh-ji",
@@ -1892,7 +3944,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GURUDWARA_SHRI_KESGARH_SAHIB%2C_ANAND_PUR_SAHIB%2C_PUNJAB.jpg?width=1280",
-  "imageCaption": "Takht Sri Kesgarh Sahib, Anandpur Sahib, where the Khalsa was created"
+  "imageCaption": "Takht Sri Kesgarh Sahib, Anandpur Sahib, where the Khalsa was created",
+  "quiz": [
+   {
+    "question": "Where was Bhai Daya Singh Ji born?",
+    "options": [
+     "Bidar",
+     "Hastinapur",
+     "Jagannath Puri",
+     "Lahore"
+    ],
+    "answer": 3,
+    "why": "He was born Daya Ram in 1661 in Lahore."
+   },
+   {
+    "question": "What does the name Daya mean?",
+    "options": [
+     "Compassion",
+     "Courage",
+     "Righteousness",
+     "Firmness"
+    ],
+    "answer": 0,
+    "why": "Daya Ram became Bhai Daya Singh, his name meaning compassion."
+   },
+   {
+    "question": "Which letter does tradition say Bhai Daya Singh Ji carried to Aurangzeb?",
+    "options": [
+     "The Hukamnama",
+     "The Zafarnama",
+     "The Bachittar Natak",
+     "The Shabad Hazare"
+    ],
+    "answer": 1,
+    "why": "He carried the Guru's letter, the Zafarnama, to the emperor in the Deccan."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "bhai-dharam-singh-ji",
@@ -1921,7 +4009,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anandpur_Sahib_%281%29_02.jpg?width=1280",
-  "imageCaption": "Anandpur Sahib, where Bhai Dharam Singh Ji became one of the Panj Pyare"
+  "imageCaption": "Anandpur Sahib, where Bhai Dharam Singh Ji became one of the Panj Pyare",
+  "quiz": [
+   {
+    "question": "Where was Bhai Dharam Singh Ji born?",
+    "options": [
+     "Dwarka",
+     "Lahore",
+     "Hastinapur, near Meerut",
+     "Bidar"
+    ],
+    "answer": 2,
+    "why": "He was born Dharam Das in 1666 at Hastinapur, near Meerut."
+   },
+   {
+    "question": "What does the name Dharam mean?",
+    "options": [
+     "Steadfast",
+     "Compassion",
+     "Courage",
+     "Righteousness"
+    ],
+    "answer": 3,
+    "why": "He took the name Dharam Singh, his name meaning righteousness."
+   },
+   {
+    "question": "What did Bhai Dharam Singh Ji do at Chamkaur in December 1704?",
+    "options": [
+     "Left the garhi with the Guru",
+     "Fell defending the garhi",
+     "Carried the Granth away",
+     "Went to Sirhind"
+    ],
+    "answer": 0,
+    "why": "He was one of the three Singhs who left the garhi at Chamkaur with the Guru."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "bhai-himmat-singh-ji",
@@ -1950,7 +4074,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Takht_Kesgarh_Sahib%2C_Anandpur_Sahib%2C_Punjab%2C_India%2C_ca.1952_04.jpg?width=1280",
-  "imageCaption": "Takht Kesgarh Sahib, Anandpur Sahib, in about 1952"
+  "imageCaption": "Takht Kesgarh Sahib, Anandpur Sahib, in about 1952",
+  "quiz": [
+   {
+    "question": "Where was Bhai Himmat Singh Ji born?",
+    "options": [
+     "Dwarka",
+     "Jagannath Puri",
+     "Bidar",
+     "Lahore"
+    ],
+    "answer": 1,
+    "why": "He was born Himmat Rai in 1661 at Jagannath Puri, on the coast of Odisha."
+   },
+   {
+    "question": "What service did Himmat Rai do at Anandpur Sahib?",
+    "options": [
+     "Cooked in the langar",
+     "Guarded the gates",
+     "Carried water for the langar and the sangat",
+     "Wrote the Guru's letters"
+    ],
+    "answer": 2,
+    "why": "He came from a family of water-carriers and carried water for the langar and the sangat."
+   },
+   {
+    "question": "What does the name Himmat mean?",
+    "options": [
+     "Truth",
+     "Wisdom",
+     "Compassion",
+     "Courage"
+    ],
+    "answer": 3,
+    "why": "He took the name Himmat Singh, his name meaning courage."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "bhai-mohkam-singh-ji",
@@ -1979,7 +4139,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrance_to_Gate_to_Takht_Sri_Kesgarh_Sahib_at_Night%2C_with_clock_visible_on_top.jpg?width=1280",
-  "imageCaption": "The gate to Takht Sri Kesgarh Sahib, Anandpur Sahib"
+  "imageCaption": "The gate to Takht Sri Kesgarh Sahib, Anandpur Sahib",
+  "quiz": [
+   {
+    "question": "Where was Bhai Mohkam Singh Ji born?",
+    "options": [
+     "Dwarka, in Gujarat",
+     "Bidar",
+     "Hastinapur",
+     "Jagannath Puri"
+    ],
+    "answer": 0,
+    "why": "He was born Mohkam Chand in 1663 at Dwarka, on the coast of Gujarat."
+   },
+   {
+    "question": "What does the name Mohkam mean?",
+    "options": [
+     "Gentle",
+     "Firm and steadfast",
+     "Brave",
+     "Wise"
+    ],
+    "answer": 1,
+    "why": "He took the name Mohkam Singh, his name meaning firm and steadfast."
+   },
+   {
+    "question": "After receiving Amrit, what did the Panj Pyare do?",
+    "options": [
+     "Left for Delhi",
+     "Built Takht Sri Kesgarh Sahib",
+     "Gave Amrit to the Guru himself",
+     "Wrote the rehat"
+    ],
+    "answer": 2,
+    "why": "With the other Pyare, he gave Amrit to the Guru, who asked to be received into the Khalsa."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "bhai-sahib-singh-ji",
@@ -2008,7 +4204,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/East_view_of_Anandpur_Sahib_city_Punjab_India.jpg?width=1280",
-  "imageCaption": "Anandpur Sahib, the town of the Khalsa"
+  "imageCaption": "Anandpur Sahib, the town of the Khalsa",
+  "quiz": [
+   {
+    "question": "What was Bhai Sahib Singh Ji's family trade?",
+    "options": [
+     "Farmers",
+     "Weavers",
+     "Carpenters",
+     "Barbers"
+    ],
+    "answer": 3,
+    "why": "He was born Sahib Chand in 1662 at Bidar into a family of barbers."
+   },
+   {
+    "question": "Which gurdwara at Bidar is linked with Guru Nanak Dev Ji's visit?",
+    "options": [
+     "Gurdwara Nanak Jhira Sahib",
+     "Gurdwara Bauli Math",
+     "Gurdwara Hazur Sahib",
+     "Gurdwara Bangla Sahib"
+    ],
+    "answer": 0,
+    "why": "Guru Nanak Dev Ji is remembered as visiting the place now called Gurdwara Nanak Jhira Sahib."
+   },
+   {
+    "question": "In what was the first Amrit prepared?",
+    "options": [
+     "A clay pot stirred with a spoon",
+     "An iron bowl stirred with a double-edged sword",
+     "A silver bowl stirred with a kirpan",
+     "A brass pot stirred with a stick"
+    ],
+    "answer": 1,
+    "why": "Khande di Pahul was prepared in an iron bowl stirred with a double-edged sword."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "mata-sahib-kaur-ji",
@@ -2037,7 +4269,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What do Sikhs honour Mata Sahib Kaur Ji as?",
+    "options": [
+     "The founder of Anandpur",
+     "The first granthi",
+     "The Mother of the Khalsa",
+     "The keeper of the langar"
+    ],
+    "answer": 2,
+    "why": "Every Sikh who takes Amrit is told their mother is Mata Sahib Kaur Ji."
+   },
+   {
+    "question": "What did Mata Sahib Kaur Ji add to the first Amrit?",
+    "options": [
+     "Milk",
+     "Honey",
+     "Rose water",
+     "Patashas, sugar crystals"
+    ],
+    "answer": 3,
+    "why": "She added patashas so the strength of the steel would be joined by sweetness."
+   },
+   {
+    "question": "Where was Mata Sahib Kaur Ji born?",
+    "options": [
+     "Rohtas, in the Jhelum district",
+     "Anandpur Sahib",
+     "Lahore",
+     "Delhi"
+    ],
+    "answer": 0,
+    "why": "She was born Sahib Devan in 1681 at Rohtas, in today's Pakistan."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "baba-budha-ji",
@@ -2069,7 +4337,43 @@
   "layout": "photo",
   "label": "Jor Mela",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Baba_Budha_Sahib%2C_near_Amritsar.jpg?width=1280",
-  "imageCaption": "Gurdwara Baba Budha Sahib, near Amritsar"
+  "imageCaption": "Gurdwara Baba Budha Sahib, near Amritsar",
+  "quiz": [
+   {
+    "question": "How did Baba Budha Ji get his name?",
+    "options": [
+     "He lived very long",
+     "Guru Nanak Dev Ji said the boy spoke with an old man's wisdom",
+     "He was the eldest Sikh",
+     "He grew a white beard young"
+    ],
+    "answer": 1,
+    "why": "The Guru said he spoke with the wisdom of an old man, a budha, and the name stayed."
+   },
+   {
+    "question": "To how many Gurus did Baba Budha Ji apply the tilak of Guruship?",
+    "options": [
+     "Two",
+     "Three",
+     "Five",
+     "Ten"
+    ],
+    "answer": 2,
+    "why": "He applied the tilak to five Gurus, from Guru Angad Dev Ji to Guru Hargobind Sahib Ji."
+   },
+   {
+    "question": "Where is the Jorh Mela in Baba Budha Ji's memory held?",
+    "options": [
+     "Kiratpur Sahib",
+     "Goindwal Sahib",
+     "Khadur Sahib",
+     "Gurdwara Bir Baba Budha Sahib, Thatha"
+    ],
+    "answer": 3,
+    "why": "The Jorh Mela is at Gurdwara Bir Baba Budha Sahib, Thatha, near Amritsar."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "bhagat-dhanna-ji",
@@ -2099,7 +4403,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was Bhagat Dhanna Ji's work?",
+    "options": [
+     "A farmer",
+     "A weaver",
+     "A cobbler",
+     "A tailor"
+    ],
+    "answer": 0,
+    "why": "He was a Jat farmer from Rajasthan who tilled the land all his life."
+   },
+   {
+    "question": "Who does tradition say was Bhagat Dhanna Ji's teacher?",
+    "options": [
+     "Guru Nanak Dev Ji",
+     "Swami Ramanand",
+     "Bhagat Kabir Ji",
+     "Bhagat Namdev Ji"
+    ],
+    "answer": 1,
+    "why": "He became a disciple of Swami Ramanand."
+   },
+   {
+    "question": "What does Sikh teaching say the stone story shows?",
+    "options": [
+     "That idols should be worshipped",
+     "That Brahmins are wise",
+     "That what reaches the Divine is sincere love",
+     "That farmers are blessed"
+    ],
+    "answer": 2,
+    "why": "The story shows that what reaches the Divine is sincere love, not idol worship."
+   }
+  ],
+  "quizTopic": "sikh-banis"
  },
  {
   "id": "bhagat-kabir-ji",
@@ -2129,7 +4469,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was Bhagat Kabir Ji's work?",
+    "options": [
+     "A tailor",
+     "A cobbler",
+     "A farmer",
+     "A weaver"
+    ],
+    "answer": 3,
+    "why": "He was raised among Muslim weavers at Kashi and worked at the loom all his life."
+   },
+   {
+    "question": "About how many of Kabir Ji's shabads and shaloks are in the Adi Granth?",
+    "options": [
+     "More than five hundred",
+     "Sixty-one",
+     "Forty",
+     "Over two thousand"
+    ],
+    "answer": 0,
+    "why": "Sri Guru Arjan Dev Ji included more than five hundred of them."
+   },
+   {
+    "question": "Why did Kabir Ji leave Kashi for Maghar in old age?",
+    "options": [
+     "To find work",
+     "To show fate depends on devotion, not the place of death",
+     "To meet Guru Nanak Dev Ji",
+     "To escape a flood"
+    ],
+    "answer": 1,
+    "why": "Maghar was believed to bring a bad rebirth; he went to show that devotion, not place, decides."
+   }
+  ],
+  "quizTopic": "sikh-banis"
  },
  {
   "id": "bhagat-namdev-ji",
@@ -2159,7 +4535,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_Bhagat_Namdev_Ji.jpg?width=1280",
-  "imageCaption": "Gurdwara Bhagat Namdev Ji, Punjab"
+  "imageCaption": "Gurdwara Bhagat Namdev Ji, Punjab",
+  "quiz": [
+   {
+    "question": "In which state was Bhagat Namdev Ji born?",
+    "options": [
+     "Punjab",
+     "Rajasthan",
+     "Maharashtra",
+     "Uttar Pradesh"
+    ],
+    "answer": 2,
+    "why": "He was born in 1270 at Narsi Bamani, in today's Maharashtra."
+   },
+   {
+    "question": "How many of Namdev Ji's shabads are in Sri Guru Granth Sahib Ji?",
+    "options": [
+     "Fifteen",
+     "Forty",
+     "Sixty-one",
+     "Five hundred"
+    ],
+    "answer": 2,
+    "why": "Sixty-one shabads, in eighteen raags."
+   },
+   {
+    "question": "Where in Punjab did Namdev Ji spend about twenty years?",
+    "options": [
+     "Ghuman, in Gurdaspur district",
+     "Kartarpur",
+     "Talwandi Sabo",
+     "Sultanpur Lodhi"
+    ],
+    "answer": 0,
+    "why": "He spent about twenty years at Ghuman, where Gurdwara Bhagat Namdev Ji stands."
+   }
+  ],
+  "quizTopic": "sikh-banis"
  },
  {
   "id": "bhagat-ravidas-ji",
@@ -2189,7 +4601,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What was Bhagat Ravidas Ji's work?",
+    "options": [
+     "A weaver",
+     "A cobbler",
+     "A water-carrier",
+     "A barber"
+    ],
+    "answer": 1,
+    "why": "He worked as a cobbler all his life, mending shoes."
+   },
+   {
+    "question": "What is Begumpura in his best-known shabad?",
+    "options": [
+     "A village near Kashi",
+     "A temple",
+     "A city without sorrow, tax or fear",
+     "A royal court"
+    ],
+    "answer": 2,
+    "why": "Begumpura is a city without sorrow, with no tax, no fear and no second class of person."
+   },
+   {
+    "question": "Which birth anniversary of Bhagat Ravidas Ji does Nanakshahi 558 mark?",
+    "options": [
+     "The 500th",
+     "The 550th",
+     "The 600th",
+     "The 650th"
+    ],
+    "answer": 3,
+    "why": "The SGPC's calendar marks his 650th birth anniversary in Nanakshahi 558."
+   }
+  ],
+  "quizTopic": "sikh-banis"
  },
  {
   "id": "jassa-singh-ramgarhia",
@@ -2218,7 +4666,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ramgarhia_Bunga%2C_Golden_Temple%2C_Amritsar%2C_Punjab%2C_India_%282015%29.jpg?width=1280",
-  "imageCaption": "The Ramgarhia Bunga in the Sri Harmandir Sahib complex, Amritsar"
+  "imageCaption": "The Ramgarhia Bunga in the Sri Harmandir Sahib complex, Amritsar",
+  "quiz": [
+   {
+    "question": "What was the mud fort near Amritsar first called?",
+    "options": [
+     "Ram Rauni",
+     "Lohgarh",
+     "Gobindgarh",
+     "Ramgarh"
+    ],
+    "answer": 0,
+    "why": "The Khalsa built Ram Rauni in 1748; Jassa Singh rebuilt it as Ramgarh."
+   },
+   {
+    "question": "What does the Ramgarhia Bunga have, beside Sri Harmandir Sahib?",
+    "options": [
+     "A golden dome",
+     "Two tall towers",
+     "A sarovar",
+     "A clock tower"
+    ],
+    "answer": 1,
+    "why": "The Bunga is a fortified residence with two tall towers, built to guard the shrine."
+   },
+   {
+    "question": "What did Jassa Singh Ramgarhia bring back from Delhi in 1783?",
+    "options": [
+     "A cannon",
+     "The emperor's throne",
+     "A slab of stone from the Mughal court",
+     "A copy of the Granth"
+    ],
+    "answer": 2,
+    "why": "Tradition says he carried back a slab of stone from the Mughal court, kept at the Bunga."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "jassa-singh-ahluwalia",
@@ -2248,7 +4732,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What title did the Sikhs give Jassa Singh Ahluwalia?",
+    "options": [
+     "Nawab",
+     "Jathedar",
+     "Maharaja",
+     "Sultan-ul-Qaum"
+    ],
+    "answer": 3,
+    "why": "He was honoured as Sultan-ul-Qaum, king of the nation."
+   },
+   {
+    "question": "In whose household did he spend his early years in Delhi?",
+    "options": [
+     "Mata Sundari Ji's",
+     "Mata Sahib Kaur Ji's",
+     "Nawab Kapur Singh's",
+     "Bhai Mani Singh Ji's"
+    ],
+    "answer": 0,
+    "why": "He spent several years in the household of Mata Sundari Ji, learning the bani."
+   },
+   {
+    "question": "Which family did his misl later become?",
+    "options": [
+     "The rulers of Patiala",
+     "The rulers of Kapurthala",
+     "The rulers of Nabha",
+     "The rulers of Lahore"
+    ],
+    "answer": 1,
+    "why": "His misl later became the ruling family of Kapurthala."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "sant-giani-kartar-singh-ji-bhindranwale",
@@ -2278,7 +4798,43 @@
   "layout": "timeline",
   "label": "Birth anniversary",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What is santhiya?",
+    "options": [
+     "A kind of kirtan",
+     "A form of gatka",
+     "The careful study of how each word of the bani is pronounced and understood",
+     "A festival"
+    ],
+    "answer": 2,
+    "why": "The Taksal trains students in santhiya, the careful study of the bani's pronunciation and meaning."
+   },
+   {
+    "question": "Where does the name Bhindranwale come from?",
+    "options": [
+     "The Damdami Bir",
+     "A Sikh general",
+     "A raag",
+     "The village of Bhinder Kalan"
+    ],
+    "answer": 3,
+    "why": "The name comes from the village of Bhinder Kalan."
+   },
+   {
+    "question": "Where did Sant Kartar Singh Ji set up the Taksal's headquarters?",
+    "options": [
+     "Gurdwara Gurdarshan Parkash, Mehta Chowk",
+     "Damdama Sahib",
+     "Amritsar",
+     "Anandpur Sahib"
+    ],
+    "answer": 0,
+    "why": "He set up the headquarters at Gurdwara Gurdarshan Parkash at Mehta Chowk."
+   }
+  ],
+  "quizTopic": "sikh-heroes"
  },
  {
   "id": "harmandir-sahib-foundation-stone",
@@ -2310,7 +4866,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Temple_-_Amritsar_-_Punjab_-_003.jpg?width=1280",
-  "imageCaption": "Sachkhand Sri Harmandir Sahib, Amritsar"
+  "imageCaption": "Sachkhand Sri Harmandir Sahib, Amritsar",
+  "quiz": [
+   {
+    "question": "Who does tradition say laid the foundation stone of Sri Harmandir Sahib?",
+    "options": [
+     "Baba Budha Ji",
+     "Hazrat Mian Mir of Lahore",
+     "Bhai Gurdas Ji",
+     "Maharaja Ranjit Singh"
+    ],
+    "answer": 1,
+    "why": "Guru Arjan Dev Ji invited his friend, the Sufi saint Hazrat Mian Mir, to lay the stone."
+   },
+   {
+    "question": "What is the gateway joined to Sri Harmandir Sahib by the walkway called?",
+    "options": [
+     "The Ramgarhia Bunga",
+     "The Akal Bunga",
+     "The Darshani Deori",
+     "The Toshakhana"
+    ],
+    "answer": 2,
+    "why": "The walkway across the water joins it to the Darshani Deori."
+   },
+   {
+    "question": "Who covered the upper floors of Sri Harmandir Sahib in gilded copper?",
+    "options": [
+     "Jassa Singh Ahluwalia",
+     "Banda Singh Bahadur",
+     "Baghel Singh",
+     "Maharaja Ranjit Singh"
+    ],
+    "answer": 3,
+    "why": "In the early nineteenth century Maharaja Ranjit Singh covered them in gilded copper."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "sri-akal-takht-sahib-foundation-day",
@@ -2341,7 +4933,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_the_Akal_Takht_in_Amritsar_from_circa_1870.jpg?width=1280",
-  "imageCaption": "Sri Akal Takht Sahib, Amritsar, about 1870"
+  "imageCaption": "Sri Akal Takht Sahib, Amritsar, about 1870",
+  "quiz": [
+   {
+    "question": "In which year was Sri Akal Takht Sahib founded?",
+    "options": [
+     "1577",
+     "1604",
+     "1606",
+     "1699"
+    ],
+    "answer": 2,
+    "why": "The Throne of the Timeless was founded in 1606."
+   },
+   {
+    "question": "Who built the Akal Bunga with their own hands, by tradition?",
+    "options": [
+     "Bhai Mani Singh Ji and Baba Deep Singh Ji",
+     "Baba Budha Ji and Bhai Gurdas Ji",
+     "The Panj Pyare",
+     "Hired masons"
+    ],
+    "answer": 1,
+    "why": "Tradition remembers that Baba Budha Ji and Bhai Gurdas Ji built it, with no mason allowed to touch it."
+   },
+   {
+    "question": "Which tradition began with the ballads sung at the Akal Bunga?",
+    "options": [
+     "The rababi tradition",
+     "The kirtan tradition",
+     "The dhadi tradition",
+     "The katha tradition"
+    ],
+    "answer": 2,
+    "why": "Ballads of heroism sung there in the evening were the beginning of the dhadi tradition."
+   }
+  ],
+  "quizTopic": "five-takhts"
  },
  {
   "id": "sampuranta-divas-guru-granth-sahib-ji",
@@ -2373,7 +5001,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What does Sampuranta mean?",
+    "options": [
+     "Installation",
+     "Compilation",
+     "Celebration",
+     "Completeness"
+    ],
+    "answer": 3,
+    "why": "Sampuranta means completeness."
+   },
+   {
+    "question": "Beside which pool was the Adi Granth compiled?",
+    "options": [
+     "Ramsar",
+     "Kaulsar",
+     "Bibeksar",
+     "Santokhsar"
+    ],
+    "answer": 0,
+    "why": "Guru Arjan Dev Ji worked beside the pool now called Ramsar; Gurdwara Ramsar Sahib marks it."
+   },
+   {
+    "question": "What stands at the head of the Granth?",
+    "options": [
+     "Sukhmani Sahib",
+     "The Mool Mantar and Japji Sahib",
+     "Anand Sahib",
+     "Rehras Sahib"
+    ],
+    "answer": 1,
+    "why": "At its head stand the Mool Mantar and Japji Sahib."
+   }
+  ],
+  "quizTopic": "sri-guru-granth-sahib-ji"
  },
  {
   "id": "guru-gobind-singh-ji-mata-jito-ji-marriage-guru-ka-lahore",
@@ -2403,7 +5067,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "Why was the place in the hills named Lahore?",
+    "options": [
+     "It was a Mughal town",
+     "After a battle",
+     "So the bride's family could say the wedding was at Lahore",
+     "After a river"
+    ],
+    "answer": 2,
+    "why": "The Guru could not travel to Lahore safely, so a town was laid out and named Lahore."
+   },
+   {
+    "question": "What are the springs at Guru Ka Lahore called?",
+    "options": [
+     "Tir Sar and Dukh Bhanjani",
+     "Ramsar and Kaulsar",
+     "Sirsa and Ravi",
+     "Tir Ganga and Paatal Ganga"
+    ],
+    "answer": 3,
+    "why": "Tradition says the Guru struck the ground and springs came out, called Tir Ganga and Paatal Ganga."
+   },
+   {
+    "question": "On which day is the mela at Guru Ka Lahore held?",
+    "options": [
+     "Basant Panchmi",
+     "Vaisakhi",
+     "Diwali",
+     "Hola Mohalla"
+    ],
+    "answer": 0,
+    "why": "The marriage is celebrated on Basant Panchmi with a mela at Guru Ka Lahore."
+   }
+  ],
+  "quizTopic": "guru-gobind-singh-ji"
  },
  {
   "id": "basant-panchmi-sikh-history",
@@ -2434,7 +5134,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "How many raags are there in Sri Guru Granth Sahib Ji?",
+    "options": [
+     "Twenty-two",
+     "Thirty-one",
+     "Fifty-two",
+     "Eighty-four"
+    ],
+    "answer": 1,
+    "why": "Raag Basant is one of the thirty-one raags."
+   },
+   {
+    "question": "What gave Chheharta its name?",
+    "options": [
+     "Six Persian wheels on a well",
+     "Six gurdwaras",
+     "Six villages",
+     "Six battles"
+    ],
+    "answer": 0,
+    "why": "Guru Arjan Dev Ji had a well dug worked by six Persian wheels, the chhe harte."
+   },
+   {
+    "question": "Until which festival is Raag Basant kirtan sung at Sri Harmandir Sahib?",
+    "options": [
+     "Vaisakhi",
+     "Maghi",
+     "Diwali",
+     "Hola Mohalla"
+    ],
+    "answer": 3,
+    "why": "It begins around Maghi and continues until Hola Mohalla."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "victory-at-sirhind-chappar-chiri-1710",
@@ -2463,7 +5199,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fateh_Burj_chappar_chiri.jpg?width=1280",
-  "imageCaption": "The Fateh Burj at Chappar Chiri, built in 2011 to remember the victory"
+  "imageCaption": "The Fateh Burj at Chappar Chiri, built in 2011 to remember the victory",
+  "quiz": [
+   {
+    "question": "Whom did the Khalsa defeat at Chappar Chiri in 1710?",
+    "options": [
+     "Wazir Khan, the governor of Sirhind",
+     "Zakariya Khan",
+     "Ahmad Shah Abdali",
+     "Lakhpat Rai"
+    ],
+    "answer": 0,
+    "why": "The Khalsa led by Banda Singh Bahadur defeated Wazir Khan, who was killed in the battle."
+   },
+   {
+    "question": "Where did Banda Singh Bahadur set up his capital?",
+    "options": [
+     "Sirhind",
+     "Lohgarh",
+     "Samana",
+     "Anandpur Sahib"
+    ],
+    "answer": 1,
+    "why": "He set up his capital at Lohgarh and struck coins in the name of the Gurus."
+   },
+   {
+    "question": "What stands at Chappar Chiri today?",
+    "options": [
+     "The Thanda Burj",
+     "Gurdwara Qatalgarh Sahib",
+     "The Fateh Burj, the tower of victory",
+     "The Ramgarhia Bunga"
+    ],
+    "answer": 2,
+    "why": "The Fateh Burj, the tower of victory, now stands at Chappar Chiri."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "chhota-ghallughara-1746-kahnuwan",
@@ -2492,7 +5264,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What does Chhota Ghallughara mean?",
+    "options": [
+     "The minor march",
+     "The small battle",
+     "The short siege",
+     "The lesser holocaust"
+    ],
+    "answer": 3,
+    "why": "The Chhota Ghallughara, the lesser holocaust, took place in 1746."
+   },
+   {
+    "question": "Who swore to wipe out the Sikhs after his brother was killed?",
+    "options": [
+     "Lakhpat Rai",
+     "Wazir Khan",
+     "Zakariya Khan",
+     "Jahan Khan"
+    ],
+    "answer": 0,
+    "why": "Lakhpat Rai swore it after his brother Jaspat Rai was killed."
+   },
+   {
+    "question": "What did Lakhpat Rai ban in Lahore?",
+    "options": [
+     "Langar",
+     "The reading of Gurmukhi",
+     "Turbans",
+     "Horses"
+    ],
+    "answer": 1,
+    "why": "He banned the reading of Gurmukhi and ordered the destruction of Sikh places."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "leaving-anandpur-sahib-fort-1704",
@@ -2522,7 +5330,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anandapur_Sahib_Panorama_%281%29.jpg?width=1280",
-  "imageCaption": "Anandpur Sahib, the town of the Khalsa"
+  "imageCaption": "Anandpur Sahib, the town of the Khalsa",
+  "quiz": [
+   {
+    "question": "What did the besiegers swear on to promise the Guru safe passage?",
+    "options": [
+     "The Granth and a sword",
+     "Gold and land",
+     "The cow and the Quran",
+     "Their children"
+    ],
+    "answer": 2,
+    "why": "The rajas swore on the cow and the Mughal commanders on the Quran."
+   },
+   {
+    "question": "How did the Guru test the besiegers' promises?",
+    "options": [
+     "He sent a messenger",
+     "He asked for hostages",
+     "He opened one gate",
+     "He sent out bullocks loaded with rubbish"
+    ],
+    "answer": 3,
+    "why": "He sent out bullocks loaded with rubbish, which the besiegers fell upon."
+   },
+   {
+    "question": "At whose pleading did the Guru finally agree to leave?",
+    "options": [
+     "The sangat's and Mata Gujri Ji's",
+     "The hill rajas'",
+     "Banda Singh's",
+     "Aurangzeb's"
+    ],
+    "answer": 0,
+    "why": "At the pleading of the sangat and of his mother, Mata Gujri Ji, he agreed to go."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "parivar-vichhora-sirsa-river",
@@ -2553,7 +5397,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pariwar_vichhora_gurudwara.jpg?width=1280",
-  "imageCaption": "Gurdwara Parivar Vichhora, on the bank of the Sirsa"
+  "imageCaption": "Gurdwara Parivar Vichhora, on the bank of the Sirsa",
+  "quiz": [
+   {
+    "question": "What does Parivar Vichhora mean?",
+    "options": [
+     "The family's journey",
+     "The separation of the family",
+     "The family's reunion",
+     "The family's prayer"
+    ],
+    "answer": 1,
+    "why": "Parivar Vichhora is the separation of the family."
+   },
+   {
+    "question": "What kirtan did the Guru hold on the bank even as the battle went on?",
+    "options": [
+     "Rehras Sahib",
+     "Sohila Sahib",
+     "Asa di Vaar",
+     "Anand Sahib"
+    ],
+    "answer": 2,
+    "why": "Tradition remembers he held the morning Asa di Vaar kirtan on the bank."
+   },
+   {
+    "question": "Who escorted Mata Sundari Ji and Mata Sahib Kaur Ji to Delhi?",
+    "options": [
+     "Bhai Daya Singh Ji",
+     "Gangu",
+     "Bhai Jaita Ji",
+     "Bhai Mani Singh Ji"
+    ],
+    "answer": 3,
+    "why": "Bhai Mani Singh Ji escorted them to Delhi."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "darbar-khalsa-dussehra",
@@ -2582,7 +5462,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "How does the SGPC calendar mark Dussehra?",
+    "options": [
+     "As Darbar Khalsa",
+     "As Bandi Chhor Divas",
+     "As Hola Mohalla",
+     "As Khalsa Saajna Divas"
+    ],
+    "answer": 0,
+    "why": "The SGPC's calendar marks Dussehra as Darbar Khalsa, a gathering of the Khalsa."
+   },
+   {
+    "question": "Where is Dussehra kept with a great procession of historic weapons?",
+    "options": [
+     "Sri Akal Takht Sahib",
+     "Takht Sachkhand Sri Hazur Sahib, Nanded",
+     "Takht Sri Patna Sahib",
+     "Takht Sri Kesgarh Sahib"
+    ],
+    "answer": 1,
+    "why": "At Hazur Sahib, the Takht's historic weapons are carried out and displayed."
+   },
+   {
+    "question": "According to the Gurus, where does victory over evil begin?",
+    "options": [
+     "On the battlefield",
+     "With wealth",
+     "With victory over the five thieves within",
+     "With pilgrimage"
+    ],
+    "answer": 2,
+    "why": "Victory over evil begins with victory over lust, anger, greed, attachment and pride."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "morcha-guru-ka-bagh-1922",
@@ -2612,7 +5528,43 @@
   "layout": "timeline",
   "label": "Day in history",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What were the Sikhs cutting that led to the arrests at Guru Ka Bagh?",
+    "options": [
+     "Crops",
+     "Bamboo for a shed",
+     "Grass for horses",
+     "Firewood for the langar"
+    ],
+    "answer": 3,
+    "why": "Sikhs cut firewood for the langar from trees on the gurdwara's land, as they always had."
+   },
+   {
+    "question": "What was every member of the jathas pledged to?",
+    "options": [
+     "Non-violence",
+     "Silence",
+     "Fasting",
+     "Leaving Punjab"
+    ],
+    "answer": 0,
+    "why": "Each member was pledged to non-violence and took the blows without lifting a hand."
+   },
+   {
+    "question": "Who came to watch and wrote of a new heroism?",
+    "options": [
+     "Mahatma Gandhi",
+     "The Rev. C. F. Andrews",
+     "Jawaharlal Nehru",
+     "Baba Kharak Singh"
+    ],
+    "answer": 1,
+    "why": "The Rev. C. F. Andrews wrote that he had seen a new heroism."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "chabiyan-da-morcha-1922",
@@ -2642,7 +5594,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_the_square_in-front_of_the_Akal_Takht_in_Amritsar%2C_circa_1924.jpg?width=1280",
-  "imageCaption": "The square in front of Sri Akal Takht Sahib, Amritsar, about 1924"
+  "imageCaption": "The square in front of Sri Akal Takht Sahib, Amritsar, about 1924",
+  "quiz": [
+   {
+    "question": "Which keys did the Sikhs recover in Chabiyan Da Morcha?",
+    "options": [
+     "The keys of Lahore Fort",
+     "The keys of the Akal Takht",
+     "The keys of the Toshakhana of Sri Harmandir Sahib",
+     "The keys of Nankana Sahib"
+    ],
+    "answer": 2,
+    "why": "It was a campaign to recover the keys of the Toshakhana, the treasury of Sri Harmandir Sahib."
+   },
+   {
+    "question": "What did Sikhs wear in protest during the morcha?",
+    "options": [
+     "Blue chola",
+     "White turbans",
+     "Saffron scarves",
+     "Black turbans"
+    ],
+    "answer": 3,
+    "why": "Sikhs began wearing black turbans in protest."
+   },
+   {
+    "question": "To whom were the keys handed on 19 January 1922?",
+    "options": [
+     "Baba Kharak Singh",
+     "Master Tara Singh",
+     "Mahatma Gandhi",
+     "Bhai Lachhman Singh"
+    ],
+    "answer": 0,
+    "why": "An official handed the keys to Baba Kharak Singh, president of the SGPC, at Sri Akal Takht Sahib."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "jaito-da-morcha-1923-1925",
@@ -2672,7 +5660,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gangsar_Jaitu.jpg?width=1280",
-  "imageCaption": "Gurdwara Gangsar Sahib, Jaito, where the morcha began"
+  "imageCaption": "Gurdwara Gangsar Sahib, Jaito, where the morcha began",
+  "quiz": [
+   {
+    "question": "Why did the Sikhs gather at Gurdwara Gangsar Sahib in 1923?",
+    "options": [
+     "For Vaisakhi",
+     "To pray for the restoration of Maharaja Ripudaman Singh of Nabha",
+     "To elect the SGPC",
+     "For a wedding"
+    ],
+    "answer": 1,
+    "why": "They gathered to hold an Akhand Paath and pray for the Maharaja's restoration."
+   },
+   {
+    "question": "What did the police do that the Sikhs found intolerable?",
+    "options": [
+     "Closed the langar",
+     "Took the Nishan Sahib",
+     "Broke off the Akhand Paath before it was complete",
+     "Banned kirtan"
+    ],
+    "answer": 2,
+    "why": "The police arrested the sangat and broke off the reading before it was complete."
+   },
+   {
+    "question": "How many Akhand Paaths were held together at Gangsar in August 1925?",
+    "options": [
+     "Five",
+     "Fifty-two",
+     "One hundred and one",
+     "Five hundred"
+    ],
+    "answer": 2,
+    "why": "One hundred and one Akhand Paaths were held there together."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "sardar-baghel-singh-delhi-1783",
@@ -2702,7 +5726,43 @@
   "layout": "photo",
   "label": "Day in history",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_Gurdwara_Sis_Ganj_Sahib_in_Chandni_Chowk%2C_Delhi%2C_ca.1913%E2%80%9316.jpg?width=1280",
-  "imageCaption": "Gurdwara Sis Ganj Sahib, Delhi, about 1915, first built by Sardar Baghel Singh in 1783"
+  "imageCaption": "Gurdwara Sis Ganj Sahib, Delhi, about 1915, first built by Sardar Baghel Singh in 1783",
+  "quiz": [
+   {
+    "question": "What did the Khalsa raise over the Red Fort in 1783?",
+    "options": [
+     "The Nishan Sahib",
+     "A Mughal flag",
+     "A royal umbrella",
+     "Nothing"
+    ],
+    "answer": 0,
+    "why": "The Khalsa under Sardar Baghel Singh raised the Nishan Sahib over the Red Fort."
+   },
+   {
+    "question": "Which Delhi area is named after the Khalsa's camp of thirty thousand horsemen?",
+    "options": [
+     "Chandni Chowk",
+     "Tis Hazari",
+     "Paharganj",
+     "Daryaganj"
+    ],
+    "answer": 1,
+    "why": "Their camp outside the city is remembered in the name Tis Hazari."
+   },
+   {
+    "question": "How many places linked to the Gurus did Baghel Singh mark with gurdwaras?",
+    "options": [
+     "Three",
+     "Five",
+     "Seven",
+     "Twelve"
+    ],
+    "answer": 2,
+    "why": "He identified seven places and built gurdwaras at them, among them Bangla Sahib and Sis Ganj."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "vaisakhi-khalsa-saajna-divas",
@@ -2737,7 +5797,43 @@
   "layout": "photo",
   "label": "Festival",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Takht_Sri_Kesgarh_Sahib_-_Anandpur_Sahib.jpg?width=1280",
-  "imageCaption": "Takht Sri Kesgarh Sahib, Anandpur Sahib, where the Khalsa was created"
+  "imageCaption": "Takht Sri Kesgarh Sahib, Anandpur Sahib, where the Khalsa was created",
+  "quiz": [
+   {
+    "question": "What is Vaisakhi above all for Sikhs?",
+    "options": [
+     "The harvest alone",
+     "Bandi Chhor Divas",
+     "The Sikh New Year",
+     "Khalsa Saajna Divas, the creation of the Khalsa in 1699"
+    ],
+    "answer": 3,
+    "why": "For Sikhs Vaisakhi is above all Khalsa Saajna Divas, the day the Khalsa was created in 1699."
+   },
+   {
+    "question": "Where does Takht Sri Kesgarh Sahib now stand?",
+    "options": [
+     "On the hill where the sangat gathered at Anandpur Sahib",
+     "At Talwandi Sabo",
+     "Beside Sri Harmandir Sahib",
+     "At Nanded"
+    ],
+    "answer": 0,
+    "why": "The sangat gathered on the hill at Anandpur Sahib where Takht Sri Kesgarh Sahib now stands."
+   },
+   {
+    "question": "What is done to the Nishan Sahib at many gurdwaras on Vaisakhi?",
+    "options": [
+     "It is lowered for a day",
+     "It is taken down, washed and given a new cloth",
+     "It is carried to Anandpur",
+     "A second one is raised"
+    ],
+    "answer": 1,
+    "why": "The Nishan Sahib is taken down, washed and given a new cloth."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "bandi-chhor-divas",
@@ -2772,7 +5868,43 @@
   "layout": "photo",
   "label": "Festival",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Golden_Temple_Amritsar_Sarovar.JPG?width=1280",
-  "imageCaption": "Sri Harmandir Sahib, Amritsar, lit up every year on Bandi Chhor Divas"
+  "imageCaption": "Sri Harmandir Sahib, Amritsar, lit up every year on Bandi Chhor Divas",
+  "quiz": [
+   {
+    "question": "Where was Sri Guru Hargobind Sahib Ji imprisoned?",
+    "options": [
+     "Lahore Fort",
+     "The Red Fort",
+     "The fort of Gwalior",
+     "Sirhind"
+    ],
+    "answer": 2,
+    "why": "He was held in the fort of Gwalior, where many princes were kept as political prisoners."
+   },
+   {
+    "question": "How did the fifty-two kings leave with the Guru?",
+    "options": [
+     "Through a tunnel",
+     "By paying a ransom",
+     "On horses he sent for",
+     "Each holding one of the fifty-two tassels of his cloak"
+    ],
+    "answer": 3,
+    "why": "The Guru had a cloak made with fifty-two tassels, and every king walked out holding one."
+   },
+   {
+    "question": "What does Bandi Chhor mean?",
+    "options": [
+     "The liberator of prisoners",
+     "The keeper of lamps",
+     "The breaker of forts",
+     "The friend of kings"
+    ],
+    "answer": 0,
+    "why": "He became known as the Bandi Chhor, the liberator of prisoners."
+   }
+  ],
+  "quizTopic": "guru-hargobind-sahib-ji"
  },
  {
   "id": "nanakshahi-new-year-chet-sangrand",
@@ -2802,7 +5934,43 @@
   "layout": "timeline",
   "label": "Festival",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "From which year does the Nanakshahi calendar count its years?",
+    "options": [
+     "1469",
+     "1604",
+     "1699",
+     "2003"
+    ],
+    "answer": 0,
+    "why": "It counts from 1469, the year of Sri Guru Nanak Dev Ji's birth."
+   },
+   {
+    "question": "What is the first month of the Nanakshahi year?",
+    "options": [
+     "Vaisakh",
+     "Magh",
+     "Chet",
+     "Katak"
+    ],
+    "answer": 2,
+    "why": "The Sikh New Year falls on 1 Chet."
+   },
+   {
+    "question": "Whose version of the calendar did the SGPC adopt in 2003?",
+    "options": [
+     "Bhai Vir Singh's",
+     "Bhai Kahn Singh Nabha's",
+     "Master Tara Singh's",
+     "Pal Singh Purewal's"
+    ],
+    "answer": 3,
+    "why": "A version designed by Pal Singh Purewal was adopted in 2003, later amended."
+   }
+  ],
+  "quizTopic": "guru-nanak-dev-ji"
  },
  {
   "id": "maghi-sri-muktsar-sahib-chali-mukte",
@@ -2833,7 +6001,43 @@
   "layout": "photo",
   "label": "Jor Mela",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurudwara_Tooti_Gandi_Sahib%2C_Sri_Muktsar_Sahib.jpg?width=1280",
-  "imageCaption": "Gurdwara Tuti Gandhi Sahib, Sri Muktsar Sahib, where the broken tie was mended"
+  "imageCaption": "Gurdwara Tuti Gandhi Sahib, Sri Muktsar Sahib, where the broken tie was mended",
+  "quiz": [
+   {
+    "question": "Who led the forty Singhs back to the Guru?",
+    "options": [
+     "Mai Bhago Ji",
+     "Mata Sahib Kaur Ji",
+     "Bhai Mahan Singh",
+     "Banda Singh Bahadur"
+    ],
+    "answer": 0,
+    "why": "Mai Bhago Ji of Jhabal shamed them and led them back, riding at their head."
+   },
+   {
+    "question": "What did Bhai Mahan Singh ask the Guru to do as he lay dying?",
+    "options": [
+     "Bless his family",
+     "Tear up the disclaimer, the bedava",
+     "Take him to Anandpur",
+     "Give him Amrit"
+    ],
+    "answer": 1,
+    "why": "He asked the Guru to tear up the disclaimer, and the Guru did."
+   },
+   {
+    "question": "What was Muktsar called before the battle?",
+    "options": [
+     "Talwandi",
+     "Jhabal",
+     "Khidrana",
+     "Chamkaur"
+    ],
+    "answer": 2,
+    "why": "Khidrana became Muktsar, the pool of liberation."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "baba-bakala-rakhar-puniya-jor-mela",
@@ -2864,7 +6068,43 @@
   "layout": "photo",
   "label": "Jor Mela",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gurdwara_Baba_Bakala_Sahib.jpg?width=1280",
-  "imageCaption": "Gurdwara Baba Bakala Sahib, Amritsar district"
+  "imageCaption": "Gurdwara Baba Bakala Sahib, Amritsar district",
+  "quiz": [
+   {
+    "question": "On which full moon is the Jorh Mela at Baba Bakala Sahib held?",
+    "options": [
+     "The full moon of Katak",
+     "The full moon of Jeth",
+     "The full moon of Magh",
+     "Rakhar Puniya, the full moon of Sawan"
+    ],
+    "answer": 3,
+    "why": "It is held on Rakhar Puniya, the full moon of Sawan."
+   },
+   {
+    "question": "Where did Tegh Bahadur Ji meditate at Bakala?",
+    "options": [
+     "In a room below the ground",
+     "On a hilltop",
+     "By the river",
+     "In a garden"
+    ],
+    "answer": 0,
+    "why": "He lived quietly in a room below the ground; Gurdwara Bhora Sahib marks the place."
+   },
+   {
+    "question": "How many coins did Makhan Shah place before each claimant?",
+    "options": [
+     "One",
+     "Two",
+     "Five",
+     "Fifty"
+    ],
+    "answer": 1,
+    "why": "He put two coins before each claimant and waited."
+   }
+  ],
+  "quizTopic": "guru-tegh-bahadur-ji"
  },
  {
   "id": "kandh-sahib-batala-guru-nanak-marriage",
@@ -2895,7 +6135,43 @@
   "layout": "photo",
   "label": "Jor Mela",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kandh_Sahib.jpg?width=1280",
-  "imageCaption": "Gurdwara Kandh Sahib, Batala, where the mud wall is preserved"
+  "imageCaption": "Gurdwara Kandh Sahib, Batala, where the mud wall is preserved",
+  "quiz": [
+   {
+    "question": "Whom did Sri Guru Nanak Dev Ji marry at Batala?",
+    "options": [
+     "Mata Khivi Ji",
+     "Mata Tripta Ji",
+     "Mata Sulakhani Ji",
+     "Bebe Nanaki Ji"
+    ],
+    "answer": 2,
+    "why": "The mela remembers his marriage to Mata Sulakhani Ji, placed by tradition in 1487."
+   },
+   {
+    "question": "What is the kandh kept under glass at Gurdwara Kandh Sahib?",
+    "options": [
+     "A pothi",
+     "The Guru's shoes",
+     "A wedding garland",
+     "A part of the old mud wall"
+    ],
+    "answer": 3,
+    "why": "A part of the mud wall, the kandh, that the Guru said would stand is preserved there."
+   },
+   {
+    "question": "What were the names of Guru Nanak Dev Ji's two sons?",
+    "options": [
+     "Sri Chand and Lakhmi Das",
+     "Datu and Dasu",
+     "Prithi Chand and Mahadev",
+     "Ram Rai and Harkrishan"
+    ],
+    "answer": 0,
+    "why": "Guru Nanak Dev Ji and Mata Sulakhani Ji had two sons, Sri Chand and Lakhmi Das."
+   }
+  ],
+  "quizTopic": "guru-nanak-dev-ji"
  },
  {
   "id": "chola-sahib-jor-mela-dera-baba-nanak",
@@ -2926,7 +6202,43 @@
   "layout": "timeline",
   "label": "Jor Mela",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What is the Chola Sahib?",
+    "options": [
+     "A sword",
+     "A cloak covered in writing in Arabic script",
+     "A turban",
+     "A pothi"
+    ],
+    "answer": 1,
+    "why": "It is a long cloak covered in Arabic writing, believed given to the Guru on his travels west."
+   },
+   {
+    "question": "Across which river does Dera Baba Nanak face Kartarpur?",
+    "options": [
+     "The Beas",
+     "The Sutlej",
+     "The Ravi",
+     "The Chenab"
+    ],
+    "answer": 2,
+    "why": "Dera Baba Nanak stands on the Indian side of the Ravi, across from Kartarpur."
+   },
+   {
+    "question": "When did the Kartarpur Corridor open at Dera Baba Nanak?",
+    "options": [
+     "1947",
+     "2004",
+     "2019",
+     "2023"
+    ],
+    "answer": 2,
+    "why": "Since 2019 the Kartarpur Corridor has let pilgrims cross without a visa."
+   }
+  ],
+  "quizTopic": "guru-nanak-dev-ji"
  },
  {
   "id": "miri-piri-divas",
@@ -2956,7 +6268,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Photograph_of_the_Akal_Takht_in_Amritsar%2C_ca.1920%27s.jpg?width=1280",
-  "imageCaption": "Sri Akal Takht Sahib, Amritsar, in the 1920s"
+  "imageCaption": "Sri Akal Takht Sahib, Amritsar, in the 1920s",
+  "quiz": [
+   {
+    "question": "What do the two swords of Sri Guru Hargobind Sahib Ji stand for?",
+    "options": [
+     "Miri, worldly authority, and Piri, spiritual authority",
+     "War and peace",
+     "Amritsar and Kiratpur",
+     "The Guru and the Granth"
+    ],
+    "answer": 0,
+    "why": "One sword is of Miri, worldly authority, and one of Piri, spiritual authority."
+   },
+   {
+    "question": "Which saint asked the Guru how a follower of Guru Nanak could carry weapons?",
+    "options": [
+     "Mian Mir",
+     "Samarth Ramdas",
+     "Kabir",
+     "Namdev"
+    ],
+    "answer": 1,
+    "why": "Tradition remembers a meeting with the Maratha saint Samarth Ramdas."
+   },
+   {
+    "question": "What in the Khanda stands for Miri and Piri?",
+    "options": [
+     "The double-edged sword",
+     "The circle",
+     "The two curved swords",
+     "The flag"
+    ],
+    "answer": 2,
+    "why": "The Khanda includes two curved swords for Miri and Piri."
+   }
+  ],
+  "quizTopic": "guru-hargobind-sahib-ji"
  },
  {
   "id": "sikh-dastaar-divas-world-turban-day",
@@ -2985,7 +6333,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sikh_wearing_turban.jpg?width=1280",
-  "imageCaption": "The dastaar, worn by Sikhs as a crown of faith"
+  "imageCaption": "The dastaar, worn by Sikhs as a crown of faith",
+  "quiz": [
+   {
+    "question": "When is Sikh Dastaar Divas kept?",
+    "options": [
+     "On Vaisakhi",
+     "On 1 Chet",
+     "On Diwali",
+     "On the day before Vaisakhi"
+    ],
+    "answer": 3,
+    "why": "It is kept on the day before Vaisakhi, when the Khalsa was created in 1699."
+   },
+   {
+    "question": "Which of the five Ks does the dastaar cover and protect?",
+    "options": [
+     "Kes, the uncut hair",
+     "Kara",
+     "Kirpan",
+     "Kangha"
+    ],
+    "answer": 0,
+    "why": "Kes, uncut hair, is the first of the five Ks, and the dastaar covers and protects it."
+   },
+   {
+    "question": "In the Gurus' time, who was forbidden to wear a turban?",
+    "options": [
+     "Kings",
+     "The low castes",
+     "Soldiers",
+     "Traders"
+    ],
+    "answer": 1,
+    "why": "Turbans were worn by kings and nobles; the low castes were forbidden one. The Gurus gave it to every Sikh."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "india-independence-day-sikh-contribution",
@@ -3014,7 +6398,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "Who led the Kuka or Namdhari movement against British rule?",
+    "options": [
+     "Baba Kharak Singh",
+     "Master Tara Singh",
+     "Baba Ram Singh",
+     "Kartar Singh Sarabha"
+    ],
+    "answer": 2,
+    "why": "The Kuka movement under Baba Ram Singh resisted British rule from the 1860s."
+   },
+   {
+    "question": "Where were many Kukas blown from cannon in 1872?",
+    "options": [
+     "Lahore",
+     "Jaito",
+     "Amritsar",
+     "Malerkotla"
+    ],
+    "answer": 3,
+    "why": "Many Kukas were blown from cannon at Malerkotla in 1872."
+   },
+   {
+    "question": "Where was the Ghadar Party founded in 1913?",
+    "options": [
+     "On the Pacific coast of America",
+     "In Lahore",
+     "In London",
+     "In Singapore"
+    ],
+    "answer": 0,
+    "why": "It was founded by Indians on the Pacific coast of America, most of them Punjabi Sikhs."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "partition-1947-ardas-day",
@@ -3044,7 +6464,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "When is the Partition Ardas Day kept?",
+    "options": [
+     "On 14 August",
+     "On the day after India's Independence",
+     "On 1 November",
+     "On Vaisakhi"
+    ],
+    "answer": 1,
+    "why": "The SGPC's calendar keeps it on the day after Independence."
+   },
+   {
+    "question": "About how many people crossed the new border in 1947?",
+    "options": [
+     "One million",
+     "Fifty million",
+     "Some ten million",
+     "A hundred thousand"
+    ],
+    "answer": 2,
+    "why": "Some ten million people crossed the new border, one of the largest migrations in history."
+   },
+   {
+    "question": "What has the Sikh Ardas included since 1947?",
+    "options": [
+     "A prayer for the British",
+     "Nothing new",
+     "A prayer for Lahore's return",
+     "A prayer for free access to the gurdwaras the Panth was separated from"
+    ],
+    "answer": 3,
+    "why": "It includes a prayer for free access to, and care of, the gurdwaras left across the border."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "punjabi-suba-day",
@@ -3073,7 +6529,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "On what date was the Punjabi-speaking state created?",
+    "options": [
+     "15 August 1947",
+     "26 January 1950",
+     "1 November 1966",
+     "24 July 1985"
+    ],
+    "answer": 2,
+    "why": "Punjab was reorganised on the basis of language on 1 November 1966."
+   },
+   {
+    "question": "Who led the Punjabi Suba campaign?",
+    "options": [
+     "Baba Ram Singh",
+     "Master Tara Singh and later Sant Fateh Singh",
+     "Sant Longowal",
+     "Baba Kharak Singh"
+    ],
+    "answer": 1,
+    "why": "The Akali Dal under Master Tara Singh and later Sant Fateh Singh led it."
+   },
+   {
+    "question": "What became of Chandigarh in 1966?",
+    "options": [
+     "It went to Haryana",
+     "It went to Himachal Pradesh",
+     "A union territory shared by Punjab and Haryana",
+     "It stayed with Punjab alone"
+    ],
+    "answer": 2,
+    "why": "Chandigarh was made a union territory shared by Punjab and Haryana."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "sgpc-foundation-day",
@@ -3103,7 +6595,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "When was the SGPC founded?",
+    "options": [
+     "15 November 1920",
+     "14 December 1920",
+     "1925",
+     "1947"
+    ],
+    "answer": 0,
+    "why": "It was founded on 15 November 1920 at a gathering at Sri Akal Takht Sahib."
+   },
+   {
+    "question": "How many members did the first committee have?",
+    "options": [
+     "Five",
+     "Twenty-two",
+     "One hundred and seventy-five",
+     "Five hundred"
+    ],
+    "answer": 2,
+    "why": "A large gathering formed a committee of 175 members to manage the gurdwaras."
+   },
+   {
+    "question": "Which law gave the SGPC legal charge of the historic gurdwaras?",
+    "options": [
+     "The Anand Marriage Act",
+     "The Sikh Gurdwaras Act of 1925",
+     "The Government of India Act",
+     "The Punjab Reorganisation Act"
+    ],
+    "answer": 1,
+    "why": "The movement ended with the Sikh Gurdwaras Act of 1925."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "shiromani-akali-dal-foundation-day",
@@ -3132,7 +6660,43 @@
   "layout": "timeline",
   "label": "Special day",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What does the word akali mean?",
+    "options": [
+     "A soldier",
+     "A farmer",
+     "A follower of the Timeless One, Akal",
+     "A leader"
+    ],
+    "answer": 2,
+    "why": "Akali means a follower of the Timeless One, Akal."
+   },
+   {
+    "question": "Who was the first president of the Shiromani Akali Dal?",
+    "options": [
+     "Master Tara Singh",
+     "Sant Fateh Singh",
+     "Baba Kharak Singh",
+     "Sardar Sarmukh Singh Jhabal"
+    ],
+    "answer": 3,
+    "why": "Sardar Sarmukh Singh Jhabal was its first president."
+   },
+   {
+    "question": "When was the Shiromani Akali Dal founded?",
+    "options": [
+     "15 November 1920",
+     "14 December 1920",
+     "1 November 1966",
+     "1925"
+    ],
+    "answer": 1,
+    "why": "It was founded on 14 December 1920, a month after the SGPC."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "sangrand",
@@ -3173,7 +6737,43 @@
   "layout": "timeline",
   "label": "Sangrand",
   "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amrit_Sarovar_around_Golden_Temple_%28Harmandir_Sahib%29%2C_Amritsar%2C_Punjab%2C_India_%282017%29.jpg?width=1280",
-  "imageCaption": "The Amrit Sarovar at Sri Harmandir Sahib, Amritsar"
+  "imageCaption": "The Amrit Sarovar at Sri Harmandir Sahib, Amritsar",
+  "quiz": [
+   {
+    "question": "What is Sangrand?",
+    "options": [
+     "The full moon",
+     "The first day of each month of the Nanakshahi calendar",
+     "The new moon",
+     "The Sikh New Year only"
+    ],
+    "answer": 1,
+    "why": "Sangrand is the first day of each month, when the sun enters a new sign."
+   },
+   {
+    "question": "Which compositions are read in gurdwaras on Sangrand?",
+    "options": [
+     "The Shabad Hazare",
+     "The Laavan",
+     "The Barah Maha",
+     "The Zafarnama"
+    ],
+    "answer": 2,
+    "why": "Gurdwaras read the Barah Maha verses for the new month."
+   },
+   {
+    "question": "What did the Gurus teach about lucky and unlucky days?",
+    "options": [
+     "Sangrand is lucky",
+     "Only Gurpurabs are blessed",
+     "The new moon is unlucky",
+     "No day is lucky or unlucky in itself"
+    ],
+    "answer": 3,
+    "why": "The Gurus taught that a day is blessed when the Divine is remembered in it."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  },
  {
   "id": "masya",
@@ -3214,7 +6814,43 @@
   "layout": "timeline",
   "label": "Masya",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "What is Masya?",
+    "options": [
+     "The day of the new moon",
+     "The day of the full moon",
+     "The first day of the month",
+     "A Gurpurab"
+    ],
+    "answer": 0,
+    "why": "Masya is the day of the new moon, when the moon cannot be seen."
+   },
+   {
+    "question": "Where is the best-known Masya gathering held?",
+    "options": [
+     "Anandpur Sahib",
+     "Sri Darbar Sahib, Tarn Taran",
+     "Patna Sahib",
+     "Hazur Sahib"
+    ],
+    "answer": 1,
+    "why": "The best known is at Sri Darbar Sahib, Tarn Taran, the town founded by Sri Guru Arjan Dev Ji."
+   },
+   {
+    "question": "According to the Gurus, what is the true pilgrimage?",
+    "options": [
+     "A dip at the new moon",
+     "Visiting every gurdwara",
+     "To bathe in the Name",
+     "Fasting"
+    ],
+    "answer": 2,
+    "why": "The Gurus taught that the true pilgrimage is to bathe in the Name."
+   }
+  ],
+  "quizTopic": "historic-gurdwaras"
  },
  {
   "id": "puranmashi",
@@ -3253,6 +6889,42 @@
   "layout": "timeline",
   "label": "Puranmashi",
   "image": null,
-  "imageCaption": null
+  "imageCaption": null,
+  "quiz": [
+   {
+    "question": "Which Gurpurab is celebrated on a full moon?",
+    "options": [
+     "Bandi Chhor Divas",
+     "Guru Gobind Singh Ji's Prakash Purab",
+     "Vaisakhi",
+     "Guru Nanak Dev Ji's Prakash Purab"
+    ],
+    "answer": 3,
+    "why": "Guru Nanak Gurpurab falls on the full moon of Katak, so its date moves each year."
+   },
+   {
+    "question": "Which full moon is Rakhar Puniya?",
+    "options": [
+     "The full moon of Sawan",
+     "The full moon of Katak",
+     "The full moon of Magh",
+     "The full moon of Chet"
+    ],
+    "answer": 0,
+    "why": "Rakhar Puniya, the full moon of Sawan, is when the Baba Bakala Jorh Mela is held."
+   },
+   {
+    "question": "What paath do many gurdwaras in Punjab hold every Puranmashi?",
+    "options": [
+     "Jaap Sahib",
+     "Sukhmani Sahib",
+     "Asa di Vaar",
+     "Anand Sahib"
+    ],
+    "answer": 1,
+    "why": "Many hold a Sukhmani Sahib paath, kirtan and Ardas in the evening."
+   }
+  ],
+  "quizTopic": "sikh-culture"
  }
 ]

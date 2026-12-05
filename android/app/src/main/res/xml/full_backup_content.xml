@@ -2,8 +2,13 @@
 <!--
   Backup rules for Android 11 and below; see data_extraction_rules.xml for what
   lives where and why the bundled content database is left out.
+  Shared preferences: Hazri's own file only (2026-12-01). The whole folder
+  also holds Firebase's files, among them the install's anonymous sign-in, and
+  restoring that made a reinstalled phone start as the old install: setup
+  skipped, a profile made, then "No profile found". Each install signs in as
+  itself (01-accounts §8.3 R12, test/android/backup_rules_test.dart).
 -->
 <full-backup-content>
     <include domain="root" path="app_flutter" />
-    <include domain="sharedpref" path="." />
+    <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
 </full-backup-content>

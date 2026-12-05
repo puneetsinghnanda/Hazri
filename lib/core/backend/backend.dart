@@ -86,4 +86,12 @@ const String kVerificationUrl = '$kSiteBase/verify';
 /// [kSiteBase] as an App Link with no path filter, so opening this there would
 /// hand the link straight back to Hazri instead of a browser.
 /// `test/core/delete_account_link_test.dart` holds that.
-const String kDeleteAccountUrl = 'https://hazri.me/delete-account';
+const String kDeleteAccountUrl = '$kWebsite/delete-account';
+
+/// The website as people are given it: hazri.me, the same `public/` as
+/// [kSiteBase] (`docs/domain-setup.md`). Every link Hazri hands to a person
+/// to open in a browser is on it -- the delete page, a Vichar story
+/// (owner, 2026-12-02: "this should be hazri.me"), a card's short link --
+/// while links meant to come back into the app stay on [kSiteBase], whose
+/// paths the manifest claims.
+const String kWebsite = 'https://hazri.me';

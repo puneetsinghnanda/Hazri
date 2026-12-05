@@ -13,6 +13,7 @@ import '../../../core/time/date_format.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../data/badge_controller.dart';
 import '../domain/badges.dart';
+import 'badge_award.dart';
 import 'badge_text.dart';
 
 /// A badge's emblem (designs 95–99): kesri with a white mark when earned,
@@ -88,69 +89,79 @@ class BadgeRow10 extends ConsumerWidget {
   }
 }
 
-/// AN1, design 95: one quiet sheet; Done, or See all badges.
-Future<void> showBadgeEarnedSheet(BuildContext context, BadgeId badge) => showModalBottomSheet<void>(
+/// AN1, designs 148 and 95: the medal drops in over the dimmed screen and
+/// the sheet rises under it (BadgeAward); Done, or See all badges.
+Future<void> showBadgeEarnedSheet(BuildContext context, BadgeId badge) => showGeneralDialog<void>(
       context: context,
-      isScrollControlled: true,
-      builder: (sheet) {
+      barrierColor: Colors.transparent,
+      transitionDuration: Duration.zero,
+      pageBuilder: (sheet, _, _) {
         final c = sheet.colors;
         final l = L.of(sheet);
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                BadgeEmblem(badge: badge, earned: true, size: 84),
-                const SizedBox(height: 12),
-                Eyebrow(l.badgeEarnedNew),
-                const SizedBox(height: 4),
-                Text(badge.latin, style: HazriText.display22.copyWith(color: c.ink)),
-                Text(badge.nameFor(l.localeName), style: HazriText.gurmukhi(18).copyWith(color: c.ink2)),
-                const SizedBox(height: 8),
-                Text('${l.badgeMarks(badge)} · ${l.badgeRule(badge)}',
-                    textAlign: TextAlign.center, style: HazriText.bodySmall.copyWith(color: c.ink2)),
-                const SizedBox(height: 16),
-                Consumer(
-                  builder: (context, ref, _) {
-                    final n = (ref.watch(earnedBadgesProvider).value ?? const []).length;
-                    return Row(
-                      children: [
-                        Text(l.badgeEarnedYours, style: HazriText.captionStrong.copyWith(color: c.ink)),
-                        const Spacer(),
-                        Text(l.badgesMenuCount(n), style: HazriText.caption.copyWith(color: c.muted)),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: 8),
-                BadgeRow10(ringed: badge),
-                const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: PrimaryButton(
-                        label: l.badgeEarnedDone,
-                        secondary: true,
-                        onPressed: () => Navigator.of(sheet).pop(),
+        final details = DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.card,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(22, 22, 22, 18),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  BadgeEmblem(badge: badge, earned: true, size: 84),
+                  const SizedBox(height: 12),
+                  Eyebrow(l.badgeEarnedNew),
+                  const SizedBox(height: 4),
+                  Text(badge.latin, style: HazriText.display22.copyWith(color: c.ink)),
+                  Text(badge.nameFor(l.localeName), style: HazriText.gurmukhi(18).copyWith(color: c.ink2)),
+                  const SizedBox(height: 8),
+                  Text('${l.badgeMarks(badge)} · ${l.badgeRule(badge)}',
+                      textAlign: TextAlign.center, style: HazriText.bodySmall.copyWith(color: c.ink2)),
+                  const SizedBox(height: 16),
+                  Consumer(
+                    builder: (context, ref, _) {
+                      final n = (ref.watch(earnedBadgesProvider).value ?? const []).length;
+                      return Row(
+                        children: [
+                          Text(l.badgeEarnedYours, style: HazriText.captionStrong.copyWith(color: c.ink)),
+                          const Spacer(),
+                          Text(l.badgesMenuCount(n), style: HazriText.caption.copyWith(color: c.muted)),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  BadgeRow10(ringed: badge),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: PrimaryButton(
+                          label: l.badgeEarnedDone,
+                          secondary: true,
+                          onPressed: () => Navigator.of(sheet).pop(),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: PrimaryButton(
-                        label: l.badgeEarnedSee,
-                        onPressed: () {
-                          Navigator.of(sheet).pop();
-                          context.push(Routes.badges);
-                        },
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: PrimaryButton(
+                          label: l.badgeEarnedSee,
+                          onPressed: () {
+                            Navigator.of(sheet).pop();
+                            context.push(Routes.badges);
+                          },
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         );
+        return BadgeAward(badge: badge, details: details);
       },
     );
 

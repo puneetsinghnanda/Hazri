@@ -10,7 +10,7 @@ import '../../../core/theme/hazri_text.dart';
 import '../../../core/theme/icon_data.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/surfaces.dart';
-import 'vichar_share.dart';
+import 'make_card_screen.dart';
 
 /// ਅੱਜ ਦਾ ਵਿਚਾਰ — one line of Gurbani a day on Today (PRD 1.11).
 class VicharCard extends ConsumerWidget {
@@ -98,7 +98,7 @@ class VicharCard extends ConsumerWidget {
               Expanded(
                 child: PrimaryButton(
                   label: l.shareCardShare,
-                  onPressed: () => showVicharShareSheet(context, vichar),
+                  onPressed: () => openMakeCard(context, vichar),
                 ),
               ),
             ],

@@ -109,9 +109,9 @@ The same rules run in the app (lib/validation/validators.dart) and on the server
 | Field | Required | Normalize                                        | Valid when                                           | Error message (exact)                                                                      |
 |-------|----------|--------------------------------------------------|------------------------------------------------------|--------------------------------------------------------------------------------------------|
 | Name  | Yes      | Trim; collapse runs of whitespace to one space   | 2–50 characters and matches NAME_REGEX               | Empty: Please enter your name · Invalid: Name must be 2–50 letters (spaces, . ' - allowed) |
-| Email | Yes      | Trim (store); trim + lowercase (emailNormalized) | ≤ 254 characters and matches EMAIL_REGEX             | Empty: Please enter your email · Invalid: Please enter a valid email address               |
+| Email | No (since 2026-11-18) | Trim (store); trim + lowercase (emailNormalized); empty → null | Empty, or ≤ 254 characters and matches EMAIL_REGEX | Invalid: Please enter a valid email address |
 | Phone | No       | Remove every character that is not a digit, keeping a leading + if typed; empty → null | Always valid (§13 D2) | none |
-| City  | Yes      | Chosen from the app's city list (§13 D9)          | A known city ID                                      | Empty: Please choose your city                                                             |
+| City  | Yes      | Chosen from the app's city list, or typed by hand (§5.2) | A known city ID; a `tz:` id also needs its name | Empty: Please choose your city · Typed name invalid: Please type your city's name |
 
 Regular expressions (Dart: RegExp(pattern, unicode: true); TypeScript: new RegExp(pattern, "u")):
 
@@ -133,6 +133,64 @@ Rules:
 - Length checks count Unicode code points after normalization.
 
 - Unknown JSON fields in request bodies are ignored.
+
+- **An email is optional** (owner, 2026-11-18, with the profile step in setup,
+  `03-first-run.md` F10). A profile made without one has `email` and
+  `emailNormalized` null and no `emailIndex` entry, so it cannot be confirmed
+  (POST /profile/verification-email answers `409 NO_EMAIL`) or restored by
+  email until one is added. Adding one is Change email (§8.11, PATCH
+  /profile/email), which for a profile with none is "Add email" and takes the
+  unverified path (§6.6): set at once, with a confirmation link. The Profile
+  screen says "No email yet" with the line `profileNoEmailHint` and Add email
+  (§8.7); Profile Setup labels the field "Email (optional)" (§8.5); and the
+  Profile Saved dialog of §8.6 is replaced by the Welcome screen (design 131).
+
+### 5.2 The city: every city of 15,000 people, and one typed by hand (owner, 2026-12-03)
+
+*Amends D9.* "Please add all these countries and cities", from a map of South
+America, and "allow user to type its city if it is not available in the
+dropdown, that way we will not encounter the case where user says that he
+cannot add the profile because his city is not listed". Chosen: **A with B
+behind it**.
+
+- **CT1 (A, the list).** content.db's `city` table holds the 92 cities
+  (`kind` `core`, their slug ids unchanged) and every city of 15,000 people
+  or more from GeoNames' `cities15000` (about 33,900, `kind` `geo`, id
+  `g<geonameid>`, with GeoNames' own Gurmukhi and Devanagari names where it
+  has them and the English name otherwise), built by
+  `tools/content_pipeline/build_content_db.py` from the vendored
+  `world_cities.json` (`import_world_cities.py`). A GeoNames city that is one
+  of the 92 (the same name within 30 km) is left out and lends the 92 its
+  population. It ships with the app, so the picker works with the radio off.
+- **CT2 (the picker).** It opens on the 92, by name. Typing searches every
+  listed city (never a time zone's point) on `search`, each name folded
+  (lower case, Latin accents dropped) and as written, so `sao` and `são` both
+  find São Paulo: names that start with what was typed first, then the 92,
+  then by population, 60 at most. The phone never holds the 34,000 rows: a
+  globe reads only the cities its snapshot names (`CityCache`).
+- **CT3 (B, typed by hand).** Under the list, and in place of it when nothing
+  matched, **Can't find your city? Type its name** opens a field: the name
+  (2–60 letters, digits, spaces and . , ' ( ) -), a line saying the globe will
+  show it at the phone's time zone's point, and **Use this city**. The id is
+  `tz:<zone>` for the phone's zone (`flutter_timezone`), whose point is
+  zone1970.tab's (the IANA database's own coordinates, `tz_zones.json`, every
+  link name included); a zone the list does not hold falls back to a listed
+  zone with the same offset today, then Asia/Kolkata. Sunrise and sunset come
+  from that point. The profile keeps the name as typed in `cityName`, and it
+  is what Hazri shows for the city everywhere: the profile, the menu, the
+  quiz boards, a live group's joins and members.
+- **CT4 (the server).** `cityId` is any id of `functions/src/cities.json`
+  (written by the same pipeline: the 92, the world's, the zones); a `tz:` id
+  must come with `cityName` (`cityName` field error "Please type your city's
+  name"), and any other id stores `cityName` null. A city beyond the 92 is
+  noted in `cityUse/{id}` with the profile that names it (create, change of
+  city, added on the admin website), and the globe and a built-in group's
+  globe count the 92 and those (`07-simran.md` §5.4), so a person in São
+  Paulo, set up in the app or added on the admin website, is on the globe.
+- **CT5 (the admin).** The admin website's People page lists every typed city
+  as typed, with its country, its zone and how many people name it
+  (`11-admin.md` 4.4b), so one typed often can be added to the list.
+- GeoNames' data is CC BY 4.0: About credits it.
 
 ## 6. Backend REST API
 
@@ -228,6 +286,20 @@ Controller methods: refresh() (step 3 only, same rules), setProfile(Profile p) (
 - **R2. Only GET /profile can say the profile is gone.** A `NO_PROFILE` from any other endpoint (the backup, sending the verification mail, editing, changing the email, a link) calls confirmGone(), which asks GET /profile and clears only on its `NO_PROFILE`. The background backup worker does the same before it clears the cache.
 - **R3. No uid, no verdict.** Reading the cache before the uid is known (signed out, or the backup worker's isolate) returns nothing and keeps the cache; only a different uid drops it.
 - **R4. The server logs each `NO_PROFILE` with the uid that asked** (anonymous, no PII), and for GET /profile the profile it found and that profile's owner, so a phone that says "No profile found" can be matched against the profile in Cloud Logging.
+
+*Added 2026-11-21, after the owner made a profile and then saw "No profile found". The server, asked by one install, keeps the profile (tested); the screens he saw are exactly what a second anonymous identity on the same phone gets: `NO_PROFILE`, then `EMAIL_EXISTS` for the same email.*
+
+- **R5. One sign-in at a time.** Every caller that finds nobody signed in waits for the same `signInAnonymously` (`SignInOnce` in `auth_service.dart`). Two at once used to make two anonymous accounts, and a profile made under one looked gone under the other. A failed attempt (offline) is not kept, so the next caller tries again.
+- **R6. A profile this phone had is offered back, never just dropped.** When the cached profile belongs to another uid, or GET /profile answers `NO_PROFILE` while the phone was showing one, its name and email are kept (`profile_lost_v1`). The Profile screen then shows **Bring back your profile** -- "Your profile was on this phone. We will send a link to {email}; open it here to bring it back." -- with Send link, and *Set up a new profile instead* underneath. A profile without an email cannot be restored, so nothing is kept for it and the screen says No profile found as before.
+- **R7. A restore link waiting is said so.** Sending one (from the email-exists dialog, the card above or Resend) keeps the address and the time (`restore_pending_v1`). For the link's hour the Profile screen shows **Waiting for your link** -- "Open it on this phone to bring your profile back. Until you do, there is no profile on this phone." -- with Resend; after it, Bring back your profile again. The Check your email screen for a restore adds "Until you open it, there is no profile on this phone." Both keys are cleared the moment a profile loads; `EMAIL_NOT_FOUND` clears them and says there is no profile for that email any more.
+- **R8. The server logs which install made, asked to restore and restored which profile** (`profile: created`, `profile: restore link sent`, `profile: restored` with the uid it came from), anonymous ids only, so one search in Cloud Logging tells a changed identity from a lost profile.
+- **R9. Leftovers of a profile removed by hand never block setup or restore.** Nothing in the server deletes a profile, but one removed by hand (an account deleted on request, or in the console) leaves `owners/{uid}` and its `emailIndex` behind. Those used to refuse setup with `PROFILE_ALREADY_EXISTS` and a restore with `DEVICE_HAS_PROFILE` while GET /profile said `NO_PROFILE`, so entering your details went straight to "No profile found" (owner, 2026-11-21). Now only an `owners` document naming a profile that uid still owns, and only an `emailIndex` naming a profile that still has that email, count; a leftover is overwritten by the new profile and logged (`profile: leftovers replaced`). **Deleting an account by hand means deleting its `owners/{uid}` and `emailIndex/{hash}` documents too.**
+- **R10. "Set up your profile" means the server said there is none.** The Today banner and its menu row show for `ProfileNone` only; `ProfileUnavailable` (no saved copy and no answer) shows nothing on Today, and the Profile screen says it could not load, with Retry. A deploy or a bad signal had shown a profile-holder "Set up your profile" (owner, 2026-11-21).
+- **R11. An unsure profile is asked about again** when the app comes back to the front and when the phone is online again (`recheckIfUnsure`): `ProfileUnavailable`, or a profile shown from the saved copy only. One the server has confirmed, or said is not there, costs no read.
+- **R12. A reinstall never brings back the old install's sign-in** (owner, 2026-12-01). Android's backup restores Hazri's settings file (`FlutterSharedPreferences.xml`) and `user.db`, and nothing else of shared preferences: Firebase keeps the install's anonymous sign-in there, and with the whole folder backed up a phone reinstalled from Play skipped setup and started as the old install. A profile made then showed "Welcome, {name}" and, a moment later, "No profile found". The restored profile cache, if any, belongs to the old uid and is offered back by R6. `test/android/backup_rules_test.dart` holds both rule files to this.
+- **R13. The Profile screen shows the server's answer to its own question** (owner, 2026-12-01). Opening it asks GET /profile; until that answer comes, "No profile found" and "Couldn't load" are what the app believed before, so it shows loading instead. A saved profile still shows at once. The sign-in token now has the same 15-second limit as the request, so a check that cannot finish ends as "Couldn't load", with Retry. The owner made a profile (`profile: created`, 16:36:18), saw Welcome, and this screen still said "No profile found" from start-up's answer (16:35:57); the server sent no other answer, and the next open showed the profile. How the phone came back to that old verdict is R15: a proxy replayed it. `test/features/profile_after_setup_test.dart` holds the path.
+- **R14. The phone keeps a trace of what it did about the profile** (owner, 2026-12-01): the controller starting (and how many times this run), the sign-in (the uid's last four characters), each check and its answer, any answer dropped as stale, the profile set or cleared, and the Profile screen opening with the state it found. The last 60 lines, in `profile_trace_v1`, kept on the phone and never sent; Notifications -> Diagnostics shows them with Copy, for the owner to paste. It holds no name, email or city. It exists because R13's "No profile found" came with no request in the server's log, and nothing else on the phone could say why.
+- **R15. No answer is ever cached on the way** (owner, 2026-12-01). **This was the cause of R13's "No profile found".** The phone's trace showed the profile made at 17:29:03 UTC and, five seconds later, check #3 answered "404 NO_PROFILE" in 0.1 seconds; the server's log has the create and no request at all at 17:29:08. The 404 was start-up's answer of 17:28:52, kept and replayed by a proxy on the owner's connection (requests arrive from Google's 66.249.82.x): a 404 with no `Cache-Control` may be cached by default. The earlier test that day had the same shape: no request after the create, then "No profile found". Every API answer now says `Cache-Control: no-store` (the globe keeps `private, max-age=60`) and every request from the app says `no-cache`; `functions/test/unit/no-store.test.ts` and `test/core/api_client_fresh_test.dart` hold both, and both were watched failing. The server's half reaches every phone as soon as the Functions are deployed.
 
 | # | Given | When | Then |
 | --- | --- | --- | --- |
@@ -594,7 +666,9 @@ Anything not listed in Sections 1–11 is out of scope. Specifically:
   `support@hazri.me` and the owner deletes the profile by hand within 30
   days. It is on hazri.me and not `kSiteBase` because the App Link filter
   claims every path on `kSiteBase`. Deleting in the app itself is still not
-  built.)*
+  built.)* *(Amended 2026-12-02: the owner deletes it with **Delete** on the
+  admin website's People page, which removes everything held about the
+  profile, `11-admin.md` 4.4.)*
 
 - Phone number verification (OTP).
 
@@ -626,7 +700,7 @@ Decided by the owner on 2026-10-05 and confirmed on 2026-10-07; D7, D9, D10 and 
 | D6 | App Link fingerprints | Debug, upload and Play signing SHA-256 | **Release fingerprint only.** CI keeps no debug keystore, so there is no stable debug fingerprint; a debug install gets no App Link and a tapped link opens a browser. |
 | D7 | Launch mode | `singleTop` | **Keep `singleTask`** (decided 2026-10-07), as the app ships it and `test/android/manifest_test.dart` holds it, with the default `taskAffinity` (13.6). A tapped mail link then returns to the running app instead of stacking a new copy on top of it. |
 | D8 | Restore | Profile only; no non-profile data (§12) | **Restore brings back goals and diary entries** (completions and simran sittings) as well as the profile. |
-| D9 | City | Free text, 2–50 letters | **Chosen from the app's city list** and stored as `cityId`, because the Simran globe needs its position and state (`07-simran.md` §5). Mandatory at creation. It changes only through Edit profile (D11). The request and the DTO carry `cityId` where the PRD says `city`. Somebody whose city is not on the list picks the nearest; cities are added through `tools/content_pipeline/cities.json` (`07-simran.md` S-10). |
+| D9 | City | Free text, 2–50 letters | *(Amended 2026-12-03 by §5.2: the list is every city of 15,000 people, and a city not on it is typed by hand.)* **Chosen from the app's city list** and stored as `cityId`, because the Simran globe needs its position and state (`07-simran.md` §5). Mandatory at creation. It changes only through Edit profile (D11). The request and the DTO carry `cityId` where the PRD says `city`. Somebody whose city is not on the list picks the nearest; cities are added through `tools/content_pipeline/cities.json` (`07-simran.md` S-10). |
 | D10 | Attendance | Not in the PRD | **`lastSeenDay`** on the profile, set once a day by `POST /api/v1/presence/attendance` (`07-simran.md` §6.1). That write does not change `updatedAt`, so a daily visit is not mistaken for a profile change. |
 | D11 | Editing | Only an unverified email (6.6); everything else out of scope (§12) | **Edit profile: name, email and city.** The phone number is not editable. See 13.8. |
 | D12 | Sangat memberships | Not in the PRD | **Profile creation adopts the install's Sangat memberships.** Inside the §6.2 transaction, every membership, contribution and cap the caller's uid made without a profile moves to the new profile (`08-sangat.md` MB2). |
@@ -703,7 +777,7 @@ A-1 it has no task to match against, and the affinity is the missing line.
 
 | Area | Decision |
 |---|---|
-| **Firebase Analytics** | **Do not touch it.** `firebase_analytics: ^12.6.0` stays in `pubspec.yaml`, collection stays off, the inert Settings switch stays. A separate feature document will cover it. |
+| **Firebase Analytics** | **Do not touch it.** `firebase_analytics: ^12.6.0` stays in `pubspec.yaml`, collection stays off. Its Settings row became Send crash reports on 2026-12-02 (`19-crash-reports.md`); Analytics itself has no switch until Phase 3. |
 | **Which parts of the app may require the network** | To be decided later. Until then, **follow the PRD**. |
 
 ### 13.8 Edit profile (D11)

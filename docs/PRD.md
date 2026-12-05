@@ -42,7 +42,7 @@ These are also in `CLAUDE.md` and apply to every session.
 1. **Designs are the visual spec, not code to port.** `design/html/NN-*.{light,dark}.html` are 390 × 844 CSS px = 390 × 844 dp. Match layout, spacing, radii, colours and type; build with Flutter widgets. `design/tokens.json` is the source of colour, type and shape.
 2. **Never create, paraphrase, auto-translate or AI-generate Gurbani text, Gurbani audio, meanings, or images of the Gurus' faces.** A saakhi and the Gurmat Quiz's Gurus drawing may show a Guru's figure with only light where the face would be (`13-saakhi.md` SK2, `14-quiz.md` QZ3). Every line of Gurbani and every meaning comes from `content/source/` through `tools/content_pipeline/build_content_db.py`. Nothing Gurbani-related is typed into Dart. The same holds for everything the app says about Sikhi (the Vichar library).
 3. **No ad SDKs, no tracking or attribution SDKs, no advertising ID, no password and no sign-in screen, ever.** What Phase 2 may send is the closed list of §8.
-4. **Nothing needed to read a bani, hear it, see the calendar, keep the diary, set goals or mark hazri may need the network.**
+4. **Nothing needed to read a bani, hear it, see the calendar, keep the diary, set goals or mark hazri may need the network.** The one exception (owner, 2026-11-19): **Sukhmani Sahib's recitation** is downloaded once from the Hazri website, the first time it is played or quietly on the first Wi-Fi, and then kept on the phone for good; its text, meanings and timings are in the app as for every bani. Sehaj Paath will take the same path.
 5. **Every user-facing string is localised** in Punjabi, Hindi and English from the first commit; `test/core/l10n_test.dart` fails on a missing key.
 6. **Platform-specific code sits behind an interface.**
 7. **Every change ends with `flutter analyze` clean and `flutter test` passing**, and a feature is done only when its feature file's acceptance checklist passes.
@@ -76,7 +76,7 @@ Around it:
 - **Badges** for days kept, never points.
 - **Notifications** at Amrit Vela, for each goal, for Gurpurabs and Sikh
   events, and for the Sangat.
-- **An optional profile** — name, email, city — that puts the reader on the
+- **An optional profile** — name, city and, if given, email — offered as the last step of setup, that puts the reader on the
   globe, lets them create groups, and keeps a weekly backup they can restore
   on a new phone. There is never a password or a sign-in screen.
 - **ਅੱਜ ਦਾ ਵਿਚਾਰ**, one line of Gurbani a day, and the **Gurpurab and
@@ -165,7 +165,7 @@ There is no phase after 3.
 | 8 | Profile: setup, email verification, restore, edit | §4.11 | `01-accounts.md` |
 | 9 | Weekly backup and restore | §4.12 | `10-backup.md` |
 | 10 | Sangat | §4.13 | `08-sangat.md` |
-| 11 | ਅੱਜ ਦਾ ਵਿਚਾਰ and the Vichar library | §4.15 | — |
+| 11 | ਅੱਜ ਦਾ ਵਿਚਾਰ and the Vichar library; sharing (2026-11-25) | §4.15 | `16-sharing.md` (sharing only) |
 | 12 | Gurpurab and Nanakshahi calendar | §4.16 | — |
 | 13 | Elder mode | §4.17 | `05-today.md` T5 |
 | 14 | Menu, Settings, About, Privacy | §4.18 | — |
@@ -188,13 +188,21 @@ a full-screen player.
 
 | # | Item | State |
 |---|---|---|
-| 3.1 | **Report an issue / feedback.** The one place free text the reader typed leaves the phone, because they pressed send; never through analytics; the privacy screen names it | Not started |
+| 3.1 | **Report an issue / feedback.** The one place free text the reader typed leaves the phone, because they pressed send; never through analytics; the privacy screen names it | Brought forward into 1.0.2 and built (owner, 2026-12-02, `docs/features/20-feedback.md`) |
 | 3.2 | **Badges** | **Specified and designed** (§4.14) |
 | 3.3 | **Sehaj Path and the marker.** Either a marker of where the reader is in a Saroop (no scripture shipped), or the full 1430 Angs in the app (a content programme gated on the text licence) | **Blocked on D12** |
-| 3.4 | **Rate the app.** Play's In-App Review API, never on the way out of a failure or after a report, plus a plain "Rate on Play" row | Not started |
+| 3.4 | **Rate the app.** Play's In-App Review API, never on the way out of a failure or after a report, plus a plain "Rate Hazri on Play Store" row in the menu. Asked for on each seventh day of hazri (7, 14, 21, 28) at a calm moment, four times at most, and never again once the row is used (`18-rate-app.md`, owner 2026-11-29) | **Built 2026-11-29** (1.0.0) |
 | 3.5 | **A digital Gurdwara visit.** Start with Google's existing Street View where it exists; commission a 360° tour only where a Gurdwara committee has agreed in writing. The first feature that needs the network to work | Not started |
-| 3.6 | **Analytics collection switched on**, with Crashlytics and a working opt-out; the privacy screen changes in the same release (§8) | Not started |
+| 3.6 | **Analytics collection switched on**, with a working opt-out; the privacy screen changes in the same release (§8). Its Crashlytics half was brought forward into 1.0.2 (owner, 2026-12-02, `docs/features/19-crash-reports.md`) | Crashlytics done; Analytics not started |
 | 3.7 | **Notifications** | **Moved into Phase 2** and specified (§4.10); a badge and a met goal are in-app sheets, not notifications |
+
+**In-app updates** (owner, 2026-11-29; `17-app-updates.md`) were added
+beside the seven, not as one of them, once Hazri was live on Google Play:
+Google Play's own flexible update, offered by Play's sheet at a calm app
+start (option B), a quiet bar above the tabs while it downloads, then
+"Update downloaded · Restart"; if nobody restarts, it installs when Hazri
+goes to the background. Never an immediate update, never a notification.
+**Built 2026-11-29** (1.0.0).
 
 ### 2.4 Off the roadmap
 
@@ -235,7 +243,7 @@ First launch:  Android system splash → Welcome → Language → How you read �
 Every launch:  Android system splash → Today, or the deep-link target
 
 Bottom navigation:  Today · Nitnem · Simran · Sangat · Diary
-Elder mode:         Today · Nitnem · Diary   (Simran and Sangat stay reachable)
+Elder mode:         the same five tabs, larger (owner, 2026-11-21; it was three)
 
 Menu (menu button on each tab header; a left drawer, design 112, option A of
 2026-10-25, replacing the bottom sheet of design 99):
@@ -325,8 +333,11 @@ Top to bottom:
    (T1).
 4. **The streak card** (option 3, chosen 2026-10-07): the number over *days
    of Nitnem in a row*, and the last seven days as weekday initials over dots,
-   saffron for a day that counts, today's ringed. **Shown only from 2 days**;
-   nothing is ever said when a streak ends; a grace day keeps the count and
+   saffron for a day that counts, today's ringed. **Shown while any of the
+   last seven days has hazri** (owner, 2026-11-25; was only from 2 days): with
+   a run of 2 or more it says the run, below that how many of the seven days
+   had hazri ("of the last 7 days with Hazri"); nothing is ever said when a
+   streak ends; a grace day keeps the count and
    its dot stays unlit. Tapping opens the Diary (T12).
 5. **The Set Goal card**, or **the goal widget**: items met of items in scope
    with a ring, a row per item (T3, `04-goals.md` §7.1).
@@ -543,7 +554,7 @@ Data: ARCHITECTURE §4, §5.10, §7.2.*
 |---|---|---|---|
 | **Amrit Vela** | 04:00 | Every day; seven weekday messages; opens the first goal bani, else Japji Sahib; with a profile, the sunrise picture for the profile city | Phone |
 | **Goal bani** | The item's own reminder time, and an hour later if still not met (owner, 2026-11-09) | The item is in scope and not yet met; one 15-minute snooze of the first | Phone |
-| **Sikh calendar, evening before** | 20:00 the day before | Every event the calendar flags, or the reader switched on (owner, 2026-11-09) | Phone |
+| **Sikh calendar, evening before** | 20:00 the day before | Every event the calendar flags, or the reader switched on (owner, 2026-11-09); it and the day's notice carry **Share with family**, which opens the event's card ready to send (owner, 2026-11-25; `02-notifications.md` CE7, CE8) | Phone |
 | **Sikh calendar, on the day** | 06:30 on the day | The same events, every kind (owner, 2026-11-09; was Gurpurab 06:00, events 07:00) | Phone |
 | **Hazri nudge** | 07:00 | No active goal and no hazri yet today; seven messages; opens a 5-minute sitting | Phone |
 | **Sangat digest** | 21:00, the member's own time | Member of a group with an active goal and paath recorded that day; final-days wording on the last two | FCM |
@@ -714,6 +725,7 @@ Screens: 95–99. Data: ARCHITECTURE §3.6, §5.8–5.9, §6.5.*
 
 | Design | Option | Screen |
 |---|---|---|
+| 148 | F | **A badge earned, the medal** (2026-12-03): over the dimmed screen a medal on a kesri ribbon drops in and swings, "New badge earned!" unfolds under it and petals fall once, as the sheet of 95 rises underneath. One light haptic, no sound |
 | 95 | 1C | **A badge earned:** a compact bottom sheet in the app — the badge, "New badge", its name and what it marks, "Your badges n of 10" with the ten (the new one ringed), **Done** and **See all badges**. Once, the next time a non-Gurbani screen is open. **Never a system notification** |
 | 96 | 2A | **Badges:** "n of 10 earned · Hazri on N days", two per row; earned ones in colour with their date, the rest greyed with their name, how to earn them and "Not yet" |
 | 97 | 3B | **One badge:** a full page — "Badge n of 10", the badge, the Earned chip or "Not yet", *What it marks*, *How it is earned* (for Nitnemi the five bani names from `content.db`), previous and next |
@@ -737,9 +749,20 @@ numbers and none is invented.
   card opens the Vichar screen (the line, the Punjabi and English meanings,
   Share). There is no "More to read" on it: the library is reached from the
   menu (owner, 2026-10-10).
-- **Share:** as text (line, meaning, attribution, "Read daily on Hazri"), or as
-  an image (1080 × 1350, its own paper palette with a kesri border and ੴ, the
-  same in either theme).
+- **Share** (owner, 2026-11-25, option V-C; `16-sharing.md` VC1-VC16,
+  designs 132-134; **built 2026-11-29**, the website's link previews still to do): opens **Make a card**, the card as it will be sent above
+  three tabs. **Style**: Of the day (default: Remembrance on a Shaheedi or
+  Joti Jot day, Prakash on a Prakash or Gurgaddi Purab, otherwise Amrit Vela),
+  Folio (the paper card with a kesri border and ੴ), Amrit Vela, Raat,
+  Phulkari, Bold, Photo. **Words**: a greeting from a fixed list that follows
+  the day (never a celebration on a day of remembrance), the meaning
+  (Punjabi, English, both, or the line only), From (the sender's name, kept
+  on the phone, never sent) and the date line (the Nanakshahi date and the
+  day's event). **Size**: Status 1080 × 1920 with a QR code, Post 1080 ×
+  1350, Square 1080 × 1080. Then WhatsApp or Share; **As text** still sends
+  the line, meaning, attribution and "Read daily on Hazri". The line and its
+  meaning are never editable. Every card is in its own palette, the same in
+  either theme, and the app sends nothing itself.
 
 **The Vichar library** (needs the network the first time; the last copy is kept on the phone and opens offline). Articles and reference entries
 on Gurdwaras, the Guru Sahiban, banis and Sikh days, with search and four
@@ -767,10 +790,12 @@ jantri, 147 events in 12 kinds, 52 flagged to remind.
 
 ### 4.17 Elder mode
 
-Offered in setup and in Settings. One app, larger: text at least 1.6× and
-the reader never below 30; touch targets at least 64 dp; three tabs (Today,
-Nitnem, Diary) with Simran and Sangat still reachable; Today is the same
-screen at larger sizes (`05-today.md` T5). It never hides content. The
+Offered in setup and in Settings, and **only ever the reader's choice**: a
+large system font no longer switches it on (owner, 2026-11-21). One app,
+larger: text at least 1.6× and the reader never below 30; touch targets at
+least 64 dp; **all five tabs** (owner, 2026-11-21: three tabs hid Simran and
+left the Sangat unreachable for the people it was switched on for); Today is
+the same screen at larger sizes (`05-today.md` T5). It never hides a tab. The
 system font scale is respected up to 1.3×.
 
 ### 4.18 Menu, Settings, About and privacy
@@ -783,8 +808,8 @@ system font scale is respected up to 1.3×.
   their language, Roman under Gurmukhi, pause marks, Larivaar, text size, keep
   screen on, follow audio); Audio (speed, lock-screen controls); Bani versions
   (SGPC); Notifications (opens §4.10's screen); Display (theme Auto, Light,
-  Dark; elder mode); About (credits, privacy, the analytics switch shown as
-  off and inert, licences, version). **Removed:** the reminder rows, the
+  Dark; elder mode); About (credits, privacy, Send crash reports, on by default
+  since 1.0.2 (`19-crash-reports.md` CR4), licences, version). **Removed:** the reminder rows, the
   sunrise-and-sunset city, the diary-sync row.
 - **About and credits** (owner, 2026-11-09): what Hazri is; the calendar
   (SGPC jantri, Nanakshahi 558, in a sentence rather than the source row);
@@ -880,7 +905,51 @@ ARCHITECTURE §3.2, §5.13, §6.7.*
   numbers** (7A): the total, the places, and the month.
 - Not a Diary row, not hazri, not a goal, no badge, no notification.
 
+### 4.22 Live sangat
+
+Designed 2026-11-17 and 2026-11-18 with the owner; **built 2026-11-18**.
+*Rules: `15-live-sangat.md`. Designs 125-129.*
+
+- **Three live groups, always on:** Naam Simran, Mool Mantar and Chaupai
+  Sahib, each with the owner's own recording bundled in the app, played in a
+  loop at the same second on every phone, and its own scene: the globe, ੴ
+  among the stars, the jot in the shield.
+- **The Sangat tab becomes two tabs**, Discover first and My groups; it opens
+  on My groups once you are in any group.
+- **A live group** fills the screen with its scene, LIVE, how many are
+  listening and who joined (everybody with a profile, no switch to hide); in
+  a sheet, **minutes listened** by the sangat and by you, today and this
+  month, and the members. **No goal** (owner, 2026-11-18). Sit counts as Naam
+  Simran.
+- **The recordings**: the owner's Naam Simran and Mool Mantar, and the app's
+  own Chaupai Sahib, each looped with its seam crossfaded into the file.
+- **Adds two lines to §8**: a listening mark every five minutes while a live
+  page plays, and what joining shows, with a profile only.
+
 ---
+
+### 4.23 Noor, the Sangat guide
+
+Designed 2026-12-03 with the owner; **built 2026-12-04**.
+*Rules: `22-noor.md`. Design 149.*
+
+- **Noor** explains the Sangat tab in seven short Punjabi videos the owner
+  made, shown as option B6: the face in a circle at the foot of the screen,
+  an orange ring that fills over the tour, "Noor · N of 7", Pause, Skip and ×.
+  The screen behind moves through Discover, a silent live page, the built-in
+  groups, My groups, the invite sheet and a group's page, lighting what Noor
+  speaks of.
+- **Once, on the first open** of the Sangat tab, at a calm moment (nothing
+  playing, no sheet, no sitting); after that only from the **"?"** beside the
+  Sangat title. Never a notification.
+- **Look only:** taps do nothing but Noor's own controls; nothing joins,
+  nothing is sent, the live group does not play, and the person ends back on
+  the tab they were on. Without a group of their own they see an **example
+  group marked Example**, made on the phone and gone after.
+- The clips are **bundled** (about 5.6 MB), so it plays offline and fetches
+  nothing; whether it was seen is kept on the phone (`noor_sangat_seen_v1`).
+  PRD §8 does not change.
+- Captions name each part until the owner gives the words Noor says.
 
 ## 5. Content and audio
 
@@ -891,7 +960,7 @@ paraphrased, translated or generated by the app or by anybody building it.
 |---|---|---|
 | **Text** | All nine banis, SGPC versions, Gurmukhi, Devanagari, Roman, with pause marks | Shabad OS database and `gurmukhi-utils`, through the pipeline. Japji is schema 1.0; the other eight schema 2.0 (`build_bani_v2()`). Schema-2.0 banis carry no section labels and none is invented |
 | **Meanings** | English for every bani; Punjabi for all but Ardas (9 of 27 lines); Hindi only for the four banis in Sri Guru Granth Sahib Ji (the Faridkot teeka) | The reader shows what exists; nothing is machine-translated |
-| **Recitations** | One per bani and one for Naam Simran, bundled in the app (about 81 MB of AAC) | Masters on the `audio-masters` release; `audio/README.md` rebuilds them |
+| **Recitations** | One per bani and one for Naam Simran: mono Opus 48 kbps since 2026-11-19 (it was AAC 64k, about 81 MB). Eight banis and Naam Simran are bundled in the app (about 35 MB); Sukhmani Sahib (29 MB) is downloaded once (§0.3 rule 4) | Masters on the `audio-masters` release; `audio/README.md` rebuilds them |
 | **Timings** | Line and word timings for all nine, **checked by ear and locked** | Never re-align; a correction is a `pin` and `--repin`, and the bani goes back to unverified until listened to again (`timings/verified.json`) |
 | **ਅੱਜ ਦਾ ਵਿਚਾਰ** | 200 lines with Punjabi and English meanings | `content/source/vichar/gurbani-200.json` |
 | **Calendar** | Nanakshahi 558, 147 events | `calendar-558.json`, `gurpurab-558.json`; **559 due before March 2027**; event names need Punjabi (10 of 147 done) and Hindi (none) |
@@ -922,8 +991,10 @@ tools/content_pipeline/build_content_db.py`.
   buttons 16 dp, at least 52 dp tall; chips fully round; sheets 28 dp at the
   top; Today's app bar 28 dp at the bottom.
 - **Motion:** 200–250 ms ease-out; the line highlight cross-fades in 150 ms;
-  nothing bouncy or celebratory on a Gurbani screen, and no confetti, sound or
-  vibration for a badge.
+  nothing bouncy or celebratory on a Gurbani screen; a badge earned is the one
+  celebration (design 148, 2026-12-03): a medal drops in and swings, petals
+  fall once, one light haptic, no sound, and the last frame at once with
+  reduce motion (`12-badges.md` AN4).
 - **Theme:** Auto, Light, Dark; every screen is drawn in both.
 - **Icons:** 24 dp outline, 1.8 stroke, round caps.
 
@@ -944,6 +1015,8 @@ by `tools/design/check_structure.py`. Appendix A is the full index.
 | 2026-10-08 | Simran | The screen as it ships, with design 29's threads; a web of threads without a profile | 88, 89, 90 |
 | 2026-10-08 | First run | Android's splash only; Welcome option D, "a day with Hazri" | 91–94 |
 | 2026-10-08 | Badges | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header | 95–99 |
+| 2026-12-03 | Badges | A badge earned arrives as option F: the medal on a ribbon, "New badge earned!" and falling petals over the sheet of 95 | 148 |
+| 2026-12-03 | Sangat | Noor, a video guide to the Sangat tab, as option B6: once on the first open, then from the "?" | 149 |
 | 2026-10-10 | Profile and Sangat | Profile D, identity card and badge shelf (replaces 98); Edit profile C, Today in your city then one card of fields; Sangat C, dashboard tiles with the built-ins as rows; group H, the ring in a navy band, the current goal as a timeline, Sit for the paath | 100–103 |
 
 Screens drawn before their feature file — Goals (19, 47, 42), the Sangat
@@ -979,20 +1052,30 @@ sends nothing without a profile. The closed list for Phase 2:
 | What | When | Sent |
 |---|---|---|
 | Anonymous sign-in | At launch | An install id, by Firebase Auth |
-| **A profile** | Only when the reader makes one | Name, email, city (from the list), phone if given; verification and restore mail to that email |
+| **A profile** | Only when the reader makes one (offered as the last step of setup, with Not now, since 2026-11-18) | Name and city (from the list); email and phone if given (email optional since 2026-11-18); verification and restore mail to that email |
 | **Attendance** | Once a day, with a profile | That the profile opened the app on that IST day |
 | **Weekly backup** | With a profile | Goals, goal items, completions, sittings, earned badges |
 | **Sangat contributions** | For a member of a group | Each paath or sitting that could count, from the outbox |
-| **An FCM token** | With a profile **and** a group | The device's push token, its language and time zone |
+| **An FCM token** | With a profile (with a group too until 2026-11-19) | The device's push token, its language and time zone, and whether Announcements are on; for the Sangat's pushes and for announcements (`02-notifications.md` AN1) |
+| **An announcement opened** | With a profile, when the reader opens one (added 2026-11-19) | That this profile opened it; the admin sees the name and city with the time (AN5, AN6) |
 | **A quiz** | With a profile, when the reader starts a Gurmat Quiz online (added 2026-10-27) | The topic and the content version, then the five answers chosen; the server keeps the points under the profile |
 | **The leaderboards** | With a profile | Shown to every Hazri user on the boards a player has scored on: the profile's first name, the initial of its last name, its city and the points. Nothing else about the profile |
-| **Analytics** | Never in Phase 2 | Firebase Analytics ships with collection off (`setAnalyticsCollectionEnabled(false)` at start-up); the Settings switch is shown off and inert |
+| **A recitation download** | Once, when Sukhmani Sahib is first played or on the first Wi-Fi (added 2026-11-19) | A plain request for the file from the Hazri website (`/audio/sukhmani-sahib.ogg`), with nothing about the person; like any web request it carries the phone's IP address. Checked against its SHA-256 and kept on the phone |
+| **A listening mark** | With a profile, every five minutes while a live group's page plays (added 2026-11-18, `15-live-sangat.md` LS15) | The group; the server takes the city from the profile. It counts the listener for 24 hours and adds five minutes to the sangat's. Minutes listened are counted on the phone and never sent |
+| **A live recording download** | When the admin publishes a new recording for a live group (added 2026-12-03, `21-live-audio.md` LA6, LA16) | A plain request for the file from the project's Firebase Storage (`firebasestorage.googleapis.com`), with nothing about the person; like any web request it carries the phone's IP address. Every phone, with or without a profile. Checked against its SHA-256 and kept on the phone |
+| **A live recording downloaded** | With a profile, once per recording, after the download is checked (added 2026-12-03, LA11) | The group and the recording's version number; the admin sees only how many phones have it |
+| **Joining a live group** | With a profile, when the reader joins one | Shown to everybody on that group's page: the first name, the initial of the last name, the city, and the minutes there this month (LS8, LS9) |
+| **An update check and the rating card** | Install from Google Play only (added 2026-11-29, `17-app-updates.md`, `18-rate-app.md`) | Nothing by Hazri. The check, the download and the rating card are between the phone and the Play Store app, as Play's own updates are; Hazri is never told a rating or whether one was written |
+| **Feedback** | When the reader presses Submit on Send feedback, from 1.0.2 (owner, 2026-12-02, `20-feedback.md`) | The message (at most 255 characters) and its kind; the email or phone number if they give one; with a profile, their name and city, taken by the server; Hazri's version, the phone's model and the app language. Read only on the admin website; nothing is mailed |
+| **Crash reports** | From 1.0.2, unless the reader switches them off in Settings (owner, 2026-12-02, `19-crash-reports.md`) | To Firebase Crashlytics, when the app runs into an error or freezes: where in the code, the app's version, the phone's make, model and Android version, free memory and storage, a random installation number, and the profile trace's last steps (no name). Never a name, email, city, diary, goals, anything typed, or the uid |
+| **Analytics** | Never in Phase 2 | Firebase Analytics ships with collection off (`setAnalyticsCollectionEnabled(false)` at start-up), and there is no switch for it |
 
 **Never, in any phase:** an advertising ID (`AD_ID` removed from the merged
 manifest), ad personalisation, location (the city is chosen from a list),
 free text in analytics, anything sold or shared. The globe shows a city and
-a count, never a name; the quiz's leaderboards are the one place a name is
-shown beyond a group, and only a first name and an initial; a group's globe shows its members the same, counted
+a count, never a name; the quiz's leaderboards and a live group's page are
+the places a name is shown beyond a group, and only a first name and an
+initial; a group's globe shows its members the same, counted
 per city (`08-sangat.md` GG7); the Sangat shows a member's name only to the
 members of their group.
 
@@ -1001,9 +1084,9 @@ members of their group.
 | | Phase 1 | Phase 2 | Phase 3 |
 |---|---|---|---|
 | `INTERNET` | Removed | **Restored** | Present |
-| Firebase SDKs | None | Core, Auth (Anonymous), Analytics (off), Messaging (Sangat only). **No client Firestore** | The same, plus Crashlytics |
-| Analytics | n/a | **Off**; sends nothing | **On**, with a working opt-out that stops Analytics and Crashlytics |
-| Feedback (3.1) | n/a | n/a | What the reader typed and sent; never through analytics |
+| Firebase SDKs | None | Core, Auth (Anonymous), Analytics (off), Messaging (Sangat only), Crashlytics (from 1.0.2, on with a switch). **No client Firestore** | The same |
+| Analytics | n/a | **Off**; sends nothing. Crash reports on, with Settings -> Send crash reports to stop them | **On**, with a working opt-out |
+| Feedback (3.1) | n/a | From 1.0.2 (`20-feedback.md`): on Submit, the message, its kind, the email or phone if given, with a profile the name and city, and the app version and phone model; never through analytics | The same |
 
 ### 8.3 The privacy screen
 
@@ -1014,7 +1097,12 @@ make a profile or join a group; what each of those sends; that analytics are
 not collected; that the globe shows your city and never your name. It is
 rewritten again in the change that ships the Gurmat Quiz: that with a
 profile, starting a quiz online sends its answers, and that with a profile your first name,
-initial, city and quiz points are on the leaderboards. In Phase 3
+initial, city and quiz points are on the leaderboards. It is rewritten
+again in the change that ships the live sangat (2026-11-18): the listening
+mark, and what joining a live group shows. It is rewritten again in 1.0.2
+(2026-12-02) for crash reports: what one holds, what it never holds, and
+the switch (`19-crash-reports.md` CR6), and for feedback: what a message
+carries when the reader sends one (`20-feedback.md` FB8). In Phase 3
 it names analytics as a fourth category and points at the switch. It must
 match Google Play's Data safety form exactly. Since 2026-10-30 it ends with
 **Delete my account and data**, which opens the website's deletion request
@@ -1040,8 +1128,11 @@ section again as Google Play's privacy policy URL: the three change together.
 - **App Links** on `hazri-dfcc1.web.app` and `hazri-dfcc1.firebaseapp.com`
   (`/verify`, `/j/<code>`), `autoVerify`, release fingerprint only; the
   `hazri://` scheme.
-- **Backup:** `allowBackup="true"`, including `user.db` and preferences,
-  excluding `content.db`.
+- **Backup:** `allowBackup="true"`, including `user.db` and Hazri's own
+  preferences file, never Firebase's sign-in files (`01-accounts.md` R12),
+  excluding `content.db`. A restored `user.db` that SQLite cannot read is moved
+  aside as `user.db.unreadable-<time>`, never deleted, and the app starts a
+  clean one (2026-12-02).
 - **Signing:** one release key from four GitHub secrets; never in git. A
   build without them is signed with a throwaway key and cannot install over a
   release build. `docs/signing.md`.
@@ -1346,6 +1437,7 @@ blocks anything (Phase 3 item 3.3).
 | Y-3 | Export the diary | Not built | `09-diary.md` |
 | SK-1–SK-7 | The first saakhi's images, Punjabi text, pankti check, share link, recording end | Fix before it ships | `13-saakhi.md` §4 |
 | QZ-1, QZ-3 | The quiz: the 54 noted questions; Punjabi and Hindi questions | They ship; English until reviewed | `14-quiz.md` §12 |
+| LS-1, LS-5 | Live sangat: the recordings; translations | Waiting for the owner's recordings; drafts the owner will check (LS-2 to LS-4 decided 2026-11-18) | `15-live-sangat.md` §10 |
 
 **Closed:** D13 (Blaze with Cloud Functions, 2026-09-26); D11's names and D14
 (badges, no points, 2026-10-08); P5 (diary sync replaced by the weekly
@@ -1363,8 +1455,9 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | Screen | Title | Status | Note |
 |---|---|---|---|
 | `85-TodayAppBar` | Today, with the app bar and streak | **new** | App bar D and streak option 3, chosen 7 Oct. 05-today.md T11, T12 |
+| `142-TodayElder` | Today in elder mode | **new** | The same screen, larger, with all five tabs (21 Nov). PRD 4.17, 05-today.md T5 |
 | `120-TodayGoalFolded` | Today, a goal of seven, folded | **new** | Design 1A, chosen 29 Oct: more than three goal items fold to the one due now, the next and the earliest missed, with Show all. 04-goals.md 7.1 |
-| `113-TodayQuiz` | Today, scrolled to the quiz and the saakhis | **new** | The calendar leaf 1A with no buttons (on an event day it opens the Vichar page), the quiz card D (today's topic with Start, the other categories as tiles, chosen 28 Oct), then the Saakhis card in option C, chosen 27 Oct. In elder mode too. 05-today.md 6a, 6b; 14-quiz.md QZ9-QZ12; 13-saakhi.md SK11 |
+| `113-TodayQuiz` | Today, scrolled to the quiz and the saakhis | **new** | The day's event, option A (30 Nov, in place of the Sikh calendar card: its story picture and Read the story, the next event however far ahead, in elder mode too; 05-today.md T13), the calendar leaf 1A with Know more and Quiz (option B, 18 Nov), the quiz card D (today's topic as option B, 19 Nov: the mark small, Start full width; the other categories as tiles, chosen 28 Oct), then the Saakhis card in option C, chosen 27 Oct. In elder mode too. 05-today.md 6a, 6b; 14-quiz.md QZ9-QZ12; 13-saakhi.md SK11 |
 | `86-TodayNoProfile` | Today, first day, no profile | **new** | The profile banner overlaps the app bar; no streak yet. 05-today.md T-a |
 | `61-GoalComplete` | All of today's goals are done | current | Shown once a day when the goal is met. 04-goals.md CE1 |
 | `58-TodayHazri` | Today, hazri marked | superseded | Replaced by 85 |
@@ -1405,6 +1498,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | Screen | Title | Status | Note |
 |---|---|---|---|
 | `121-NitnemTinted` | Nitnem, each part of the day in its light | **new** | Design 2A, chosen 29 Oct: one card per part of the day tinted dawn, sunset and soft lavender. 06-nitnem.md B9 |
+| `139-RecitationDownload` | Sukhmani Sahib, the one download | **new** | A sheet at the first play: downloaded once, then it stays; progress and Cancel (19 Nov) |
 | `12-NitnemList` | Nitnem list | superseded | Replaced by 121 |
 | `13-ReaderFollowing` | Reader, following the audio | current |  |
 | `14-ReaderMeanings` | Reader, meanings and pause marks | current |  |
@@ -1440,7 +1534,13 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 
 | Screen | Title | Status | Note |
 |---|---|---|---|
-| `102-SangatHome` | Sangat, dashboard tiles | **new** | Option C: dashboard tiles (owner, 2026-10-10). Create group and Join group tiles, my groups as 2 x 2 tiles with a ring each, then the built-in groups full width with Join or Leave. 08-sangat.md 8.1, VS1, VS2 |
+| `125-SangatDiscover` | Sangat, Discover | **new** | Two tabs, Discover first, 18 Nov: the live groups as tall cards with their scenes, then the built-in groups. Built 18 Nov. 15-live-sangat.md |
+| `126-SangatMyGroups` | Sangat, My groups | **new** | The default once you are in a group: Create and Join at the top, the live group you are in, running, ended. Built 18 Nov. 15-live-sangat.md |
+| `127-LiveGroup` | A live group | **new** | Option A, 17 Nov: the scene full screen, joins of the last day down the side, Join, then only the sound and the sleep timer; Leave in the ⋮ (19 Nov). Built 18 Nov, redrawn 27 Nov. 15-live-sangat.md |
+| `128-LiveGroupSheet` | A live group, the group pulled up | **new** | The sheet of 127 open: minutes listened, no goal. Built 18 Nov. 15-live-sangat.md |
+| `129-LiveSitting` | Sitting with a live group | **new** | Option D: the countdown with live today and here today. Built 18 Nov. 15-live-sangat.md |
+| `149-NoorGuide` | Noor explains Sangat | **new** | Option B6 (2026-12-03): Noor's face in a circle at the foot with the tour's ring, Noor · N of 7, Pause and Skip, × on the ring, the part's caption, the "?" beside the title, the widget spoken of lit in gold. Built 4 Dec. 22-noor.md |
+| `102-SangatHome` | Sangat, dashboard tiles | superseded | Replaced by 125 and 126 (18 Nov); ships until they are built |
 | `104-GroupGlobe` | A private group, with its globe | **new** | Option C (owner, 2026-10-17): the goal ring wraps the group's globe, members as counts per city (green today, blue not yet, you orange), threads and arcs as the Simran globe, and every dot tied to the ring's leading edge by a dashed line in its own colour (GG4a, 2026-10-18); total, percentage and the key under the ring; paath of the last hour arriving as light into the ring, and the line below the band. The rest is 103. 08-sangat.md GG1-GG10 |
 | `105-BuiltInGroupGlobe` | A built-in group, with its globe | **new** | Option C for built-in groups too (owner, 2026-10-17): as 104, for Simran Sangat; minutes of Naam Simran in the last hour. 08-sangat.md GG1-GG10 |
 | `103-BuiltInGroup` | A built-in group | superseded | Replaced by 104 and 105, the globe in the ring (2026-10-17); the band below the ring, the timeline, the figures, Sit for and the members are unchanged |
@@ -1448,7 +1548,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `31-GroupDetail` | Group, shared goal | superseded | Replaced by 104 for a custom group (2026-10-17) |
 | `39-CreateGroup` | Create a group | current |  |
 | `40-SetGoal` | Shared goal | current |  |
-| `41-Invite` | Invite | current |  |
+| `41-Invite` | Invite | current | Share the link opens the invite sheet, 135 (2026-11-25) |
 | `52-CodeProblems` | That code did not work | current |  |
 | `32-Profile` | Join the sangat | current |  |
 | `36-UnlockSheet` | Join the sangat, sheet | current |  |
@@ -1477,9 +1577,10 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | Screen | Title | Status | Note |
 |---|---|---|---|
 | `114-QuizQuestion` | A question, answered wrong | **new** | Design A, chosen 28 Oct: the question on a navy stage with the topic's drawing and five bars; the options as white cards over its foot, marked at once; the explanation word for word, then Next question. QZ7, QZ12, QZ15 |
+| `143-QuizQuestionRight` | A question, answered right | **new** | 114 answered right: green, and Right over the explanation. QZ15 |
 | `115-QuizResult` | Your answers | **new** | Result 4B, chosen 27 Oct: the score and points (or why none), the five answers, the challenge and Share the quiz, then See the leaderboard and Done. QZ23-QZ26 |
-| `116-QuizBoard` | One quiz's leaderboard | **new** | Leaderboard 5A: Today, Week, Month; Everyone, then today's topic, then the rest; the top twenty, your row marked. QZ27-QZ30 |
-| `117-QuizBoardNoProfile` | Everyone, without a profile | **new** | Leaderboard 5B: the same board with Make a profile above it. QZ14, QZ29 |
+| `116-QuizBoard` | One quiz's leaderboard | **new** | Leaderboard 5A: Today, Month and All time (All time replaced Week, 19 Nov); Everyone, then today's topic, then the rest; the top twenty, your row marked. QZ27-QZ30 |
+| `117-QuizBoardNoProfile` | Everyone, without a profile | **new** | Leaderboard 5B: the board as it opens, Month and Everyone, with Make a profile above it. QZ14, QZ29 |
 | `118-QuizHome` | The quiz page | **new** | Design 6A: points and the leaderboard in the header, Coming up on the calendar, Your quiz, the featured categories as drawn tiles, the chosen category's quizzes. QZ33 |
 | `119-QuizMe` | Your quiz | **new** | Design 7A: name, city, total and places on a navy card; the month as a calendar of points. With a profile only. QZ34 |
 
@@ -1488,25 +1589,31 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | Screen | Title | Status | Note |
 |---|---|---|---|
 | `22-GurpurabCalendar` | Gurpurab and Nanakshahi calendar | current |  |
-| `50-Notifications` | Notifications screen | current | One switch per kind. 02-notifications.md section 9 |
+| `50-Notifications` | Notifications screen | current | One switch per kind with its time, Announcements with a profile, Keep reminders coming, Diagnostics (redrawn 27 Nov). 02-notifications.md section 9, KA1, AN7 |
+| `138-Announcement` | A message from Hazri | **new** | The title, the date and the message with its small formatting. 02-notifications.md AN4 |
 | `23-Notifications` | Reminder notifications, Phase 1 | superseded | Messages are 02-notifications.md section 5 |
 
 **Badges** — `12-badges.md`
 
 | Screen | Title | Status | Note |
 |---|---|---|---|
-| `95-BadgeEarned` | A badge earned | **new** | Option 1C: a bottom sheet over Today with the badge, its name and the set of ten; Done and See all badges. 12-badges.md UI1, UI2 |
+| `95-BadgeEarned` | A badge earned | **current** | Option 1C: a bottom sheet over Today with the badge, its name and the set of ten; Done and See all badges. Since 2026-12-03 it rises under the medal of 148. 12-badges.md UI1, UI2 |
+| `148-BadgeAward` | A badge earned, the medal | **new** | Option F (2026-12-03): a medal on a kesri ribbon drops in and swings, "New badge earned!" unfolds, petals fall once, over the sheet of 95. 12-badges.md AN1, AN4 |
 | `96-Badges` | Badges, all ten | **new** | Option 2A: a two-column grid, earned in colour with the date, the rest greyed with how to earn them. UI3 |
 | `97-BadgeDetail` | One badge, opened | **new** | Option 3B: a full page with what it marks and how it is earned; previous and next. UI4 |
 | `98-ProfileBadges` | Your profile, with badges | superseded | Replaced by 100 |
-| `112-MenuSaakhis` | Menu, the left drawer | **new** | Option A, chosen 25 Oct: the navy header (name, city, badges), then Today, Saakhis with a count, Gurmat Quiz, Library, Badges, Notifications, Settings, Privacy and data, About and credits, Help. 13-saakhi.md SK11 |
+| `112-MenuSaakhis` | Menu, the left drawer | **new** | Option A, chosen 25 Oct: the navy header (name, city, badges), then Today, Saakhis with a count, Gurmat Quiz, Library, Badges, Rate Hazri on Play Store (Play installs, 29 Nov), Notifications, Settings, Privacy and data, About and credits, Help. 13-saakhi.md SK11, 18-rate-app.md RA5 |
 | `99-MenuBadges` | Menu, with badges | superseded | Its navy header lives on in 112; the bottom sheet is replaced by the left drawer |
 
 **Menu, settings and account** — `01-accounts.md`
 
 | Screen | Title | Status | Note |
 |---|---|---|---|
+| `130-SetupProfile` | Setup, your profile | **new** | Option C, chosen 18 Nov: the Hazri card filling in as you type, then name, city and an optional email; Not now. 03-first-run.md F10 |
+| `131-ProfileMade` | Welcome, after a profile is made | **new** | Confirm my email or Later; without an email, Go to Today. Replaces the Profile Saved dialog. 03-first-run.md F10, 01-accounts.md 8.6 |
 | `100-Profile` | Your profile, identity card and badge shelf | **new** | Option D: identity card and badge shelf (owner, 2026-10-10). Name, city, verified email and three figures on a navy card; all ten badges on two shelves, See all opens 96; Edit profile and Back up now. 01-accounts.md 8.7, 12-badges.md UI5 |
+| `140-ProfileBringBack` | Your profile, bring it back | **new** | A profile this phone had, offered back by its email, never only No profile found. 01-accounts.md R6 |
+| `141-ProfileWaiting` | Your profile, waiting for your link | **new** | A restore link sent and not yet opened, with Resend. 01-accounts.md R7 |
 | `101-EditProfile` | Edit profile | **new** | Option C: outlined fields with sunrise preview (owner, 2026-10-10). Today in the chosen city with sunrise and sunset, then Name, City and Email with Change email in the card; Save changes. 01-accounts.md 13.8 |
 | `37-SettingsMenu` | Menu | superseded | Replaced by 99 |
 | `27-Settings` | Settings | current |  |
@@ -1514,6 +1621,15 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `34-VerifyEmail` | Verify your email | current |  |
 | `35-PrivacyData` | Privacy and my data | current |  |
 | `49-Sync` | Sync | superseded | No sync switch; a weekly backup runs with a profile. 10-backup.md |
+
+**Updates and rating** — `17-app-updates.md`, `18-rate-app.md`
+
+| Screen | Title | Status | Note |
+|---|---|---|---|
+| `144-UpdateSheet` | In-app update, Google Play's sheet | **new** | Option B, chosen 29 Nov: Play's sheet at a calm app start, Update or No thanks. AU3, AU6 |
+| `145-UpdateDownloading` | In-app update, downloading | **new** | A quiet dark bar above the tabs with the progress. AU4 |
+| `146-UpdateReady` | In-app update, Restart | **new** | Update downloaded · Restart; installs on leaving if not tapped. AU5 |
+| `147-RateCard` | Rate the app, Google Play's card | **new** | On hazri days 7, 14, 21, 28, four times at most. RA1-RA5 |
 
 **Reference**
 
@@ -1555,3 +1671,14 @@ anything earlier. The feature file named holds the detail.
 | 10-08 | Nitnemi counts the five morning banis; a badge is announced by an in-app sheet; designs 1C, 2A, 3B, 4B, 5C | `12-badges.md` BD-1, BD-11, BD-12 |
 | 10-08 | This PRD replaces v1.0; architecture, schema and storage live in `docs/ARCHITECTURE.md` | — |
 | 10-27 | The Gurmat Quiz: the first points and the one ranking in the app, for quiz answers only (§1.3 amended); five server-drawn questions, 10 points each; everyone with a profile on the top-20 boards (each quiz and everyone; day, week, month, IST); every attempt adds to your total, a board counts your best per topic per day; no points and nothing sent without a profile; the quiz card and the Saakhis row stay on Today in elder mode; designs 1A, 4B, 5A, 5B, 6A, 7A | `14-quiz.md` |
+
+**Sharing** — `16-sharing.md`
+
+| Screen | Title | Status | Note |
+|---|---|---|---|
+| `132-VicharCardStyle` | Make a card, Style | **new** | Option V-C, chosen 25 Nov: the card, then Style, Words and Size tabs; Of the day dresses itself for the day. 16-sharing.md VC1-VC5 |
+| `133-VicharCardWords` | Make a card, Words | **new** | Greeting by the day, meaning, From (on the phone only), the date line. VC6-VC9 |
+| `134-VicharCardSize` | Make a card, Size | **new** | Status with a QR code, Post, Square; choices remembered. VC10-VC12 |
+| `135-InviteSheet` | Invite your family | **new** | Option G-A: the message as sent, its language, Send on WhatsApp, Other apps, Copy code. 08-sangat.md IV4a-IV4c |
+| `136-EventNotification` | The evening notice, Share with family | **new** | Option P-A: Share with family on the calendar notices. 02-notifications.md CE7 |
+| `137-EventShare` | Share with family, the event card | **new** | The event's picture ready to send. 02-notifications.md CE8 |

@@ -9,6 +9,7 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/hazri_colors.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../../../core/widgets/surfaces.dart';
+import '../../profile/ui/city_picker_sheet.dart' show cityLabel;
 import '../domain/quiz.dart';
 import 'quiz_drawings.dart';
 
@@ -118,21 +119,10 @@ class QuizProfileCard extends StatelessWidget {
   }
 }
 
-/// A city's name in the app language, from content.db.
-String cityName(WidgetRef ref, String? cityId, String language) {
-  if (cityId == null) return '';
-  final cities = ref.watch(citiesProvider).value ?? const [];
-  for (final c in cities) {
-    if (c.id == cityId) {
-      return switch (language) {
-        'pa' => c.namePa,
-        'hi' => c.nameHi,
-        _ => c.nameEn,
-      };
-    }
-  }
-  return '';
-}
+/// A city's name in the app language: the name typed by hand that came
+/// with it (01-accounts §5.2), else content.db's.
+String cityName(WidgetRef ref, String? cityId, String language, {String? typed}) =>
+    cityLabel(ref, cityId, language, typed: typed);
 
 /// A round avatar with initials.
 class QuizAvatar extends StatelessWidget {

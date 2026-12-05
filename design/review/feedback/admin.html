@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Admin · Feedback</title>
+<style>:root { --bg: #fbf7f1; --card: #fff; --ink: #1f1d1a; --muted: #6b655c; --rule: #e7dfd3; --kesri: #e07a1f; --sage: #4f7a5a; --danger: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; gap: 20px; align-items: center; padding: 12px 20px; background: #1d2a4a; color: #fff; flex-wrap: wrap; }
+header a { color: #fff; margin-right: 14px; text-decoration: none; opacity: .85; }
+header a.on { opacity: 1; border-bottom: 2px solid var(--kesri); }
+#who { margin-left: auto; font-size: 13px; opacity: .8; }
+main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 60px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.fig b { display: block; font-size: 28px; }
+.fig span { color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; color: var(--muted); }
+button { background: var(--kesri); color: #fff; border: 0; border-radius: 999px; padding: 8px 16px; font: 600 14px system-ui; cursor: pointer; }
+button.quiet { background: #eee6da; color: var(--ink); }
+button.danger { background: var(--danger); }
+button:disabled { opacity: .5; cursor: default; }
+input, select { font: inherit; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+label { display: block; margin: 8px 0; }
+label span { display: block; font-size: 12px; color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.error { color: var(--danger); }
+.muted { color: var(--muted); }
+.bars { display: flex; gap: 2px; align-items: end; height: 80px; }
+.bars div { flex: 1; background: var(--sage); min-height: 1px; border-radius: 2px 2px 0 0; }
+textarea { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; resize: vertical; }
+.small { font-size: 12px; }
+label em { font-style: normal; float: right; color: var(--muted); }
+.tabs { display: flex; gap: 6px; margin: 12px 0; }
+.tab { background: #eee6da; color: var(--ink); }
+.tab.filled::after { content: ' ✓'; }
+.tab.on { background: #1d2a4a; color: #fff; }
+.editor { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; }
+@media (max-width: 760px) { .editor { grid-template-columns: 1fr; } }
+.toolbar { display: flex; gap: 6px; margin-bottom: 6px; }
+.toolbar button { padding: 4px 12px; }
+.notif { background: #f1ede6; border-radius: 14px; padding: 10px 12px; margin: 4px 0 14px; font-size: 14px; }
+.notif-app { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.phone { border: 1px solid var(--rule); border-radius: 18px; padding: 14px 16px; min-height: 200px; max-height: 420px; overflow: auto; margin-top: 4px; }
+.phone h3 { margin: 0 0 8px; }
+.phone ul { padding-left: 20px; }
+.phone a { color: var(--kesri); }
+.testbox { margin-top: 14px; padding: 12px; border: 1px dashed var(--rule); border-radius: 10px; background: #fdfaf5; }
+.pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: #eee6da; color: var(--muted); }
+ main{max-width:1180px}</style></head><body>
+<header><b>Hazri admin</b><nav id="nav"><a href="#">Dashboard</a><a href="#">Built-in groups</a><a href="#">Reports</a><a href="#">People</a><a href="#">Announcements</a><a class="on" href="#">Feedback</a></nav><span id="who">puneetsingh1802@gmail.com</span></header>
+<main>
+<h1 style="margin:6px 0 2px">Feedback</h1>
+<p class="muted" style="margin:0 0 10px">Messages sent from the app's Send feedback screen, newest first. Name and city come from the sender's profile.</p>
+<div class="row" style="justify-content:space-between;align-items:center;margin:12px 0"><div class="muted">5 messages</div>
+<div class="row" style="align-items:center"><select><option>Every kind</option><option>An idea</option><option>Not working</option><option>A message</option></select><input placeholder="Search messages" style="width:220px"></div></div>
+<div class="card" style="padding:4px 12px"><table><thead><tr><th>Sent</th><th>From</th><th>Email or phone</th><th>Message</th></tr></thead><tbody><tr><td class="small" style="white-space:nowrap">2 Dec, 21:14</td><td><b>Akshnoor Kaur</b><div class="small muted">Ludhiana</div></td><td class="small">98140 12345</td><td><span class="pill">An idea</span><div style="margin-top:4px">It would be lovely to have Rehras Sahib with the meaning in Hindi too. My mother reads in Hindi and asks me every evening.</div><div class="small muted" style="margin-top:4px">1.0.2 · Pixel 7, Android 15</div></td></tr><tr><td class="small" style="white-space:nowrap">2 Dec, 19:02</td><td><span class="muted">No profile</span></td><td class="small"><span class="muted">—</span></td><td><span class="pill">Not working</span><div style="margin-top:4px">The reminder for Japji Sahib did not come this morning, it came yesterday.</div><div class="small muted" style="margin-top:4px">1.0.2 · Redmi Note 12, Android 13</div></td></tr><tr><td class="small" style="white-space:nowrap">2 Dec, 08:40</td><td><b>Harpreet Singh</b><div class="small muted">Toronto</div></td><td class="small">harpreet@example.com</td><td><span class="pill">A message</span><div style="margin-top:4px">Waheguru. Thank you for making this app, my whole family uses it now.</div><div class="small muted" style="margin-top:4px">1.0.2 · Galaxy A54, Android 14</div></td></tr><tr><td class="small" style="white-space:nowrap">1 Dec, 22:31</td><td><b>Simran</b><div class="small muted">Delhi</div></td><td class="small"><span class="muted">—</span></td><td><span class="pill">An idea</span><div style="margin-top:4px">Can you add Sukhmani Sahib in parts, so I can do one ashtpadi a day?</div><div class="small muted" style="margin-top:4px">1.0.1 · Pixel 6a, Android 14</div></td></tr><tr><td class="small" style="white-space:nowrap">30 Nov, 07:12</td><td><b>Gurpreet Kaur</b><div class="small muted">Amritsar</div></td><td class="small">gk@example.com<br>98765 43210</td><td><span class="pill">Not working</span><div style="margin-top:4px">The text was too small on my phone even after changing the size.</div><div class="small muted" style="margin-top:4px">1.0.1 · Vivo Y21, Android 11</div></td></tr></tbody></table></div>
+</main></body></html>

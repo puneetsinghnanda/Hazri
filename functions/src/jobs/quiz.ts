@@ -10,16 +10,17 @@ import { profileSyncChange } from './sangat';
 export async function runQuizProfileSync(
   db: Firestore,
   profileId: string,
-  before: { name?: unknown; cityId?: unknown } | undefined,
-  after: { name?: unknown; cityId?: unknown } | undefined,
+  before: { name?: unknown; cityId?: unknown; cityName?: unknown } | undefined,
+  after: { name?: unknown; cityId?: unknown; cityName?: unknown } | undefined,
   now: Date,
 ): Promise<{ rowsUpdated: number }> {
   const change = profileSyncChange(before, after);
   if (!change) return { rowsUpdated: 0 };
   const key = profileMemberKey(profileId);
-  const update: { displayName?: string; cityId?: string } = {};
+  const update: { displayName?: string; cityId?: string; cityName?: string | null } = {};
   if (change.name !== undefined) update.displayName = displayNameOf(change.name);
   if (change.cityId !== undefined) update.cityId = change.cityId;
+  if (change.cityName !== undefined) update.cityName = change.cityName;
 
   const today = dayIst(now);
   // `d2026-10-27_`, `w2026-W44_`, `m2026-10_`: the boards still running.

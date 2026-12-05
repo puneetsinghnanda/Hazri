@@ -48,6 +48,26 @@ and shared by the kind of day (`label`), never fetched (PRD §8):
 `vicharPictureFor` in `lib/features/library/domain/vichar_picture.dart` is the
 rule, tested in `test/features/vichar_picture_test.dart`.
 
+**Since 2026-11-30 every story has a picture of its own** (the
+owner's 39 pictures, `assets/vichar/stories/`, built from the masters by
+`tools/vichar/build_story_pictures.py`, which trims their white rounded
+corners, reading how far each reaches in, and takes the centred square).
+`storyPictures` maps a story's slug to its picture and `vicharPictureAssetFor`
+uses it, falling back to the table above. Every Guru is shown with light
+where the face would be. The June 1984 stories and the four people the owner
+was asked about show Sri Akal Takht Sahib, a place rather than a portrait.
+Sri Guru Granth Sahib Ji's two days show the Saroop in the palki (the
+owner's picture; its open pages are illegible script, not Gurbani). A new story without a
+picture fails the test until it is given one. The app's squares are built
+from the owner's 800 px masters (at most 600 px), and **the website's story
+pages show the same pictures** from the 1200 px masters
+(`public/img/stories/`, with a 1200 x 630 crop in `og/` as each page's link
+preview), in place of the Wikimedia photographs; a story the list does not
+name keeps its Commons photo. Which story uses which picture is
+`tools/vichar/story_pictures.json`, read by `tools/site/articles.py` and held
+equal to the app's `storyPictures` by the test.
+Larger ones replace them by running the script again.
+
 ## Where entries come from
 
 **The website's story pages** (since 2026-10-19). `python3 tools/site/build.py`
@@ -89,6 +109,8 @@ whatever the website uses in Phase 3.
 | `label` | string | The kind of day in words, e.g. `Prakash Purab`: the eyebrow over the title and the first chip. |
 | `image` | string | A Wikimedia Commons photo, `https://commons.wikimedia.org/…` or `upload.wikimedia.org` only. Served, **not loaded by the app**: PRD §8 lists no photo host. |
 | `imageCaption` | string | What the photo shows. The photo-led layout writes it over the picture it draws, so the place is named even though its photo is not shown. |
+| `quiz` | list of `{question, options, answer, why}` | The story's questions (see Questions): four options, `answer` the index of the right one (0-3), `why` the line shown after. A question that is not whole is left out. Optional. |
+| `quizTopic` | string | The Gurmat Quiz topic id the question's Play the quiz opens, e.g. `guru-arjan-dev-ji`. Optional. |
 
 Example:
 
@@ -118,14 +140,46 @@ its JSON wins:
 
 | Layout | For | What it shows | Design |
 |---|---|---|---|
-| `calendar` (A) | Every Gurpurab: Prakash, Gurgaddi, Joti Jot (30 pages) | The date as a tile, the countdown ("In 8 days"), title and opening in a navy card; headings with a kesri bar; the facts; the next two days in the calendar; Share | 107 |
-| `photo` (B) | A story listed under Gurdwaras that has a photo on the website (19) | A drawn Gurdwara at dusk with the place's name over it, kind and topics as chips, the story, previous and next in the calendar | 108 |
-| `timeline` (C) | Everything else: Shaheedi, the days of the Panth, Sangrand, Masya, Puranmashi (53) | A navy band with every date the story is in the calendar (the next in kesri), the opening, then each `## ` section as a step on a line, the first in kesri | 109 |
+| `calendar` (A) | Every Gurpurab: Prakash, Gurgaddi, Joti Jot (30 pages) | Since 2026-12-02, option B3: the story's picture as the card's top with the date as a saffron tile on its lower edge, then the countdown ("In 8 days"), title and opening in the navy card; headings with a kesri bar; the facts; the story's question; the next two days in the calendar; Share | 107, `design/review/vichar-article-b-options.png` |
+| `photo` (B) | A story listed under Gurdwaras that has a photo on the website (19) | The story's picture (since 2026-12-02; the drawn Gurdwara at dusk only if it cannot load) with the place's name over it, kind and topics as chips, the story, the story's question, previous and next in the calendar | 108 |
+| `timeline` (C) | Everything else: Shaheedi, the days of the Panth, Sangrand, Masya, Puranmashi (53) | A navy band with the story's picture (since 2026-12-02) and every date the story is in the calendar (the next in kesri), the opening, then each `## ` section as a step on a line, the first in kesri, then the story's question | 109 |
 
-The same text appears in every layout; only the frame differs. The photo-led
-page draws its picture instead of loading the Commons photo, because the app
-reaches nothing PRD §8 does not list; adding a photo host would be a change to
-§8 and to the privacy screen first.
+The same text appears in every layout; only the frame differs. The picture
+in every layout is the story's own, bundled in `assets/vichar/stories/`
+(`vicharPictureAssetFor`, the same picture as its card in the library); the
+app loads no photo, because it reaches nothing PRD §8 does not list.
+
+## Questions (owner, 2026-12-02)
+
+Every article in the app ends with **the story's three questions**, the same
+ones the website asks (`tools/site/quiz/*.json`, written from the story's own
+text), as the website asks them (the owner first chose one, then "keep 3
+question in the app also" the same day): one at a time, with three dots and
+"Question 1 of 3". A tap marks the right answer green and a wrong pick red,
+says "Right." or "Not quite." with the line of why, then **Next question**
+(**See your score** after the third). The end says "You got 2 of 3 right"
+with the dots in green and red, **Play the quiz**, which opens the Gurmat
+Quiz on the story's topic (`quizTopic`, `quiz_topic` in
+`tools/site/articles.py`), and **Try again**. Each is answered once a round,
+on the phone: nothing is sent or counted, and it earns no points.
+
+**Share** sends the story's title, summary and its page on the website at
+**`https://hazri.me/gurpurab/<slug>`** (owner, 2026-12-02; it was the
+`hazri-dfcc1.web.app` address, `libraryShareText`).
+
+**No article scrolls under Android's navigation bar** (2026-12-02). The
+photo-led and timeline articles once did, so on a phone with three buttons
+Next question could sit on the Back key, and a tap on Next left the article
+for the library. The picture and the navy band still go under the status bar;
+the bottom stops above the buttons in all three layouts
+(`test/widget/story_question_route_test.dart`, watched failing on the old
+layouts).
+
+The questions reach the app inside the story entries (`quiz`, `quizTopic` in
+`functions/src/vichar-entries.json`, written by `python3 tools/site/build.py`),
+so a change to them needs `firebase deploy --only functions`; an entry without
+them shows no question. `test/widget/story_question_test.dart` and
+`functions/test/unit/vichar-quiz.test.ts` hold this.
 
 ## On the phone (owner, 2026-10-19)
 

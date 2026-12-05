@@ -25,6 +25,7 @@ class AppSettings {
     this.speed = 1.0,
     this.onboardingDone = false,
     this.analyticsEnabled = false,
+    this.crashReportsEnabled = true,
   });
 
   final Locale locale;
@@ -42,6 +43,9 @@ class AppSettings {
   final double speed;
   final bool onboardingDone;
   final bool analyticsEnabled;
+
+  /// Crash reports (19-crash-reports.md CR4): on unless switched off.
+  final bool crashReportsEnabled;
 
   /// In elder mode the reader never goes below 30 sp (PRD 1.12).
   double get effectiveReaderFontSize =>
@@ -63,6 +67,7 @@ class AppSettings {
     double? speed,
     bool? onboardingDone,
     bool? analyticsEnabled,
+    bool? crashReportsEnabled,
   }) {
     return AppSettings(
       locale: locale ?? this.locale,
@@ -80,6 +85,7 @@ class AppSettings {
       speed: speed ?? this.speed,
       onboardingDone: onboardingDone ?? this.onboardingDone,
       analyticsEnabled: analyticsEnabled ?? this.analyticsEnabled,
+      crashReportsEnabled: crashReportsEnabled ?? this.crashReportsEnabled,
     );
   }
 

@@ -25,6 +25,7 @@ class SaakhiLibraryScreen extends ConsumerWidget {
     final l = L.of(context);
     final saakhis = ref.watch(saakhisProvider).value ?? const <Saakhi>[];
     final favourites = ref.watch(saakhiFavouritesProvider).value ?? const <String>{};
+    final newIds = newSaakhiIds(saakhis);
     return HazriScreen(
       title: l.saakhiTitle,
       subtitle: l.saakhiLibrarySubtitle,
@@ -39,10 +40,11 @@ class SaakhiLibraryScreen extends ConsumerWidget {
               style: HazriText.body.copyWith(color: c.muted),
             ),
           ),
-        for (final s in saakhis)
+        // SK16: newest first, the last two added marked New.
+        for (final s in newestFirst(saakhis))
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: SaakhiCard(saakhi: s, favourite: favourites.contains(s.id)),
+            child: SaakhiCard(saakhi: s, favourite: favourites.contains(s.id), isNew: newIds.contains(s.id)),
           ),
       ],
     );
@@ -50,10 +52,13 @@ class SaakhiLibraryScreen extends ConsumerWidget {
 }
 
 class SaakhiCard extends StatelessWidget {
-  const SaakhiCard({super.key, required this.saakhi, this.favourite = false});
+  const SaakhiCard({super.key, required this.saakhi, this.favourite = false, this.isNew = false});
 
   final Saakhi saakhi;
   final bool favourite;
+
+  /// SK16: one of the two most recently added.
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
@@ -67,14 +72,18 @@ class SaakhiCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset(
-              saakhi.cover,
-              width: 78,
-              height: 118,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(width: 78, height: 118, color: c.card2),
+          NewRing(
+            isNew: isNew,
+            radius: 14,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.asset(
+                saakhi.cover,
+                width: 78,
+                height: 118,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Container(width: 78, height: 118, color: c.card2),
+              ),
             ),
           ),
           const SizedBox(width: 14),
@@ -158,8 +167,11 @@ class SaakhiTodayRow extends ConsumerWidget {
     final today = ref.watch(clockProvider).today();
     final days = DateTime.utc(today.year, today.month, today.day).difference(DateTime.utc(1970)).inDays;
     final featured = saakhis[days % saakhis.length];
+    // SK16: the day's saakhi still turns by date over the pipeline's order;
+    // the others are shown newest first, the last two added marked New.
+    final newIds = newSaakhiIds(saakhis);
     final rest = [
-      for (final s in saakhis)
+      for (final s in newestFirst(saakhis))
         if (s.id != featured.id) s,
     ];
     return HazriCard(
@@ -185,7 +197,7 @@ class SaakhiTodayRow extends ConsumerWidget {
               ),
             ],
           ),
-          _Featured(saakhi: featured),
+          _Featured(saakhi: featured, isNew: newIds.contains(featured.id)),
           if (rest.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(l.saakhiMore.toUpperCase(), style: HazriText.eyebrow.copyWith(color: c.muted)),
@@ -197,7 +209,7 @@ class SaakhiTodayRow extends ConsumerWidget {
                 clipBehavior: Clip.none,
                 itemCount: rest.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 9),
-                itemBuilder: (context, i) => _CoverCard(saakhi: rest[i], width: 86, small: true),
+                itemBuilder: (context, i) => _CoverCard(saakhi: rest[i], width: 86, small: true, isNew: newIds.contains(rest[i].id)),
               ),
             ),
           ],
@@ -211,9 +223,10 @@ class SaakhiTodayRow extends ConsumerWidget {
 /// saakhi", the Punjabi name, the English name, the Punjabi subtitle, and
 /// Listen and Read (SK9a: Punjabi first).
 class _Featured extends StatelessWidget {
-  const _Featured({required this.saakhi});
+  const _Featured({required this.saakhi, this.isNew = false});
 
   final Saakhi saakhi;
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
@@ -225,14 +238,18 @@ class _Featured extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: () => context.push(Routes.saakhi(saakhi.id)),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset(
-              saakhi.cover,
-              width: 100,
-              height: 150,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(width: 100, height: 150, color: c.card2),
+          child: NewRing(
+            isNew: isNew,
+            radius: 14,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.asset(
+                saakhi.cover,
+                width: 100,
+                height: 150,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Container(width: 100, height: 150, color: c.card2),
+              ),
             ),
           ),
         ),
@@ -292,10 +309,11 @@ class _Featured extends StatelessWidget {
 }
 
 class _CoverCard extends StatelessWidget {
-  const _CoverCard({required this.saakhi, this.width = 118, this.small = false});
+  const _CoverCard({required this.saakhi, this.width = 118, this.small = false, this.isNew = false});
 
   final Saakhi saakhi;
   final double width;
+  final bool isNew;
 
   /// The "More saakhis" size on Today's card: smaller type, the chip kept.
   final bool small;
@@ -308,7 +326,11 @@ class _CoverCard extends StatelessWidget {
       label: saakhi.title.of('en'),
       child: GestureDetector(
         onTap: () => context.push(Routes.saakhi(saakhi.id)),
-        child: Container(
+        child: NewRing(
+          isNew: isNew,
+          radius: 18,
+          small: true,
+          child: Container(
           width: width,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
@@ -376,6 +398,112 @@ class _CoverCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+        ),
+      ),
+    );
+  }
+}
+
+/// SK16, option G5 (owner, 2026-12-02, `design/review/saakhi-labels-g-colours.png`):
+/// a violet ring round the cover of the two most recently added saakhis, a
+/// thin gap in the card's colour inside it, and New on the ring at the foot.
+/// It is drawn over the cover's edge, so the cover keeps its size.
+class NewRing extends StatelessWidget {
+  const NewRing({super.key, required this.isNew, required this.radius, required this.child, this.small = false});
+
+  final bool isNew;
+
+  /// The cover's own corner radius.
+  final double radius;
+  final bool small;
+  final Widget child;
+
+  static const violetLight = Color(0xFFA88BFF);
+  static const violet = Color(0xFF6C4BD8);
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isNew) return child;
+    final gap = context.colors.card;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned.fill(
+          child: IgnorePointer(child: CustomPaint(painter: _RingPainter(radius: radius, gap: gap))),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: -7,
+          child: Center(child: NewLabel(small: small)),
+        ),
+      ],
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({required this.radius, required this.gap});
+
+  final double radius;
+  final Color gap;
+
+  static const ring = 2.5;
+  static const inner = 2.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final outer = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius));
+    canvas.drawRRect(
+      outer.deflate(ring / 2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = ring
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [NewRing.violetLight, NewRing.violet],
+        ).createShader(Offset.zero & size),
+    );
+    canvas.drawRRect(
+      outer.deflate(ring + inner / 2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = inner
+        ..color = gap,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) => old.radius != radius || old.gap != gap;
+}
+
+/// The word on [NewRing]: New in the app's language, white on violet, edged
+/// in the card's colour.
+class NewLabel extends StatelessWidget {
+  const NewLabel({super.key, this.small = false});
+
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+      decoration: BoxDecoration(
+        color: NewRing.violet,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: c.card, width: 2),
+      ),
+      child: Text(
+        L.of(context).saakhiNew.toUpperCase(),
+        style: HazriText.captionStrong.copyWith(
+          color: Colors.white,
+          fontSize: small ? 9 : 10,
+          height: 1.3,
+          letterSpacing: 0.8,
         ),
       ),
     );

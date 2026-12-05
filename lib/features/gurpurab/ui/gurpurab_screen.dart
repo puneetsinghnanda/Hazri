@@ -15,6 +15,7 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../settings/ui/screen_scaffold.dart';
 import '../domain/calendar_display.dart';
+import 'event_share.dart';
 
 final _overridesProvider = FutureProvider<Map<String, bool>>(
   (ref) => ref.watch(userRepositoryProvider).eventOverrides(),
@@ -32,11 +33,33 @@ final _gurpurabsOnlyProvider = StateProvider<bool>((ref) => true);
 ///
 /// Dates come only from the bundled SGPC jantri; a date the shipped data does
 /// not cover says so rather than showing a computed guess (PRD 1.14).
-class GurpurabScreen extends ConsumerWidget {
-  const GurpurabScreen({super.key});
+class GurpurabScreen extends ConsumerStatefulWidget {
+  const GurpurabScreen({super.key, this.shareEventId});
+
+  /// 02-notifications CE7: Share with family opens the calendar with this
+  /// event's card already made, over it.
+  final String? shareEventId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GurpurabScreen> createState() => _GurpurabScreenState();
+}
+
+class _GurpurabScreenState extends ConsumerState<GurpurabScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.shareEventId;
+    if (id != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final events = await ref.read(calendarEventsProvider.future);
+        final event = events.where((e) => e.id == id).firstOrNull;
+        if (event != null && mounted) await showEventShare(context, event);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.colors;
     final l = L.of(context);
     final lang = Localizations.localeOf(context).languageCode;

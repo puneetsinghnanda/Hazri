@@ -47,6 +47,9 @@ void main() {
       await settle(tester);
       final row = find.text('Delete my account and data');
       await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+      // Fully on screen, not just built: a longer page can leave it under the edge.
+      await tester.ensureVisible(row);
+      await settle(tester);
       await tester.tap(row);
       await settle(tester);
     }

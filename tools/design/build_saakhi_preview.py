@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a playable preview of a saakhi from the approved reader design.
 
-    python3 tools/design/build_saakhi_preview.py <saakhi.json> <images-dir> <out.html> [--audio <narration.mp3>]
+    python3 tools/design/build_saakhi_preview.py <saakhi.json> <images-dir> <out.html> [--audio <narration.mp3> [--audio-lang en|pa]]
 
 <saakhi.json> is a file in content/source/saakhi/. <images-dir> holds cover,
 p1 ... p8 (png, jpg or webp); an image the saakhi marks "missing" may be
@@ -75,7 +75,7 @@ def note(status: str) -> str:
     return flags + status
 
 
-def view_model(s: dict) -> dict:
+def view_model(s: dict, narr_lang: str = "en") -> dict:
     images = s["images"]
     shabad = None
     if s.get("shabad"):
@@ -93,7 +93,7 @@ def view_model(s: dict) -> dict:
             g = p["gurbani"]
             page["gb"] = bani_line(g["ref"], s["shabad"]["meaning_sources"])
         pages.append(page)
-    narr = s["narration"]["en"]
+    narr = s["narration"].get(narr_lang)
     return {
         "id": s["id"], "title": s["title"], "subtitle": s["subtitle"], "blurb": s["blurb"],
         "pages": pages,
@@ -103,6 +103,7 @@ def view_model(s: dict) -> dict:
         "coverNote": note(images["cover"]["status"]),
         "coverHasTitle": bool(images["cover"].get("title_in_image")),
         "shabad": shabad,
+        "narrationLang": narr_lang,
         "narration": narr and {k: narr[k] for k in ("page_starts", "meaning_at", "duration")},
     }
 
@@ -113,10 +114,11 @@ def main() -> None:
     ap.add_argument("images", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--audio", type=Path)
+    ap.add_argument("--audio-lang", default="en", choices=["en", "pa"])
     a = ap.parse_args()
     s = json.loads(a.saakhi.read_text())
-    if a.audio and not s["narration"]["en"]:
-        ap.error(f"{a.saakhi.name} has no narration.en page_starts yet")
+    if a.audio and not s["narration"].get(a.audio_lang):
+        ap.error(f"{a.saakhi.name} has no narration.{a.audio_lang} page_starts yet")
     keys = ["cover"] + [p["image"] for p in s["pages"]] + [s["lesson"]["image"]]
     found, last = {}, None
     for key in keys:
@@ -129,7 +131,7 @@ def main() -> None:
             raise SystemExit(f"missing image: {key} in {a.images}")
     html = TEMPLATE.read_text()
     html = (html.replace("__IMGS__", json.dumps(found))
-                .replace("__SAAKHI__", json.dumps(view_model(s), ensure_ascii=False))
+                .replace("__SAAKHI__", json.dumps(view_model(s, a.audio_lang), ensure_ascii=False))
                 .replace("__NARR__", audio_uri(a.audio) if a.audio else ""))
     a.out.write_text(html)
     print(f"wrote {a.out} ({a.out.stat().st_size // 1024} KB)")

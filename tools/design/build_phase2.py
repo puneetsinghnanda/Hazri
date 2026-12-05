@@ -58,6 +58,9 @@ svg.i{{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;strok
 TAIL = "</div>\n</body></html>\n"
 
 ICONS = {
+    "moon": '<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
+    "dots": '<circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/>',
+    "pause": '<path d="M9 5v14M15 5v14"/>',
     "today": '<path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 5v3M5.2 9.2l1.8 1.8M18.8 9.2L17 11M3 14h1.5M19.5 14H21"/>',
     "nitnem": '<path d="M12 6.5C10.5 5.2 8 4.5 4 4.5v13c4 0 6.5.7 8 2 1.5-1.3 4-2 8-2v-13c-4 0-6.5.7-8 2z"/><path d="M12 6.5v13"/>',
     "simran": '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="3.8" r="1.4" fill="currentColor"/><circle cx="17.8" cy="6.2" r="1.4" fill="currentColor"/><circle cx="20.2" cy="12" r="1.4" fill="currentColor"/><circle cx="17.8" cy="17.8" r="1.4" fill="currentColor"/><circle cx="12" cy="20.2" r="1.4" fill="currentColor"/><circle cx="6.2" cy="17.8" r="1.4" fill="currentColor"/><circle cx="3.8" cy="12" r="1.4" fill="currentColor"/><circle cx="6.2" cy="6.2" r="1.4" fill="currentColor"/>',
@@ -2550,12 +2553,13 @@ def simran_no_profile() -> str:
 # ------------------------------------------------ first run (03-first-run.md)
 
 def steps(at: int) -> str:
-    """Language, then How you read; the current step long. Welcome has none:
-    it is one screen, "no carousel, no dots" (03-first-run.md F2)."""
+    """Language, How you read and, since 2026-11-18, your profile (F10); the
+    current step long. Welcome has none: it is one screen, "no carousel, no
+    dots" (03-first-run.md F2)."""
     return ('<div class="row" style="gap:6px">' + "".join(
         f'<div style="height:6px;border-radius:3px;width:{28 if i == at else 12}px;'
         f'background:{"var(--kesri)" if i <= at else "var(--rule)"}"></div>'
-        for i in range(2)) + '</div>')
+        for i in range(3)) + '</div>')
 
 
 PROMISES = ('<div class="row" style="justify-content:center;gap:12px;font-size:12px;'
@@ -2802,6 +2806,83 @@ def badge_earned() -> str:
   </div>
 </div>
 """
+
+
+def badge_award() -> str:
+    """148: a badge is earned, option F of 2026-12-03: a medal on a kesri
+    ribbon drops in and swings, "New badge earned!" unfurls under it, petals
+    fall once, and design 95's sheet is underneath (12-badges.md AN1, AN4).
+    Drawn at its last frame, with a few petals still falling."""
+    d = BADGES[2][5]
+    sheet = badge_earned().replace(today_backdrop(), "", 1)
+    petals = "".join(
+        f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:50%;'
+        f'background:{c};opacity:.85;transform:rotate({r}deg)"></div>'
+        for x, y, w, h, c, r in [
+            (38, 70, 9, 15, "#F2A24E", 20), (322, 54, 8, 13, "#FBE8D2", -30), (70, 214, 8, 14, "#D9730D", 60),
+            (300, 190, 10, 16, "#F7B76A", -10), (24, 330, 7, 12, "#FFC27E", 40), (350, 300, 8, 14, "#D9730D", 75),
+            (110, 120, 6, 10, "#FBE8D2", -50), (268, 110, 7, 12, "#E8A33A", 15), (330, 410, 7, 12, "#F2A24E", -20),
+            (52, 420, 8, 13, "#F7B76A", 30)])
+    return f"""
+{today_backdrop()}
+<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,rgba(38,44,99,.72),rgba(8,10,26,.9))"></div>
+{petals}
+<div class="col" style="position:absolute;left:50%;top:-10px;width:150px;margin-left:-75px;align-items:center">
+  <svg width="110" height="250" viewBox="0 0 110 150" preserveAspectRatio="none" style="display:block">
+    <path d="M8 0h30l32 150H40z" fill="#D9730D"/><path d="M72 0h30L70 150H40z" fill="#B8560A"/></svg>
+  <div style="margin-top:-26px;border-radius:50%;box-shadow:0 0 0 6px #F7B76A,0 0 0 9px rgba(255,255,255,.25),0 14px 40px rgba(0,0,0,.35)">
+    {emblem(d, 118, True, "none")}</div>
+</div>
+<div class="row" style="position:absolute;left:0;right:0;top:350px;justify-content:center">
+  <div class="disp" style="background:#D9730D;color:#fff;font-weight:800;font-size:20px;padding:8px 26px 6px;
+    line-height:1.1;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.3)">New badge earned!</div></div>
+{sheet}"""
+
+
+def noor_guide() -> str:
+    """149: Noor explains Sangat, option B6 of 2026-12-03 (22-noor.md): the
+    face in a circle at the foot with the tour's ring, Noor · N of 7, Pause
+    and Skip, × on the ring, the part's caption to its left, the "?" beside
+    the Sangat title, and the widget Noor speaks of lit in gold. Drawn on
+    part 2, the second live card lit. The face is a still from clip S02."""
+    import base64
+    from pathlib import Path
+    face = base64.b64encode((Path(__file__).resolve().parents[2] / "design" / "data" / "noor-face.jpg").read_bytes()).decode()
+    page = sangat_discover()
+    ask = ('<div style="width:26px;height:26px;border-radius:50%;border:2px solid var(--primary);color:var(--primary);'
+           'display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1">?</div>')
+    title = '<div class="disp" style="font-size:24px;font-weight:700;line-height:1.15">Sangat</div>'
+    assert title in page
+    page = page.replace(title, f'<div class="row" style="gap:8px">{title}{ask}</div>', 1)
+    # The second live card lit, as Noor speaks of it.
+    mark = "flex:1;min-width:0;height:236px;border-radius:18px"
+    first = page.index(mark)
+    second = page.index(mark, first + 1)
+    page = page[:second] + mark + ";box-shadow:0 0 0 3px #F5C518,0 0 0 8px rgba(245,197,24,.3)" + page[second + len(mark):]
+    r = 56
+    dash = 2 * 3.14159 * r
+    done = dash * (1 - (1 + 0.45) / 7)
+    noor = f"""
+<div style="position:absolute;left:12px;right:136px;bottom:{78 + 40}px;background:#fff;color:#1B1D3A;border-radius:14px 14px 4px 14px;
+  padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 20px rgba(0,0,0,.22)">The three live groups</div>
+<div class="col" style="position:absolute;right:10px;bottom:{78 + 12}px;align-items:center;gap:4px">
+  <div style="position:relative;width:112px;height:112px">
+    <svg width="112" height="112" viewBox="0 0 120 120" style="position:absolute;inset:0;transform:rotate(-90deg)">
+      <circle cx="60" cy="60" r="{r}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="6"/>
+      <circle cx="60" cy="60" r="{r}" fill="none" stroke="#D9730D" stroke-width="6" stroke-linecap="round"
+        stroke-dasharray="{dash:.1f}" stroke-dashoffset="{done:.1f}"/></svg>
+    <img alt="Noor" src="data:image/jpeg;base64,{face}" style="position:absolute;left:8px;top:8px;width:96px;height:96px;border-radius:50%;object-fit:cover"/>
+    <div style="position:absolute;top:0;right:0;width:24px;height:24px;border-radius:50%;background:#262C63;color:#fff;
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25)">×</div>
+  </div>
+  <div class="disp" style="font-weight:700;font-size:13px;background:#fff;color:#1B1D3A;border-radius:999px;padding:1px 10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15)">Noor · 2 of 7</div>
+  <div class="row" style="gap:6px">
+    <div style="background:#262C63;color:#fff;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 12px">Pause</div>
+    <div style="background:#D9730D;color:#fff;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 12px">Skip ›</div>
+  </div>
+</div>"""
+    return page + noor
 
 
 def badges_page() -> str:
@@ -3557,38 +3638,44 @@ def sync_states() -> str:
 
 
 def notifications() -> str:
-    groups = [
-        ("Your own practice", [
-            ("Nitnem reminders", "At your goal times", True),
-            ("Simran reminder", "5:15 AM", True),
-            ("Gurpurab", "The evening before and the morning of", True)]),
-        ("Your groups", [
-            ("A goal is close", "When the group passes 90%", True),
-            ("Someone joined", "New members in your groups", False),
-            ("Daily group summary", "One message, at 9 PM", False)]),
-        ("Global Simran", [
-            ("Large gatherings", "When thousands are sitting together", False)]),
-    ]
-    out = ""
-    for title, items in groups:
-        rows = ""
-        for idx, (t, s, on) in enumerate(items):
-            rows += (f'<div class="row" style="gap:12px;padding:13px 0">'
-                     f'<div class="col" style="flex:1">'
-                     f'<div style="font-size:14px;font-weight:600">{t}</div>'
-                     f'<div style="font-size:12px;color:var(--muted)">{s}</div></div>'
-                     f'{toggle(on)}</div>')
-            if idx < len(items) - 1:
-                rows += '<div style="height:1px;background:var(--rule)"></div>'
-        out += (f'<div class="col" style="gap:8px">'
-                f'<div class="eyebrow">{title}</div>'
-                f'<div class="card col" style="padding:4px 16px">{rows}</div></div>')
+    """50: Notifications as built (02-notifications.md section 9, KA1, AN7):
+    one switch per kind with its time, Announcements with a profile, the Keep
+    reminders coming card, then Diagnostics."""
+    kinds = [("Amrit Vela", "Every day at 4:00 AM"),
+             ("Goal reminders", "At each paath’s time, and an hour later if it is not done"),
+             ("Gurpurab and Sikh events", "The evening before at 8:00 PM, and on the day at 6:30 AM"),
+             ("Hazri reminder", "At 7:00 AM, only with no goal and no Hazri yet"),
+             ("Sangat", "Your groups at 9:00 PM, and their milestones"),
+             ("Announcements", "Now and then, a message from Hazri")]
+    rows = '<div style="height:1px;background:var(--rule)"></div>'.join(
+        f'<div class="row" style="gap:12px;padding:11px 0"><div class="col" style="flex:1">'
+        f'<div style="font-size:14.5px;font-weight:600">{t}</div>'
+        f'<div style="font-size:12px;color:var(--muted);line-height:1.35">{sub}</div></div>{toggle(True)}</div>'
+        for t, sub in kinds)
+    keep = "".join(
+        f'<div class="row" style="gap:10px;padding:9px 0;{"border-top:1px solid var(--rule)" if i else ""}">'
+        f'<div class="col" style="flex:1"><div style="font-size:14px;font-weight:700">{t}</div>'
+        f'<div style="font-size:12px;color:var(--ink2);line-height:1.35">{sub}</div></div>'
+        + (f'<div style="width:28px;height:28px;border-radius:14px;background:var(--sage);color:#fff;display:flex;'
+           f'align-items:center;justify-content:center">{icon("check", 16)}</div>' if done else
+           '<div class="chip" style="background:var(--primary);color:var(--onPrimary);padding:6px 14px">Open</div>')
+        + '</div>'
+        for i, (t, sub, done) in enumerate([
+            ("Don't pause Hazri", "Turn off “Pause app activity if unused”", True),
+            ("Let Hazri run in the background", "Under Battery, choose “Unrestricted” or “Allow background activity”", False)]))
     return f"""
-<div class="pad col" style="gap:14px">
+<div class="pad col" style="gap:12px">
   {header("Notifications")}
-  {out}
-  <div style="font-size:11.5px;color:var(--muted);line-height:1.5;text-align:center">
-    Hazri never sends anything you did not ask for, and never an advertisement.</div>
+  <div class="eyebrow">What Hazri sends</div>
+  <div class="card col" style="padding:2px 16px">{rows}</div>
+  <div class="card col" style="padding:14px 16px 6px;gap:4px;background:var(--kesriSoft);box-shadow:none">
+    <div style="font-size:15px;font-weight:700;color:var(--kesriInk)">Keep reminders coming</div>
+    <div style="font-size:12.5px;color:var(--ink2);line-height:1.4">Android quietly stops the reminders of apps it thinks
+      are not used. These two settings keep Hazri's coming. A family member can do this once</div>
+    {keep}</div>
+  <div class="card row" style="padding:12px 16px;gap:10px"><div class="col" style="flex:1">
+    <div style="font-size:14.5px;font-weight:600">Diagnostics</div>
+    <div style="font-size:12px;color:var(--muted)">What this phone says about reminders</div></div>{chev(16)}</div>
 </div>
 """
 
@@ -3886,6 +3973,7 @@ def menu_saakhis() -> str:
         "Gurmat Quiz": sv.format('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"/>'),
         "Library": icon("nitnem", 20),
         "Badges": sv.format('<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>'),
+        "Rate Hazri on Play Store": sv.format('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
         "Notifications": icon("bell", 20),
         "Settings": sv.format('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
         "Privacy and data": icon("shield", 20),
@@ -3903,7 +3991,9 @@ def menu_saakhis() -> str:
         return (f'<div class="row" style="gap:14px;min-height:48px;padding:0 12px;border-radius:14px;background:{bg};'
                 f'color:{fg};font-size:15px;font-weight:{700 if on else 600}"><div style="color:{ic}">{glyph[t]}</div>{t}{badge}</div>')
 
-    top = item("Today", on=True) + item("Saakhis", count=4) + item("Gurmat Quiz") + item("Library") + item("Badges")
+    # 18-rate-app RA5 (2026-11-29): Rate Hazri on Play Store after Badges, on a Play install.
+    top = (item("Today", on=True) + item("Saakhis", count=4) + item("Gurmat Quiz") + item("Library") + item("Badges")
+           + item("Rate Hazri on Play Store"))
     rest = "".join(item(t) for t in ["Notifications", "Settings", "Privacy and data", "About and credits", "Help"])
     return f"""
 {today_backdrop()}
@@ -3922,7 +4012,7 @@ def menu_saakhis() -> str:
   <div class="col" style="padding:10px 8px 0">{top}
     <div style="height:1px;background:var(--rule);margin:8px 12px"></div>{rest}</div>
   <div style="flex:1"></div>
-  <div style="padding:0 20px 22px;font-size:12px;color:var(--muted)">Hazri · version 2.0</div>
+  <div style="padding:0 20px 22px;font-size:12px;color:var(--muted)">Hazri · version 1.0.0 (320)</div>
 </div>
 """
 
@@ -4007,9 +4097,9 @@ def _numeral(glyph: str, size: int = 46) -> str:
 
 def quiz_card() -> str:
     """The calendar leaf on Today (14-quiz.md QZ9-QZ11, design 1A): the date,
-    the day's event, the topic and one explanation word for word. No buttons
-    (owner, 2026-10-28); on a day with an event the whole card opens its
-    Vichar page, and the arrow by the eyebrow says so."""
+    the day's event, the topic and one explanation word for word; then Know
+    more and Quiz side by side (owner, 2026-11-18, option B; the button said
+    Take the quiz until 2026-11-19, which did not fit with large text)."""
     small = "font-size:11px;font-weight:700;letter-spacing:.1em"
     arrow = ('<svg class="i" width="16" height="16" viewBox="0 0 24 24" style="color:var(--kesriInk)">'
              '<path d="M9 6l6 6-6 6"/></svg>')
@@ -4025,11 +4115,16 @@ def quiz_card() -> str:
       <div style="font-size:10.5px;font-weight:700">Katak</div>
     </div>
     <div class="col" style="padding:12px 14px 14px;flex:1;min-width:0">
-      <div class="row" style="justify-content:space-between">
-        <div class="eyebrow" style="color:var(--kesriInk)">Prakash Purab</div>{arrow}</div>
+      <div class="eyebrow" style="color:var(--kesriInk)">Prakash Purab</div>
       <div class="disp" style="font-size:20px;font-weight:700;line-height:1.15;margin-top:4px">Guru Ram Das Ji</div>
       <div style="font-size:13.5px;line-height:1.4;color:var(--ink2);margin-top:6px">Guru Ram Das Ji was named
         Jetha (meaning 'firstborn') as a child and later became known as Ram Das.</div>
+      <div class="row" style="gap:8px;margin-top:12px">
+        <div class="row" style="flex:1;min-height:44px;justify-content:center;border-radius:999px;background:var(--card2);
+          color:var(--ink2);font-weight:700;font-size:13.5px">Know more</div>
+        <div class="row" style="flex:1;gap:6px;min-height:44px;justify-content:center;border-radius:999px;
+          background:var(--primary);color:var(--onPrimary);font-weight:700;font-size:13.5px">{icon("play", 14)}Quiz</div>
+      </div>
     </div>
   </div>"""
 
@@ -4037,7 +4132,9 @@ def quiz_card() -> str:
 def quiz_pick_card() -> str:
     """The quiz's own card on Today, design D (owner, 2026-10-28; QZ9, QZ12):
     Gurmat Quiz with your points and All quizzes, today's topic highlighted
-    with Start, then the other categories as drawn tiles."""
+    with Start, then the other categories as drawn tiles. Today's tile is
+    option B (owner, 2026-11-19): the mark small beside Today, the name and the
+    line across the whole tile, Start full width under them."""
     tiles = "".join(
         f'<div class="col" style="width:76px;flex:none;align-items:center;gap:4px">'
         f'<div style="width:64px;height:64px;border-radius:20px;background:var(--kesriSoft);display:flex;'
@@ -4052,16 +4149,15 @@ def quiz_pick_card() -> str:
       <div class="chip" style="background:var(--kesriSoft);color:var(--kesriInk);padding:3px 10px">120 pts</div>
       <div class="row" style="font-size:13px;font-weight:700;color:var(--kesriInk)">All quizzes{chev(14).replace("var(--muted)", "var(--kesriInk)")}</div>
     </div>
-    <div class="row" style="gap:12px;margin:8px 16px 0 0;padding:12px;border-radius:18px;border:2px solid var(--kesri);
+    <div class="col" style="gap:6px;margin:8px 16px 0 0;padding:12px;border-radius:18px;border:2px solid var(--kesri);
       background:linear-gradient(90deg,var(--kesriSoft),var(--card))">
-      <div style="width:60px;height:60px;border-radius:30px;background:var(--card);display:flex;align-items:center;
-        justify-content:center;flex:none">{_numeral("੪", 48)}</div>
-      <div class="col" style="flex:1;min-width:0">
-        <div class="eyebrow" style="color:var(--kesriInk)">Today</div>
-        <div class="disp" style="font-size:19px;font-weight:700;line-height:1.15">Guru Ram Das Ji</div>
-        <div style="font-size:12.5px;color:var(--ink2)">5 questions · 10 points each</div>
-      </div>
-      <div class="btn" style="min-height:44px;padding:0 16px;font-size:14.5px;border-radius:14px;
+      <div class="row" style="gap:8px">
+        <div style="width:34px;height:34px;border-radius:17px;background:var(--card);display:flex;align-items:center;
+          justify-content:center;flex:none">{_numeral("੪", 28)}</div>
+        <div class="eyebrow" style="color:var(--kesriInk)">Today</div></div>
+      <div class="disp" style="font-size:19px;font-weight:700;line-height:1.15">Guru Ram Das Ji</div>
+      <div style="font-size:12.5px;color:var(--ink2)">5 questions · 10 points each</div>
+      <div class="btn" style="min-height:44px;font-size:14.5px;border-radius:14px;margin-top:4px;
         background:var(--primary);color:var(--onPrimary)">Start</div>
     </div>
     <div class="eyebrow" style="margin-top:12px">Or pick another</div>
@@ -4070,20 +4166,29 @@ def quiz_pick_card() -> str:
 
 
 def today_calendar_card() -> str:
-    """The Sikh calendar on Today, as `_GurpurabCard` draws it: the next event
-    within a week (here the day's own, from content/source/gurpurab-558.json),
-    else the Gurpurab calendar and today's Nanakshahi date. It opens the
-    calendar."""
+    """The day's event on Today, option A (owner, 2026-11-30; 05-today.md
+    T13), replacing the Sikh calendar card: the event's story picture, the
+    day and its kind, the name, the story's first line, its reading time and
+    the date, then Read the story and a small Sikh calendar link. Always the
+    next event however far ahead, and in elder mode too. Drawn for 30
+    November, Sahibzada Baba Zorawar Singh Ji's birth anniversary."""
     return f"""
-  <div class="card row" style="padding:14px;gap:12px">
-    <div style="width:44px;height:44px;border-radius:14px;flex:none;background:var(--kesriSoft);
-      color:var(--kesriInk);display:flex;align-items:center;justify-content:center">{icon("calendar", 22)}</div>
-    <div class="col" style="flex:1;min-width:0;gap:2px">
-      <div style="font-size:12px;font-weight:700;color:var(--kesriInk)">Today · Gurpurab</div>
-      <div style="font-size:15px;font-weight:700;line-height:1.3">Prakash Purab, Guru Ram Das Ji</div>
-      <div style="font-size:12px;color:var(--muted)">11 Katak 558</div>
+  <div class="card" style="padding:12px;overflow:hidden">
+    <div class="row" style="gap:12px;align-items:stretch">
+      <div style="width:104px;height:128px;border-radius:14px;flex:none;background:url({_vichar_img("stories/four-sahibzaade.jpg")}) center/cover"></div>
+      <div class="col" style="flex:1;min-width:0;gap:3px">
+        <div class="row" style="gap:6px"><div style="background:var(--kesri);color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700">Today</div>
+          <span style="font-size:12px;font-weight:700;color:var(--kesriInk)">Birth anniversary</span></div>
+        <div style="font-size:16.5px;font-weight:700;line-height:1.25;margin-top:2px">Birth anniversary – Sahibzada Baba Zorawar Singh Ji</div>
+        <div style="font-size:12.5px;color:var(--ink2);line-height:1.35">The third son of Sri Guru Gobind Singh Ji, who with his younger brother stood firm at Sirhind.</div>
+        <div style="flex:1"></div>
+        <div style="font-size:12px;color:var(--muted)">3 min read · 15 Maghar, 558 · 30 Nov</div>
+      </div>
     </div>
-    <div style="color:var(--muted);transform:rotate(180deg)">{icon("back", 18)}</div>
+    <div class="row" style="justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)">
+      <div style="font-size:14px;font-weight:700;color:var(--kesriInk)">Read the story</div>
+      <div class="row" style="gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)">{icon("calendar", 14)}Sikh calendar</div>
+    </div>
   </div>"""
 
 
@@ -4135,8 +4240,9 @@ def _option(letter: str, text: str, state: str = "open") -> str:
             f'{text}</div>')
 
 
-def quiz_question() -> str:
-    """A question, answered wrong, design A of round 8 (owner, 2026-10-28;
+def quiz_question(right: bool = False) -> str:
+    """A question, answered wrong (or, with [right], answered right: the
+    chosen option green, the bar green and Right over the explanation), design A of round 8 (owner, 2026-10-28;
     QZ15): the question on a navy stage with the topic's drawing and five
     bars; the options as white cards over its foot, in the bank's order,
     marked at once; the explanation word for word with no source (QZ7); and
@@ -4153,7 +4259,8 @@ def quiz_question() -> str:
                 f'{"opacity:.5;" if state == "f" else ""}">'
                 f'<div style="width:34px;height:34px;border-radius:17px;flex:none;background:{mark_bg};color:{mark_fg};'
                 f'display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">{mark}</div>{text}</div>')
-    bars = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{"#F08A80" if i == 0 else "rgba(255,255,255,.18)"}"></div>'
+    first = "#6CCB9C" if right else "#F08A80"
+    bars = "".join(f'<div style="flex:1;height:6px;border-radius:3px;background:{first if i == 0 else "rgba(255,255,255,.18)"}"></div>'
                    for i in range(5))
     close = ('<svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>')
     return f"""
@@ -4173,9 +4280,9 @@ def quiz_question() -> str:
     Puran Singh Ji establish the Pingalwara, a home for destitute and disabled people?</div>
 </div>
 <div class="col" style="gap:10px;padding:0 20px;margin-top:-34px">
-  {opt("A", "Lahore", "w")}{opt("B", "Ludhiana", "f")}{opt("C", "Amritsar", "r")}{opt("D", "Delhi", "f")}
-  <div class="card col" style="background:var(--kesriSoft);box-shadow:none;padding:14px 16px;gap:4px">
-    <div style="font-weight:700;color:var(--kesriInk)">The answer is Amritsar</div>
+  {opt("A", "Lahore", "f" if right else "w")}{opt("B", "Ludhiana", "f")}{opt("C", "Amritsar", "r")}{opt("D", "Delhi", "f")}
+  <div class="card col" style="background:var(--{"sageSoft" if right else "kesriSoft"});box-shadow:none;padding:14px 16px;gap:4px">
+    <div style="font-weight:700;color:var(--{"sage" if right else "kesriInk"})">{"Right" if right else "The answer is Amritsar"}</div>
     <div style="font-size:14px;line-height:1.45;color:var(--ink2)">After Partition in 1947, Bhagat Puran Singh Ji
       settled in Amritsar and set up the Pingalwara to care for the destitute and disabled.</div>
   </div>
@@ -4256,28 +4363,31 @@ def _chips(items, on: str) -> str:
 
 
 def quiz_board() -> str:
-    """Leaderboard 5A (QZ27-QZ30): one quiz, today; the top twenty, you marked."""
+    """Leaderboard 5A (QZ27-QZ30): one quiz, this month; the top twenty, you
+    marked. Today, Month and All time (All time replaced Week, owner
+    2026-11-19)."""
     return f"""
 {_quiz_top("Leaderboard", left="back")}
 <div class="col" style="padding:0 20px;gap:8px">
-  <div class="row" style="gap:8px">{_chips(["Today", "Week", "Month"], "Today")}</div>
+  <div class="row" style="gap:8px">{_chips(["Today", "Month", "All time"], "Month")}</div>
   <div class="row" style="gap:8px;overflow:hidden;margin-right:-20px">
     {_chips(["Everyone", "Guru Ram Das Ji", "Guru Nanak Dev Ji", "Sikh Banis"], "Guru Ram Das Ji")}</div>
   <div style="height:4px"></div>
   {_board("Harpreet")}
   <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px">
-    Top 20 · 46 played today · resets at midnight IST</div>
+    Top 20 · 286 played this month · resets on the 1st at midnight IST</div>
 </div>
 """
 
 
 def quiz_board_no_profile() -> str:
-    """Leaderboard 5B (QZ29): everyone, this week, seen without a profile; the
-    board is the same, with Make a profile above it."""
+    """Leaderboard 5B (QZ29): everyone, this month, as the board opens (owner,
+    2026-11-19), seen without a profile; the board is the same, with Make a
+    profile above it."""
     return f"""
 {_quiz_top("Leaderboard", left="back")}
 <div class="col" style="padding:0 20px;gap:8px">
-  <div class="row" style="gap:8px">{_chips(["Today", "Week", "Month"], "Week")}</div>
+  <div class="row" style="gap:8px">{_chips(["Today", "Month", "All time"], "Month")}</div>
   <div class="row" style="gap:8px;overflow:hidden;margin-right:-20px">
     {_chips(["Everyone", "Guru Ram Das Ji", "Guru Nanak Dev Ji", "Sikh Banis"], "Everyone")}</div>
   <div class="card col" style="padding:14px 16px;gap:4px;margin-top:4px">
@@ -4288,7 +4398,7 @@ def quiz_board_no_profile() -> str:
   </div>
   {_board(None)}
   <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px">
-    Top 20 · 312 played this week · resets Monday at midnight IST</div>
+    Top 20 · 1,312 played this month · resets on the 1st at midnight IST</div>
 </div>
 """
 
@@ -4493,6 +4603,847 @@ def nitnem_tinted() -> str:
 """
 
 
+# ------------------------------------------------------------ live sangat (2026-11-18)
+# Designs 125-129, chosen by the owner on 2026-11-17 and 2026-11-18: the
+# Sangat tab as Discover and My groups (2 tabs, Discover first; My groups
+# opens by default once you are in any group), the live groups as option B's
+# row of tall cards, the live page as option A, and a sitting as option D.
+# The scenes are drawn by tools/design/live_scenes.js.
+
+def _live_script() -> str:
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    t = json.loads((root / "tools/geo/countries-110m.json").read_text())
+    sc, tr = t["transform"]["scale"], t["transform"]["translate"]
+    arcs = []
+    for a in t["arcs"]:
+        x = y = 0
+        pts = []
+        for dx, dy in a:
+            x += dx
+            y += dy
+            pt = [round(x * sc[0] + tr[0], 1), round(y * sc[1] + tr[1], 1)]
+            if not pts or pts[-1] != pt:
+                pts.append(pt)
+        if len(pts) > 1:
+            arcs.append(pts)
+    js = (root / "tools/design/live_scenes.js").read_text()
+    return "<script>" + js.replace("__MAP__", json.dumps(arcs, separators=(",", ":"))) + "</script>"
+
+
+LIVE_PILL = ('<div class="row" style="gap:5px;padding:3px 8px;border-radius:7px;background:#E5322D;color:#fff;'
+             'font-size:11px;font-weight:800;letter-spacing:.08em"><div style="width:7px;height:7px;border-radius:4px;'
+             'background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)"></div>LIVE</div>')
+WAHEGURU, IK = "ਵਾਹਿਗੁਰੂ", "ੴ"
+LIVE_GROUPS = [  # name, kind, listening, cities, joined, scene, options
+    ("Naam Simran", "Meditation", "1,284", 34, True, "globe",
+     {"cx": .5, "cy": .6, "r": .7, "ly": .2, "ws": .19, "text": WAHEGURU}),
+    ("Mool Mantar", "Meditation", "642", 21, False, "ikonkar", {"cy": .45, "text": IK}),
+    ("Chaupai Sahib", "Jaap", "318", 15, False, "jot", {"by": .56}),
+]
+
+
+def _scene(kind: str, opts: dict, style: str, inner: str = "") -> str:
+    return (f'<div data-scene="{kind}" data-o=\'{json.dumps(opts, ensure_ascii=False)}\' '
+            f'style="position:relative;overflow:hidden;background:#03040F;{style}">{inner}</div>')
+
+
+def _seg(on: str) -> str:
+    tab = lambda k, label: (
+        f'<div style="flex:1;text-align:center;padding:8px 0;border-radius:999px;font-size:14px;font-weight:700;'
+        + ('background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(27,29,58,.14)' if k == on
+           else 'color:var(--ink2)') + f'">{label}</div>')
+    return (f'<div class="row" style="background:var(--card2);border-radius:999px;padding:3px;gap:2px;margin:0 16px">'
+            f'{tab("discover", "Discover")}{tab("mine", "My groups · 4")}</div>')
+
+
+def _join(joined: bool) -> str:
+    return ('<div class="chip" style="background:var(--sageSoft);color:var(--sage)">✓ Joined</div>' if joined
+            else '<div class="chip" style="background:var(--kesriSoft);color:var(--kesriInk)">Join</div>')
+
+
+def _eyebrow_row(left: str, right: str = "") -> str:
+    return (f'<div class="row" style="justify-content:space-between;padding:0 4px">'
+            f'<div class="eyebrow" style="color:var(--ink2);font-weight:700">{left}</div>'
+            f'<div style="font-size:12px;color:var(--ink2);font-weight:600">{right}</div></div>')
+
+
+def sangat_discover() -> str:
+    """125: the Sangat tab, Discover (08-sangat 8.1, 15-live-sangat LS1-LS4)."""
+    cards = ""
+    for name, kind, n, cities, joined, scene, o in LIVE_GROUPS:
+        btn = ('background:rgba(61,190,123,.25);color:#9FF0C4">Joined' if joined
+               else 'background:#F2A24E;color:#1C1206">Join')
+        cards += _scene(scene, o, "flex:1;min-width:0;height:236px;border-radius:18px", f"""
+          <div style="position:absolute;left:7px;top:7px;transform:scale(.88);transform-origin:left top">{LIVE_PILL}</div>
+          <div class="col" style="position:absolute;left:0;right:0;bottom:0;padding:24px 8px 8px;gap:2px;color:#fff;
+            background:linear-gradient(180deg,rgba(3,4,15,0),rgba(3,4,15,.88))">
+            <div style="font-size:9.5px;letter-spacing:.08em;font-weight:700;color:#FFD7A3;text-transform:uppercase">{kind}</div>
+            <div class="disp" style="font-size:15px;font-weight:700;line-height:1.1">{name}</div>
+            <div style="font-size:11px;opacity:.82">{n} listening</div>
+            <div class="row" style="justify-content:center;min-height:32px;border-radius:999px;font-size:12.5px;font-weight:700;margin-top:4px;{btn}</div>
+          </div>""")
+    built = ""
+    for k, (ic, name, goal, members, joined) in enumerate(BUILT_IN):
+        pct = (34, 42, 51)[k]
+        built += (f'<div class="card col" style="padding:12px 14px;gap:8px">'
+                  f'<div class="row" style="gap:12px">{tinted(ic, 40)}<div class="col" style="flex:1;min-width:0">'
+                  f'<div style="font-size:15px;font-weight:700">{name}</div>'
+                  f'<div style="font-size:12.5px;color:var(--ink2)">{goal}</div></div>{_join(joined)}</div>'
+                  f'<div style="height:6px;border-radius:3px;background:var(--card2)"><div style="width:{pct}%;height:6px;'
+                  f'border-radius:3px;background:var(--kesri)"></div></div>'
+                  f'<div class="row" style="justify-content:space-between;font-size:12px;color:var(--ink2);font-weight:600">'
+                  f'<div>{members}</div><div>{pct}% · 22 days left</div></div></div>')
+    return f"""
+{SHARED_STYLE}
+<div style="position:absolute;inset:0 0 78px 0;overflow:hidden">
+<div style="padding:16px 18px 12px">{header("Sangat", left="menu")}</div>
+{_seg("discover")}
+<div class="col" style="gap:10px;padding:14px 16px 0">
+  {_eyebrow_row("Live sangat", "Always on")}
+  <div class="row" style="gap:8px">{cards}</div>
+  {_eyebrow_row("Built-in groups", "Anybody can join")}
+  {built}
+</div></div>
+{nav("sangat")}
+{_live_script()}"""
+
+
+def sangat_my_groups() -> str:
+    """126: the Sangat tab, My groups, the default once you are in a group (LS2)."""
+    running = ""
+    for k, (name, prog, left, pct, ic) in enumerate(MY_GROUPS[:3]):
+        chip = lambda t, bg, fg: (f'<div style="padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;'
+                                  f'background:{bg};color:{fg}">{t}</div>')
+        running += (f'<div class="card col" style="padding:12px 14px;gap:8px">'
+                    f'<div class="row" style="gap:12px">'
+                    f'{ringed(pct, 48, 6, f"<div style=\'font-size:11px;font-weight:700\'>{round(pct * 100)}%</div>")}'
+                    f'<div class="col" style="flex:1"><div style="font-size:15px;font-weight:700">{name}</div>'
+                    f'<div style="font-size:12.5px;color:var(--ink2)">{prog}</div></div>'
+                    f'<div style="color:var(--muted)">{icon("back", 16).replace("<svg", "<svg style=\"transform:rotate(180deg)\"")}</div></div>'
+                    f'<div class="row" style="gap:6px;flex-wrap:wrap">'
+                    f'{chip(left, "var(--card2)", "var(--ink2)")}'
+                    f'{chip(("2 paath", "15 min", "1 paath")[k] + " yours today", "var(--kesriSoft)", "var(--kesriInk)")}'
+                    f'{chip(("24 members", "2,418 members · built-in", "31 members")[k], "var(--card2)", "var(--ink2)")}'
+                    f'</div></div>')
+    name, kind, n, cities, joined, scene, o = LIVE_GROUPS[0]
+    thumb = _scene(scene, {**o, "cy": .5, "r": .47, "ly": .06, "ws": 0}, "width:56px;height:56px;border-radius:15px;flex:none")
+    return f"""
+{SHARED_STYLE}
+<div style="position:absolute;inset:0 0 78px 0;overflow:hidden">
+<div style="padding:16px 18px 12px">{header("Sangat", left="menu")}</div>
+{_seg("mine")}
+<div class="col" style="gap:10px;padding:14px 16px 0">
+  <div class="row" style="gap:10px">
+    <div class="row" style="flex:1;min-height:64px;border-radius:18px;padding:10px 12px;gap:10px;background:var(--primary);color:var(--onPrimary);box-shadow:var(--shadow)">
+      {icon("plus", 20)}<div class="col"><div style="font-size:15px;font-weight:700">Create group</div><div style="font-size:12px;opacity:.85">One goal, an end date</div></div></div>
+    <div class="row" style="flex:1;min-height:64px;border-radius:18px;padding:10px 12px;gap:10px;background:var(--kesriSoft);color:var(--kesriInk)">
+      {icon("code", 20)}<div class="col"><div style="font-size:15px;font-weight:700">Join group</div><div style="font-size:12px;opacity:.85">Link or code</div></div></div>
+  </div>
+  {_eyebrow_row("Live, you are in", "1")}
+  <div class="card row" style="gap:12px;padding:9px 12px 9px 9px">{thumb}
+    <div class="col" style="flex:1;gap:2px"><div class="row">{LIVE_PILL}</div><div style="font-size:15px;font-weight:700">{name}</div>
+      <div style="font-size:12px;color:var(--ink2)">{n} listening · you listened 15 min today</div></div>
+    <div class="row" style="gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#F2A24E;color:#1C1206;font-weight:700;font-size:14px">Listen</div></div>
+  {_eyebrow_row("Running", "3")}
+  {running}
+  {_eyebrow_row("Ended", "1")}
+  <div class="card row" style="gap:12px;padding:10px 14px;opacity:.72">
+    {ringed(1.0, 40, 5, "<div style='color:var(--sage);font-weight:800'>✓</div>", "var(--sage)")}
+    <div class="col"><div style="font-size:14.5px;font-weight:700">Gurpurab Simran</div>
+      <div style="font-size:12.5px;color:var(--ink2)">3,000 of 3,000 min · ended on 5 Oct</div></div></div>
+</div></div>
+{nav("sangat")}
+{_live_script()}"""
+
+
+_ONB = ('width:40px;height:40px;border-radius:13px;flex:none;display:flex;align-items:center;'
+        'justify-content:center;background:rgba(255,255,255,.12);color:#fff')
+_JOINS = [("Navjot K.", "Surrey", "now"), ("Amandeep S.", "Southall", "3s"), ("Simran K.", "Melbourne", "6s")]
+
+
+def _live_page(sheet_open: bool) -> str:
+    feed = "".join(
+        f'<div class="row" style="gap:7px;padding:4px 10px 4px 4px;border-radius:13px;background:rgba(0,0,0,.42);'
+        f'font-size:12.5px;width:max-content;opacity:{1 - i * .28:.2f}">'
+        f'<div style="width:22px;height:22px;border-radius:11px;background:#F2A24E;color:#1C1206;font-size:11px;'
+        f'font-weight:800;display:flex;align-items:center;justify-content:center">{nm[0]}</div>'
+        f'<div><b>{nm}</b> joined from {c}</div><div style="opacity:.6">{t}</div></div>'
+        for i, (nm, c, t) in enumerate(_JOINS))
+    name, kind, n, cities, joined, scene, o = LIVE_GROUPS[0]
+    sheet_top = 230 if sheet_open else 766
+    sheet = f"""
+<div class="col" style="position:absolute;left:0;right:0;top:{sheet_top}px;bottom:0;background:var(--bg);
+  border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);color:var(--ink)">
+  <div class="col" style="align-items:center;gap:6px;padding:9px 0 8px;font-size:13px;font-weight:600;color:var(--ink2)">
+    <div style="width:40px;height:5px;border-radius:3px;background:var(--rule)"></div>
+    {"The group" if sheet_open else "Swipe up for the group"}</div>
+  <div class="col" style="gap:10px;padding:2px 16px 0">
+    <div class="card col" style="padding:12px 14px;gap:10px">
+      <div class="eyebrow" style="color:var(--ink2);font-weight:700">Minutes listened</div>
+      <div class="row" style="gap:10px">
+        {"".join(f'<div class="col" style="flex:1"><div class="disp" style="font-size:26px;font-weight:700;line-height:1.05">{v}<span style="font-size:13px;font-weight:600"> min</span></div><div style="font-size:12px;color:var(--ink2);font-weight:600">{l}</div></div>'
+                 for v, l in [("6,930", "The sangat today"), ("212,480", "The sangat this month")])}</div>
+      <div style="height:1px;background:var(--rule)"></div>
+      <div class="row" style="gap:10px">
+        {"".join(f'<div class="col" style="flex:1"><div class="disp" style="font-size:20px;font-weight:700;line-height:1.1;color:var(--kesriInk)">{v}<span style="font-size:12px;font-weight:600"> min</span></div><div style="font-size:12px;color:var(--ink2);font-weight:600">{l}</div></div>'
+                 for v, l in [("15", "Yours today"), ("186", "Yours this month")])}</div></div>
+    <div class="card col">
+      <div class="row" style="justify-content:space-between;padding:12px 16px 6px">
+        <div class="eyebrow" style="color:var(--ink2);font-weight:700">Members</div>
+        <div style="font-size:12.5px;color:var(--ink2);font-weight:600">8,412 · A to Z</div></div>
+      {"".join(f'<div class="row" style="justify-content:space-between;min-height:42px;padding:0 16px;font-size:14.5px;{"border-top:1px solid var(--rule)" if i else ""}"><div style="font-weight:600">{m}</div><div style="color:var(--ink2);font-weight:600">{v}</div></div>'
+               for i, (m, v) in enumerate([("Amandeep Singh", "240 min"), ("Baljit Kaur", "95 min"), ("Charanjit Singh", "410 min")]))}
+      <div style="padding:8px 16px 12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink2);font-weight:600">and 8,409 more</div></div>
+  </div></div>"""
+    return f"""
+{SHARED_STYLE}
+{_scene(scene, {**o, "cy": .66, "r": .46, "ly": .2, "ws": .12}, "position:absolute;inset:0", f'''
+  <div class="row" style="position:absolute;left:16px;right:16px;top:16px;gap:8px;color:#fff">
+    <div style="{_ONB}">{icon("back", 20)}</div>{LIVE_PILL}
+    <div style="padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.42);font-size:12px;font-weight:700">{n} listening</div>
+    <div style="flex:1"></div><div style="{_ONB};background:none">{icon("dots", 22)}</div></div>
+  <div class="col" style="position:absolute;left:18px;right:18px;top:70px;color:#fff;gap:1px">
+    <div class="disp" style="font-size:22px;font-weight:700;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.6)">{kind} · {name}</div>
+    <div style="font-size:12.5px;opacity:.82">Live sangat · always on · {cities} cities</div></div>
+  <div class="col" style="position:absolute;left:14px;top:300px;gap:6px;color:#fff">{feed}</div>
+  <div class="row" style="position:absolute;left:16px;right:16px;bottom:84px;gap:28px;color:#fff;justify-content:center">
+    {"".join(f'<div class="col" style="align-items:center;gap:5px"><div style="{_ONB};width:52px;height:52px;border-radius:26px">{icon(ic, 22)}</div><div style="font-size:12px;font-weight:600;opacity:.85">{lb}</div></div>'
+             for ic, lb in [("pause", "Sound"), ("moon", "Stops in 30 min")])}</div>
+  {sheet}''')}
+{_live_script()}"""
+
+
+def live_group() -> str:
+    """127: a live group, option A: the scene full screen, the group in a sheet
+    (LS5-LS9). Joined: nothing says so at the foot, only the sound and the
+    sleep timer, and Leave is in the ⋮ at the top right (owner, 2026-11-19)."""
+    return _live_page(False)
+
+
+def live_group_sheet() -> str:
+    """128: the same, with the group's sheet pulled up: minutes listened, no goal (LS7a, LS9)."""
+    return _live_page(True)
+
+
+def live_sitting() -> str:
+    """129: sitting with the live sangat, option D (LS10)."""
+    name, kind, n, cities, joined, scene, o = LIVE_GROUPS[0]
+    serif = "font-family:'Playfair Display',Georgia,serif"
+    return f"""
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&amp;display=swap">
+{_scene(scene, {**o, "cy": .5, "r": .42, "ly": .17, "ws": .12}, "position:absolute;inset:0", f'''
+  <div style="position:absolute;inset:0;background:rgba(3,4,15,.12)"></div>
+  <div class="row" style="position:absolute;left:16px;top:18px;gap:8px;color:#fff">{LIVE_PILL}
+    <div style="padding:3px 9px;border-radius:7px;background:rgba(0,0,0,.42);font-size:12px;font-weight:700">{n} listening</div></div>
+  <div class="col" style="position:absolute;left:18px;right:18px;bottom:28px;gap:16px;color:#fff">
+    <div class="row">
+      <div class="col" style="flex:1;align-items:center"><div style="{serif};font-size:24px;color:#6FE3A6;line-height:1">48</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;margin-top:4px">live today</div></div>
+      <div class="col" style="align-items:center"><div style="font-size:36px;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums">7:42</div>
+        <div style="font-size:12.5px;color:rgba(255,255,255,.55)">left of 11:00</div></div>
+      <div class="col" style="flex:1;align-items:center"><div style="{serif};font-size:24px;color:#8FB2FF;line-height:1">312</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:600;margin-top:4px">here today</div></div></div>
+    <div class="row" style="gap:12px">
+      <div class="btn" style="flex:1;background:#F2A24E;color:#1C1206">Pause</div>
+      <div class="btn" style="flex:1;background:rgba(255,255,255,.10);color:#fff">End</div></div></div>''')}
+{_live_script()}"""
+
+
+
+def setup_profile() -> str:
+    """130: setup's last step, your profile (03-first-run.md F10; owner
+    2026-11-18, option C): the Hazri card filling in as you type, then name,
+    city and an optional email; Not now in the header ends setup."""
+    stat = lambda n, l: (f'<div class="col" style="flex:1"><div class="disp" style="font-size:20px;font-weight:700;'
+                         f'line-height:1">{n}</div><div style="font-size:11.5px;opacity:.8">{l}</div></div>')
+    value = lambda t, muted=False: (f'<div style="flex:1;min-width:0;font-size:16px;'
+                                    f'color:{"var(--muted)" if muted else "var(--ink)"}">{t}</div>')
+    return f"""
+{SHARED_STYLE}
+<div class="col" style="height:100%;padding:40px 20px 26px;gap:12px">
+  <div class="row" style="justify-content:space-between">{steps(2)}
+    <div style="font-size:15px;font-weight:700;color:var(--ink2)">Not now</div></div>
+  <div class="disp" style="font-size:26px;font-weight:700;line-height:1.2;margin-top:4px">Make your Hazri card</div>
+  <div style="font-size:13.5px;color:var(--ink2);line-height:1.45">Your name and city put you on the globe with the sangat.
+    An email keeps your diary safe, if you add one.</div>
+  <div class="idcard col" style="position:relative;overflow:hidden;border-radius:24px;padding:16px 18px;color:#fff;gap:8px">
+    <div class="row" style="gap:8px">{app_mark(22, "#fff", "#F2A24E")}<div class="disp" style="font-size:16px;font-weight:700">Hazri</div></div>
+    <div class="disp" style="font-size:26px;font-weight:700;line-height:1.1">Harpreet Kaur</div>
+    <div class="row" style="gap:6px;font-size:13.5px;opacity:.85">{icon("pin", 15)}Ludhiana, Punjab</div>
+    <div class="row" style="gap:6px;font-size:13.5px;opacity:.55">{icon("mail", 15)}Your email</div>
+  </div>
+  <div class="card col" style="padding:20px 14px 14px;gap:18px">
+    {outlined("Name", value("Harpreet Kaur"))}
+    {outlined("City", f'<div style="color:var(--neela)">{icon("pin", 19)}</div>' + value("Ludhiana, Punjab")
+              + f'<div style="color:var(--ink2);padding-right:8px">{icon("search", 18)}</div>')}
+    {outlined("Email (optional)", value("you@example.com", True), focus=True)}
+  </div>
+  <div style="flex:1"></div>
+  {primary("Create my profile")}
+</div>"""
+
+
+def profile_made() -> str:
+    """131: Welcome, after a profile is made (03-first-run F10, 01-accounts
+    8.6 as amended 2026-11-18). With an email, Confirm my email or Later;
+    with none, a line that one can be added, and Go to Today."""
+    return f"""
+<div class="col" style="height:100%;padding:40px 22px 26px;gap:12px;align-items:center;text-align:center">
+  <div style="flex:1"></div>
+  <div style="width:84px;height:84px;border-radius:42px;background:var(--sageSoft);color:var(--sage);display:flex;
+    align-items:center;justify-content:center">{icon("check", 40)}</div>
+  <div class="disp" style="font-size:27px;font-weight:700;line-height:1.2;margin-top:10px">Welcome, Harpreet</div>
+  <div style="font-size:15px;color:var(--ink2);max-width:310px;line-height:1.5">Your profile is made. Would you like to
+    confirm harpreet@example.com? It is optional, and you can do it later from your profile.</div>
+  <div style="flex:1"></div>
+  <div class="col" style="gap:10px;align-self:stretch">{primary("Confirm my email", "mail")}
+    <div class="btn" style="background:var(--card2);color:var(--ink2)">Later, go to Today</div></div>
+</div>"""
+
+
+
+# ------------------------------------------------- Sharing, 2026-11-25 (16-sharing.md)
+
+def _vichar_of(date_iso: str) -> dict:
+    """The day's ਅੱਜ ਦਾ ਵਿਚਾਰ, read from the reviewed source the content
+    pipeline reads, by the app's rule (days since 1970 modulo the count)."""
+    import datetime
+    with open(os.path.join(ROOT, "content", "source", "vichar", "gurbani-200.json"),
+              encoding="utf-8") as fh:
+        lines = json.load(fh)["gurbani_lines"]
+    e = lines[(datetime.date.fromisoformat(date_iso) - datetime.date(1970, 1, 1)).days % len(lines)]
+    return {"line": " ".join(x for x in (e["punjabi_line1"], e["punjabi_line2"]) if x),
+            "pa": e["punjabi_meaning"], "en": e["english_meaning"]}
+
+
+# The three days the designs show. Event names are the calendar's own
+# English names (02-notifications CE4: no Punjabi name exists for them yet).
+SHARE_DAYS = {
+    "shaheedi": {"date": "2026-12-23", "ns": "੮ ਪੋਹ ੫੫੮",
+                 "event": "Shaheedi – Sahibzada Baba Ajit Singh Ji (Saka Chamkaur)"},
+    "prakash": {"date": "2027-01-15", "ns": "੨ ਮਾਘ ੫੫੮",
+                "event": "Prakash Purab – Sri Guru Gobind Singh Sahib Ji"},
+    "plain": {"date": "2026-12-02", "ns": "੧੭ ਮੱਘਰ ੫੫੮", "event": ""},
+}
+
+# Each style: ground, frame, ink, accent, soft text. Its own palette, the same
+# in either theme (16-sharing.md VC13).
+CARD_STYLES = {
+    "folio": ("#F7F1E4", "double", "#2A2418", "#9A4F00", "#6B6152"),
+    "dawn": ("linear-gradient(180deg,#151838 0%,#3A2D5C 38%,#B85C4A 74%,#F2A24E 100%)", "sun", "#FFF7EC", "#FFC27E", "rgba(255,247,236,.82)"),
+    "night": ("radial-gradient(1.5px 1.5px at 18% 14%,#ffffff88,transparent),radial-gradient(1px 1px at 72% 9%,#ffffff99,transparent),radial-gradient(1.5px 1.5px at 85% 27%,#ffffff66,transparent),radial-gradient(1px 1px at 30% 33%,#ffffff77,transparent),radial-gradient(1px 1px at 10% 70%,#ffffff55,transparent),linear-gradient(180deg,#0A0D22,#161A37)", "", "#EDECF6", "#F2A24E", "#B9BAD3"),
+    "phulkari": ("repeating-conic-gradient(from 45deg,#B3245A 0 25%,#F2A24E 0 50%) 0 0/16px 16px", "phulkari", "#3A1020", "#B3245A", "#6E4A3A"),
+    "bold": ("#FFFFFF", "", "#111426", "#D9730D", "#4D5070"),
+    "photo": ("", "photo", "#FFFFFF", "#FFC27E", "rgba(255,255,255,.85)"),
+    "remembrance": ("linear-gradient(180deg,#120A0E,#2A1218)", "thin", "#F5E9E4", "#F2A24E", "#D9C6BF"),
+    "prakash": ("radial-gradient(circle at 50% 0%,#FFE3A6,#F5B04A 45%,#D9730D)", "white", "#3A1E00", "#7A2E00", "#5A3510"),
+}
+CARD_RATIO = {"status": 16 / 9, "post": 5 / 4, "square": 1.0}
+
+
+def _qr(size: int, colour: str, seed: int = 7) -> str:
+    """A stand-in for the QR code: finder squares and a fixed scatter."""
+    cells, s = [], seed
+    for i in range(121):
+        r, c = divmod(i, 11)
+        finder = (r < 3 and c < 3) or (r < 3 and c > 7) or (r > 7 and c < 3)
+        if finder:
+            on = not (r in (1, 9) and c in (1, 9)) and not (r == 1 and c == 1)
+        else:
+            s = (s * 9301 + 49297) % 233280
+            on = s / 233280 > .5
+        cells.append(f'<i style="background:{colour if on else "transparent"}"></i>')
+    return (f'<div style="display:grid;grid-template-columns:repeat(11,1fr);width:{size}px;'
+            f'height:{size}px;flex:none">{"".join(cells)}</div>')
+
+
+def share_card(style: str, size: str, w: int, day: str = "shaheedi", greet: str = "",
+               meaning: str = "pa", sender: str = "", date_line: bool = True) -> str:
+    """The ਅੱਜ ਦਾ ਵਿਚਾਰ picture of 16-sharing.md VC2-VC11, at width w."""
+    d = SHARE_DAYS[day]
+    v = _vichar_of(d["date"])
+    ground, frame, ink, acc, soft = CARD_STYLES[style]
+    h = round(w * CARD_RATIO[size])
+    u = w / 270  # every size below is for a 270-wide card
+    if style == "photo":
+        ground = f'url({_vichar_img("dawn.jpg")}) center/cover'
+    layers = ""
+    pad = f"{round(24*u)}px {round(24*u)}px {round(16*u)}px"
+    if frame == "double":
+        layers = (f'<div style="position:absolute;inset:{round(11*u)}px;border:1px solid rgba(154,79,0,.3);border-radius:6px"></div>'
+                  f'<div style="position:absolute;inset:{round(15*u)}px;border:1px solid rgba(154,79,0,.16);border-radius:3px"></div>'
+                  f'<div class="gur" style="position:absolute;right:{round(-14*u)}px;bottom:{round(-30*u)}px;font-size:{round(120*u)}px;line-height:1;color:rgba(154,79,0,.07)">ੴ</div>')
+    elif frame == "sun":
+        layers = (f'<div style="position:absolute;left:15%;width:70%;bottom:{-round(w*.13)}px;height:{round(w*.7)}px;'
+                  f'border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.75),rgba(255,214,150,0) 65%)"></div>')
+    elif frame == "phulkari":
+        layers = (f'<div style="position:absolute;inset:{round(15*u)}px;background:#FFF6E8;border-radius:4px;'
+                  f'box-shadow:0 0 0 3px #FFF6E8,0 0 0 5px #B3245A"></div>')
+        pad = f"{round(40*u)}px {round(36*u)}px {round(28*u)}px"
+    elif frame == "photo":
+        layers = '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,30,.15),rgba(10,12,30,.55) 40%,rgba(10,12,30,.85))"></div>'
+    elif frame == "thin":
+        layers = f'<div style="position:absolute;inset:{round(11*u)}px;border:1px solid rgba(242,162,78,.35)"></div>'
+    elif frame == "white":
+        layers = f'<div style="position:absolute;inset:{round(11*u)}px;border:1.5px solid rgba(255,255,255,.7);border-radius:8px"></div>'
+    left = style == "bold"
+    align = "flex-start" if left else "center"
+    ta = "left" if left else "center"
+    if left:
+        pad = f"{round(30*u)}px {round(27*u)}px {round(18*u)}px"
+    gsize = (25.6 if left else 20) * u * (0.9 if size == "square" else 1)
+    stamp = ""
+    if date_line:
+        stamp = (f'<div class="gur" style="font-size:{9.2*u:.1f}px;color:{soft};margin-top:{round(6*u)}px">{d["ns"]}</div>'
+                 + (f'<div style="font-size:{8.6*u:.1f}px;font-weight:700;color:{acc};background:rgba(242,162,78,.18);'
+                    f'border-radius:999px;padding:{round(2*u)}px {round(9*u)}px;margin-top:{round(5*u)}px;max-width:100%;'
+                    f'white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{d["event"]}</div>' if d["event"] else ""))
+    means = []
+    if meaning in ("pa", "both"):
+        means.append(f'<div class="gur" style="font-size:{11.6*u:.1f}px;line-height:1.5;color:{soft}">{v["pa"]}</div>')
+    if meaning in ("en", "both"):
+        means.append(f'<div style="font-size:{11*u:.1f}px;line-height:1.45;color:{soft}">{v["en"]}</div>')
+    rule = (f'<div style="width:{round(w*(.12 if left else .17))}px;height:{3 if left else 1}px;background:{acc};'
+            f'margin:{round(12*u)}px {"0" if left else "auto"}"></div>') if means else ""
+    foot_mark = (_qr(round(34*u), ink) if size == "status" else
+                 f'<div style="width:{round(19*u)}px;height:{round(10*u)}px;border:2px solid {acc};border-bottom:0;'
+                 f'border-radius:99px 99px 0 0;flex:none"></div>')
+    return f"""<div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;background:{ground};color:{ink};flex:none">
+  {layers}
+  <div class="col" style="position:absolute;inset:0;padding:{pad};align-items:{align};text-align:{ta}">
+    <div class="gur" style="font-size:{9.6*u:.1f}px;letter-spacing:.12em;color:{acc}">ਅੱਜ ਦਾ ਵਿਚਾਰ</div>
+    {stamp}
+    <div style="flex:1"></div>
+    {f'<div class="disp" style="font-size:{14.5*u:.1f}px;font-weight:600;line-height:1.25;color:{acc};margin-bottom:{round(10*u)}px">{greet}</div>' if greet else ""}
+    <div class="gur" style="font-size:{gsize:.1f}px;font-weight:{600 if left else 500};line-height:1.7">{v["line"]}</div>
+    {rule}{"".join(f'<div style="margin-top:{round(5*u) if i else 0}px">{m}</div>' for i, m in enumerate(means))}
+    <div style="flex:1"></div>
+    {"" if size == "square" else f'<div class="gur" style="font-size:{9.4*u:.1f}px;color:{soft}">ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ</div>'}
+    {f'<div class="gur" style="font-size:{12*u:.1f}px;font-weight:600;color:{acc};margin-top:{round(6*u)}px">ਵੱਲੋਂ: {sender}</div>' if sender else ""}
+    <div class="row" style="gap:{round(8*u)}px;margin-top:{round(9*u)}px;font-size:{9.6*u:.1f}px;font-weight:600;color:{acc};text-align:left;line-height:1.3">
+      {foot_mark}<div><span class="gur">ਹਰ ਰੋਜ਼ ਹਾਜ਼ਰੀ ’ਤੇ ਪੜ੍ਹੋ</span><br>hazri.me</div></div>
+  </div>
+</div>"""
+
+
+def _card_top(sub: str) -> str:
+    """Make a card: back, the title with the day under it, As text."""
+    return f"""
+<div class="row" style="padding:18px 20px 10px;gap:12px">
+  <div style="width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--card);box-shadow:var(--shadow)">{icon("back", 20)}</div>
+  <div class="col" style="flex:1"><div class="disp" style="font-size:22px;font-weight:700;line-height:1.15">Make a card</div>
+    <div style="font-size:12.5px;color:var(--muted);font-weight:500">{sub}</div></div>
+  <div class="chip" style="background:var(--card2);color:var(--ink2)">As text</div>
+</div>"""
+
+
+def _card_tabs(on: str) -> str:
+    return ('<div class="row" style="border-bottom:1px solid var(--rule);margin:0 20px">' + "".join(
+        f'<div style="flex:1;text-align:center;padding:11px 0;font-weight:700;font-size:14px;'
+        f'color:{"var(--primary)" if t == on else "var(--muted)"};'
+        f'{"box-shadow:inset 0 -2.5px 0 var(--primary)" if t == on else ""}">{t}</div>'
+        for t in ("Style", "Words", "Size")) + '</div>')
+
+
+def _card_send() -> str:
+    """WhatsApp and Share at the foot (VC14)."""
+    return f"""
+<div class="row" style="position:absolute;left:20px;right:20px;bottom:18px;gap:10px">
+  <div class="btn" style="flex:1.3;background:#1F8F4E;color:#fff">WhatsApp</div>
+  <div class="btn" style="flex:1;background:var(--primary);color:var(--onPrimary)">{icon("share", 19)}Share</div>
+</div>"""
+
+
+def _card_stage(card: str, h: int) -> str:
+    return (f'<div class="row" style="justify-content:center;align-items:center;height:{h}px;'
+            f'background:var(--card2);margin:0 20px;border-radius:18px">{card}</div>')
+
+
+def vichar_card_style() -> str:
+    """V-C, the Style tab (VC3, VC4): on a Shaheedi day Of the day is the
+    Remembrance look; seven tiles, each a small preview of today's card."""
+    greet = "ਸ਼ਹੀਦਾਂ ਨੂੰ ਕੋਟਿ ਕੋਟਿ ਪ੍ਰਣਾਮ"
+    tiles = [("remembrance", "Of the day", True), ("folio", "Folio", False), ("dawn", "Amrit Vela", False),
+             ("night", "Raat", False), ("phulkari", "Phulkari", False), ("bold", "Bold", False),
+             ("photo", "Photo", False)]
+    grid = "".join(
+        f'<div class="col" style="align-items:center;gap:5px">'
+        f'<div style="border-radius:10px;overflow:hidden;height:88px;width:100%;display:flex;justify-content:center;'
+        f'{"outline:2.5px solid var(--kesri);outline-offset:2px" if on else "box-shadow:var(--shadow)"}">'
+        f'{share_card(st, "status", 76, "shaheedi", meaning="none", date_line=False)}</div>'
+        f'<div style="font-size:12px;font-weight:{700 if on else 600};color:{"var(--kesriInk)" if on else "var(--ink2)"}">{n}</div></div>'
+        for st, n, on in tiles)
+    return f"""
+{_card_top("23 December · 8 Poh")}
+{_card_stage(share_card("remembrance", "status", 172, "shaheedi", greet), 330)}
+<div style="height:8px"></div>
+{_card_tabs("Style")}
+<div style="padding:12px 20px 0;font-size:12.5px;color:var(--muted)">Of the day · today: <b style="color:var(--ink2)">Remembrance</b></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 10px;padding:8px 20px 0">{grid}</div>
+{_card_send()}
+"""
+
+
+def _share_seg(items, on: str) -> str:
+    return ('<div class="row" style="gap:6px;flex-wrap:wrap">' + "".join(
+        f'<div class="chip" style="background:{"var(--primary)" if i == on else "var(--card)"};'
+        f'color:{"var(--onPrimary)" if i == on else "var(--ink2)"};'
+        f'{"" if i == on else "box-shadow:inset 0 0 0 1px var(--rule);"}">{i}</div>' for i in items) + '</div>')
+
+
+def vichar_card_words() -> str:
+    """V-C, the Words tab (VC6-VC9): the greeting follows the day; meaning;
+    From, kept on the phone; the date line."""
+    lab = lambda t: f'<div class="eyebrow" style="font-size:11px">{t}</div>'
+    return f"""
+{_card_top("15 January · 2 Magh")}
+{_card_stage(share_card("prakash", "status", 150, "prakash", "ਗੁਰਪੁਰਬ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ", "both", "Harpreet and family"), 290)}
+<div style="height:8px"></div>
+{_card_tabs("Words")}
+<div class="col" style="padding:12px 20px 0;gap:9px">
+  {lab("Greeting")}
+  {_share_seg(["None", '<span class="gur">ਗੁਰਪੁਰਬ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ</span>', "Fateh"], '<span class="gur">ਗੁਰਪੁਰਬ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ</span>')}
+  {lab("Meaning")}
+  {_share_seg(['<span class="gur">ਪੰਜਾਬੀ</span>', "English", "Both", "Line only"], "Both")}
+  {lab("From")}
+  <div class="col" style="gap:3px"><div style="background:var(--card);border:1.5px solid var(--kesri);border-radius:12px;padding:9px 12px;font-size:14px">Harpreet and family</div>
+    <div style="font-size:11.5px;color:var(--muted)">Your name, if you like. It stays on this phone.</div></div>
+  <div class="row" style="justify-content:space-between;padding-top:2px"><div style="font-weight:600;font-size:14px">Date and day</div>{toggle(True)}</div>
+</div>
+{_card_send()}
+"""
+
+
+def vichar_card_size() -> str:
+    """V-C, the Size tab (VC10): Status with the QR code, Post, Square; here
+    Square in Raat on an ordinary day, with no greeting."""
+    rows = [("Status", "9 : 16", "For WhatsApp Status and stories, with a QR code", 16 / 9, False),
+            ("Post", "4 : 5", "For a chat or a feed", 5 / 4, False),
+            ("Square", "1 : 1", "For a group's picture or a post", 1.0, True)]
+    opts = "".join(
+        f'<div class="row" style="gap:14px;padding:12px 14px;border-radius:14px;background:var(--card);'
+        f'{"box-shadow:inset 0 0 0 2px var(--kesri)" if on else "box-shadow:var(--shadow)"}">'
+        f'<div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex:none">'
+        f'<div style="width:{round(30/r) if r > 1 else 30}px;height:{30 if r > 1 else 30}px;border:2px solid {"var(--kesri)" if on else "var(--muted)"};border-radius:4px"></div></div>'
+        f'<div class="col" style="flex:1"><div style="font-weight:700">{n} <span style="color:var(--muted);font-weight:600">{ratio}</span></div>'
+        f'<div style="font-size:12.5px;color:var(--muted)">{hint}</div></div>'
+        + (f'<div style="width:22px;height:22px;border-radius:11px;background:var(--kesri);color:#fff;display:flex;align-items:center;justify-content:center">{icon("check", 14)}</div>' if on else
+           '<div style="width:22px;height:22px;border-radius:11px;box-shadow:inset 0 0 0 2px var(--rule)"></div>')
+        + '</div>' for n, ratio, hint, r, on in rows)
+    return f"""
+{_card_top("2 December · 17 Maghar")}
+{_card_stage(share_card("night", "square", 230, "plain", "", "en"), 290)}
+<div style="height:8px"></div>
+{_card_tabs("Size")}
+<div class="col" style="padding:14px 20px 0;gap:10px">{opts}</div>
+{_card_send()}
+"""
+
+
+def invite_sheet() -> str:
+    """G-A (08-sangat IV4a, IV4b): the message exactly as sent, its language,
+    then Send on WhatsApp, Other apps, Copy code."""
+    behind = f"""
+<div class="col" style="background:var(--primary);color:#fff;padding:22px 20px 60px;gap:4px">
+  <div class="disp" style="font-size:24px;font-weight:700">Parivar di hazri</div>
+  <div style="font-size:13px;opacity:.75">40 Sukhmani Sahib · by 28 December</div>
+</div>"""
+    bubble = f"""
+<div style="align-self:stretch;background:#DCF8C6;color:#111B21;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:14.5px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.08)">
+  <span class="gur">ਆਓ ਮਿਲ ਕੇ ਪਾਠ ਕਰੀਏ 🙏</span><br>
+  <span class="gur">ਹਾਜ਼ਰੀ ਉੱਤੇ "Parivar di hazri" ਵਿੱਚ ਜੁੜੋ: 28 ਦਸੰਬਰ ਤੱਕ ਮਿਲ ਕੇ 40 ਸੁਖਮਨੀ ਸਾਹਿਬ। </span><span style="color:#027EB5">hazri-dfcc1.web.app/j/K7Q2-M4</span><span class="gur"> ਖੋਲ੍ਹੋ ਜਾਂ ਐਪ ਵਿੱਚ ਕੋਡ </span><b>K7Q2-M4</b><span class="gur"> ਲਿਖੋ।</span>
+  <div style="text-align:right;font-size:11px;color:#667781;margin-top:2px">9:10 PM</div>
+</div>"""
+    inner = f"""
+<div class="disp" style="font-size:22px;font-weight:700;text-align:center">Invite your family</div>
+<div class="row" style="justify-content:center">{_share_seg(['<span class="gur">ਪੰਜਾਬੀ</span>', '<span class="dev">हिन्दी</span>', "English"], '<span class="gur">ਪੰਜਾਬੀ</span>')}</div>
+<div style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:-4px">The message, exactly as it will be sent</div>
+{bubble}
+<div style="flex:1"></div>
+<div class="btn" style="background:#1F8F4E;color:#fff">Send on WhatsApp</div>
+<div class="row" style="gap:10px">
+  <div class="btn" style="flex:1;background:var(--card2);color:var(--ink2);min-height:48px;font-size:15px">{icon("share", 18)}Other apps</div>
+  <div class="btn" style="flex:1;background:var(--card2);color:var(--ink2);min-height:48px;font-size:15px">Copy code</div>
+</div>"""
+    return behind + sheet(inner, 560)
+
+
+def event_notification() -> str:
+    """P-A (02-notifications CE7): the evening-before notice with Share with
+    family before See calendar, in Android's shade."""
+    return f"""
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,#2B3A55,#11142B)"></div>
+<div class="col" style="position:relative;padding:14px 16px;gap:10px;color:#fff">
+  <div class="row" style="justify-content:space-between;font-size:13px;font-weight:600;padding:0 6px"><span>20:00</span><span>Tue, 22 Dec</span></div>
+  <div class="disp" style="font-size:44px;font-weight:600;padding:8px 6px 4px">20:00</div>
+  <div class="col" style="background:#F2F1F7;color:#1B1D3A;border-radius:24px;padding:14px 16px;gap:6px">
+    <div class="row" style="gap:8px;font-size:12px;color:#4D5070">
+      <div style="width:18px;height:18px;border-radius:6px;background:#262C63;display:flex;align-items:center;justify-content:center">{app_mark(14, "#fff", "#F2A24E")}</div>
+      Hazri · now</div>
+    <div style="font-weight:700;font-size:15px;line-height:1.35">Tomorrow we remember: Shaheedi – Sahibzada Baba Ajit Singh Ji (Saka Chamkaur)</div>
+    <div style="font-size:13.5px;color:#4D5070">Begin tomorrow with Nitnem and your Hazri.</div>
+    <div class="row" style="gap:10px;padding-top:6px">
+      <div style="background:#262C63;color:#fff;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700">Share with family</div>
+      <div style="background:#E1E0EC;color:#262C63;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700">See calendar</div>
+    </div>
+  </div>
+  <div class="col" style="background:rgba(242,241,247,.55);color:#1B1D3A;border-radius:24px;padding:12px 16px;gap:2px">
+    <div style="font-size:12px;color:#4D5070">WhatsApp · 19:48</div>
+    <div style="font-weight:700;font-size:14px">Family group</div>
+    <div style="font-size:13px;color:#4D5070">3 new messages</div>
+  </div>
+</div>
+"""
+
+
+def event_card_pic(kind: str, w: int) -> str:
+    """CE8: the event's picture, Remembrance or Prakash by its kind."""
+    style = "remembrance" if kind == "shaheedi" else "prakash"
+    ground, frame, ink, acc, soft = CARD_STYLES[style]
+    u = w / 270
+    h = round(w * 16 / 9)
+    sh = kind == "shaheedi"
+    d = SHARE_DAYS[kind]
+    border = (f'<div style="position:absolute;inset:{round(11*u)}px;border:1px solid rgba(242,162,78,.35)"></div>' if sh else
+              f'<div style="position:absolute;inset:{round(11*u)}px;border:1.5px solid rgba(255,255,255,.7);border-radius:8px"></div>')
+    name = ("Sahibzada Baba Ajit Singh Ji" if sh else "Sri Guru Gobind Singh Sahib Ji")
+    return f"""<div style="width:{w}px;height:{h}px;position:relative;overflow:hidden;background:{ground};color:{ink};flex:none">{border}
+  <div class="col" style="position:absolute;inset:0;padding:{round(34*u)}px {round(26*u)}px {round(18*u)}px;align-items:center;text-align:center">
+    <div class="gur" style="font-size:{11*u:.1f}px;letter-spacing:.12em;color:{acc}">{"ਸ਼ਹੀਦੀ ਦਿਹਾੜਾ" if sh else "ਪ੍ਰਕਾਸ਼ ਪੁਰਬ"}</div>
+    <div class="gur" style="font-size:{10*u:.1f}px;color:{soft};margin-top:{round(6*u)}px">{d["ns"]} · {"23 December" if sh else "15 January"}</div>
+    <div style="flex:1"></div>
+    <div class="disp" style="font-size:{24*u:.1f}px;font-weight:700;line-height:1.2">{name}</div>
+    <div style="font-size:{12*u:.1f}px;color:{soft};margin-top:{round(6*u)}px">{"Saka Chamkaur Sahib" if sh else ""}</div>
+    <div style="width:{round(w*.17)}px;height:1px;background:{acc};margin:{round(14*u)}px auto"></div>
+    <div style="font-size:{12*u:.1f}px;line-height:1.5;color:{soft}">[The first sentence of the day's Vichar story, from the library on the phone]</div>
+    <div style="flex:1"></div>
+    <div class="gur" style="font-size:{14*u:.1f}px;font-weight:600;color:{acc}">{"ਸ਼ਹੀਦਾਂ ਨੂੰ ਕੋਟਿ ਕੋਟਿ ਪ੍ਰਣਾਮ" if sh else "ਗੁਰਪੁਰਬ ਦੀਆਂ ਲੱਖ ਲੱਖ ਵਧਾਈਆਂ"}</div>
+    <div class="row" style="gap:{round(8*u)}px;margin-top:{round(10*u)}px;font-size:{9.6*u:.1f}px;font-weight:600;color:{acc};text-align:left;line-height:1.3">
+      <div style="width:{round(19*u)}px;height:{round(10*u)}px;border:2px solid {acc};border-bottom:0;border-radius:99px 99px 0 0"></div>
+      <div><span class="gur">ਪੂਰੀ ਕਹਾਣੀ ਹਾਜ਼ਰੀ ’ਤੇ ਪੜ੍ਹੋ</span><br>hazri.me</div></div>
+  </div>
+</div>"""
+
+
+def event_share() -> str:
+    """CE7, CE8: Share with family lands here, over the calendar, with the
+    picture made; the Prakash look is shown beside it for comparison."""
+    behind = f"""
+<div class="pad col" style="gap:14px">{header("Sikh calendar", "Poh 558")}
+  <div class="card row" style="padding:12px;gap:12px">
+    <div class="col" style="background:var(--primary);color:var(--onPrimary);border-radius:12px;padding:6px 12px;align-items:center;line-height:1.1">
+      <div class="disp" style="font-size:20px;font-weight:700">23</div><div style="font-size:11px;font-weight:600">DEC</div></div>
+    <div class="col" style="flex:1"><div style="font-weight:700;font-size:14px">Shaheedi – Sahibzada Baba Ajit Singh Ji</div>
+      <div style="font-size:12.5px;color:var(--muted)">8 Poh 558 · Tomorrow</div></div></div>
+</div>"""
+    inner = f"""
+<div class="disp" style="font-size:21px;font-weight:700;text-align:center">Share with family</div>
+<div class="row" style="justify-content:center;gap:14px;align-items:flex-end">
+  {event_card_pic("shaheedi", 200)}
+  <div class="col" style="gap:4px;align-items:center;opacity:.9">{event_card_pic("prakash", 84)}<div style="font-size:10.5px;color:var(--muted);text-align:center;width:84px">On a Prakash Purab</div></div>
+</div>
+<div style="flex:1"></div>
+<div class="row" style="gap:10px">
+  <div class="btn" style="flex:1.3;background:#1F8F4E;color:#fff">Send on WhatsApp</div>
+  <div class="btn" style="flex:1;background:var(--primary);color:var(--onPrimary)">{icon("share", 19)}Share</div>
+</div>"""
+    return behind + sheet(inner, 600)
+
+
+def announcement() -> str:
+    """138: a message from Hazri, opened from its notification (02-notifications
+    AN4): its title and date, then the message with the admin's small
+    formatting (bold, italic, a list, a link)."""
+    return f"""
+<div class="pad col" style="gap:14px">
+  {header("Message from Hazri")}
+  <div class="card col" style="padding:16px 18px 20px;gap:4px">
+    <div class="disp" style="font-size:22px;font-weight:700;line-height:1.2">Gurpurab greetings</div>
+    <div style="font-size:12.5px;color:var(--muted)">27 November 2026</div>
+    <div class="col" style="gap:12px;margin-top:12px;font-size:15px;line-height:1.55">
+      <div>Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh. On the <b>Prakash Purab of Guru Nanak Dev Ji</b>, the sangat is
+        doing paath together all day.</div>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+        <li>Live sangat plays Naam Simran around the clock</li>
+        <li>Today’s quiz is on <i>Guru Nanak Dev Ji</i></li>
+        <li>The story of the day is in Vichar</li></ul>
+      <div>Read more on <span style="color:var(--kesriInk);text-decoration:underline">hazri.me</span>.</div>
+    </div>
+  </div>
+</div>
+"""
+
+
+def recitation_download() -> str:
+    """139: Sukhmani Sahib's recitation, fetched once at the first play
+    (owner, 2026-11-19): a sheet over the reader with its progress."""
+    return f"""
+<div class="pad col" style="gap:14px;filter:brightness(.55)">
+  {header("Sukhmani Sahib")}
+  {"".join('<div style="height:14px;border-radius:7px;background:var(--card2);margin:6px 0"></div>' for _ in range(14))}
+</div>
+<div class="col" style="position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;
+  padding:20px 24px 30px;gap:6px;box-shadow:0 -10px 30px rgba(0,0,0,.2)">
+  <div style="width:40px;height:5px;border-radius:3px;background:var(--rule);align-self:center;margin-bottom:8px"></div>
+  <div class="disp" style="font-size:22px;font-weight:700">Sukhmani Sahib</div>
+  <div style="font-size:14px;color:var(--ink2);line-height:1.45">The recitation is downloaded once. Then it stays on your
+    phone and plays without internet.</div>
+  <div class="row" style="gap:14px;margin-top:16px">
+    <div style="width:48px;height:48px;border-radius:24px;flex:none;background:conic-gradient(var(--kesri) 0 38%, var(--kesriSoft) 38% 100%);
+      display:flex;align-items:center;justify-content:center"><div style="width:40px;height:40px;border-radius:20px;background:var(--card)"></div></div>
+    <div style="font-size:15px">Downloading · 11 of 29 MB</div></div>
+  <div style="text-align:center;font-weight:600;color:var(--primary);padding:12px 0 0">Cancel</div>
+</div>
+"""
+
+
+def _profile_recover(waiting: bool) -> str:
+    title, body, button = (
+        ("Waiting for your link",
+         "We sent a link to harpreet@example.com. Open it on this phone to bring your profile back. Until you do, "
+         "there is no profile on this phone.", "Resend link") if waiting else
+        ("Bring back your profile",
+         "Your profile was on this phone. We will send a link to harpreet@example.com; open it here to bring it back.",
+         "Send link"))
+    return f"""
+<div class="pad col" style="gap:14px">
+  {header("Your profile")}
+  <div class="card col" style="background:var(--kesriSoft);box-shadow:none;padding:16px;gap:6px;margin-top:8px">
+    <div style="font-size:16px;font-weight:700;color:var(--kesriInk)">{title}</div>
+    <div style="font-size:14px;line-height:1.45">{body}</div>
+    <div style="margin-top:10px">{primary(button, "mail")}</div>
+  </div>
+  <div style="text-align:center;font-weight:600;color:var(--primary);padding:6px">Set up a new profile instead</div>
+</div>
+"""
+
+
+def profile_bring_back() -> str:
+    """140: no profile on this phone, but one it had (01-accounts R6): its email
+    is offered to bring it back, never only "No profile found"."""
+    return _profile_recover(False)
+
+
+def profile_waiting() -> str:
+    """141: a restore link sent and not yet opened (01-accounts R7), for the
+    link's hour, with Resend."""
+    return _profile_recover(True)
+
+
+def today_elder() -> str:
+    """142: Today in elder mode (PRD 4.17 as amended 2026-11-21): the same
+    screen, larger, and all five tabs, larger, never three."""
+    tabs = list(zip(["today", "nitnem", "simran", "sangat", "diary"], EN["nav"]))
+    bar = ('<div style="position:absolute;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--rule);'
+           'display:flex;padding:10px 2px 22px">' + "".join(
+               f'<div class="col" style="align-items:center;gap:5px;flex:1"><div style="width:60px;height:40px;border-radius:20px;'
+               f'display:flex;align-items:center;justify-content:center;'
+               f'{"background:var(--kesriSoft);color:var(--kesriInk)" if k == "today" else "color:var(--muted)"}">{icon(k, 26)}</div>'
+               f'<div style="font-size:14px;{"font-weight:700;color:var(--ink)" if k == "today" else "font-weight:500;color:var(--muted)"}">{lb}</div></div>'
+               for k, lb in tabs) + '</div>')
+    return f"""
+<div style="background:var(--primary);color:#fff;padding:22px 20px 34px;border-radius:0 0 28px 28px">
+  <div class="disp" style="font-size:32px;font-weight:700;line-height:1.15">Welcome, Harpreet</div>
+  <div style="font-size:17px;opacity:.8;margin-top:4px">Friday, 27 November</div>
+</div>
+<div class="col" style="gap:14px;padding:0 18px;margin-top:-18px">
+  <div class="card row" style="gap:14px;padding:18px;background:linear-gradient(90deg,#D9730D,#B85C08);color:#fff">
+    <div style="width:52px;height:52px;border-radius:26px;background:rgba(255,255,255,.2);display:flex;align-items:center;
+      justify-content:center">{icon("today", 28)}</div>
+    <div class="col"><div style="font-size:21px;font-weight:700">Today’s hazri is marked</div>
+      <div style="font-size:16px;opacity:.9">With Japji Sahib, 5:10 AM</div></div></div>
+  <div class="card col" style="padding:18px;gap:6px"><div style="font-size:15px;color:var(--muted);font-weight:700;letter-spacing:.06em">TODAY’S GOAL</div>
+    <div class="disp" style="font-size:26px;font-weight:700">1 of 2 done</div>
+    <div style="font-size:18px;color:var(--ink2)">Next: Naam Simran at 05:30</div></div>
+  <div class="btn" style="min-height:64px;font-size:19px;background:var(--primary);color:var(--onPrimary)">
+    {icon("nitnem", 24)}<div>Start your Nitnem</div></div>
+</div>
+{bar}
+"""
+
+
+# ------------------------------------------------- in-app updates and the rating card
+
+def _today_under(overlay: str) -> str:
+    """Today with a profile (design 85), with something laid over it."""
+    return f"""
+{app_bar("Welcome, Harpreet")}
+<div class="col" style="gap:13px;padding:0 20px;margin-top:-32px">
+  {hazri_banner(dict(EN, hazriWith="Marked at 5:10 AM, with Japji Sahib"))}
+  {streak_strip()}
+  {goal_widget()}
+  <div class="btn" style="background:var(--primary);color:var(--onPrimary)">
+    {icon("simran", 20)}<div>Start Naam Simran · 11 min</div></div>
+</div>
+{nav("today")}
+{overlay}
+"""
+
+
+def _update_bar(text: str, action: str | None, progress: float | None = None) -> str:
+    """17-app-updates AU3 B: the quiet dark bar above the tabs."""
+    bar = (f'<div style="position:absolute;left:0;bottom:0;height:3px;width:{progress * 100:.0f}%;background:#F2A24E"></div>'
+           if progress is not None else "")
+    act = f'<div style="font-weight:700;color:#F2A24E;font-size:15px">{action}</div>' if action else ""
+    return f"""
+<div class="row" style="position:absolute;left:14px;right:14px;bottom:96px;gap:12px;padding:14px 16px;border-radius:14px;
+  background:#1B1D3A;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden;z-index:5">
+  <div style="flex:1;font-size:14px">{text}</div>{act}{bar}</div>"""
+
+
+def _play_frame(body: str) -> str:
+    """A sheet Google Play draws over Hazri: Play's colours, not Hazri's."""
+    return f"""
+<div style="position:absolute;inset:0;background:rgba(20,22,45,.45);z-index:6"></div>
+<div class="col" style="position:absolute;left:0;right:0;bottom:0;background:#fff;color:#1F1F1F;border-radius:24px 24px 0 0;
+  padding:22px 22px 30px;gap:10px;z-index:7;font-family:Roboto,system-ui,sans-serif">
+  {body}
+  <div style="font-size:11px;color:#9aa0a6;text-align:center;margin-top:4px">Drawn by Google Play, not Hazri</div>
+</div>"""
+
+
+def _play_head(title: str) -> str:
+    return f"""<div class="row" style="gap:12px">
+    <div style="width:44px;height:44px;border-radius:12px;background:#0C0F24;display:flex;align-items:center;justify-content:center">
+      {app_mark(30, arc="#fff", sun="#F2A24E")}</div>
+    <div class="col"><div style="font-size:17px;font-weight:500">{title}</div>
+      <div style="font-size:13px;color:#5f6368">Hazri · Google Play</div></div></div>"""
+
+
+def update_sheet() -> str:
+    """144: Google Play's update sheet at a calm app start (17-app-updates AU3 B, AU6)."""
+    return _today_under(_play_frame(f"""{_play_head("Update available")}
+  <div style="font-size:14px;color:#444;line-height:1.45">An update for this app is available. It downloads in the
+    background while you keep using the app.</div>
+  <div class="row" style="justify-content:flex-end;gap:10px;margin-top:6px">
+    <div style="padding:10px 16px;border-radius:20px;color:#0b57d0;font-weight:500">No thanks</div>
+    <div style="padding:10px 22px;border-radius:20px;background:#0b57d0;color:#fff;font-weight:500">Update</div></div>"""))
+
+
+def update_downloading() -> str:
+    """145: the download, a quiet bar above the tabs (AU4)."""
+    return _today_under(_update_bar("Downloading the update…", None, .45))
+
+
+def update_ready() -> str:
+    """146: Update downloaded · Restart; it installs when Hazri goes to the background (AU5)."""
+    return _today_under(_update_bar("Update downloaded", "Restart"))
+
+
+def rate_card() -> str:
+    """147: Google Play's rating card on the seventh hazri day (18-rate-app RA1-RA3)."""
+    stars = "".join('<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.4">'
+                    '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>'
+                    for _ in range(5))
+    return _today_under(_play_frame(f"""{_play_head("Rate this app")}
+  <div style="font-size:14px;color:#444;line-height:1.45">Tell others what you think.</div>
+  <div class="row" style="justify-content:center;gap:10px;margin:6px 0">{stars}</div>
+  <div class="row" style="justify-content:flex-end;gap:10px">
+    <div style="padding:10px 16px;border-radius:20px;color:#0b57d0;font-weight:500">Not now</div>
+    <div style="padding:10px 22px;border-radius:20px;background:#e8eaed;color:#9aa0a6;font-weight:500">Submit</div></div>"""))
+
+
 SCREENS = [
     ("29-Simran", "Simran", simran_tab),
     ("30-Today", "Today", today),
@@ -4556,6 +5507,7 @@ SCREENS = [
     ("112-MenuSaakhis", "Menu — the left drawer, with Saakhis", menu_saakhis),
     ("113-TodayQuiz", "Today — scrolled to the quiz and the saakhis", today_quiz),
     ("114-QuizQuestion", "Gurmat Quiz — a question, answered wrong", quiz_question),
+    ("143-QuizQuestionRight", "Gurmat Quiz — a question, answered right", lambda: quiz_question(True)),
     ("115-QuizResult", "Gurmat Quiz — your answers", quiz_result),
     ("116-QuizBoard", "Gurmat Quiz — one quiz's leaderboard", quiz_board),
     ("117-QuizBoardNoProfile", "Gurmat Quiz — everyone, without a profile", quiz_board_no_profile),
@@ -4566,6 +5518,30 @@ SCREENS = [
     ("122-VicharLibrary", "Vichar — the library: articles to read, with search", vichar_library),
     ("123-SimranCounts", "Simran — live and here today as two figures", simran_counts),
     ("124-SimranCountsSitting", "Simran — the two counts either side of the countdown", simran_counts_sitting),
+    ("125-SangatDiscover", "Sangat — Discover: the live groups, the built-in groups", sangat_discover),
+    ("126-SangatMyGroups", "Sangat — My groups, the default once you are in one", sangat_my_groups),
+    ("127-LiveGroup", "A live group — the scene full screen, the group below", live_group),
+    ("128-LiveGroupSheet", "A live group — the group's sheet pulled up", live_group_sheet),
+    ("129-LiveSitting", "A live group — sitting with the sangat", live_sitting),
+    ("130-SetupProfile", "Setup — your profile, the Hazri card", setup_profile),
+    ("131-ProfileMade", "Welcome, after a profile is made", profile_made),
+    ("132-VicharCardStyle", "Make a card — Style, on a Shaheedi day", vichar_card_style),
+    ("133-VicharCardWords", "Make a card — Words, on a Prakash Purab", vichar_card_words),
+    ("134-VicharCardSize", "Make a card — Size, Square in Raat", vichar_card_size),
+    ("135-InviteSheet", "Invite your family — the message as sent", invite_sheet),
+    ("136-EventNotification", "The evening notice — Share with family", event_notification),
+    ("137-EventShare", "Share with family — the event's card", event_share),
+    ("138-Announcement", "A message from Hazri, opened", announcement),
+    ("139-RecitationDownload", "Sukhmani Sahib, the one download", recitation_download),
+    ("140-ProfileBringBack", "Your profile — bring it back", profile_bring_back),
+    ("141-ProfileWaiting", "Your profile — waiting for your link", profile_waiting),
+    ("142-TodayElder", "Today in elder mode, five tabs", today_elder),
+    ("144-UpdateSheet", "In-app update — Google Play's sheet", update_sheet),
+    ("145-UpdateDownloading", "In-app update — downloading", update_downloading),
+    ("146-UpdateReady", "In-app update — downloaded, Restart", update_ready),
+    ("147-RateCard", "Rate the app — Google Play's card", rate_card),
+    ("148-BadgeAward", "Badges — a new badge earned, the medal", badge_award),
+    ("149-NoorGuide", "Noor explains Sangat — the guide over Discover", noor_guide),
 ]
 
 

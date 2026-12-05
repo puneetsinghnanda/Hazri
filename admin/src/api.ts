@@ -32,6 +32,24 @@ export async function api<T = Record<string, unknown>>(method: string, path: str
   return json as T;
 }
 
+/** A file as the request's body (21-live-audio LA13: an upload of up to 10 MB). */
+export async function apiUpload<T = Record<string, unknown>>(path: string, file: File): Promise<T> {
+  const user = getAuth().currentUser;
+  if (!user) throw new ApiError(401, 'UNAUTHENTICATED', 'Sign in first');
+  const token = await user.getIdToken();
+  const res = await fetch(`${BASE}${path}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/octet-stream' },
+    body: file,
+  });
+  const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok) {
+    const e = (json.error ?? {}) as { code?: string; message?: string; fields?: Record<string, string> };
+    throw new ApiError(res.status, e.code ?? `HTTP_${res.status}`, e.message ?? res.statusText, e.fields ?? {});
+  }
+  return json as T;
+}
+
 export interface Goal {
   goalId: string;
   type: 'BANI' | 'SIMRAN';

@@ -1,7 +1,7 @@
 // The Hazri admin website (docs/features/11-admin.md). English only; one user.
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
-import { api, ApiError, Bani, Group, Template } from './api';
+import { api, ApiError, apiUpload, Bani, Group, Template } from './api';
 
 initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY as string,
@@ -251,17 +251,210 @@ async function reports(): Promise<void> {
 
 // ------------------------------------------------------------------- people
 
+interface Person {
+  profileId: string;
+  name: string;
+  cityId: string;
+  /** The city in words: the typed name, else the list's (01-accounts §5.2). */
+  city?: string;
+  email: string | null;
+  emailVerified: boolean;
+  phone: string | null;
+  createdAt: string | null;
+  lastSeenDay: string | null;
+  addedByAdmin?: boolean;
+  groups: string[];
+}
+
+/** "new_delhi" -> "New Delhi": the app's city ids are its English names. */
+const cityLabel = (id: string) => id.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+function personRow(p: Person): string {
+  const email = p.email
+    ? `${esc(p.email)} ${p.emailVerified ? '<span title="Confirmed">✓</span>' : '<span class="muted">(not confirmed)</span>'}`
+    : '<span class="muted">—</span>';
+  const added = p.addedByAdmin ? ' <span class="muted" title="Added on this website">· added here</span>' : '';
+  return `<tr><td>${esc(p.name)}${added}</td><td>${esc(p.city ?? cityLabel(p.cityId))}</td><td>${email}</td><td>${esc(p.phone ?? '—')}</td>
+    <td>${esc((p.createdAt ?? '').slice(0, 10))}</td><td>${esc(p.lastSeenDay ?? '—')}</td><td>${p.groups.map(esc).join(', ') || '<span class="muted">—</span>'}</td>
+    <td><button class="danger" data-delete="${esc(p.profileId)}" data-name="${esc(p.name)}">Delete</button></td></tr>`;
+}
+
+/** 4.4 (owner, 2026-12-02): delete a person and everything held about them,
+ *  after a confirmation that names them. True when it was deleted. */
+async function deletePerson(profileId: string, name: string): Promise<boolean> {
+  if (!confirm(`Delete ${name} and everything Hazri holds about them: profile, backups, groups, quiz scores, feedback?\n\nThis cannot be undone. Their diary on their own phone is not touched.`)) return false;
+  try {
+    const r = await api<{ removed: Record<string, number> }>('DELETE', `/people/${encodeURIComponent(profileId)}`);
+    const what = Object.entries(r.removed).map(([k, n]) => `${k} ${n}`).join(', ');
+    alert(`${name} was deleted.\n\nRemoved: ${what}`);
+    return true;
+  } catch (e) {
+    fail(e);
+    return false;
+  }
+}
+
+/** Everyone who made a profile, newest first, 50 at a time (owner, 2026-11-19). */
+async function everyone(): Promise<void> {
+  const out = document.getElementById('everyone')!;
+  let after: string | null = null;
+  let shown = 0;
+  const load = async () => {
+    const page: { total: number; people: Person[]; next: string | null } = await api(
+      'GET',
+      `/people/all${after ? `?after=${encodeURIComponent(after)}` : ''}`,
+    );
+    shown += page.people.length;
+    document.getElementById('count')!.textContent = `${shown.toLocaleString('en-IN')} of ${page.total.toLocaleString('en-IN')}`;
+    document.getElementById('rows')!.insertAdjacentHTML('beforeend', page.people.map(personRow).join(''));
+    after = page.next;
+    const more = document.getElementById('more') as HTMLButtonElement;
+    more.hidden = after === null;
+  };
+  out.innerHTML = `<div class="row" style="justify-content:space-between"><h3>Everyone registered</h3><span id="count" class="muted"></span></div>
+    <table><thead><tr><th>Name</th><th>City</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last opened</th><th>Groups</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <button id="more" class="quiet" hidden>Load 50 more</button>`;
+  document.getElementById('more')!.onclick = () => load().catch(fail);
+  document.getElementById('rows')!.onclick = async (e) => {
+    const b = (e.target as HTMLElement).closest('button[data-delete]') as HTMLButtonElement | null;
+    if (!b) return;
+    b.disabled = true;
+    if (await deletePerson(b.dataset.delete!, b.dataset.name ?? '')) {
+      b.closest('tr')!.remove();
+      shown -= 1;
+    } else {
+      b.disabled = false;
+    }
+  };
+  await load();
+}
+
+/** 4.4a (owner, 2026-12-03): add a person. Name and city are required,
+ *  email and phone optional; nothing is sent to them. The city is any of the
+ *  app's (the 92 and every city of 15,000 people or more, searched as you
+ *  type), or one typed by hand and placed at a time zone (01-accounts §5.2). */
+async function addPersonForm(onAdded: () => void): Promise<void> {
+  const out = document.getElementById('addperson')!;
+  const { zones } = await api<{ zones: { id: string; country: string }[] }>('GET', '/cities');
+  const zoneOptions = zones
+    .map((z) => z.id.slice(3))
+    .sort()
+    .map((z) => `<option value="tz:${esc(z)}"${z === 'Asia/Kolkata' ? ' selected' : ''}>${esc(z)}</option>`)
+    .join('');
+  out.innerHTML = `<h3>Add a person</h3>
+    <p class="muted">Name and city are required. Nothing is sent to them. With an email, they can bring this profile onto their phone later by setting Hazri up with the same email.</p>
+    <div class="row" style="flex-wrap:wrap;align-items:flex-start">
+      <label><span>Name *</span><input id="ap-name" size="24" maxlength="60"><small class="error" id="ap-name-err"></small></label>
+      <label id="ap-listed"><span>City *</span><input id="ap-city" list="ap-city-list" size="28" placeholder="Type to search any city" autocomplete="off"><datalist id="ap-city-list"></datalist><small class="error" id="ap-cityId-err"></small></label>
+      <label id="ap-typed-name" hidden><span>City's name *</span><input id="ap-cityName" size="22" maxlength="60"><small class="error" id="ap-cityName-err"></small></label>
+      <label id="ap-typed-zone" hidden><span>Time zone (where it shows on the globe)</span><select id="ap-zone">${zoneOptions}</select></label>
+      <label><span>Email</span><input id="ap-email" type="email" size="26"><small class="error" id="ap-email-err"></small></label>
+      <label><span>Phone</span><input id="ap-phone" type="tel" size="16"></label>
+      <button id="ap-add" style="align-self:flex-end">Add person</button>
+    </div>
+    <label class="small"><input type="checkbox" id="ap-typed"> The city is not in the list: type its name</label>`;
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+  // What the search showed, label -> id, so the chosen text names one city.
+  const shown = new Map<string, string>();
+  const labelOf = (c: { name: string; country: string }) => `${c.name}, ${c.country}`;
+  let seq = 0;
+  const cityInput = document.getElementById('ap-city') as HTMLInputElement;
+  cityInput.oninput = async () => {
+    const q = cityInput.value.trim();
+    if (shown.has(q)) return;
+    const mine = ++seq;
+    const { cities } = await api<{ cities: { id: string; country: string; name: string }[] }>('GET', `/cities?q=${encodeURIComponent(q)}`);
+    if (mine !== seq) return;
+    shown.clear();
+    for (const c of cities) shown.set(labelOf(c), c.id);
+    document.getElementById('ap-city-list')!.innerHTML = [...shown.keys()].map((k) => `<option value="${esc(k)}"></option>`).join('');
+  };
+  const typedBox = document.getElementById('ap-typed') as HTMLInputElement;
+  typedBox.onchange = () => {
+    document.getElementById('ap-listed')!.hidden = typedBox.checked;
+    document.getElementById('ap-typed-name')!.hidden = !typedBox.checked;
+    document.getElementById('ap-typed-zone')!.hidden = !typedBox.checked;
+  };
+  const btn = document.getElementById('ap-add') as HTMLButtonElement;
+  btn.onclick = async () => {
+    for (const f of ['name', 'cityId', 'cityName', 'email']) document.getElementById(`ap-${f}-err`)!.textContent = '';
+    const typed = typedBox.checked;
+    const body = {
+      name: val('ap-name'),
+      cityId: typed ? val('ap-zone') : shown.get(val('ap-city')) ?? '',
+      cityName: typed ? val('ap-cityName') : undefined,
+      email: val('ap-email'),
+      phone: val('ap-phone'),
+    };
+    const missing: Record<string, string> = {};
+    if (!body.name) missing.name = 'Enter a name';
+    if (typed && !body.cityName) missing.cityName = "Type the city's name";
+    if (!typed && !body.cityId) missing.cityId = 'Choose a city from the list';
+    if (Object.keys(missing).length) {
+      for (const [k, m] of Object.entries(missing)) document.getElementById(`ap-${k}-err`)!.textContent = m;
+      return;
+    }
+    btn.disabled = true;
+    try {
+      await api('POST', '/people', body);
+      alert(`${body.name} was added.`);
+      for (const id of ['ap-name', 'ap-email', 'ap-phone', 'ap-city', 'ap-cityName']) (document.getElementById(id) as HTMLInputElement).value = '';
+      onAdded();
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'EMAIL_EXISTS') {
+        document.getElementById('ap-email-err')!.textContent = 'Somebody already has a profile with this email';
+      } else if (e instanceof ApiError && Object.keys(e.fields).length) {
+        for (const [k, m] of Object.entries(e.fields)) {
+          const el = document.getElementById(`ap-${k}-err`);
+          if (el) el.textContent = String(m);
+        }
+      } else {
+        fail(e);
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  };
+}
+
+/** 4.4b (owner, 2026-12-03): every city typed by hand, as typed, with how
+ *  many people name it, so one typed often can be added to the list. */
+async function typedCities(): Promise<void> {
+  const out = document.getElementById('typedcities')!;
+  const { cities } = await api<{ cities: { name: string; zone: string; country: string; people: number }[] }>('GET', '/people/typed-cities');
+  out.innerHTML = `<h3>Typed cities</h3>
+    <p class="muted">Cities people typed because the list did not have them. Each shows on the globe at its time zone's point.</p>
+    ${cities.length === 0
+      ? '<p class="muted">None yet.</p>'
+      : `<table><thead><tr><th>City</th><th>Country</th><th>Time zone</th><th>People</th></tr></thead><tbody>${cities
+          .map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.country)}</td><td>${esc(c.zone)}</td><td>${c.people}</td></tr>`)
+          .join('')}</tbody></table>`}`;
+}
+
 async function people(): Promise<void> {
-  html(`<h2>People</h2><div class="card"><div class="row"><label><span>Email</span><input id="email" type="email" size="32"></label><button id="find">Look up</button></div><div id="person"></div></div>`);
+  html(`<h2>People</h2><div class="card"><div class="row"><label><span>Email</span><input id="email" type="email" size="32"></label><button id="find">Look up</button></div><div id="person"></div></div>
+    <div class="card" id="addperson"><p class="muted">Loading…</p></div>
+    <div class="card" id="everyone"><p class="muted">Loading…</p></div>
+    <div class="card" id="typedcities"><p class="muted">Loading…</p></div>`);
+  void everyone().catch(fail);
+  void typedCities().catch(fail);
+  void addPersonForm(() => void everyone().catch(fail)).catch(fail);
   document.getElementById('find')!.onclick = async () => {
     const email = (document.getElementById('email') as HTMLInputElement).value.trim();
     const out = document.getElementById('person')!;
     try {
       const p = (await api<{ person: Record<string, unknown> }>('GET', `/people?email=${encodeURIComponent(email)}`)).person;
-      out.innerHTML = `<table>${['name', 'email', 'cityId', 'emailVerified', 'createdAt', 'lastSeenDay', 'activeCustomGroups', 'groupLimit']
+      out.innerHTML = `<table>${['name', 'email', 'city', 'emailVerified', 'createdAt', 'lastSeenDay', 'activeCustomGroups', 'groupLimit']
         .map((k) => `<tr><th>${k}</th><td>${esc(p[k])}</td></tr>`)
         .join('')}</table>
-        <div class="row"><label><span>Set group limit (5–100)</span><input id="limit" type="number" min="5" max="100" value="${esc(p.groupLimit)}"></label><button id="setlimit">Set</button></div>`;
+        <div class="row"><label><span>Set group limit (5–100)</span><input id="limit" type="number" min="5" max="100" value="${esc(p.groupLimit)}"></label><button id="setlimit">Set</button>
+        <button id="deleteperson" class="danger" style="margin-left:auto">Delete this person</button></div>`;
+      document.getElementById('deleteperson')!.onclick = async () => {
+        if (await deletePerson(String(p.profileId), String(p.name ?? ''))) {
+          out.innerHTML = '<p class="muted">Deleted.</p>';
+          void everyone().catch(fail);
+        }
+      };
       document.getElementById('setlimit')!.onclick = async () => {
         const limit = Number((document.getElementById('limit') as HTMLInputElement).value);
         try {
@@ -278,6 +471,507 @@ async function people(): Promise<void> {
   };
 }
 
+// ----------------------------------------------------------------- feedback
+
+/** 11-admin.md 4.6, 20-feedback.md FB9 (owner, 2026-12-02): every message
+ *  sent from the app, newest first; no status. The kind filter and the
+ *  search run on what is loaded, 100 at a time. */
+interface FeedbackMessage {
+  id: string;
+  kind: 'idea' | 'problem' | 'message' | null;
+  message: string;
+  contact: string | null;
+  name: string | null;
+  cityId: string | null;
+  appVersion: string | null;
+  device: string | null;
+  language: string | null;
+  createdAt: string | null;
+}
+
+const KIND_LABEL: Record<string, string> = { idea: 'An idea', problem: 'Not working', message: 'A message' };
+
+function feedbackRow(m: FeedbackMessage): string {
+  const sentAt = m.createdAt ? new Date(m.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+  const from = m.name
+    ? `<b>${esc(m.name)}</b><div class="small muted">${esc(cityLabel(m.cityId ?? ''))}</div>`
+    : '<span class="muted">No profile</span>';
+  const meta = [m.appVersion, m.device, m.language].filter(Boolean).map(esc).join(' · ');
+  return `<tr><td class="small" style="white-space:nowrap">${esc(sentAt)}</td><td>${from}</td>
+    <td class="small">${m.contact ? esc(m.contact) : '<span class="muted">—</span>'}</td>
+    <td><span class="pill">${esc(KIND_LABEL[m.kind ?? ''] ?? m.kind ?? '')}</span><div style="margin-top:4px;white-space:pre-wrap">${esc(m.message)}</div>
+    ${meta ? `<div class="small muted" style="margin-top:4px">${meta}</div>` : ''}</td></tr>`;
+}
+
+async function feedback(): Promise<void> {
+  html(`<h2>Feedback</h2><p class="muted">Messages sent from the app's Send feedback screen, newest first. Name and city come from the sender's profile.</p>
+    <div class="row" style="justify-content:space-between;align-items:center;margin:12px 0"><span id="count" class="muted">Loading…</span>
+      <div class="row" style="align-items:center"><select id="kind"><option value="">Every kind</option><option value="idea">An idea</option><option value="problem">Not working</option><option value="message">A message</option></select>
+      <input id="q" placeholder="Search messages" size="24"></div></div>
+    <div class="card"><table><thead><tr><th>Sent</th><th>From</th><th>Email or phone</th><th>Message</th></tr></thead><tbody id="rows"></tbody></table>
+    <button id="more" class="quiet" hidden>Load 100 more</button></div>`);
+  const all: FeedbackMessage[] = [];
+  let total = 0;
+  let after: string | null = null;
+  const show = () => {
+    const kind = (document.getElementById('kind') as HTMLSelectElement).value;
+    const q = (document.getElementById('q') as HTMLInputElement).value.trim().toLowerCase();
+    const list = all.filter(
+      (m) =>
+        (!kind || m.kind === kind) &&
+        (!q || [m.message, m.name, m.contact, cityLabel(m.cityId ?? ''), m.device].some((v) => (v ?? '').toLowerCase().includes(q))),
+    );
+    document.getElementById('rows')!.innerHTML = list.length
+      ? list.map(feedbackRow).join('')
+      : `<tr><td colspan="4" class="muted">${all.length ? 'No message matches.' : 'No messages yet.'}</td></tr>`;
+    const loaded = all.length < total ? ` (${all.length.toLocaleString('en-IN')} loaded)` : '';
+    document.getElementById('count')!.textContent =
+      `${total.toLocaleString('en-IN')} ${total === 1 ? 'message' : 'messages'}${loaded}${list.length !== all.length ? ` · ${list.length} shown` : ''}`;
+  };
+  const load = async () => {
+    const page = await api<{ total: number; messages: FeedbackMessage[]; next: string | null }>(
+      'GET',
+      `/feedback${after ? `?after=${encodeURIComponent(after)}` : ''}`,
+    );
+    all.push(...page.messages);
+    total = page.total;
+    after = page.next;
+    (document.getElementById('more') as HTMLButtonElement).hidden = after === null;
+    show();
+  };
+  document.getElementById('kind')!.onchange = show;
+  document.getElementById('q')!.oninput = show;
+  document.getElementById('more')!.onclick = () => load().catch(fail);
+  await load();
+}
+
+// ------------------------------------------------------------ announcements
+
+/** 02-notifications AN1-AN8 (owner, 2026-11-19): a message to every profile. */
+const LANGS = [
+  ['pa', 'Punjabi'],
+  ['hi', 'Hindi'],
+  ['en', 'English'],
+] as const;
+type Lang = (typeof LANGS)[number][0];
+type Texts = Record<Lang, string>;
+const MAX = { title: 65, body: 180, message: 5000 } as const;
+
+interface Announcement {
+  id: string;
+  title: Texts;
+  body: Texts;
+  message: Texts;
+  createdAt: string;
+  sent: number;
+  failed: number;
+  optedOut: number;
+  opened: number;
+  byLang: Record<Lang, number>;
+  testTo: string | null;
+}
+
+/** The app's formatting (AnnouncementText): **bold**, *italic*, [text](https://...), "- " bullets. */
+function inline(s: string): string {
+  return esc(s)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\*([^*]+)\*/g, '<i>$1</i>');
+}
+
+function formatted(text: string): string {
+  return text
+    .split(/\n\s*\n/)
+    .filter((p) => p.trim())
+    .map((p) => {
+      const lines = p.split('\n');
+      if (lines.every((l) => /^\s*- /.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
+      return `<p>${lines.map(inline).join('<br>')}</p>`;
+    })
+    .join('');
+}
+
+const firstOf = (t: Texts) => t.en || t.pa || t.hi;
+
+async function announcements(): Promise<void> {
+  const draft: Record<'title' | 'body' | 'message', Texts> = {
+    title: { pa: '', hi: '', en: '' },
+    body: { pa: '', hi: '', en: '' },
+    message: { pa: '', hi: '', en: '' },
+  };
+  let lang: Lang = 'pa';
+  html(`<h2>Announcements</h2>
+    <div class="card">
+      <p class="muted" style="margin-top:0">Sent at once to everyone with a profile who has Announcements on, each in their app's language.
+        A language left empty gets the English, or whichever one is written.</p>
+      <div id="audience" class="muted">Counting who it reaches…</div>
+      <div class="tabs" id="tabs">${LANGS.map(([k, n]) => `<button data-lang="${k}" class="tab">${n}</button>`).join('')}</div>
+      <div class="editor">
+        <div>
+          <label><span>Title <em id="c-title"></em></span><input id="f-title" maxlength="${MAX.title}" style="width:100%"></label>
+          <label><span>Notification text — what shows in the notification <em id="c-body"></em></span>
+            <textarea id="f-body" rows="3" maxlength="${MAX.body}"></textarea></label>
+          <label><span>Full message — opens in the app when tapped (optional) <em id="c-message"></em></span></label>
+          <div class="toolbar">
+            <button type="button" class="quiet" data-fmt="bold" title="Bold"><b>B</b></button>
+            <button type="button" class="quiet" data-fmt="italic" title="Italic"><i>I</i></button>
+            <button type="button" class="quiet" data-fmt="bullet" title="Bullet list">• List</button>
+            <button type="button" class="quiet" data-fmt="link" title="Link">Link</button>
+          </div>
+          <textarea id="f-message" rows="12" maxlength="${MAX.message}"></textarea>
+          <p class="muted small">A blank line starts a new paragraph. Lines starting "- " are a list.</p>
+        </div>
+        <div>
+          <span class="muted small">Notification</span>
+          <div class="notif"><div class="notif-app">Hazri · now</div><b id="p-title"></b><div id="p-body"></div></div>
+          <span class="muted small">In the app</span>
+          <div class="phone"><h3 id="p-mtitle"></h3><div id="p-message"></div></div>
+        </div>
+      </div>
+      <div class="testbox">
+        <b>Send a test first</b>
+        <p class="muted small" style="margin:2px 0 8px">Only to the profile with this email, in the language of the open tab, even if its Announcements switch is off.
+          The phone needs the new app, opened once with that profile.</p>
+        <div class="row"><label style="margin:0"><span>Email of the profile</span><input id="testemail" type="email" size="30"></label>
+          <button id="sendtest" class="quiet">Send test in <span id="testlang">Punjabi</span></button><span id="testnote" class="muted"></span></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button id="send">Send to everyone</button><span id="sendnote" class="muted"></span></div>
+    </div>
+    <div class="card"><h3>Sent</h3><div id="history"><p class="muted">Loading…</p></div></div>`);
+
+  const field = (k: 'title' | 'body' | 'message') => document.getElementById(`f-${k}`) as HTMLInputElement | HTMLTextAreaElement;
+  let reach = 0;
+
+  const preview = () => {
+    for (const k of ['title', 'body', 'message'] as const) {
+      const n = draft[k][lang].length;
+      document.getElementById(`c-${k}`)!.textContent = `${n} / ${MAX[k]}`;
+    }
+    const pick = (t: Texts) => t[lang].trim() || t.en.trim() || t.pa.trim() || t.hi.trim();
+    document.getElementById('p-title')!.textContent = pick(draft.title) || 'Title';
+    document.getElementById('p-body')!.textContent = pick(draft.body) || 'Notification text';
+    document.getElementById('p-mtitle')!.textContent = pick(draft.title) || 'Title';
+    document.getElementById('p-message')!.innerHTML = formatted(pick(draft.message) || pick(draft.body));
+    document.getElementById('testlang')!.textContent = LANGS.find(([k]) => k === lang)![1];
+    LANGS.forEach(([k]) => {
+      const b = document.querySelector(`[data-lang="${k}"]`)!;
+      b.classList.toggle('on', k === lang);
+      b.classList.toggle('filled', !!(draft.title[k] || draft.body[k]));
+    });
+  };
+
+  const show = (l: Lang) => {
+    lang = l;
+    for (const k of ['title', 'body', 'message'] as const) field(k).value = draft[k][lang];
+    preview();
+  };
+  for (const k of ['title', 'body', 'message'] as const) {
+    field(k).addEventListener('input', () => {
+      draft[k][lang] = field(k).value;
+      preview();
+    });
+  }
+  document.getElementById('tabs')!.onclick = (e) => {
+    const l = (e.target as HTMLElement).closest('[data-lang]')?.getAttribute('data-lang') as Lang | undefined;
+    if (l) show(l);
+  };
+
+  const ta = field('message') as HTMLTextAreaElement;
+  document.querySelector('.toolbar')!.addEventListener('click', (e) => {
+    const fmt = (e.target as HTMLElement).closest('[data-fmt]')?.getAttribute('data-fmt');
+    if (!fmt) return;
+    const [a, b] = [ta.selectionStart, ta.selectionEnd];
+    const sel = ta.value.slice(a, b);
+    let out: string;
+    let caret: [number, number];
+    if (fmt === 'bold' || fmt === 'italic') {
+      const m = fmt === 'bold' ? '**' : '*';
+      const t = sel || (fmt === 'bold' ? 'bold text' : 'italic text');
+      out = `${m}${t}${m}`;
+      caret = [a + m.length, a + m.length + t.length];
+    } else if (fmt === 'bullet') {
+      const lines = (sel || 'item').split('\n').map((l) => (l.startsWith('- ') ? l : `- ${l}`));
+      const lead = a > 0 && ta.value[a - 1] !== '\n' ? '\n' : '';
+      out = lead + lines.join('\n');
+      caret = [a + out.length, a + out.length];
+    } else {
+      const url = prompt('Link address (https://…)', 'https://');
+      if (!url || !/^https?:\/\/\S+$/.test(url)) return;
+      const t = sel || 'link text';
+      out = `[${t}](${url})`;
+      caret = [a + 1, a + 1 + t.length];
+    }
+    ta.setRangeText(out, a, b, 'end');
+    ta.setSelectionRange(caret[0], caret[1]);
+    ta.focus();
+    draft.message[lang] = ta.value;
+    preview();
+  });
+
+  show('pa');
+
+  const loadAudience = async () => {
+    const a: { reach: number; optedOut: number; byLang: Record<Lang, number> } = await api('GET', '/announcements/audience');
+    reach = a.reach;
+    document.getElementById('audience')!.innerHTML = `Reaches <b>${a.reach.toLocaleString('en-IN')}</b> people now —
+      Punjabi ${a.byLang.pa}, Hindi ${a.byLang.hi}, English ${a.byLang.en}. ${a.optedOut} have turned announcements off.`;
+  };
+
+  const loadHistory = async () => {
+    const { announcements: list }: { announcements: Announcement[] } = await api('GET', '/announcements');
+    const out = document.getElementById('history')!;
+    if (!list.length) {
+      out.innerHTML = '<p class="muted">Nothing sent yet.</p>';
+      return;
+    }
+    out.innerHTML = `<table><thead><tr><th>Sent</th><th>Title</th><th>Delivered</th><th>Failed</th><th>Opened</th><th></th></tr></thead><tbody>${list
+      .map(
+        (a) => `<tr><td>${esc(new Date(a.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }))}</td>
+        <td>${a.testTo ? `<span class="pill">Test to ${esc(a.testTo)}</span> ` : ''}<b>${esc(firstOf(a.title))}</b><div class="muted small">${esc(firstOf(a.body))}</div></td>
+        <td>${a.sent}</td><td>${a.failed}</td><td>${a.opened}${a.sent ? ` <span class="muted">(${Math.round((a.opened / a.sent) * 100)}%)</span>` : ''}</td>
+        <td><button class="quiet" data-opens="${esc(a.id)}">Who opened</button></td></tr>
+        <tr hidden id="opens-${esc(a.id)}"><td colspan="6"></td></tr>`,
+      )
+      .join('')}</tbody></table>`;
+    out.querySelectorAll<HTMLButtonElement>('[data-opens]').forEach((btn) => {
+      btn.onclick = async () => {
+        const id = btn.dataset.opens!;
+        const row = document.getElementById(`opens-${id}`)!;
+        if (!row.hidden) return void (row.hidden = true);
+        row.hidden = false;
+        const cell = row.firstElementChild!;
+        cell.innerHTML = '<span class="muted">Loading…</span>';
+        try {
+          const { opens }: { opens: { name: string; cityId: string | null; at: string }[] } = await api('GET', `/announcements/${encodeURIComponent(id)}/opens`);
+          cell.innerHTML = opens.length
+            ? `<table><thead><tr><th>Name</th><th>City</th><th>Opened</th></tr></thead><tbody>${opens
+                .map((o) => `<tr><td>${esc(o.name)}</td><td>${esc(o.cityId ? cityLabel(o.cityId) : '—')}</td>
+                  <td>${esc(new Date(o.at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }))}</td></tr>`)
+                .join('')}</tbody></table>`
+            : '<span class="muted">Nobody has opened it yet.</span>';
+        } catch (e) {
+          cell.innerHTML = '';
+          fail(e);
+        }
+      };
+    });
+  };
+
+  const testEmail = document.getElementById('testemail') as HTMLInputElement;
+  try {
+    testEmail.value = localStorage.getItem('announceTestEmail') ?? '';
+  } catch {
+    /* no storage: type it each time */
+  }
+  document.getElementById('sendtest')!.onclick = async () => {
+    const email = testEmail.value.trim();
+    const pick = (t: Texts) => t[lang].trim() || t.en.trim() || t.pa.trim() || t.hi.trim();
+    if (!email) return alert('Enter the email of the profile to send the test to.');
+    if (!pick(draft.title) || !pick(draft.body)) return alert('Write a title and the notification text first.');
+    try {
+      localStorage.setItem('announceTestEmail', email);
+    } catch {
+      /* not kept */
+    }
+    const btn = document.getElementById('sendtest') as HTMLButtonElement;
+    const note = document.getElementById('testnote')!;
+    btn.disabled = true;
+    note.textContent = 'Sending…';
+    try {
+      const { announcement: a }: { announcement: Announcement } = await api('POST', '/announcements', { ...draft, testEmail: email, testLang: lang });
+      note.textContent = a.sent ? `Sent to ${a.sent} phone${a.sent > 1 ? 's' : ''}. The message stays in the editor.` : 'FCM refused it: that phone no longer has the app.';
+      await loadHistory();
+    } catch (e) {
+      note.textContent = e instanceof ApiError ? e.message : String(e);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  document.getElementById('send')!.onclick = async () => {
+    const empty = (t: Texts) => LANGS.every(([k]) => !t[k].trim());
+    if (empty(draft.title) || empty(draft.body)) return alert('Write a title and the notification text in at least one language.');
+    const missing = LANGS.filter(([k]) => !draft.title[k].trim() || !draft.body[k].trim()).map(([, n]) => n);
+    const note = missing.length ? `\n\n${missing.join(' and ')} is not written; those phones get the English (or the other language).` : '';
+    if (!confirm(`Send "${firstOf(draft.title)}" to ${reach.toLocaleString('en-IN')} people now? It cannot be taken back.${note}`)) return;
+    const btn = document.getElementById('send') as HTMLButtonElement;
+    btn.disabled = true;
+    document.getElementById('sendnote')!.textContent = 'Sending…';
+    try {
+      const { announcement: a }: { announcement: Announcement } = await api('POST', '/announcements', draft);
+      document.getElementById('sendnote')!.textContent = `Sent to ${a.sent}${a.failed ? `, ${a.failed} failed (uninstalled phones, now removed)` : ''}.`;
+      for (const k of ['title', 'body', 'message'] as const) draft[k] = { pa: '', hi: '', en: '' };
+      show(lang);
+      await Promise.all([loadHistory(), loadAudience()]);
+    } catch (e) {
+      document.getElementById('sendnote')!.textContent = '';
+      fail(e);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  await Promise.all([loadAudience(), loadHistory()]);
+}
+
+// ---------------------------------------------------------------- live audio
+
+/** 21-live-audio.md LA13, LA14. */
+interface LiveVersion {
+  version: number;
+  state: 'converting' | 'failed' | 'draft' | 'published' | 'retired';
+  failure: 'UNREADABLE' | 'TOO_SHORT' | 'TOO_LONG' | null;
+  fileName: string;
+  uploadedBy: string;
+  uploadedAt: string;
+  publishedAt: string | null;
+  retiredAt: string | null;
+  seconds: number | null;
+  size: number | null;
+  url: string | null;
+  downloaded: number;
+  days: { day: string; count: number }[];
+}
+
+interface LiveAudioGroup {
+  groupId: string;
+  current: number | null;
+  versions: LiveVersion[];
+}
+
+const LIVE_NAMES: Record<string, string> = { 'naam-simran': 'Naam Simran', 'mool-mantar': 'Mool Mantar', 'chaupai-sahib': 'Chaupai Sahib' };
+const FAILURES: Record<string, string> = {
+  UNREADABLE: 'The file could not be read as audio.',
+  TOO_SHORT: 'The recording is shorter than 20 seconds.',
+  TOO_LONG: 'The recording is longer than 15 minutes.',
+};
+const MAX_UPLOAD = 10 * 1024 * 1024;
+
+const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+const length = (s: number | null) => (s == null ? '' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`);
+const megabytes = (b: number | null) => (b == null ? '' : `${(b / 1024 / 1024).toFixed(1)} MB`);
+
+function versionRow(g: LiveAudioGroup, v: LiveVersion): string {
+  const state =
+    v.state === 'published'
+      ? '<b>Playing on phones</b>'
+      : v.state === 'draft'
+        ? 'Draft: listen, then publish'
+        : v.state === 'converting'
+          ? 'Converting…'
+          : v.state === 'failed'
+            ? `<span class="error">${esc(FAILURES[v.failure ?? 'UNREADABLE'])}</span>`
+            : `Replaced ${esc(when(v.retiredAt))}`;
+  const player = v.url && (v.state === 'draft' || v.state === 'published' || v.state === 'retired')
+    ? `<audio controls loop preload="none" src="${esc(v.url)}" style="width:100%;max-width:320px"></audio>`
+    : '';
+  const counted = v.state === 'published' || v.state === 'retired'
+    ? `<b>Downloaded: ${v.downloaded.toLocaleString('en-IN')}</b>${v.days.length ? `<br><span class="muted small">${v.days.map((d) => `${esc(d.day.slice(5))}: ${d.count}`).join(' · ')}</span>` : ''}`
+    : '';
+  const actions = [
+    v.state === 'draft' || (v.state === 'retired' && v.url)
+      ? `<button data-publish="${g.groupId}/${v.version}">${v.state === 'draft' ? 'Publish' : 'Publish again'}</button>`
+      : '',
+    v.state === 'draft' || v.state === 'failed' ? `<button class="quiet" data-delete="${g.groupId}/${v.version}">Delete</button>` : '',
+  ].join(' ');
+  return `<tr><td>${v.version}</td>
+    <td>${esc(v.fileName)}<br><span class="muted small">${esc(when(v.uploadedAt))} · ${esc(length(v.seconds))} ${esc(megabytes(v.size))}</span>${player ? `<br>${player}` : ''}</td>
+    <td>${state}${v.publishedAt ? `<br><span class="muted small">Published ${esc(when(v.publishedAt))}</span>` : ''}</td>
+    <td>${counted}</td><td>${actions}</td></tr>`;
+}
+
+async function liveAudio(): Promise<void> {
+  html('<p class="muted">Loading…</p>');
+  let timer: number | undefined;
+  const load = async () => {
+    window.clearTimeout(timer);
+    const { groups } = await api<{ groups: LiveAudioGroup[] }>('GET', '/live-audio');
+    if (!location.hash.startsWith('#/live-audio')) return;
+    html(`<h2>Live audio</h2>
+      <p class="muted">Replace a live group's recording. Every phone downloads the published one and plays it on repeat; a phone that cannot download it keeps what it has, and the recording in the app is always there underneath. Downloaded counts phones with a profile only.</p>
+      <p class="muted small">Upload only a recording you have the right to share. Nothing is generated or changed but its loudness and the fade at the repeat.</p>
+      ${groups
+        .map(
+          (g) => `<div class="card"><div class="row" style="justify-content:space-between;align-items:center">
+            <h3 style="margin:0">${esc(LIVE_NAMES[g.groupId] ?? g.groupId)}</h3>
+            <span class="muted">${g.current === null ? 'Playing: the recording in the app' : `Playing: version ${g.current}`}</span></div>
+            <div class="row" style="align-items:center;margin:12px 0">
+              <input type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" data-file="${g.groupId}">
+              <button data-upload="${g.groupId}">Upload</button>
+              ${g.current !== null ? `<button class="quiet" data-remove="${g.groupId}">Remove: back to the app's recording</button>` : ''}
+              <span class="muted small" data-note="${g.groupId}">MP3 or WAV, 10 MB at most, 20 seconds to 15 minutes.</span></div>
+            ${g.versions.length
+              ? `<table><thead><tr><th>#</th><th>File</th><th>State</th><th>Phones</th><th></th></tr></thead><tbody>${g.versions.map((v) => versionRow(g, v)).join('')}</tbody></table>`
+              : '<p class="muted">Nothing uploaded yet.</p>'}
+          </div>`,
+        )
+        .join('')}`);
+    const act = (attr: string, ask: (group: string, n: number) => string, fn: (group: string, n: number) => Promise<void>) =>
+      app.querySelectorAll<HTMLButtonElement>(`[${attr}]`).forEach((b) => {
+        b.onclick = async () => {
+          const [group, n] = b.getAttribute(attr)!.split('/');
+          if (!confirm(ask(group, Number(n)))) return;
+          b.disabled = true;
+          try {
+            await fn(group, Number(n));
+            await load();
+          } catch (e) {
+            fail(e);
+            b.disabled = false;
+          }
+        };
+      });
+    act(
+      'data-publish',
+      (group, n) => `Publish version ${n} of ${LIVE_NAMES[group]}? Every phone downloads it and plays it from then on.`,
+      async (group, n) => void (await api('POST', `/live-audio/${group}/versions/${n}/publish`)),
+    );
+    act(
+      'data-delete',
+      (_group, n) => `Delete version ${n}? It was never published.`,
+      async (group, n) => void (await api('DELETE', `/live-audio/${group}/versions/${n}`)),
+    );
+    app.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((b) => {
+      b.onclick = async () => {
+        const group = b.getAttribute('data-remove')!;
+        if (!confirm(`Go back to the recording in the app for ${LIVE_NAMES[group]}? Phones delete the uploaded one at their next check.`)) return;
+        b.disabled = true;
+        try {
+          await api('POST', `/live-audio/${group}/remove`);
+          await load();
+        } catch (e) {
+          fail(e);
+          b.disabled = false;
+        }
+      };
+    });
+    app.querySelectorAll<HTMLButtonElement>('[data-upload]').forEach((b) => {
+      b.onclick = async () => {
+        const group = b.getAttribute('data-upload')!;
+        const input = app.querySelector<HTMLInputElement>(`[data-file="${group}"]`)!;
+        const note = app.querySelector<HTMLElement>(`[data-note="${group}"]`)!;
+        const file = input.files?.[0];
+        if (!file) return void (note.textContent = 'Choose a file first.');
+        if (file.size > MAX_UPLOAD) return void (note.textContent = 'The file must be 10 MB or less.');
+        b.disabled = true;
+        note.textContent = 'Uploading…';
+        try {
+          await apiUpload(`/live-audio/${group}/upload?name=${encodeURIComponent(file.name)}`, file);
+          await load();
+        } catch (e) {
+          note.textContent = e instanceof ApiError ? e.message : String(e);
+          b.disabled = false;
+        }
+      };
+    });
+    // A version converting is looked at again every few seconds until it is done.
+    if (groups.some((g) => g.versions.some((v) => v.state === 'converting'))) {
+      timer = window.setTimeout(() => void load().catch(fail), 4000);
+    }
+  };
+  await load();
+}
+
 // ------------------------------------------------------------------- routing
 
 async function route(): Promise<void> {
@@ -289,6 +983,9 @@ async function route(): Promise<void> {
     else if (hash.startsWith('#/groups')) await groups();
     else if (hash.startsWith('#/reports')) await reports();
     else if (hash.startsWith('#/people')) await people();
+    else if (hash.startsWith('#/announcements')) await announcements();
+    else if (hash.startsWith('#/feedback')) await feedback();
+    else if (hash.startsWith('#/live-audio')) await liveAudio();
     else await dashboard();
   } catch (e) {
     fail(e);

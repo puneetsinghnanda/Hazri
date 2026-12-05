@@ -368,15 +368,6 @@ class LEn extends L {
   String get simranTileDone => 'Done today ✓';
 
   @override
-  String get gurpurabTileToday => 'Today · Gurpurab';
-
-  @override
-  String get gurpurabTileTomorrow => 'Tomorrow · Gurpurab';
-
-  @override
-  String get gurpurabTileUpcoming => 'Gurpurab';
-
-  @override
   String get helpSheetTitle => 'How Hazri works';
 
   @override
@@ -951,10 +942,11 @@ class LEn extends L {
       'No ads on Gurbani screens · No login · Works offline';
 
   @override
-  String get settingsAnalytics => 'Share anonymous usage & crash reports';
+  String get settingsCrashReports => 'Send crash reports';
 
   @override
-  String get settingsAnalyticsSub => 'Not collected in this build';
+  String get settingsCrashReportsSub =>
+      'When something goes wrong: where in the app, and the phone model and Android version. Never your name, city or diary.';
 
   @override
   String get settingsLicences => 'Open-source licences';
@@ -974,8 +966,7 @@ class LEn extends L {
   String get cityPickerUseLocation => 'Use my location';
 
   @override
-  String get cityPickerNoResults =>
-      'No city matched. Try a nearby larger city.';
+  String get cityPickerNoResults => 'No city matched.';
 
   @override
   String get cityPickerNote =>
@@ -1030,7 +1021,7 @@ class LEn extends L {
 
   @override
   String get aboutCityDataBody =>
-      'City names, coordinates and time zones are bundled with the app and never sent anywhere.';
+      'City names, coordinates and time zones are bundled with the app and never sent anywhere. The world\'s cities are from GeoNames (geonames.org), CC BY 4.0.';
 
   @override
   String get aboutVicharBody =>
@@ -1140,18 +1131,6 @@ class LEn extends L {
 
   @override
   String get vicharExplore => 'Explore';
-
-  @override
-  String get vicharShareTitle => 'Share this Vichar';
-
-  @override
-  String get vicharShareBody => 'Choose how to send it';
-
-  @override
-  String get vicharShareAsText => 'As text';
-
-  @override
-  String get vicharShareAsImage => 'As image';
 
   @override
   String get vicharMeaningPa => 'In Punjabi';
@@ -1831,7 +1810,8 @@ class LEn extends L {
   String get privacyPhoneProgress => 'Reading position and goals';
 
   @override
-  String get privacyPhoneContent => 'Every bani, its audio and the calendar';
+  String get privacyPhoneContent =>
+      'Every bani, its audio and the calendar (Sukhmani Sahib\'s recitation is downloaded once, with nothing about you, then kept)';
 
   @override
   String get privacyShowMyName => 'Show my name in groups';
@@ -2510,14 +2490,15 @@ class LEn extends L {
   String get notifKindGoals => 'Goal reminders';
 
   @override
-  String get notifKindGoalsSub => 'At the time you set on each goal';
+  String get notifKindGoalsSub =>
+      'At each paath’s time, and an hour later if it is not done';
 
   @override
   String get notifKindCalendar => 'Gurpurab and Sikh events';
 
   @override
   String get notifKindCalendarSub =>
-      'On the day: Gurpurabs at 6:00 AM, other days at 7:00 AM';
+      'The evening before at 8:00 PM, and on the day at 6:30 AM';
 
   @override
   String get notifKindHazri => 'Hazri reminder';
@@ -2734,6 +2715,9 @@ class LEn extends L {
   String get todayStreakCaption => 'days of Hazri in a row';
 
   @override
+  String get todayStreakWeekCaption => 'of the last 7 days with Hazri';
+
+  @override
   String get actionAdd => 'Add';
 
   @override
@@ -2749,7 +2733,7 @@ class LEn extends L {
 
   @override
   String get profileBannerSubtitle =>
-      'Add your name and email to personalise the app.';
+      'Add your name and city to be on the globe with the sangat.';
 
   @override
   String get profileSetupTitle => 'Set up profile';
@@ -2758,7 +2742,60 @@ class LEn extends L {
   String get profileFieldName => 'Name *';
 
   @override
-  String get profileFieldEmail => 'Email *';
+  String get profileFieldEmail => 'Email (optional)';
+
+  @override
+  String get profileNoEmail => 'No email yet';
+
+  @override
+  String get profileAddEmail => 'Add email';
+
+  @override
+  String get profileNoEmailHint =>
+      'Add an email to keep your diary safe and bring it back on a new phone.';
+
+  @override
+  String get setupProfileTitle => 'Make your Hazri card';
+
+  @override
+  String get setupProfileLead =>
+      'Your name and city put you on the globe with the sangat. An email keeps your diary safe, if you add one.';
+
+  @override
+  String get setupProfileCreate => 'Create my profile';
+
+  @override
+  String get setupProfileKept =>
+      'No connection. Your details are kept on this phone, and your profile is made when you are back online.';
+
+  @override
+  String get cardYourName => 'Your name';
+
+  @override
+  String get cardYourCity => 'Your city';
+
+  @override
+  String get cardYourEmail => 'Your email';
+
+  @override
+  String profileMadeTitle(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String profileMadeConfirmBody(String email) {
+    return 'Your profile is made. Would you like to confirm $email? It is optional, and you can do it later from your profile.';
+  }
+
+  @override
+  String get profileMadeNoEmailBody =>
+      'Your profile is made. You can add an email any time from your profile, to keep your diary safe.';
+
+  @override
+  String get profileMadeLater => 'Later, go to Today';
+
+  @override
+  String get profileMadeToday => 'Go to Today';
 
   @override
   String get profileFieldPhone => 'Phone (optional)';
@@ -2786,13 +2823,30 @@ class LEn extends L {
   String get profileErrCityEmpty => 'Please choose your city';
 
   @override
+  String get profileErrCityName => 'Please type your city\'s name';
+
+  @override
+  String get cityPickerTypeIt => 'Can\'t find your city? Type its name';
+
+  @override
+  String get cityTypedTitle => 'Type your city';
+
+  @override
+  String get cityTypedField => 'Your city\'s name';
+
+  @override
+  String cityTypedNote(String place) {
+    return 'Hazri shows you on the globe at $place, your phone\'s time zone, and works out sunrise and sunset from there.';
+  }
+
+  @override
+  String get cityTypedUse => 'Use this city';
+
+  @override
   String get profileCityChoose => 'Choose your city';
 
   @override
   String get profileCitySearch => 'Search cities';
-
-  @override
-  String get profileCityNearest => 'Not on the list? Choose the nearest city.';
 
   @override
   String get profileSavedTitle => 'Profile saved';
@@ -3041,7 +3095,7 @@ class LEn extends L {
 
   @override
   String get privacyProfileDetails =>
-      'Your name, email and city, and your phone number if you give it';
+      'Your name and city, and your email and phone number if you give them';
 
   @override
   String get privacyProfileMail =>
@@ -3418,6 +3472,9 @@ class LEn extends L {
 
   @override
   String get badgeEarnedSee => 'See all badges';
+
+  @override
+  String get badgeAwardBanner => 'New badge earned!';
 
   @override
   String get badgeMarksJigyasu => 'The seeker: the first hazri';
@@ -3802,6 +3859,22 @@ class LEn extends L {
   String get notifDiagRefresh => 'Refresh';
 
   @override
+  String get notifDiagProfile => 'Profile checks';
+
+  @override
+  String get notifDiagProfileSub =>
+      'What this phone did about your profile, newest last. Kept only on this phone; copy it to send to support.';
+
+  @override
+  String get notifDiagProfileEmpty => 'Nothing recorded yet';
+
+  @override
+  String get notifDiagCopy => 'Copy';
+
+  @override
+  String get notifDiagCopied => 'Copied';
+
+  @override
   String get globeTipYou => 'You are here';
 
   @override
@@ -3853,7 +3926,7 @@ class LEn extends L {
   String get quizKnowMore => 'Know more';
 
   @override
-  String get quizTakeQuiz => 'Take the quiz';
+  String get quizTakeQuiz => 'Quiz';
 
   @override
   String quizQuestionOf(int n, int total) {
@@ -3973,9 +4046,6 @@ class LEn extends L {
   String get quizPeriodToday => 'Today';
 
   @override
-  String get quizPeriodWeek => 'Week';
-
-  @override
   String get quizPeriodMonth => 'Month';
 
   @override
@@ -3987,11 +4057,6 @@ class LEn extends L {
   @override
   String quizPlayedToday(int count) {
     return 'Top 20 · $count played today · resets at midnight IST';
-  }
-
-  @override
-  String quizPlayedWeek(int count) {
-    return 'Top 20 · $count played this week · resets Monday at midnight IST';
   }
 
   @override
@@ -4007,14 +4072,7 @@ class LEn extends L {
 
   @override
   String get quizBoardEmptyToday =>
-      'Nobody has played this one today yet. Today\'s board starts again at midnight IST; earlier quizzes are on the week\'s and the month\'s.';
-
-  @override
-  String get quizBoardEmptyWeek =>
-      'Nobody has played this one this week yet. Earlier quizzes are on the month\'s board.';
-
-  @override
-  String get quizSeeWeek => 'See this week';
+      'Nobody has played this one today yet. Today\'s board starts again at midnight IST; earlier quizzes are on this month\'s board and on All time.';
 
   @override
   String get quizSeeMonth => 'See this month';
@@ -4113,9 +4171,6 @@ class LEn extends L {
   String get quizPlaceToday => 'today';
 
   @override
-  String get quizPlaceWeek => 'this week';
-
-  @override
   String get quizPlaceMonth => 'this month';
 
   @override
@@ -4182,4 +4237,629 @@ class LEn extends L {
   @override
   String get privacyDeleteNoBrowser =>
       'Could not open a browser. The page is hazri.me/delete-account';
+
+  @override
+  String get sangatTabDiscover => 'Discover';
+
+  @override
+  String sangatTabMine(int count) {
+    return 'My groups · $count';
+  }
+
+  @override
+  String get sangatRunningHeading => 'Running';
+
+  @override
+  String get sangatOwnGroup => 'Your own group';
+
+  @override
+  String get sangatOwnGroupSub =>
+      'Private, by invite only. Set one goal and an end date, and sit together.';
+
+  @override
+  String get liveTag => 'LIVE';
+
+  @override
+  String liveListening(int count) {
+    return '$count listening';
+  }
+
+  @override
+  String liveCities(int count) {
+    return 'Live sangat · always on · $count cities';
+  }
+
+  @override
+  String liveJoinedFrom(String name, String city) {
+    return '$name joined from $city';
+  }
+
+  @override
+  String get liveJoin => 'Join';
+
+  @override
+  String get liveJoined => 'Joined';
+
+  @override
+  String get liveSwipeUp => 'Swipe up for the group';
+
+  @override
+  String get liveYouAreIn => 'Live, you are in';
+
+  @override
+  String get liveListen => 'Listen';
+
+  @override
+  String liveYouListened(int minutes) {
+    return 'You listened $minutes min today';
+  }
+
+  @override
+  String get liveMinutesListened => 'Minutes listened';
+
+  @override
+  String get liveSangatToday => 'The sangat today';
+
+  @override
+  String get liveSangatMonth => 'The sangat this month';
+
+  @override
+  String get liveYoursToday => 'Yours today';
+
+  @override
+  String get liveYoursMonth => 'Yours this month';
+
+  @override
+  String get liveWaiting => 'Waiting for the sangat…';
+
+  @override
+  String get liveKindMeditation => 'Meditation';
+
+  @override
+  String get liveKindJaap => 'Jaap';
+
+  @override
+  String liveMembers(int count) {
+    return 'Members · $count';
+  }
+
+  @override
+  String get liveNoMembers => 'Nobody has joined yet.';
+
+  @override
+  String liveMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String liveLeaveConfirm(String group) {
+    return 'Leave $group? You can still listen, and join again at any time.';
+  }
+
+  @override
+  String get liveJoinNeedsProfile =>
+      'Make your Hazri card to join a live group. You can listen without one.';
+
+  @override
+  String get liveSit => 'Sit';
+
+  @override
+  String liveSitFor(int minutes) {
+    return 'Sit for $minutes min';
+  }
+
+  @override
+  String get liveSitCounts =>
+      'A sitting counts as Naam Simran, toward hazri and your goal. Listening alone counts toward nothing.';
+
+  @override
+  String get liveSound => 'Sound';
+
+  @override
+  String get liveSoundOff => 'Sound off';
+
+  @override
+  String liveSleepIn(int minutes) {
+    return 'Stops in $minutes min';
+  }
+
+  @override
+  String get liveSleepOff => 'No sleep timer';
+
+  @override
+  String get liveSittingLeft => 'left';
+
+  @override
+  String get liveListeningLabel => 'listening';
+
+  @override
+  String get liveSatLabel => 'sat';
+
+  @override
+  String get privacyProfileLive =>
+      'While a live group plays, a listening mark every five minutes: the group, and your profile\'s city. Your minutes listened are counted on this phone';
+
+  @override
+  String get privacyProfileLiveJoin =>
+      'If you join a live group: your first name, the first letter of your last name and your city, shown to everybody on its page as having joined, with your minutes there this month';
+
+  @override
+  String get quizPeriodAllTime => 'All time';
+
+  @override
+  String quizPlayedAllTime(int count) {
+    return 'Top 20 · $count have played · never resets';
+  }
+
+  @override
+  String get quizBoardEmptyMonth =>
+      'Nobody has played this one this month yet. Earlier quizzes are on All time.';
+
+  @override
+  String get quizSeeAllTime => 'See All time';
+
+  @override
+  String get quizPlaceAllTime => 'all time';
+
+  @override
+  String get recitationDownloadOnce =>
+      'The recitation is downloaded once. Then it stays on your phone and plays without internet.';
+
+  @override
+  String recitationDownloading(String done, String total) {
+    return 'Downloading · $done of $total MB';
+  }
+
+  @override
+  String get recitationNoInternet =>
+      'No internet. Connect once to download the recitation; the text opens without it.';
+
+  @override
+  String get recitationDownloadFailed => 'The download did not finish.';
+
+  @override
+  String get keepAwakeTitle => 'Keep reminders coming';
+
+  @override
+  String get keepAwakeBody =>
+      'Android quietly stops the reminders of apps it thinks are not used. These two settings keep Hazri\'s coming. A family member can do this once.';
+
+  @override
+  String get keepAwakeUnusedTitle => 'Don\'t pause Hazri';
+
+  @override
+  String get keepAwakeUnusedSub => 'Turn off “Pause app activity if unused”';
+
+  @override
+  String get keepAwakeBatteryTitle => 'Let Hazri run in the background';
+
+  @override
+  String get keepAwakeBatterySub =>
+      'Under Battery, choose “Unrestricted” or “Allow background activity”';
+
+  @override
+  String get keepAwakeOpen => 'Open';
+
+  @override
+  String get keepAwakeDone => 'Done';
+
+  @override
+  String get keepAwakeLater => 'Not now';
+
+  @override
+  String get announcementTitle => 'Message from Hazri';
+
+  @override
+  String get announcementOffline =>
+      'This message needs a connection to open. Try again when you are online.';
+
+  @override
+  String get notifChannelAnnouncements => 'Announcements';
+
+  @override
+  String get notifKindAnnouncements => 'Announcements';
+
+  @override
+  String get notifKindAnnouncementsSub => 'Now and then, a message from Hazri';
+
+  @override
+  String get privacyProfileAnnouncements =>
+      'Your phone\'s notification address, language and time zone, so Hazri can send you announcements (switch them off under Notifications); when you open one, that you opened it';
+
+  @override
+  String get profileRestoreWaitingTitle => 'Waiting for your link';
+
+  @override
+  String profileRestoreWaitingBody(String email) {
+    return 'We sent a link to $email. Open it on this phone to bring your profile back. Until you do, there is no profile on this phone.';
+  }
+
+  @override
+  String get profileRestoreLostTitle => 'Bring back your profile';
+
+  @override
+  String profileRestoreLostBody(String email) {
+    return 'Your profile was on this phone. We will send a link to $email; open it here to bring it back.';
+  }
+
+  @override
+  String get profileRestoreNew => 'Set up a new profile instead';
+
+  @override
+  String get profileRestoreGone =>
+      'There is no profile for that email any more. You can set up a new one.';
+
+  @override
+  String get emailSentRestoreUntil =>
+      'Until you open it, there is no profile on this phone.';
+
+  @override
+  String get updateDownloading => 'Downloading the update…';
+
+  @override
+  String get updateDownloaded => 'Update downloaded';
+
+  @override
+  String get updateRestart => 'Restart';
+
+  @override
+  String get menuRate => 'Rate Hazri on Play Store';
+
+  @override
+  String get privacyPhonePlay =>
+      'Updates and the rating card: they go through Google Play on this phone, and Hazri never sees your rating';
+
+  @override
+  String get vicharCardTitle => 'Make a card';
+
+  @override
+  String get vicharCardTabStyle => 'Style';
+
+  @override
+  String get vicharCardTabWords => 'Words';
+
+  @override
+  String get vicharCardTabSize => 'Size';
+
+  @override
+  String get vicharCardAsText => 'As text';
+
+  @override
+  String get vicharCardWhatsApp => 'WhatsApp';
+
+  @override
+  String get vicharCardShare => 'Share';
+
+  @override
+  String get vicharStyleOfDay => 'Of the day';
+
+  @override
+  String get vicharStyleFolio => 'Folio';
+
+  @override
+  String get vicharStyleDawn => 'Amrit Vela';
+
+  @override
+  String get vicharStyleNight => 'Raat';
+
+  @override
+  String get vicharStylePhulkari => 'Phulkari';
+
+  @override
+  String get vicharStyleBold => 'Bold';
+
+  @override
+  String get vicharStylePhoto => 'Photo';
+
+  @override
+  String vicharStyleResolves(String style) {
+    return 'Today: $style';
+  }
+
+  @override
+  String get vicharStyleRemembrance => 'Remembrance';
+
+  @override
+  String get vicharStylePrakash => 'Prakash Purab';
+
+  @override
+  String get vicharWordsGreeting => 'Greeting';
+
+  @override
+  String get vicharWordsMeaning => 'Meaning';
+
+  @override
+  String get vicharWordsFrom => 'From';
+
+  @override
+  String get vicharWordsFromHint =>
+      'Your name, if you like. It stays on this phone.';
+
+  @override
+  String get vicharWordsDateLine => 'Date and day';
+
+  @override
+  String get vicharMeaningPunjabi => 'ਪੰਜਾਬੀ';
+
+  @override
+  String get vicharMeaningEnglish => 'English';
+
+  @override
+  String get vicharMeaningBoth => 'Both';
+
+  @override
+  String get vicharMeaningNone => 'Line only';
+
+  @override
+  String get vicharGreetNone => 'None';
+
+  @override
+  String get vicharGreetMorning => 'Good morning ji';
+
+  @override
+  String get vicharGreetFateh => 'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh';
+
+  @override
+  String get vicharGreetShaheedi => 'Our salute to the Shaheeds';
+
+  @override
+  String get vicharGreetPurab => 'Greetings on the Gurpurab';
+
+  @override
+  String vicharFrom(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String get vicharSizeStatus => 'Status';
+
+  @override
+  String get vicharSizePost => 'Post';
+
+  @override
+  String get vicharSizeSquare => 'Square';
+
+  @override
+  String get vicharSizeStatusHint =>
+      'For WhatsApp Status and stories, with a QR code';
+
+  @override
+  String get vicharSizePostHint => 'For a chat or a feed';
+
+  @override
+  String get vicharSizeSquareHint => 'For a group\'s picture or a post';
+
+  @override
+  String vicharShareCaption(String link) {
+    return 'Today\'s Vichar. Read daily on Hazri: $link';
+  }
+
+  @override
+  String get sangatInviteTitle => 'Invite your family';
+
+  @override
+  String get sangatInviteOpening => 'Let\'s do paath together 🙏';
+
+  @override
+  String get sangatInviteAsSent => 'The message, exactly as it will be sent';
+
+  @override
+  String get sangatInviteWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get sangatInviteOtherApps => 'Other apps';
+
+  @override
+  String get sangatInviteCopyCode => 'Copy code';
+
+  @override
+  String get notifActionShareFamily => 'Share with family';
+
+  @override
+  String get eventCardKickerShaheedi => 'Shaheedi day';
+
+  @override
+  String get eventCardKickerJotiJot => 'Joti Jot day';
+
+  @override
+  String get eventCardKickerPrakash => 'Prakash Purab';
+
+  @override
+  String get eventCardKickerGurgaddi => 'Gurgaddi Purab';
+
+  @override
+  String get eventCardKickerDay => 'In the Sikh calendar';
+
+  @override
+  String get eventCardFoot => 'Read the full story on Hazri';
+
+  @override
+  String eventCardCaption(String event, String link) {
+    return '$event. Remember the day with the sangat on Hazri: $link';
+  }
+
+  @override
+  String get todayEventReadStory => 'Read the story';
+
+  @override
+  String get todayEventCalendar => 'Sikh calendar';
+
+  @override
+  String get privacyCrashTitle => 'Crash reports';
+
+  @override
+  String get privacyCrashWhat =>
+      'When Hazri runs into an error or stops responding: where in the app it happened, Hazri\'s version, the phone\'s make, model and Android version, its free memory and storage, a random installation number, and the app\'s last few steps with your profile, with no name in them. Sent to Firebase Crashlytics, Google\'s crash reporting service.';
+
+  @override
+  String get privacyCrashNever =>
+      'Never your name, email, city, diary, goals, or anything you type.';
+
+  @override
+  String get privacyCrashOff =>
+      'On unless you switch it off: Settings, Send crash reports.';
+
+  @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackKindIdea => 'An idea';
+
+  @override
+  String get feedbackKindIdeaSub => 'Something to add';
+
+  @override
+  String get feedbackKindProblem => 'Not working';
+
+  @override
+  String get feedbackKindProblemSub => 'Something wrong';
+
+  @override
+  String get feedbackKindMessage => 'A message';
+
+  @override
+  String get feedbackKindMessageSub => 'Anything else';
+
+  @override
+  String get feedbackHint => 'Write your message';
+
+  @override
+  String get feedbackContact => 'Email or phone';
+
+  @override
+  String get feedbackOptional => 'optional';
+
+  @override
+  String get feedbackContactHint => 'Only if you would like a reply.';
+
+  @override
+  String get feedbackContactInvalid => 'Enter an email or a phone number';
+
+  @override
+  String get feedbackSubmit => 'Submit';
+
+  @override
+  String get feedbackSent => 'Thank you';
+
+  @override
+  String get feedbackSentBody =>
+      'Your message has reached the Hazri team. Every message is read.';
+
+  @override
+  String get feedbackBackToday => 'Back to Today';
+
+  @override
+  String get feedbackAnother => 'Send another';
+
+  @override
+  String get feedbackLimit =>
+      'You have sent five messages today. You can send more tomorrow.';
+
+  @override
+  String get feedbackFailed => 'Couldn\'t send your message. Try again.';
+
+  @override
+  String get privacyFeedbackTitle => 'If you send feedback';
+
+  @override
+  String get privacyFeedbackWhat =>
+      'When you press Submit: your message, the kind you picked, and the email or phone number if you give one; with a profile, your name and city; Hazri\'s version and the phone\'s model. Read only by the Hazri team.';
+
+  @override
+  String get saakhiNew => 'New';
+
+  @override
+  String get storyQuizEyebrow => 'Test yourself';
+
+  @override
+  String get storyQuizTap => 'Tap an answer. It is in the story above.';
+
+  @override
+  String get storyQuizRight => 'Right.';
+
+  @override
+  String get storyQuizWrong => 'Not quite.';
+
+  @override
+  String get storyQuizMore => 'More questions in the Gurmat Quiz';
+
+  @override
+  String get storyQuizPlay => 'Play the quiz';
+
+  @override
+  String storyQuizCount(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get storyQuizNext => 'Next question';
+
+  @override
+  String get storyQuizSeeScore => 'See your score';
+
+  @override
+  String storyQuizScore(int right, int total) {
+    return 'You got $right of $total right';
+  }
+
+  @override
+  String get storyQuizAgain => 'Try again';
+
+  @override
+  String get privacyPhoneLiveAudio =>
+      'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone';
+
+  @override
+  String get privacyProfileLiveAudio =>
+      'When this phone has downloaded a live group\'s new recording: which one (the group and its version), so Hazri knows how many phones have it';
+
+  @override
+  String get noorName => 'Noor';
+
+  @override
+  String noorPartOf(int n, int total) {
+    return 'Noor · $n of $total';
+  }
+
+  @override
+  String get noorAsk => 'Hear Noor explain Sangat';
+
+  @override
+  String get noorPause => 'Pause';
+
+  @override
+  String get noorPlay => 'Play';
+
+  @override
+  String get noorSkip => 'Skip';
+
+  @override
+  String get noorClose => 'End the tour';
+
+  @override
+  String get noorExample => 'Example';
+
+  @override
+  String get noorExampleGroup => 'Family Japji Sahib';
+
+  @override
+  String get noorTopic1 => 'Welcome to Sangat';
+
+  @override
+  String get noorTopic2 => 'The three live groups';
+
+  @override
+  String get noorTopic3 => 'Listening, and who has joined';
+
+  @override
+  String get noorTopic4 => 'The sangat\'s own groups';
+
+  @override
+  String get noorTopic5 => 'A group of your own';
+
+  @override
+  String get noorTopic6 => 'Invite your family';
+
+  @override
+  String get noorTopic7 => 'The group\'s globe';
 }

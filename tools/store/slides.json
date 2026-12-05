@@ -116,5 +116,23 @@
       "85-TodayAppBar.light",
       "89-SimranSitting.dark"
     ]
+  },
+  "features": {
+    "_comment": "Two feature graphics of 1024 x 500 (owner, 2026-11-29): the four screens are the Simran tab, the Sangat's Discover with the live sangats, the Saakhis library and a Gurmat Quiz question answered right (143, owner 2026-11-29). `node tools/store/build.js features` draws only these.",
+    "screens": [
+      "123-SimranCounts.light",
+      "125-SangatDiscover.light",
+      "111-SaakhiLibrary.light",
+      "143-QuizQuestionRight.light"
+    ],
+    "a": {
+      "title": "Paath with the sangat",
+      "key": "sangat",
+      "sub": "Naam Simran, live sangat, saakhis and the Gurmat Quiz"
+    },
+    "b": {
+      "title": "Listen live. Learn every day.",
+      "sub": "Naam Simran, the live sangat, saakhis and a daily quiz"
+    }
   }
 }

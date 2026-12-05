@@ -42,18 +42,32 @@ git history and is not a reference.
    `INTERNET` is removed from the merged manifest. **Phase 2 restores
    `INTERNET`** and adds Firebase. What it may then send is a closed list,
    each item named by a feature file (PRD §8): the anonymous sign-in; **a
-   profile the person chooses to make** (name, email, city, phone if given)
+   profile the person chooses to make** (name and city; email and phone if
+   given; offered as the last step of setup with Not now since 2026-11-18)
    with its verification and restore mail; with a profile, the **daily
-   attendance mark** and the **weekly backup**; for a Sangat member, their
-   paath toward their groups and an FCM token; with a profile, a **Gurmat
+   attendance mark**, the **weekly backup** and, while a live group plays,
+   a **listening mark** every five minutes (on joining one, the first name,
+   initial and city show on its page, `15-live-sangat.md` LS8, LS15); with a
+   profile, an FCM token for **announcements** and the Sangat's pushes, and
+   which announcement was opened (`02-notifications.md` AN1-AN9, 2026-11-19);
+   for a Sangat member, their paath toward their groups; with a profile, a **Gurmat
    Quiz** started online (its topic and the five answers), and their first
    name, initial, city and quiz points on the leaderboards. Without a profile
    the quiz sends nothing and earns no points (`docs/features/14-quiz.md`,
-   2026-10-27). No client touches Firestore:
+   2026-10-27). From 1.0.2, **a message the reader sends** from Send feedback
+   (`docs/features/20-feedback.md`, owner 2026-12-02): the message, its kind, the
+   email or phone if given, and with a profile the name and city, read only on
+   the admin website. From 2026-12-03, **a live group's new recording** is
+   downloaded by every phone from Firebase Storage with nothing about the
+   person, and with a profile the phone says which version it downloaded
+   (`docs/features/21-live-audio.md` LA16). No client touches Firestore:
    everything goes through the `api` Cloud Function. **Firebase Analytics ships in Phase 2 with collection off and
-   sends nothing** (`setAnalyticsCollectionEnabled(false)` at start-up);
-   Crashlytics is not added at all until Phase 3, which is where collection is
-   switched on and the opt-out becomes live. PRD §8 is the per-phase table
+   sends nothing** (`setAnalyticsCollectionEnabled(false)` at start-up), and
+   is switched on only in Phase 3. **Crash reports ship from 1.0.2** (owner,
+   2026-12-02, `docs/features/19-crash-reports.md`): Firebase Crashlytics, on
+   by default, with Settings -> Send crash reports to stop them; a report holds
+   where in the code, the app version, the phone's make, model and Android
+   version, and never a name, email, city, diary, anything typed, or the uid. PRD §8 is the per-phase table
    and the privacy screen is its reader-facing copy — neither is allowed to
    run ahead of the other, so the screen is rewritten in the same change that
    ships the profile, attendance and the backup. Across every phase, in
@@ -63,7 +77,10 @@ git history and is not a reference.
    Three things stay true across both phases and are not negotiable: **no
    password and no sign-in screen**; **no request is needed to read a bani,
    hear it, see the calendar or write the diary** — all of that is on the
-   phone and works with the radio off; and **the sangat is opt-in**, so
+   phone and works with the radio off, but for one download: **Sukhmani
+   Sahib's recitation is fetched once** from the website (on the first
+   Wi-Fi, or with a progress sheet at the first play) and then kept on the
+   phone for good (owner, 2026-11-19; Sehaj Paath will follow it); and **the sangat is opt-in**, so
    somebody who never joins it is reading, listening and keeping a diary
    entirely on their own phone.
 5. **All UI strings are localised** in `pa`, `hi` and `en` from day one. No
@@ -75,6 +92,15 @@ git history and is not a reference.
    the discipline stays because it is also what makes these parts testable,
    and the 60-pending reminder cap inherited from iOS stays with it.
 7. Every change ends with `flutter analyze` clean and `flutter test` passing.
+8. **The app never tells the reader about its own shortcomings** (owner,
+   2026-12-02, standing). No message, banner, sheet or notification may say
+   that Hazri's data was damaged, set aside, lost or reset, that a migration
+   or check failed, or that the app got something wrong. Hazri recovers
+   quietly (as `UserDb.setAsideIfUnreadable` does) and records it where a
+   developer looks (`debugPrint`, the profile trace under Diagnostics, the
+   feature file). What stays allowed is what the reader can act on and is not
+   the app's fault: no connection, Retry, a field to correct, a choice to
+   make. Do not propose such a message either.
 
 ## The roadmap
 
@@ -89,18 +115,55 @@ Phase 2 feature (`docs/features/13-saakhi.md`): the Guru's face is never
 shown, only light where it would be (2026-10-21); the lesson page is design D for every saakhi; nothing
 about a saakhi is counted, and there is no Diary link.
 
+**Rate the app (3.4) and in-app updates were built on 2026-11-29**, for
+1.0.0, once Hazri was live on Play (`docs/features/17-app-updates.md`,
+`18-rate-app.md`, designs 144-147). Both are Google Play's own: Play Core's
+`app-update` and `review` libraries called from `android/.../PlayCore.kt`
+over the `app.hazri/play` channel, behind the `PlayStore` interface
+(`lib/features/play/`), and only on an install from Play. Updates are
+**option B**: Play's sheet at a calm app start (Today showing, nothing
+playing, no sheet open), a dark bar above the tabs while it downloads, then
+Update downloaded · Restart, and installed when Hazri goes to the
+background if nobody taps it; No thanks rests it 3 days. The rating card is
+asked for on each seventh hazri day (7, 14, 21, 28), **four times at most**,
+and never again once the menu's **Rate Hazri on Play Store** row is used:
+Google never tells an app whether a review was written. Hazri sends nothing
+for either. Google Maven is not reachable from a session's sandbox, so only
+CI compiles the Play libraries.
+
 **The Gurmat Quiz was added on 2026-10-27** as a Phase 2 feature
 (`docs/features/14-quiz.md`, PRD §4.21), after six rounds of design: the
 owner's 340-question bank in `content.db`, five questions drawn by the server,
 ten points a right answer **with a profile only** (without one the quiz plays
 on the phone, sends nothing and earns nothing), and top-20 leaderboards for each quiz and for
-everyone, by day, week and month in IST. It is **the first points and the one
+everyone, by day and month in IST and of all time (All time replaced Week on 2026-11-19; the leaderboard opens on Month and Everyone). It is **the first points and the one
 ranking in the app**, for quiz answers only: PRD §1.3 was amended for it and
 for nothing else, and no question quotes Gurbani. **Built 2026-10-27**
 (content version 10, `lib/features/quiz/`, `functions/src/quiz/`) and
 **live the same day**: the owner deployed the Functions and the two
 `quizScores` indexes, created the three TTL policies, and earned the first
 points. Its screens are designs 113-119.
+
+**Live sangat was designed on 2026-11-17 and 2026-11-18 and built on
+2026-11-18** (`docs/features/15-live-sangat.md`, PRD §4.22, designs
+125-129): three always-on groups (Naam Simran and Mool Mantar from the
+owner's recordings, Chaupai Sahib from the app's own recitation) bundled in
+`assets/live/` with the seam crossfaded into each file by
+`tools/live/build_loops.py`, and played on repeat at `(seconds since 00:00
+IST) mod length` on every phone; real listening counts and joins from
+`functions/src/routes/live.ts` (ARCHITECTURE §5.14, §6.8); minutes listened
+counted on the phone (`user.db` schema 8, `live_listening`); the Sangat tab
+as two tabs, Discover and My groups. It added the listening mark and "joined
+from" to PRD §8 and the privacy screen. **It needs `firebase deploy --only
+functions` before an APK with it goes out**, or every live page says it is
+waiting. The masters are not in git. **Since 2026-12-03 the owner replaces a
+live group's recording from the admin's Live audio page**
+(`docs/features/21-live-audio.md`): the `liveAudioConvert` Function makes
+the loop with `ffmpeg-static`, the file is kept in Firebase Storage
+(`storage.rules`, a new host on PRD §8), every phone downloads, checks and
+plays it with the bundled loop as the fallback, and a phone with a profile
+reports it once, for the admin's Downloaded count. It needs Storage turned
+on in the console and `firebase deploy --only functions,storage`.
 
 **The 23-screen Phase 3 design set is superseded — do not merge it.**
 `claude/eloquent-edison-qsjll0` carries 46 files, `design/html/62-*` to
@@ -125,7 +188,9 @@ counts the five morning banis** (`default_slot` = `morning`), a new badge is
 announced by an **in-app bottom sheet, never a notification**, and the
 screens are designs 95–99 — the sheet (1C), the Badges page (2A), one badge
 (3B), the profile's Badges section (4B, replacing 33) and the menu's navy
-header with the earned set under the name and city (5C, replacing 37).
+header with the earned set under the name and city (5C, replacing 37). Since
+2026-12-03 the sheet rises under a medal that drops in on a kesri ribbon,
+with "New badge earned!" and petals falling once (design 148, AN1, AN4).
 
 **Notifications are built to their specification**
 (`docs/features/02-notifications.md`, 2026-10-07): Amrit Vela at 04:00, a
@@ -207,17 +272,22 @@ each:
 | Diary | 87 | Streak option 2: now and longest |
 | Simran | 88, 89, 90 | The screen as it ships, with design 29's threads; a web of threads without a profile (88 and 89 replaced by 123 and 124, 2026-11-09) |
 | First run | 91, 92, 93, 94 | Android's splash only; Welcome option D, "a day with Hazri" |
-| Badges | 95, 96, 97, 98, 99 | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header |
+| Badges | 95, 96, 97, 98, 99, 148 | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header; since 2026-12-03 the sheet arrives under option F, a medal on a kesri ribbon that drops and swings, "New badge earned!" and petals falling once, one haptic, no sound (148, `12-badges.md` AN1, AN4) |
 | Profile and Sangat (2026-10-10) | 100, 101, 102, 103 | Profile D (identity card and badge shelf, replaces 98), Edit profile C (Today in your city, then one card of fields), Sangat C (dashboard tiles, built-ins as rows), group H (ring in a navy band, timeline, Sit for the paath) |
 | A group's globe (2026-10-17) | 104, 105 | Option C for custom and built-in groups: the goal ring wraps the group's globe, members as counts per city, every dot tied to the ring by a dashed line (GG4a, 2026-10-18), paath of the last hour arriving as light along it (`08-sangat.md` GG1-GG10); replaces 103 and, for a custom group, 31 |
 | Goals as one page (2026-10-19) | 106 | Option C of four: the day as a timeline, every paath at its own time; once a day each, reminders always on and movable (`04-goals.md` GI10, RM1, 7.2); replaces 47 |
 | Vichar articles (2026-10-19) | 107, 108, 109 | A calendar card for a Gurpurab, photo-led for a gurdwara, a timeline for a day of history (`docs/vichar-content.md` Layouts) |
 | Saakhis (2026-10-25) | 111, 112 (110 superseded) | The library, and the menu as a left drawer, option A (replaces 99; Gurmat Quiz under Saakhis since 2026-10-27). Today's option 1A, a row of covers (110), was **replaced 2026-10-27 by option C**, one card with the day's saakhi large and the others small, drawn in 113; the reader is `design/saakhi/reader.template.html` (`13-saakhi.md`) |
 | Today, Nitnem and Sangat (2026-10-29, 2026-10-30) | 120, 121, 102 | The goal card folds a goal of more than three to now, next and missed with Show all (1A, 120); Nitnem as one card per part of the day tinted by its light, Before sleep lavender not navy, More banis sage green with "Any time of day" (2A, 121, replaces 12); My paath goals on Nitnem as a saffron banner with the count, a bar, the next paath and Change (1C, 2026-10-30, drawn in 121); the built-in groups say Joined, not Leave, on the Sangat page, and Leave is inside the group (3E, drawn in 102) |
+| Today's event (2026-11-30) | 113 | Option A of four (`design/review/today-event-options.png`): the day's event replaces the Sikh calendar card, with its story's picture, the day, the story's first line, Read the story and a Sikh calendar link; the next event however far ahead, in elder mode too (`05-today.md` T13) |
 | Today's order (2026-11-09) | 113 | The Sikh calendar above "Did you know?", Today's Vichar under it, then the quiz card and the saakhis (`05-today.md` §5.3) |
 | Vichar library (2026-11-09) | 122 | Option 1, from the owner's mock-up: the dawn header with ੴ, search, four picture tiles (Sikh days, Gurdwaras, Guru Sahibans, Banis), each entry an article card with a kind-and-date pill, headline, three lines, minutes and a picture by kind of day from `assets/vichar/` (replaces 43, `docs/vichar-content.md` Library) |
 | Simran counts (2026-11-09) | 123, 124 | Option C of four: live today and here today as two figures, green and blue (here today keeps its meaning, everyone counted who has not opened the app today); during a sitting both stay, smaller, either side of the countdown (`07-simran.md` CT3; replace 88 and 89) |
-| Gurmat Quiz (2026-10-27) | 113-119 | Today: the calendar leaf 1A with no buttons and the quiz card D (2026-10-28, from four options), above the Saakhis card (113, with the saakhis' option C), a question (114), result 4B (115), leaderboard 5A and 5B (116, 117), quiz page 6A (118), Your quiz 7A (119); the category drawings are read from `lib/features/quiz/ui/quiz_drawings.dart` (`14-quiz.md`) |
+| Live sangat (2026-11-17, 2026-11-18) | 125-129 | **Built 2026-11-18.** The Sangat tab as two tabs, Discover first and My groups (the default once you are in a group, with Create and Join at the top); three live groups (Naam Simran, Mool Mantar, Chaupai Sahib) as option B's tall cards with their own scenes (the globe, ੴ among the stars, the jot in the shield, drawn by `tools/design/live_scenes.js`); the live page option A with the group in a sheet; a sitting option D (`15-live-sangat.md`; replace 102) |
+| First-run profile (2026-11-18) | 130, 131 | Option C of four: the profile is the last step of setup, Make your Hazri card, the identity card filling in as you type, email optional, Not now; Welcome, {name} after it (`03-first-run.md` F10) |
+| Sharing (2026-11-25) | 132-137 | **Built 2026-11-29** in the app, after it was found unbuilt that day (the website's four link previews, `16-sharing.md` §5, are still to do). From the review page `design/review/sharing-designs.html`: **V-C**, Make a card with Style, Words and Size tabs (132-134), the card dressing itself for the day; **G-A**, the invite sheet showing the message as sent, in a language of the sender's choosing (135); **P-A**, Share with family on the calendar notices, landing on the event card (136, 137); and the four link-preview pictures on the website (`16-sharing.md`) |
+| Noor (2026-12-03, 2026-12-04) | 149 | **Built 2026-12-04.** A video guide to the Sangat tab in the owner's seven Punjabi clips (`assets/noor/`, about 5.6 MB), as option B6 of six: Noor's face in a circle at the foot with the tour's ring, Noor · N of 7, Pause, Skip and ×. Once on the first open at a calm moment, then from the "?" beside the Sangat title; look only, the live page silent, an example group marked Example without one of your own, back where you were at the end (`22-noor.md` NR1-NR12). The clips play through `video_player` behind `NoorPlayer`; captions name each part until the owner gives Noor's words |
+| Gurmat Quiz (2026-10-27) | 113-119 | Today: the calendar leaf 1A, with Know more and Quiz since 2026-11-18 (option B), and the quiz card D (2026-10-28, from four options; today's tile as option B since 2026-11-19, a small mark and Start full width under the name), above the Saakhis card (113, with the saakhis' option C), a question (114), result 4B (115), leaderboard 5A and 5B (116, 117), quiz page 6A (118), Your quiz 7A (119); the category drawings are read from `lib/features/quiz/ui/quiz_drawings.dart` (`14-quiz.md`) |
 
 Screens drawn before their feature file (goals, sangat, account) are marked
 current with a note that the file wins where they differ.
@@ -266,7 +336,8 @@ an email verification link lands, `/j/<groupId>`, where an invite does, and
 since 2026-10-18 **the home page** at `/`: the sangat's globe, the phone tour,
 the Gurpurab calendar and the guides, in English, and since 2026-10-19 **a story page for
 every day of the calendar** at `/gurpurab/<slug>` (`docs/site-stories.md`: 102 pages from
-`tools/site/articles/*.json`, photos from Wikimedia Commons still to be reviewed). It is **built, not edited**:
+`tools/site/articles/*.json`, photos from Wikimedia Commons still to be reviewed;
+since 2026-11-30 each ends with three questions written from the story, `tools/site/quiz/`). It is **built, not edited**:
 change `tools/site/template.html` or its data and run
 `python3 tools/site/build.py`, which writes `public/index.html`; the phone
 screens it shows are `public/img/*.webp`. It collects nothing -- the "notify
@@ -430,8 +501,22 @@ all.
 ## Audio
 
 Masters are **not** in git; they live on the `audio-masters` GitHub release.
-See `audio/README.md` for how to fetch one, rebuild the shipping AAC, generate
+See `audio/README.md` for how to fetch one, rebuild the shipping Opus, generate
 timings and verify the alignment acoustically.
+
+**The recitations are mono Opus, 48 kbps, in Ogg** (owner, 2026-11-19, chosen
+by ear over 32 and 64; they were AAC 64k): `tools/audio_pipeline/build_audio.py`
+from the masters, at −16 LUFS as before. The new files match the old to the
+millisecond (cross-correlated), so the locked timings stand. Eight banis and
+Naam Simran ship in `assets/audio/` (about 35 MB, was 80); **Sukhmani Sahib
+(29 MB) is in `public/audio/` and downloaded once** (`downloads.json`,
+`audio_track.pack` = `download` with its SHA-256,
+`lib/features/audio/data/recitation_downloads.dart`), so **a change to it
+needs `firebase deploy --only hosting:public`**, and the app checks the file
+against content.db's checksum before it keeps it. The live loops are mono
+Opus too, built sample-exactly in numpy (`tools/live/build_loops.py`; two
+ffmpeg inputs seeked into an MP3 were not sample-exact and clicked at the
+repeat).
 
 The paathi is deliberately uncredited: there is no name placeholder anywhere in
 the app. Add the credit to `voice` in the content pipeline when one is agreed.
@@ -466,8 +551,13 @@ is true of the code now, then what is live, then what is still open.
 - **Notifications** (`02-notifications.md`): five local kinds --
   `amritVela`, `goalBani` (one per goal item at its own time), `calendar`
   (every event 20:00 the evening before and 06:30 on the day), `hazriNudge`, `sangat` --
-  planned by the pure `ReminderPlanner.plan` for 7 days every time anything
-  is written (`UserRepository.onChanged`). They are **scheduled and posted by
+  planned by the pure `ReminderPlanner.plan` for **30 days** every time anything
+  is written (`UserRepository.onChanged`), of which Android holds the nearest
+  60 as alarms and arms the next as each fires (`Reminders.armNext`), so
+  they go on for 30 days with the app closed (2026-11-19; they used to stop
+  after 3-7 days). The Notifications page's **Keep reminders coming** card
+  (KA1, KA2) sends people to "Pause app activity if unused" and the phone
+  maker's battery options. They are **scheduled and posted by
   Hazri's own Android code** (`android/.../Reminders.kt`, DP7, 2026-10-11),
   not by `flutter_local_notifications`: on the owner's phone not one reminder
   the plugin scheduled ever showed, while an alarm set straight through
@@ -477,12 +567,20 @@ is true of the code now, then what is live, then what is still open.
   creator, a group ending) are sent by the `sangatDispatch` Function. A badge
   or a met goal is an in-app sheet, never a notification.
 - **Profile** (step 4): anonymous sign-in, Setup / Profile / Edit / Email
-  sent / Link result, `/verify` links through the router's redirect, the
+  sent / Link result; **the email is optional since 2026-11-18** (`01-accounts.md`
+  §5: no email, no index, `409 NO_EMAIL` to confirm, Add email later), `/verify` links through the router's redirect, the
   profile's city as the only city (without a profile, sunrise times fall
   back to fixed ones). Verification and restore mail is sent by the `api`
   Function through **Brevo** (`BREVO_API_KEY` is a Functions secret, never
   in git; the domain is authenticated in the `hazri.me` zone). Without the
   key the endpoints answer `503 EMAIL_NOT_CONFIGURED` and the app says so.
+  **The city is any of about 34,000** (owner, 2026-12-03, `01-accounts.md`
+  §5.2): the 92 and every GeoNames city of 15,000 people or more in
+  content.db (version 15), searched in the picker; a city it lacks is typed
+  by hand, stored as `tz:<phone zone>` with `cityName`, and drawn at that
+  zone's point. The server counts the 92 plus every city in `cityUse` for the
+  globes, so a person added on the admin website in São Paulo is on it; the
+  admin's People page lists the typed cities.
   No account has a password, there is no sign-in screen, and nothing in
   `lib/` calls a password API -- `test/features/no_password_test.dart` fails
   if one appears.
@@ -507,7 +605,7 @@ is true of the code now, then what is live, then what is still open.
   referrer is read in `MainActivity.kt` with Google's `installreferrer`
   library directly: the Flutter plugin uses the `kotlinOptions` block Kotlin
   2.4 rejects.
-- **Admin website** (`admin/`, `11-admin.md`): `https://hazri-admin-d4b72.web.app`,
+- **Admin website** (`admin/`, `11-admin.md`): `https://hazri-admin-d4b72.web.app`, and `https://admin.hazri.me` once its domain is connected (`docs/domain-setup.md` §4a; a People page lists everyone registered since 2026-11-19, and adds a person by hand since 2026-12-03, `11-admin.md` 4.4a),
   Google sign-in for the one admin address only. Editing a built-in group's
   template changes the **running** goal's target and length at once, and
   its bani from the next goal (owner, 2026-10-18).
@@ -546,9 +644,16 @@ is true of the code now, then what is live, then what is still open.
   after the Sangat facts and silently after a restore; the sheet waits until
   a tab is showing and never interrupts a sitting (UI7). Badge names live in
   `BadgeId` as proper nouns by script; everything else is in the ARB files.
-- **First run** (step 10): Android's splash, Welcome, Language, How you read;
-  `/` is a redirect, not a screen.
-- **Saakhis** (`13-saakhi.md`, built 2026-10-25): four saakhis on the phone,
+- **First run** (step 10): Android's splash, Welcome, Language, How you read
+  and, since 2026-11-18, **your profile** (`03-first-run.md` F10, design 130):
+  the Hazri card filling in as you type, name, city and an optional email,
+  Not now; then Welcome, {name} (design 131). With no connection the details
+  are kept (`pending_profile_v1`) and sent at the next start. `/` is a
+  redirect, not a screen.
+- **Saakhis** (`13-saakhi.md`, built 2026-10-25): six saakhis on the phone
+  (the fifth and sixth, The Shield of Ardaas and The Two Pots of Sweets,
+  2026-11-30: fifteen pages and a Punjabi recording only; content
+  version 14 since they were merged with the other branch's 13, 2026-12-01),
   `content.db` table `saakhi` (content version 9) from
   `content/source/saakhi/*.json` (content version 11 adds the owner's
   Punjabi narration, 2026-10-27, and a saakhi opens in Punjabi in every app
@@ -578,8 +683,8 @@ is true of the code now, then what is live, then what is still open.
   total, a board counts your best per topic per IST day, and a first attempt
   at 0 still counts as played. **Without a profile the quiz plays on the
   phone, sends nothing and earns nothing** (QZ14). Today has two quiz cards
-  (QZ9, 2026-10-28): the calendar leaf with the day's insight and no buttons,
-  which on a day with an event opens its Vichar page (Know more, QZ11), and
+  (QZ9, 2026-10-28): the calendar leaf with the day's insight and, since
+  2026-11-18, Know more and Quiz (option B, QZ11), and
   `QuizPickCard`, design D: today's topic with Start, your points, All
   quizzes, and the other categories as tiles opening the quiz page on that
   category (`/quiz?category=`). Neither fetches anything. A shared link is
@@ -637,6 +742,19 @@ answers `500 INTERNAL` from the endpoint that needs it.
   no verdict on the cache, and the server logs every `NO_PROFILE` with the
   uid that asked. What sent the first `NO_PROFILE` is not known yet; those
   logs are how to find out.
+- **"No profile found" right after setup was a proxy replaying an old
+  answer** (2026-12-01, found with the phone's profile trace, R14). The
+  server logged the create and then no request at all, while the phone got
+  start-up's "404 NO_PROFILE" back in 0.1 s: the API sent no
+  `Cache-Control`, a 404 may be cached by default, and the owner's
+  connection goes through a proxy. Every API answer now says `no-store` and
+  every request `no-cache` (`01-accounts.md` R15); confirmed fixed by the
+  owner on 2026-12-02 after the Functions deploy. Two lessons: **when the
+  phone and the server disagree, put the two logs side by side before
+  touching code** (a fortnight of client fixes, R1-R13, never touched the
+  cause), and **a fake server that answers from a fixed table cannot fail
+  the way a real one does** (`test/features/profile_after_setup_test.dart`
+  uses one that remembers).
 - **`ScheduledNotificationReceiver` must be declared in the manifest** for
   the plugin path that remains. Its absence once meant no reminder ever
   arrived while `pendingNotificationRequests()` looked healthy, and four
@@ -673,6 +791,17 @@ answers `500 INTERNAL` from the endpoint that needs it.
   Google's Digital Asset Links API reads both on both hosts. Deploy hosting
   only from a branch whose `assetlinks.json` names both keys; one without
   Play's would break the links of every Play install.
+- **Hazri is live on Google Play in production** since 2026-11-27: build 318
+  (0.1.0), full rollout, published 27 Nov 2026 (`play.google.com/store/apps/details?id=app.hazri`);
+  the website's buttons link to it. **1.0.0** (2026-11-29) is the next release: the version is
+  `pubspec.yaml`'s, shown with the build number in Settings and About
+  (`formatAppVersion`), and it carries in-app updates and the rating card.
+  Build 326 (1.0.0) was uploaded to Play by the owner on 2026-11-29, and the
+  website's `/privacy` line about Play's updates and rating card was deployed
+  the same day. The update sheet first shows when the release after 1.0.0
+  reaches a phone that has 1.0.0 from Play. **1.0.1** (2026-11-30) carries Make a card,
+  the invite sheet and Share with family, a picture for every Vichar story,
+  and the day's event on Today (T13). What follows is how it got there.
 - **Google Play: the first closed test is published** (submitted and approved 2026-11-01,
   build 281 / 0.1.0; build 293 uploaded to internal testing on 2026-11-09, and
   internal testing has its own tester list and opt-in link, separate from the
@@ -689,12 +818,22 @@ answers `500 INTERNAL` from the endpoint that needs it.
 - **The website's `/privacy` and `/delete-account` pages are live** (deployed
   2026-10-30, the hosting deploy that also put `/q/` up). They are the Play
   Store's privacy policy and account deletion URLs; deletion is by email to
-  `support@hazri.me` (forwarded to the owner) and done by hand, because the
-  app has no delete button yet, and Play also wants one inside the app.
+  `support@hazri.me` (forwarded to the owner) and done with **Delete** on the
+  admin website's People page since 2026-12-02 (`11-admin.md` 4.4: everything
+  held about the profile goes), because the app has no delete button yet, and
+  Play also wants one inside the app.
   `/privacy` is PRD §8 in the reader's words and changes with it and the Data
   safety form.
 - **The quiz's questions are English for now** (QZ6), and the Punjabi and
   Hindi topic names and labels are Claude's draft.
+- **The Vichar stories have their own pictures** (owner, 2026-11-30): 39 in
+  `assets/vichar/stories/`, one for every story, mapped by slug in
+  `storyPictures` (`docs/vichar-content.md` Library), from the owner's 800 px
+  masters; the website's story pages show the same pictures from the 1200 px
+  masters (`public/img/stories/`, also each page's link preview) instead of
+  Wikimedia photos, by `tools/vichar/story_pictures.json`. **Needs
+  `firebase deploy --only hosting:public`.** 04 (Guru Arjan Dev Ji) and 05
+  (Guru Ram Das Ji) were confirmed by the owner.
 - **Picture rights for `assets/vichar/`.** The five pictures are the owner's
   (2026-11-09); the night Harmandir Sahib looks like a third-party painting,
   so its rights want checking before production.
@@ -720,8 +859,11 @@ answers `500 INTERNAL` from the endpoint that needs it.
   calendar card, photo-led or timeline, chosen by `layout_of` in
   `tools/site/articles.py` -- and the photo-led one draws its picture: the
   app loads no photo, because PRD §8 lists no photo host.
-- **Analytics ships with collection off** and the Settings switch is inert
-  and says so. Do not wire it up without rewriting the privacy screen.
+- **Analytics ships with collection off**, with no switch. Do not wire it up
+  without rewriting the privacy screen. **Crash reports are on from 1.0.2**
+  (`19-crash-reports.md`); before 1.0.2 reaches Play, the Data safety form
+  must declare crash logs and diagnostics, and the website's `/privacy` (already
+  changed in git) is deployed the same day.
 - **Around a hundred and fifty Punjabi and Hindi UI strings are mine** and
   want a native ear before release; the website is English only.
 - **CI's last step can fail after the APK is published** (2026-10-18, the

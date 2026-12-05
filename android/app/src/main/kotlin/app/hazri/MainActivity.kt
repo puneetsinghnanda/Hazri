@@ -22,6 +22,9 @@ class MainActivity : AudioServiceActivity() {
     private var reminders: MethodChannel? = null
     private var launchTap: Map<String, Any?>? = null
 
+    // 17-app-updates, 18-rate-app: Google Play's update and rating card.
+    private var play: PlayCore? = null
+
     private fun tapOf(intent: Intent?): Map<String, Any?>? {
         if (intent?.action != Reminders.ACTION_TAP) return null
         intent.getIntExtra(Reminders.EXTRA_ID, 0).let { if (it != 0) Reminders.dismiss(this, it) }
@@ -49,8 +52,32 @@ class MainActivity : AudioServiceActivity() {
         }
     }
 
+    @Deprecated("Play's update flow still answers through onActivityResult")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (play?.onActivityResult(requestCode, resultCode) == true) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onDestroy() {
+        play?.dispose()
+        super.onDestroy()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val playChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.hazri/play")
+        val core = PlayCore(this, playChannel).also { play = it }
+        playChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "isFromPlay" -> result.success(core.isFromPlay())
+                "checkUpdate" -> core.check(result)
+                "startUpdate" -> core.start(result)
+                "completeUpdate" -> core.complete(result)
+                "requestReview" -> core.requestReview(result)
+                else -> result.notImplemented()
+            }
+        }
         reminders = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.hazri/reminders").apply {
             setMethodCallHandler { call, result ->
                 try {
@@ -60,6 +87,15 @@ class MainActivity : AudioServiceActivity() {
                             val json = org.json.JSONObject()
                             for ((k, v) in args) json.put(k as String, if (v is Number && k == "at") v.toLong() else v)
                             Reminders.schedule(this@MainActivity, json)
+                            result.success(null)
+                        }
+                        "scheduleAll" -> {
+                            val list = (call.argument<List<Map<*, *>>>("reminders") ?: emptyList()).map { m ->
+                                val json = org.json.JSONObject()
+                                for ((k, v) in m) json.put(k as String, if (v is Number && k == "at") v.toLong() else v)
+                                json
+                            }
+                            Reminders.scheduleAll(this@MainActivity, list)
                             result.success(null)
                         }
                         "cancel" -> {
@@ -112,6 +148,34 @@ class MainActivity : AudioServiceActivity() {
                         result.success(at)
                     }
                     "probeResults" -> result.success(AlarmProbeReceiver.results(this))
+                    // Keep reminders coming (owner, 2026-11-19): whether Android
+                    // will leave Hazri alone when it goes unused for months
+                    // ("Pause app activity if unused" off), or null before
+                    // Android 11, which has no such setting.
+                    "unusedAppExempt" -> result.success(
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) packageManager.isAutoRevokeWhitelisted else null,
+                    )
+                    // That setting's own page for Hazri; the app's page if
+                    // the phone has no such screen.
+                    "openUnusedAppSettings" -> {
+                        val pkg = android.net.Uri.fromParts("package", packageName, null)
+                        try {
+                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) throw IllegalStateException()
+                            startActivity(Intent(Intent.ACTION_AUTO_REVOKE_PERMISSIONS, pkg))
+                        } catch (_: Exception) {
+                            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg))
+                        }
+                        result.success(true)
+                    }
+                    // Hazri's own app page, where a phone maker's battery
+                    // options for it live (Vivo, Oppo, Xiaomi, Realme).
+                    "openAppSettings" -> {
+                        startActivity(
+                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                                .setData(android.net.Uri.parse("package:$packageName")),
+                        )
+                        result.success(true)
+                    }
                     // DP6: the system list where Hazri's battery
                     // optimisation is switched off. The list, not the one-tap
                     // request, which Play reserves for a few kinds of app.
@@ -142,12 +206,67 @@ class MainActivity : AudioServiceActivity() {
                             result.success(false)
                         }
                     }
+                    // 16-sharing VC14, 08-sangat IV4b: which WhatsApp is on
+                    // the phone, or null, so its button shows only then.
+                    "whatsAppPackage" -> result.success(
+                        listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { installed(it) },
+                    )
+                    // The same: text, and a card from the cache if given,
+                    // handed straight to that app. False when it cannot be.
+                    "shareToPackage" -> result.success(
+                        shareToPackage(
+                            call.argument<String>("package") ?: "",
+                            call.argument<String>("text") ?: "",
+                            call.argument<String>("image"),
+                        ),
+                    )
                     // 08-sangat IV6: the Play install referrer, once. Answers
                     // null when Play has none or the service is missing.
                     "installReferrer" -> readInstallReferrer(result)
+                    // 20-feedback FB5: the phone's make, model and Android
+                    // version, sent with a message so a "not working" one
+                    // says which phone it was.
+                    "deviceModel" -> result.success(
+                        "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}"
+                    )
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun installed(pkg: String): Boolean = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getPackageInfo(pkg, android.content.pm.PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(pkg, 0)
+        }
+        true
+    } catch (_: Exception) {
+        false
+    }
+
+    private fun shareToPackage(pkg: String, text: String, image: String?): Boolean {
+        if (pkg.isEmpty() || !installed(pkg)) return false
+        return try {
+            val intent = Intent(Intent.ACTION_SEND).setPackage(pkg).putExtra(Intent.EXTRA_TEXT, text)
+            if (image != null) {
+                val uri = androidx.core.content.FileProvider.getUriForFile(
+                    this,
+                    "$packageName.cards",
+                    java.io.File(image),
+                )
+                intent.type = "image/png"
+                intent.putExtra(Intent.EXTRA_STREAM, uri)
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } else {
+                intent.type = "text/plain"
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun readInstallReferrer(result: MethodChannel.Result) {

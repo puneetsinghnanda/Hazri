@@ -19,11 +19,13 @@ the owner.
 | AD1 | Set up and run the built-in Sangat groups | 4.2 |
 | AD2 | Act on reported groups: disable or delete | 4.3 |
 | AD3 | Raise a person's limit of active custom groups when they ask support | 4.4 |
+| AD5 | Add a person by hand: name and city required, email and phone optional (owner, 2026-12-03) | 4.4a |
+| AD6 | The cities people typed by hand, with how many name each (owner, 2026-12-03) | 4.4b |
 | AD4 | See analytics, such as how many people opened the app today | 4.1 |
 
 ## 2. Access
 
-- **AC1.** The website is a separate Firebase Hosting site in the same project, `hazri-admin-d4b72.web.app`. Nothing links to it from the app or the public site.
+- **AC1.** The website is a separate Firebase Hosting site in the same project, `hazri-admin-d4b72.web.app`, and since 2026-11-19 also **`admin.hazri.me`** (a custom domain on that site, `docs/domain-setup.md` §4a; the API allows both origins). Nothing links to it from the app or the public site.
 - **AC2.** Sign-in is Firebase Authentication with the **Google** provider, on the website only.
 - **AC3.** Every request to `/api/v1/admin/*` carries the ID token. The `api` function accepts it only when all of these hold: the token is valid; `firebase.sign_in_provider` is `google.com`; `email_verified` is true; and `email` equals `ADMIN_EMAIL` in `functions/src/config.ts`, which is `puneetsingh1802@gmail.com`. Otherwise `403 NOT_ADMIN`.
 - **AC4.** Any other Google account that signs in sees `adminNotAllowed` and can do nothing.
@@ -68,6 +70,45 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Look up a profile by email.
 - Shows name, city, email verified, created, last seen day, active custom groups and their limit.
 - **Set group limit** to a number from 5 to 100. Stored in `groupLimits/{profileId}` (`08-sangat.md` §6.5).
+- **Delete** (owner, 2026-12-02, on build 354: "for duplicate and non-active users"), on every row of Everyone registered and on a looked-up profile as *Delete this person*. A confirmation names them and says it cannot be undone. `DELETE /people/{profileId}` (`functions/src/profile/delete.ts`) removes everything held about them: the profile and its backups, `owners/{uid}` (while it still names the profile), its `emailIndex` entries, its group rows (an active one counts the group one fewer), `memberships`, `contributions` and `contributionCaps`, `badgeFacts`, `quizPlayers` and `quizScores` (the boards drop them at their next rebuild), `groupLimits`, `fcmTokens`, its live-group member and listening rows, its announcement opens, the live recordings it was counted for (`liveAudio/*/versions/*/phones`), its `verificationTokens` and its `feedback`. What it counted into a group's total or the sangat's minutes stays, as when somebody leaves a group (CT6). A custom group it started stays for its other members. Its quiz sessions carry no name and expire after 30 days. The install that owned it has no profile afterwards and may make a new one; the phone's own diary is not touched. `adminAudit` keeps the name and the counts removed, not the data. `functions/test/emulator/delete-profile.test.ts`.
+- **Everyone registered** (owner, 2026-11-19): every profile, newest first, 50 at a time with *Load 50 more*, and how many in all: name, city, email with whether it is confirmed, phone, joined, the last day the app was opened, and the groups they are in. `GET /people/all?after=<profileId>`. Full details, because only the admin's Google account can open the page (AC2).
+
+### 4.4a Add a person (owner, 2026-12-03)
+
+- An **Add a person** card at the top of People: **Name** and **City** are required (the owner's choice, as in the app), **Email** and **Phone** optional. The city is searched as you type over the app's own list, the 92 and every city of 15,000 people or more (`GET /cities?q=`, a word of the name, accents or not, the 92 first then by population, 30 at most, shown as "São Paulo, BR"); or, ticking *The city is not in the list*, its name typed by hand with a time zone (Asia/Kolkata by default) where it shows on the globe (`01-accounts.md` §5.2). Since 2026-12-03 a person added here in any of those cities is on the globe.
+- `POST /people` validates exactly as the app's POST /profile does (`validateProfileInput`): a name, a known city, and an email only if it is a real address. An email somebody already has answers `409 EMAIL_EXISTS`, shown under the field.
+- **Nothing is sent to the person** and no install owns the profile (`ownerUid` = `admin_{profileId}`, no `owners` document; ARCHITECTURE §5.4). The owner chose that the profile need not reach a phone. With an email it is indexed as any other, so the email stays unique, and if the person later sets Hazri up with that email the app finds it taken and offers **Bring back your profile** (the restore link, `01-accounts.md` §8.8), which moves this profile onto their phone.
+- Everyone registered shows it like any profile, with *· added here* beside the name, and **Delete** works on it the same way. `adminAudit` records `ADD_PROFILE` with the name and city, and whether an email and phone were given.
+- `functions/test/emulator/add-person.test.ts` (required fields, no owner and no mail, duplicate email, the restore, delete, admin only); the duplicate check was watched failing with its guard removed.
+
+### 4.4b Typed cities (owner, 2026-12-03)
+
+- A **Typed cities** card on People: every city somebody typed by hand because the list did not have it (`01-accounts.md` §5.2), as typed (one spelling per city and zone, the first written with capitals), its country, its time zone and how many people name it, most first (`GET /people/typed-cities`), so a city typed often can be added to the list. Everyone registered shows a typed city by its typed name (`city` in `/people/all`).
+- `functions/test/emulator/world-cities.test.ts`.
+
+### 4.5 Announcements (owner, 2026-11-19)
+
+- An editor with a tab per language (Punjabi, Hindi, English): Title, Notification text and Full message, each with its count against its limit (`02-notifications.md` AN2), and a toolbar for the message: Bold, Italic, List, Link.
+- A preview beside it: the notification as it shows on a phone, and the message as it opens in the app, in the language of the tab.
+- How many it reaches now, by language, and how many switched announcements off.
+- **Send a test first**: an email box (remembered on that computer) and *Send test in {language}*, which sends only to that profile (`02-notifications.md` AN10); the message stays in the editor.
+- **Send to everyone** asks "Send ... to N people now?" (naming any language left empty) and sends at once; there is no scheduling and no taking back.
+- **Sent**: every announcement with delivered, failed and opened (and the share), and **Who opened**: name, city and when.
+
+### 4.6 Feedback (owner, 2026-12-02, `20-feedback.md` FB9)
+
+- Every message sent from the app's Send feedback screen, newest first, 100 at a time with **Load 100 more**, and the count.
+- A filter by kind (An idea, Not working, A message) and a search over the message, name, city, email or phone and phone model of what is loaded.
+- Each row: when it was sent; the name and city from the sender's profile, or No profile; the email or phone they gave; the kind; the message; Hazri's version, the phone and the app language.
+- No status and no actions.
+
+### 4.7 Live audio (owner, 2026-12-03, `21-live-audio.md` LA13, LA14)
+
+- One card per live group (Naam Simran, Mool Mantar, Chaupai Sahib), saying what phones play now: the recording in the app, or version N.
+- **Upload**: an MP3 or WAV of 10 MB at most, 20 seconds to 15 minutes. It shows as Converting… (the page looks again every four seconds) and then as a **Draft** with a player that loops the converted file, or with why it failed.
+- **Publish** (with a confirmation) makes a draft, or a replaced version whose file is still kept, what phones play. **Remove: back to the app's recording** sends every phone back to the bundled one. **Delete** removes a draft or a failed upload.
+- Each published or replaced version shows **Downloaded: N** (phones with a profile that downloaded and checked it), and for the one playing now, the figure by day for its last two weeks.
+- Beside Upload: "Upload only a recording you have the right to share. Nothing is generated or changed but its loudness and the fade at the repeat."
 
 ## 5. API
 
@@ -102,4 +143,5 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Any admin feature inside the mobile app.
 - More than one admin, or roles.
 - Editing users' goals, diaries or profiles beyond the group limit.
+- Scheduling an announcement, sending to some people only, or pictures in one.
 - Sending notifications or emails from the website.
