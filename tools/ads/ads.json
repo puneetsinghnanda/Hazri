@@ -102,6 +102,113 @@
         "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।",
         "key": "ਸਿੱਖ ਇਤਿਹਾਸ"
       }
+    },
+    {
+      "id": "live",
+      "tone": "night",
+      "live": true,
+      "screens": [
+        "125-SangatDiscover.light",
+        "127-LiveGroup.light"
+      ],
+      "en": {
+        "title": "Listen live with the sangat",
+        "key": "live",
+        "sub": "Naam Simran, Mool Mantar and Chaupai Sahib play around the clock, at the same moment on every phone.",
+        "chips": [
+          "Naam Simran",
+          "Mool Mantar",
+          "Chaupai Sahib"
+        ],
+        "primary": "Open a live group and listen together with everyone who is there right now. See how many are listening and where they joined from, and sit for as long as you like.",
+        "headline": "Live sangat, always on",
+        "description": "Free. No ads. No login."
+      },
+      "pa": {
+        "title": "ਸੰਗਤ ਨਾਲ ਲਾਈਵ ਸੁਣੋ",
+        "key": "ਲਾਈਵ",
+        "sub": "ਨਾਮ ਸਿਮਰਨ, ਮੂਲ ਮੰਤਰ ਅਤੇ ਚੌਪਈ ਸਾਹਿਬ ਦਿਨ-ਰਾਤ ਚੱਲਦੇ ਹਨ, ਹਰ ਫ਼ੋਨ 'ਤੇ ਇੱਕੋ ਵੇਲੇ।",
+        "chips": [
+          "ਨਾਮ ਸਿਮਰਨ",
+          "ਮੂਲ ਮੰਤਰ",
+          "ਚੌਪਈ ਸਾਹਿਬ"
+        ],
+        "primary": "ਲਾਈਵ ਗਰੁੱਪ ਖੋਲ੍ਹੋ ਅਤੇ ਇਸ ਵੇਲੇ ਜੁੜੀ ਸਾਰੀ ਸੰਗਤ ਨਾਲ ਮਿਲ ਕੇ ਸੁਣੋ। ਵੇਖੋ ਕਿੰਨੇ ਸੁਣ ਰਹੇ ਹਨ ਅਤੇ ਕਿੱਥੋਂ ਜੁੜੇ ਹਨ, ਅਤੇ ਜਿੰਨਾ ਚਾਹੋ ਬੈਠੋ।",
+        "headline": "ਲਾਈਵ ਸੰਗਤ, ਹਮੇਸ਼ਾ ਜਾਰੀ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।"
+      }
+    },
+    {
+      "id": "sangat",
+      "tone": "dawn",
+      "screens": [
+        "126-SangatMyGroups.light",
+        "135-InviteSheet.light"
+      ],
+      "en": {
+        "title": "Paath together as a family",
+        "key": "together",
+        "sub": "Make a private group, set a shared goal and watch it fill as everyone does their paath.",
+        "chips": [
+          "Invite by link",
+          "Shared goal",
+          "Private"
+        ],
+        "primary": "Make a group for your family, Gurdwara or friends: so many Japji Sahib or Sukhmani Sahib paath, or minutes of Naam Simran, by a date you choose. Invite them on WhatsApp in Punjabi, Hindi or English.",
+        "headline": "Sangat groups for your family",
+        "description": "Free. No ads. No login."
+      },
+      "pa": {
+        "title": "ਪਰਿਵਾਰ ਨਾਲ ਮਿਲ ਕੇ ਪਾਠ",
+        "key": "ਮਿਲ ਕੇ",
+        "sub": "ਆਪਣਾ ਗਰੁੱਪ ਬਣਾਓ, ਸਾਂਝਾ ਟੀਚਾ ਰੱਖੋ ਅਤੇ ਵੇਖੋ ਕਿਵੇਂ ਸਭ ਦੇ ਪਾਠ ਨਾਲ ਇਹ ਪੂਰਾ ਹੁੰਦਾ ਹੈ।",
+        "chips": [
+          "ਲਿੰਕ ਨਾਲ ਸੱਦਾ",
+          "ਸਾਂਝਾ ਟੀਚਾ",
+          "ਨਿੱਜੀ ਗਰੁੱਪ"
+        ],
+        "primary": "ਪਰਿਵਾਰ, ਗੁਰਦੁਆਰੇ ਜਾਂ ਦੋਸਤਾਂ ਲਈ ਗਰੁੱਪ ਬਣਾਓ: ਜਪੁਜੀ ਸਾਹਿਬ ਜਾਂ ਸੁਖਮਨੀ ਸਾਹਿਬ ਦੇ ਇੰਨੇ ਪਾਠ, ਜਾਂ ਨਾਮ ਸਿਮਰਨ ਦੇ ਇੰਨੇ ਮਿੰਟ, ਤੁਹਾਡੀ ਚੁਣੀ ਤਾਰੀਖ਼ ਤੱਕ। ਵਟਸਐਪ 'ਤੇ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸੱਦਾ ਭੇਜੋ।",
+        "headline": "ਪਰਿਵਾਰ ਲਈ ਸੰਗਤ ਗਰੁੱਪ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।"
+      }
+    },
+    {
+      "id": "saakhi",
+      "tone": "navy",
+      "screens": [
+        "111-SaakhiLibrary.light"
+      ],
+      "covers": [
+        "bhai-lalo-malik-bhago",
+        "the-saint-soldier",
+        "why-was-the-hut-broken"
+      ],
+      "en": {
+        "title": "Saakhis for all ages",
+        "key": "Saakhis",
+        "sub": "Illustrated stories from Sikh history, narrated in Punjabi, with a lesson at the end.",
+        "chips": [
+          "Read",
+          "Listen",
+          "For children too"
+        ],
+        "primary": "Illustrated saakhis from Sikh history and the lives of the Gurus. Read them, or listen as the pages turn with the Punjabi narration. A lesson at the end of each.",
+        "headline": "Sikh saakhis, read or listen",
+        "description": "Free. No ads. No login."
+      },
+      "pa": {
+        "title": "ਹਰ ਉਮਰ ਲਈ ਸਾਖੀਆਂ",
+        "key": "ਸਾਖੀਆਂ",
+        "sub": "ਸਿੱਖ ਇਤਿਹਾਸ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸਾਖੀਆਂ, ਪੰਜਾਬੀ ਆਵਾਜ਼ ਵਿੱਚ, ਅੰਤ ਵਿੱਚ ਸਿੱਖਿਆ ਨਾਲ।",
+        "chips": [
+          "ਪੜ੍ਹੋ",
+          "ਸੁਣੋ",
+          "ਬੱਚਿਆਂ ਲਈ ਵੀ"
+        ],
+        "primary": "ਸਿੱਖ ਇਤਿਹਾਸ ਅਤੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਜੀਵਨ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸਾਖੀਆਂ। ਪੜ੍ਹੋ, ਜਾਂ ਪੰਜਾਬੀ ਆਵਾਜ਼ ਨਾਲ ਪੰਨੇ ਪਲਟਦੇ ਸੁਣੋ। ਹਰ ਸਾਖੀ ਦੇ ਅੰਤ ਵਿੱਚ ਇੱਕ ਸਿੱਖਿਆ।",
+        "headline": "ਸਿੱਖ ਸਾਖੀਆਂ, ਪੜ੍ਹੋ ਜਾਂ ਸੁਣੋ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।"
+      }
     }
   ]
 }

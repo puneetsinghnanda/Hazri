@@ -61,6 +61,19 @@ const tones = {
 };
 
 let ss = {};
+const coverUrl = (c) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets', 'saakhi', c, 'cover.webp')).toString('base64');
+// One phone in the middle with saakhi covers fanned behind it, or two phones.
+function devices(a, pw, cx, py) {
+  if (!a.covers) {
+    const [back, front] = a.screens;
+      return phone(back, pw, cx - pw * 1.0, py + pw * .12, -7, 1) + phone(front, pw, cx, py, 5, 2);
+  }
+  const cw = pw * .62;
+  const lefts = [cx - pw * .5 - cw * .8, cx - cw / 2, cx + pw * .5 - cw * .2];
+  const cv = a.covers.map((c, k) => `<img src="${coverUrl(c)}" style="position:absolute;width:${cw}px;left:${lefts[k]}px;top:${py + [.2, -.08, .26][k] * pw}px;
+    transform:rotate(${[-9, 0, 8][k]}deg);border-radius:${cw * .08}px;border:${cw * .025}px solid #fff;box-shadow:0 30px 70px rgba(0,0,0,.35);z-index:${[1, 0, 1][k]}">`).join('');
+  return cv + phone(a.screens[0], pw, cx - pw / 2, py + pw * .35, 0, 2);
+}
 const phone = (n, w, x, y, rot, z) =>
   `<div class="phone" style="width:${w}px;left:${x}px;top:${y}px;padding:${w * 0.026}px;transform:rotate(${rot}deg);z-index:${z}"><img src="${ss[n]}"></div>`;
 const stars = (w, h) => `<svg width="${w}" height="${h}" style="position:absolute;inset:0">${Array.from({ length: Math.round(w * h / 9000) }, (_, i) => {
@@ -74,8 +87,8 @@ function words(a, lang, t) {
   const pill = lang === 'pa' ? 'ਗੂਗਲ ਪਲੇ ’ਤੇ ਮੁਫ਼ਤ' : 'Free on Google Play';
   return { title, sub: c.sub, chips: c.chips, pill };
 }
-const brand = (t, size, font) => `<div style="display:flex;align-items:center;gap:${size * .25}px">${mark(size, t.arc, t.sun)}
-  <span style="font-size:${font}px;font-weight:700;color:${t.ink}">Hazri</span></div>`;
+const brand = (t, size, font, live) => `<div style="display:flex;align-items:center;gap:${size * .25}px">${mark(size, t.arc, t.sun)}
+  <span style="font-size:${font}px;font-weight:700;color:${t.ink}">Hazri</span>${live ? `<span style="margin-left:${size * .2}px;display:inline-flex;align-items:center;gap:${font * .25}px;background:#E5484D;color:#fff;border-radius:${font * .2}px;padding:${font * .12}px ${font * .3}px;font-size:${font * .5}px;font-weight:800;letter-spacing:.1em"><span style="width:${font * .22}px;height:${font * .22}px;border-radius:50%;background:#fff"></span>LIVE</span>` : ''}</div>`;
 const chipRow = (chips, t, fs, pad) => `<div style="display:flex;flex-wrap:wrap;gap:${fs * .5}px">${chips.map((c, k) =>
   `<span class="chip" style="font-size:${fs}px;padding:${pad}px ${pad * 1.7}px;background:${t.chipBg};color:${t.chipInk};${t.chipBg === '#fff' ? 'box-shadow:0 10px 30px rgba(27,29,58,.12)' : 'border:1.5px solid rgba(255,255,255,.18)'}"><span class="dot" style="background:${t.dots[k]}"></span>${c}</span>`).join('')}</div>`;
 const pillEl = (p, t, fs) => `<span class="pill" style="font-size:${fs}px;padding:${fs * .55}px ${fs * 1.1}px;background:${t.pillBg};color:${t.pillInk}">
@@ -87,36 +100,33 @@ function vertical(a, lang, W, H, story) {
   const top = story ? 250 : 64, pad = 72;
   const long = a[lang].title.length > 24;
   const tsize = story ? (long ? 104 : 120) : (H > 1100 ? (long ? 84 : 98) : (long ? 72 : 86));
-  const [back, front] = a.screens;
   const pw = story ? 600 : (H > 1100 ? 510 : 430);
   const py = story ? 960 : (H > 1100 ? 560 : 470);
   return `<div class="stage ${lang}" style="width:${W}px;height:${H}px;background:${t.bg};color:${t.ink}">
     ${t.stars ? stars(W, H) : ''}${glow(t)}
     <div style="position:absolute;left:${pad}px;right:${pad}px;top:${top}px;display:flex;flex-direction:column;gap:${story ? 34 : 22}px;align-items:${story ? 'center' : 'flex-start'};text-align:${story ? 'center' : 'left'}">
-      ${brand(t, story ? 64 : 52, story ? 46 : 38)}
+      ${brand(t, story ? 64 : 52, story ? 46 : 38, a.live)}
       <h1 style="font-size:${tsize}px">${w.title}</h1>
       <p style="font-size:${story ? 40 : 32}px;line-height:1.35;color:${t.sub};max-width:${story ? 900 : 860}px">${w.sub}</p>
       ${story ? chipRow(w.chips, t, 34, 16) : ''}
       ${story ? '' : pillEl(w.pill, t, 28)}
     </div>
-    ${phone(back, pw, W / 2 - pw * (story ? .98 : 1.02), py + pw * .12, -7, 1)}
-    ${phone(front, pw, W / 2 - pw * (story ? .02 : -.02), py, 5, 2)}
+    ${devices(a, pw, W / 2, py)}
   </div>`;
 }
 // Google's landscape 1.91:1: words left, phones right.
 function landscape(a, lang) {
   const t = tones[a.tone], w = words(a, lang, t), W = 1200, H = 628;
-  const [back, front] = a.screens;
   const long = a[lang].title.length > 24;
   return `<div class="stage ${lang}" style="width:${W}px;height:${H}px;background:${t.bg};color:${t.ink}">
     ${t.stars ? stars(W, H) : ''}${glow(t)}
-    <div style="position:absolute;left:64px;top:60px;width:610px;display:flex;flex-direction:column;gap:20px">
-      ${brand(t, 50, 36)}
+    <div style="position:absolute;left:64px;top:60px;width:${a.covers ? 540 : 610}px;display:flex;flex-direction:column;gap:20px">
+      ${brand(t, 50, 36, a.live)}
       <h1 style="font-size:${long ? 62 : 72}px">${w.title}</h1>
       <p style="font-size:28px;line-height:1.35;color:${t.sub}">${w.sub}</p>
       <div>${pillEl(w.pill, t, 26)}</div>
     </div>
-    ${phone(back, 270, 700, 110, -7, 1)}${phone(front, 270, 905, 70, 5, 2)}
+    ${a.covers ? devices(a, 210, 975, 50) : devices(a, 270, 905, 70)}
   </div>`;
 }
 
@@ -138,7 +148,8 @@ function landscape(a, lang) {
     console.log(rel);
   };
   fs.mkdirSync(path.join(out, 'google'), { recursive: true });
-  for (const a of cfg.ads) for (const lang of ['en', 'pa']) {
+  const only = process.argv.slice(2);
+  for (const a of cfg.ads.filter((x) => !only.length || only.includes(x.id))) for (const lang of ['en', 'pa']) {
     const b = `${a.id}-${lang}`;
     await render(vertical(a, lang, 1080, 1080, false), 1080, 1080, 1, `${b}-feed.png`);
     await render(vertical(a, lang, 1080, 1350, false), 1080, 1350, 1, `${b}-portrait.png`);

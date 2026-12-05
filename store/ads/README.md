@@ -1,5 +1,7 @@
 # Hazri ads: Instagram and Google App campaign (samples, 2026-12-05)
 
+Six ads: 1 Daily Nitnem, 2 Simran with the world, 3 Gurmat Quiz, 4 Live sangat, 5 Sangat groups, 6 Saakhis.
+
 Drawn by `node tools/ads/build.js` from `tools/ads/ads.json`. The phones show current design screens, as the Play listing does. No line quotes Gurbani (CLAUDE.md rule 3). **The Punjabi and Hindi copy is Claude's draft and wants a native read before it runs.**
 
 ## Instagram / Meta
@@ -53,6 +55,54 @@ Meta shows about the first 125 characters of the primary text before *more*, so 
 
 - Primary text: ਗੁਰੂ ਸਾਹਿਬਾਨ, ਤਖ਼ਤ ਸਾਹਿਬਾਨ, ਇਤਿਹਾਸਕ ਗੁਰਦੁਆਰਿਆਂ ਅਤੇ ਸਿੱਖ ਯੋਧਿਆਂ ਬਾਰੇ ਹਰ ਰੋਜ਼ ਪੰਜ ਸਵਾਲ। ਮੁਫ਼ਤ ਪ੍ਰੋਫਾਈਲ ਬਣਾ ਕੇ ਅੰਕ ਕਮਾਓ ਅਤੇ ਲੀਡਰਬੋਰਡ 'ਤੇ ਚੜ੍ਹੋ। (ਸਵਾਲ ਅਜੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹਨ।)
 - Headline: ਅੱਜ ਦਾ ਗੁਰਮਤਿ ਕੁਇਜ਼ ਖੇਡੋ
+- Description: ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।
+- Button: Install now
+
+### 4. Live sangat
+
+**English** (`live-en-*.png`)
+
+- Primary text: Open a live group and listen together with everyone who is there right now. See how many are listening and where they joined from, and sit for as long as you like.
+- Headline: Live sangat, always on
+- Description: Free. No ads. No login.
+- Button: Install now
+
+**Punjabi** (`live-pa-*.png`)
+
+- Primary text: ਲਾਈਵ ਗਰੁੱਪ ਖੋਲ੍ਹੋ ਅਤੇ ਇਸ ਵੇਲੇ ਜੁੜੀ ਸਾਰੀ ਸੰਗਤ ਨਾਲ ਮਿਲ ਕੇ ਸੁਣੋ। ਵੇਖੋ ਕਿੰਨੇ ਸੁਣ ਰਹੇ ਹਨ ਅਤੇ ਕਿੱਥੋਂ ਜੁੜੇ ਹਨ, ਅਤੇ ਜਿੰਨਾ ਚਾਹੋ ਬੈਠੋ।
+- Headline: ਲਾਈਵ ਸੰਗਤ, ਹਮੇਸ਼ਾ ਜਾਰੀ
+- Description: ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।
+- Button: Install now
+
+### 5. Sangat groups
+
+**English** (`sangat-en-*.png`)
+
+- Primary text: Make a group for your family, Gurdwara or friends: so many Japji Sahib or Sukhmani Sahib paath, or minutes of Naam Simran, by a date you choose. Invite them on WhatsApp in Punjabi, Hindi or English.
+- Headline: Sangat groups for your family
+- Description: Free. No ads. No login.
+- Button: Install now
+
+**Punjabi** (`sangat-pa-*.png`)
+
+- Primary text: ਪਰਿਵਾਰ, ਗੁਰਦੁਆਰੇ ਜਾਂ ਦੋਸਤਾਂ ਲਈ ਗਰੁੱਪ ਬਣਾਓ: ਜਪੁਜੀ ਸਾਹਿਬ ਜਾਂ ਸੁਖਮਨੀ ਸਾਹਿਬ ਦੇ ਇੰਨੇ ਪਾਠ, ਜਾਂ ਨਾਮ ਸਿਮਰਨ ਦੇ ਇੰਨੇ ਮਿੰਟ, ਤੁਹਾਡੀ ਚੁਣੀ ਤਾਰੀਖ਼ ਤੱਕ। ਵਟਸਐਪ 'ਤੇ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸੱਦਾ ਭੇਜੋ।
+- Headline: ਪਰਿਵਾਰ ਲਈ ਸੰਗਤ ਗਰੁੱਪ
+- Description: ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।
+- Button: Install now
+
+### 6. Saakhis
+
+**English** (`saakhi-en-*.png`)
+
+- Primary text: Illustrated saakhis from Sikh history and the lives of the Gurus. Read them, or listen as the pages turn with the Punjabi narration. A lesson at the end of each.
+- Headline: Sikh saakhis, read or listen
+- Description: Free. No ads. No login.
+- Button: Install now
+
+**Punjabi** (`saakhi-pa-*.png`)
+
+- Primary text: ਸਿੱਖ ਇਤਿਹਾਸ ਅਤੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਜੀਵਨ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸਾਖੀਆਂ। ਪੜ੍ਹੋ, ਜਾਂ ਪੰਜਾਬੀ ਆਵਾਜ਼ ਨਾਲ ਪੰਨੇ ਪਲਟਦੇ ਸੁਣੋ। ਹਰ ਸਾਖੀ ਦੇ ਅੰਤ ਵਿੱਚ ਇੱਕ ਸਿੱਖਿਆ।
+- Headline: ਸਿੱਖ ਸਾਖੀਆਂ, ਪੜ੍ਹੋ ਜਾਂ ਸੁਣੋ
 - Description: ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।
 - Button: Install now
 
@@ -118,6 +168,33 @@ Descriptions:
 
 Google runs one language per ad group, so make an ad group each for English, Punjabi and Hindi with the matching text.
 
+### Spare text for the live sangat, saakhis and groups
+
+Google takes 5 headlines and 5 descriptions per ad group. Swap these in, or make a second ad group with them.
+
+**English**
+
+- Headline: Listen live with the sangat (27)
+- Headline: Sikh saakhis, read or listen (28)
+- Headline: Paath together as a family (26)
+- Description: Naam Simran, Mool Mantar and Chaupai Sahib play live, at the same moment on every phone. (88)
+- Description: Illustrated saakhis from Sikh history, narrated in Punjabi, with a lesson at the end. (85)
+
+**Punjabi**
+
+- Headline: ਸੰਗਤ ਨਾਲ ਲਾਈਵ ਸੁਣੋ (18)
+- Headline: ਸਿੱਖ ਸਾਖੀਆਂ, ਪੜ੍ਹੋ ਜਾਂ ਸੁਣੋ (27)
+- Headline: ਪਰਿਵਾਰ ਨਾਲ ਮਿਲ ਕੇ ਪਾਠ (21)
+- Description: ਨਾਮ ਸਿਮਰਨ, ਮੂਲ ਮੰਤਰ ਅਤੇ ਚੌਪਈ ਸਾਹਿਬ ਲਾਈਵ, ਹਰ ਫ਼ੋਨ 'ਤੇ ਇੱਕੋ ਵੇਲੇ। (63)
+- Description: ਸਿੱਖ ਇਤਿਹਾਸ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸਾਖੀਆਂ, ਪੰਜਾਬੀ ਆਵਾਜ਼ ਵਿੱਚ, ਅੰਤ ਵਿੱਚ ਸਿੱਖਿਆ ਨਾਲ। (79)
+
+**Hindi**
+
+- Headline: संगत के साथ लाइव सुनें (22)
+- Headline: सिख साखियाँ, पढ़ें या सुनें (27)
+- Headline: परिवार के साथ मिलकर पाठ (23)
+- Description: नाम सिमरन, मूल मंतर और चौपाई साहिब लाइव, हर फ़ोन पर एक ही समय। (62)
+- Description: सिख इतिहास की चित्रों वाली साखियाँ, पंजाबी आवाज़ में, अंत में एक सीख के साथ। (76)
 ### Images (`google/`)
 
 For each ad and language: `1200x1200` (1:1), `1200x628` (1.91:1, landscape) and `1200x1500` (4:5). All PNG, under 5 MB. Use the English images in the English and Hindi ad groups and the Punjabi ones in the Punjabi group.
