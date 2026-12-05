@@ -6568,6 +6568,18 @@ abstract class L {
   /// **'Ends; new goal starts {date}'**
   String sangatEndsNewGoal(String date);
 
+  /// No description provided for @sangatTargetMetNewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Target met · new goal tomorrow'**
+  String get sangatTargetMetNewGoal;
+
+  /// No description provided for @sangatNewGoalTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal starts tomorrow'**
+  String get sangatNewGoalTomorrow;
+
   /// No description provided for @sangatFigureSangatToday.
   ///
   /// In en, this message translates to:

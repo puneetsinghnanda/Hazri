@@ -1108,6 +1108,8 @@
   "sangatStarted": "ਸ਼ੁਰੂ ਹੋਇਆ",
   "sangatEnds": "ਸਮਾਪਤੀ",
   "sangatEndsNewGoal": "ਸਮਾਪਤੀ; ਨਵਾਂ ਟੀਚਾ {date} ਤੋਂ",
+  "sangatTargetMetNewGoal": "ਟੀਚਾ ਪੂਰਾ · ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ",
+  "sangatNewGoalTomorrow": "ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ",
   "sangatFigureSangatToday": "ਅੱਜ ਸੰਗਤ",
   "sangatFigureYoursToday": "ਅੱਜ ਤੁਹਾਡੇ",
   "sangatFigureYoursGoal": "ਟੀਚੇ ਵੱਲ ਤੁਹਾਡੇ",

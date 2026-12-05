@@ -3721,6 +3721,12 @@ class LPa extends L {
   }
 
   @override
+  String get sangatTargetMetNewGoal => 'ਟੀਚਾ ਪੂਰਾ · ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ';
+
+  @override
+  String get sangatNewGoalTomorrow => 'ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ';
+
+  @override
   String get sangatFigureSangatToday => 'ਅੱਜ ਸੰਗਤ';
 
   @override

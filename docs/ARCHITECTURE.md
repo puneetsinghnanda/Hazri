@@ -1832,7 +1832,7 @@ All follow `00-platform.md` §0.1 (`maxInstances: 10`, idempotent, never writing
 | Function | Trigger | Does |
 | --- | --- | --- |
 | `sangatTotals` | Every minute | Adds each active built-in goal's shards into `total`; marks a goal `COMPLETED` when `total` reaches `target` |
-| `sangatRollover` | 00:05 IST daily | Expires goals past `endDay`; makes custom groups `INACTIVE` (CG6); starts the next goal of each built-in group whose goal completed or expired (BI4) |
+| `sangatRollover` | 00:05 IST daily | Expires goals past `endDay`; makes those custom groups `INACTIVE` (CG6a); starts the next goal of each built-in group whose goal completed or expired (BI4) and of each custom group whose goal completed, members kept (CG6, 2026-12-05), reopening a custom group left `INACTIVE` with `TARGET_MET` by the old rule; archives the finished goal's contributions under `goals/{goalId}/members` for both kinds |
 | `sangatProfileSync` | Profile name change | Updates `name` and `sortName` on that member's rows |
 | `sangatMilestone`, `sangatDispatch` | As `02-notifications.md` §8.2 | Sangat notifications |
 
@@ -1929,6 +1929,10 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `POST /groups/{groupId}/start` | Start a built-in group's first goal |
 | `DELETE /groups/{groupId}` | Delete a group `{ confirmName }` |
 | `GET /groups/{groupId}/history` | Past goals |
+| `GET /groups/{groupId}/members?after=` | The member rows, by `sortName`, 50 a page: `{ members: [ { memberKey, profileId, name, role, status, joinedDay, contribution, contributionGoalId } ], next }` (11-admin 4.3a) |
+| `POST /groups/{groupId}/members` | `{ profileId }`: adds that person to a built-in or custom group as a join does (11-admin 4.3a, 2026-12-05); `{ result: "MEMBER_ADDED" \| "ALREADY_MEMBER", groupId, memberKey }`; `409 GROUP_INACTIVE`, `GROUP_DISABLED`, `GROUP_FULL`; `400` for no such profile |
+| `DELETE /groups/{groupId}/members/{memberKey}` | Removes a member as MB4 (row `REMOVED`, contributions kept); `{ result: "MEMBER_REMOVED", groupId, memberKey }`; `404 MEMBER_NOT_FOUND`, `409 CREATOR_CANNOT_BE_REMOVED` |
+| `GET /people/search?q=` | `{ people: [ { profileId, name, city, email } ] }`, 20 at most: an email by the index, anything else by name over every profile (11-admin 4.3a) |
 | `GET /reports?status=` | Reports, newest first |
 | `PATCH /reports/{reportId}` | `{ status: "DISMISSED" \| "ACTIONED" }` |
 | `GET /people?email=` | The profile of 4.4 |

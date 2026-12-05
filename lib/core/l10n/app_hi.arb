@@ -1108,6 +1108,8 @@
   "sangatStarted": "शुरू हुआ",
   "sangatEnds": "समाप्ति",
   "sangatEndsNewGoal": "समाप्ति; नया लक्ष्य {date} से",
+  "sangatTargetMetNewGoal": "लक्ष्य पूरा · नया लक्ष्य कल से",
+  "sangatNewGoalTomorrow": "नया लक्ष्य कल से",
   "sangatFigureSangatToday": "आज संगत",
   "sangatFigureYoursToday": "आज आपके",
   "sangatFigureYoursGoal": "लक्ष्य की ओर आपके",

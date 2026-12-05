@@ -3714,6 +3714,12 @@ class LHi extends L {
   }
 
   @override
+  String get sangatTargetMetNewGoal => 'लक्ष्य पूरा · नया लक्ष्य कल से';
+
+  @override
+  String get sangatNewGoalTomorrow => 'नया लक्ष्य कल से';
+
+  @override
   String get sangatFigureSangatToday => 'आज संगत';
 
   @override

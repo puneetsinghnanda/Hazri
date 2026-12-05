@@ -186,6 +186,35 @@ export function parseGoalInput(
   };
 }
 
+/** Creates or reactivates a member row, counts it, and adds it to "my groups". */
+export function writeJoin(
+  db: Firestore,
+  tx: Transaction,
+  groupRef: DocumentReference,
+  caller: Pick<SangatCaller, 'memberKey' | 'name' | 'cityId'>,
+  existing: MemberDoc | null,
+  now: Date,
+): void {
+  const ts = FieldValue.serverTimestamp();
+  const row = {
+    memberKey: caller.memberKey,
+    name: caller.name,
+    role: existing?.role === 'CREATOR' ? 'CREATOR' : 'MEMBER',
+    status: 'ACTIVE',
+    joinedDay: dayIst(now),
+    joinedAt: Timestamp.fromDate(now),
+    contribution: existing?.contribution ?? 0,
+    contributionGoalId: existing?.contributionGoalId ?? null,
+    sortName: sortNameOf(caller.name),
+    cityId: caller.cityId, // GG2: the profile's city, null without one
+    lastAddDay: existing?.lastAddDay ?? null,
+    updatedAt: ts,
+  };
+  tx.set(groupRef.collection('members').doc(caller.memberKey), row);
+  tx.update(groupRef, { memberCount: FieldValue.increment(1), updatedAt: ts });
+  tx.set(db.doc(`memberships/${caller.memberKey}`), { groupIds: FieldValue.arrayUnion(groupRef.id), updatedAt: ts }, { merge: true });
+}
+
 export function sangatRouter(deps: Deps): Router {
   const { db, clock, mailer } = deps;
   const r = Router();
@@ -450,7 +479,7 @@ export function sangatRouter(deps: Deps): Router {
         if (mSnap.exists && mSnap.get('status') === 'ACTIVE') return { result: 'ALREADY_MEMBER', groupId, memberKey: '' };
         if (g.status !== 'ACTIVE') throw groupInactive();
         if (g.memberCount >= CUSTOM_GROUP_MAX_MEMBERS) throw new ApiError(409, 'GROUP_FULL', 'This group is full.');
-        writeJoin(tx, groupRef, caller, mSnap.exists ? (mSnap.data() as MemberDoc) : null, now);
+        writeJoin(db, tx, groupRef, caller, mSnap.exists ? (mSnap.data() as MemberDoc) : null, now);
         // SF2: the first join of this member key counts toward the creator's Satsangi.
         const joinKey = `${groupId}/${caller.memberKey}`;
         if (!mSnap.exists && factsRef && g.creatorKey !== caller.memberKey && factWouldGrow(facts?.get('joins'), joinKey, BADGE_JOINS_CAP)) {
@@ -462,28 +491,6 @@ export function sangatRouter(deps: Deps): Router {
       res.json({ result: outcome.result, groupId: outcome.groupId });
     }),
   );
-
-  /** Creates or reactivates a member row, counts it, and adds it to "my groups". */
-  function writeJoin(tx: Transaction, groupRef: DocumentReference, caller: SangatCaller, existing: MemberDoc | null, now: Date) {
-    const ts = FieldValue.serverTimestamp();
-    const row = {
-      memberKey: caller.memberKey,
-      name: caller.name,
-      role: existing?.role === 'CREATOR' ? 'CREATOR' : 'MEMBER',
-      status: 'ACTIVE',
-      joinedDay: dayIst(now),
-      joinedAt: Timestamp.fromDate(now),
-      contribution: existing?.contribution ?? 0,
-      contributionGoalId: existing?.contributionGoalId ?? null,
-      sortName: sortNameOf(caller.name),
-      cityId: caller.cityId, // GG2: the profile's city, null without one
-      lastAddDay: existing?.lastAddDay ?? null,
-      updatedAt: ts,
-    };
-    tx.set(groupRef.collection('members').doc(caller.memberKey), row);
-    tx.update(groupRef, { memberCount: FieldValue.increment(1), updatedAt: ts });
-    tx.set(db.doc(`memberships/${caller.memberKey}`), { groupIds: FieldValue.arrayUnion(groupRef.id), updatedAt: ts }, { merge: true });
-  }
 
   // 7.9 POST /groups/{groupId}/join (built-in only)
   r.post(
@@ -501,7 +508,7 @@ export function sangatRouter(deps: Deps): Router {
         if (g.kind !== 'BUILT_IN' || g.status !== 'ACTIVE') throw groupNotFound();
         const mSnap = await tx.get(groupRef.collection('members').doc(caller.memberKey));
         if (mSnap.exists && mSnap.get('status') === 'ACTIVE') return { result: 'ALREADY_MEMBER', groupId, memberKey: '' };
-        writeJoin(tx, groupRef, caller, mSnap.exists ? (mSnap.data() as MemberDoc) : null, now);
+        writeJoin(db, tx, groupRef, caller, mSnap.exists ? (mSnap.data() as MemberDoc) : null, now);
         return { result: 'JOINED', groupId, memberKey: caller.memberKey };
       });
       await refreshTokenGroups(db, uid, outcome.memberKey);

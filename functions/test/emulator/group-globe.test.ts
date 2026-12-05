@@ -205,7 +205,9 @@ describeEmu("the group's globe (08-sangat GG1–GG9, 7.15)", () => {
     await h.as('creator').post('/api/v1/sangat/contributions', { items: [japji(1)] });
     const live = (await h.as('creator').get(globePath(id))).body;
     expect(live.recent).toHaveLength(1);
-    await h.as('creator').post('/api/v1/sangat/contributions', { items: [japji(2)] }); // target met: INACTIVE (CG6)
+    await h.as('creator').post('/api/v1/sangat/contributions', { items: [japji(2)] }); // target met: the goal ends (CG6)
+    // The group stays open (CG6, 2026-12-05), so the stored globe stands until it is stale (GG6).
+    h.clock.set('2026-10-08T06:03:00Z');
     const ended = (await h.as('creator').get(globePath(id))).body;
     expect(ended).toEqual({ ...live, recent: [] });
     h.clock.set('2026-10-12T06:00:00Z');

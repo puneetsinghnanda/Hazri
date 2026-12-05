@@ -21,6 +21,7 @@ the owner.
 | AD3 | Raise a person's limit of active custom groups when they ask support | 4.4 |
 | AD5 | Add a person by hand: name and city required, email and phone optional (owner, 2026-12-03) | 4.4a |
 | AD6 | The cities people typed by hand, with how many name each (owner, 2026-12-03) | 4.4b |
+| AD7 | Add people to, and remove them from, built-in and custom groups (owner, 2026-12-05) | 4.3a |
 | AD4 | See analytics, such as how many people opened the app today | 4.1 |
 
 ## 2. Access
@@ -64,6 +65,13 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Open reports first: group name and ID, kind, reason, note, number of reports for that group, and when.
 - Actions on the group: **Disable** (hidden from members, invite stops working, data kept), **Enable**, **Delete** (removes the group, its goals, members and contributions' group links; asks to type the group name to confirm), **Dismiss** the report.
 - The group's page shows its name, creator's member key, member count, goal and total, so the admin can judge.
+
+### 4.3a A group's members (owner, 2026-12-05)
+
+- The **Groups** page (was Built-in groups) lists the built-in groups and, under them, every custom group, 50 at a time with *Show more*; each opens the group's page, as a reported group does.
+- The group's page has a **Members** card: every member row, names first as in the app (VS4), 50 at a time, with role, status (active, left, removed), the day they joined and what they did toward the current goal. **Remove** on an active row (not a custom group's creator, CG9) asks first, then does what the creator's Remove does (MB4): the row shows as removed, their contributions stay, and the group leaves their My groups.
+- **Add a person**, while the group is active: type a name or an email and Search (`GET /people/search?q=`: an email is looked up in the index; a name of two letters or more matches any profile's name, accents and case aside, 20 at most, reading every profile, which is fine for a page only the admin opens). **Add** puts that person in the group as a join would: they see it in My groups, their paath counts in it from that day (CT2), with no invite and nothing sent to them. Only people with a profile can be added; somebody without one can be added on People first (4.4a). A custom group still has its member limit (`GROUP_FULL`); an ended or disabled group takes nobody.
+- `adminAudit` records `ADD_MEMBER` and `REMOVE_MEMBER` with the name. `functions/test/emulator/sangat.test.ts` ("admin adds and removes people").
 
 ### 4.4 People
 

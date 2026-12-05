@@ -2198,6 +2198,8 @@
       }
     }
   },
+  "sangatTargetMetNewGoal": "Target met · new goal tomorrow",
+  "sangatNewGoalTomorrow": "New goal starts tomorrow",
   "sangatFigureSangatToday": "Sangat today",
   "sangatFigureYoursToday": "Yours today",
   "sangatFigureYoursGoal": "Yours toward the goal",

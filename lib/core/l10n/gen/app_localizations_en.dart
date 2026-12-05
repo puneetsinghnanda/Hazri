@@ -3732,6 +3732,12 @@ class LEn extends L {
   }
 
   @override
+  String get sangatTargetMetNewGoal => 'Target met · new goal tomorrow';
+
+  @override
+  String get sangatNewGoalTomorrow => 'New goal starts tomorrow';
+
+  @override
   String get sangatFigureSangatToday => 'Sangat today';
 
   @override

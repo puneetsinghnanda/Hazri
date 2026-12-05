@@ -184,7 +184,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> with WidgetsBindingOb
       itemBuilder: (_) => [
         if (!g.isBuiltIn && g.isActive) PopupMenuItem(value: 'share', child: Text(l.sangatShareInvite)),
         if (g.isCreator && g.isActive) ...[
-          PopupMenuItem(value: 'end', child: Text(l.sangatChangeEndDate)),
+          if (g.goal?.status == 'ACTIVE') PopupMenuItem(value: 'end', child: Text(l.sangatChangeEndDate)),
           PopupMenuItem(value: 'reset', child: Text(l.sangatResetCode)),
         ],
         if (g.isCreator && onlyMember) PopupMenuItem(value: 'delete', child: Text(l.sangatDeleteGroup)),
@@ -511,9 +511,12 @@ class _Timeline extends StatelessWidget {
             children: [
               Flexible(child: Eyebrow(l.sangatThisGoal, colour: c.ink2)),
               const SizedBox(width: 8),
-              Text(
-                ended ? goalWhen(context, group) : l.sangatDayOf(day, days),
-                style: HazriText.captionStrong.copyWith(color: c.ink2, fontSize: 12.5),
+              Flexible(
+                child: Text(
+                  ended ? goalWhen(context, group) : l.sangatDayOf(day, days),
+                  textAlign: TextAlign.right,
+                  style: HazriText.captionStrong.copyWith(color: c.ink2, fontSize: 12.5),
+                ),
               ),
             ],
           ),
@@ -546,6 +549,8 @@ class _Timeline extends StatelessWidget {
                       dates.shortDate(end),
                       group.isBuiltIn && !ended
                           ? l.sangatEndsNewGoal(dates.shortDate(next))
+                          : ended && group.isActive
+                          ? l.sangatNewGoalTomorrow
                           : ended
                           ? l.sangatEndedHeading
                           : l.sangatEnds,

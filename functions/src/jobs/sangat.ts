@@ -4,9 +4,9 @@
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { AggregateField, FieldPath, FieldValue } from 'firebase-admin/firestore';
 import { logger } from 'firebase-functions';
-import { addDays, dayIst } from '../time';
+import { addDays, dayIst, diffDays } from '../time';
 import { writeGoalFromTemplate } from '../sangat/goals';
-import { GoalDoc, GroupDoc, MemberDoc, sortNameOf } from '../sangat/model';
+import { GoalDoc, GoalTemplate, GroupDoc, MemberDoc, sortNameOf } from '../sangat/model';
 
 /**
  * Every minute: adds each active built-in goal's shards into `total` (and
@@ -80,19 +80,40 @@ async function archiveContributions(db: Firestore, groupRef: DocumentReference, 
 }
 
 /**
+ * The goal that follows a finished one (BI4, CG6 as of 2026-12-05): a
+ * built-in group's from its template, which the admin may have edited; a
+ * custom group's the same bani or minutes, target and length as the goal
+ * that was met.
+ */
+export function nextGoalTemplate(group: GroupDoc, goal: GoalDoc): GoalTemplate | null {
+  if (group.kind === 'BUILT_IN') return group.goalTemplate ?? null;
+  return {
+    type: goal.type,
+    baniId: goal.type === 'BANI' ? goal.baniId : null,
+    simranMinutes: null,
+    target: goal.target,
+    lengthDays: Math.max(1, diffDays(goal.startDay, goal.endDay) + 1),
+  };
+}
+
+/**
  * 00:05 IST daily: expires goals past their end day; makes those custom
  * groups INACTIVE (CG6); starts the next goal of each built-in group whose
- * goal completed or expired (BI4). Every step checks before it writes, and
- * goal ids are deterministic, so a second run does nothing (FN4).
+ * goal completed or expired (BI4), and of each custom group whose goal
+ * completed (CG6, owner 2026-12-05), keeping every member. A custom group
+ * ended on its target before that rule (INACTIVE, TARGET_MET) is reopened
+ * the same way. Every step checks before it writes, and goal ids are
+ * deterministic, so a second run does nothing (FN4).
  */
 export async function runSangatRollover(
   db: Firestore,
   now: Date,
-): Promise<{ expired: number; groupsEnded: number; goalsStarted: number }> {
+): Promise<{ expired: number; groupsEnded: number; goalsStarted: number; groupsReopened: number }> {
   const today = dayIst(now);
   let expired = 0;
   let groupsEnded = 0;
   let goalsStarted = 0;
+  let groupsReopened = 0;
 
   // 1. Goals past their end day.
   const due = await db.collectionGroup('goals').where('status', '==', 'ACTIVE').where('endDay', '<', today).get();
@@ -115,30 +136,43 @@ export async function runSangatRollover(
     if (ended.ended) groupsEnded++;
   }
 
-  // 2. Built-in groups whose goal has finished: archive, then the next goal (BI4).
-  const builtIn = await db.collection('groups').where('kind', '==', 'BUILT_IN').where('status', '==', 'ACTIVE').get();
-  for (const g of builtIn.docs) {
+  // 2. Groups whose goal has finished: archive, then the next goal, same members.
+  const [builtIn, custom, metBefore] = await Promise.all([
+    db.collection('groups').where('kind', '==', 'BUILT_IN').where('status', '==', 'ACTIVE').get(),
+    db.collection('groups').where('kind', '==', 'CUSTOM').where('status', '==', 'ACTIVE').get(),
+    db.collection('groups').where('kind', '==', 'CUSTOM').where('status', '==', 'INACTIVE').where('endReason', '==', 'TARGET_MET').get(),
+  ]);
+  for (const g of [...builtIn.docs, ...custom.docs, ...metBefore.docs]) {
     const group = g.data() as GroupDoc;
-    if (!group.currentGoalId || !group.goalTemplate) continue;
+    if (!group.currentGoalId) continue;
     const goalRef = g.ref.collection('goals').doc(group.currentGoalId);
     const goalSnap = await goalRef.get();
     if (!goalSnap.exists) continue;
     const goal = goalSnap.data() as GoalDoc;
     if (goal.status === 'ACTIVE') continue;
+    // A custom group whose goal expired unmet has ended (step 1, CG6).
+    if (group.kind === 'CUSTOM' && goal.status !== 'COMPLETED') continue;
+    if (!nextGoalTemplate(group, goal)) continue;
     if (!goal.archivedAt) {
       await archiveContributions(db, g.ref, goalSnap.id);
       await goalRef.update({ archivedAt: FieldValue.serverTimestamp() });
     }
     const started = await db.runTransaction(async (tx) => {
       const fresh = (await tx.get(g.ref)).data() as GroupDoc | undefined;
-      if (!fresh || fresh.currentGoalId !== goalSnap.id || !fresh.goalTemplate || fresh.status !== 'ACTIVE') return false;
-      writeGoalFromTemplate(tx, g.ref, fresh.goalTemplate, goal.sequence + 1, today);
-      return true;
+      if (!fresh || fresh.currentGoalId !== goalSnap.id) return null;
+      const reopen = fresh.kind === 'CUSTOM' && fresh.status === 'INACTIVE' && fresh.endReason === 'TARGET_MET';
+      if (fresh.status !== 'ACTIVE' && !reopen) return null;
+      const template = nextGoalTemplate(fresh, goal);
+      if (!template) return null;
+      writeGoalFromTemplate(tx, g.ref, template, goal.sequence + 1, today);
+      if (reopen) tx.update(g.ref, { status: 'ACTIVE', endedOn: null, endReason: null });
+      return { reopen };
     });
     if (started) goalsStarted++;
+    if (started?.reopen) groupsReopened++;
   }
-  logger.info('sangatRollover', { today, expired, groupsEnded, goalsStarted });
-  return { expired, groupsEnded, goalsStarted };
+  logger.info('sangatRollover', { today, expired, groupsEnded, goalsStarted, groupsReopened });
+  return { expired, groupsEnded, goalsStarted, groupsReopened };
 }
 
 /**
