@@ -1,0 +1,107 @@
+{
+  "_comment": "Instagram / Meta and Google App campaign ads, drawn by build.js (2026-12-05, samples for the owner). Each ad shows two current design screens (design/canvas.html). `en` and `pa` hold the words on the image and the words typed into the ad platform. No line quotes Gurbani (CLAUDE.md rule 3): bani names are names, not quotations. The Punjabi is Claude's draft and wants a native read before it runs.",
+  "ads": [
+    {
+      "id": "nitnem",
+      "tone": "dawn",
+      "screens": [
+        "121-NitnemTinted.light",
+        "13-ReaderFollowing.light"
+      ],
+      "en": {
+        "title": "Your Nitnem, every day",
+        "sub": "Every bani with its own recitation. Each line lights up as it is recited.",
+        "chips": [
+          "No ads",
+          "No login",
+          "Works offline"
+        ],
+        "primary": "Japji Sahib, Jaap Sahib, Rehras Sahib, Kirtan Sohila, Sukhmani Sahib and more, each with its own recitation. Read along, set a daily goal and mark your Hazri. No ads, no login.",
+        "headline": "Nitnem with audio. Free, no ads.",
+        "description": "Punjabi, Hindi and English",
+        "key": "every day"
+      },
+      "pa": {
+        "title": "ਹਰ ਰੋਜ਼ ਤੁਹਾਡਾ ਨਿਤਨੇਮ",
+        "sub": "ਹਰ ਬਾਣੀ ਆਪਣੇ ਪਾਠ ਨਾਲ। ਜਿਵੇਂ ਪਾਠ ਚੱਲਦਾ ਹੈ, ਹਰ ਪੰਗਤੀ ਰੌਸ਼ਨ ਹੁੰਦੀ ਹੈ।",
+        "chips": [
+          "ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ",
+          "ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ",
+          "ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ"
+        ],
+        "primary": "ਜਪੁਜੀ ਸਾਹਿਬ, ਜਾਪੁ ਸਾਹਿਬ, ਰਹਿਰਾਸ ਸਾਹਿਬ, ਕੀਰਤਨ ਸੋਹਿਲਾ, ਸੁਖਮਨੀ ਸਾਹਿਬ ਅਤੇ ਹੋਰ ਬਾਣੀਆਂ, ਹਰ ਇੱਕ ਆਪਣੇ ਪਾਠ ਨਾਲ। ਨਾਲ-ਨਾਲ ਪੜ੍ਹੋ, ਰੋਜ਼ ਦਾ ਟੀਚਾ ਰੱਖੋ ਅਤੇ ਆਪਣੀ ਹਾਜ਼ਰੀ ਲਗਾਓ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ।",
+        "headline": "ਆਡੀਓ ਨਾਲ ਨਿਤਨੇਮ। ਮੁਫ਼ਤ, ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ।",
+        "description": "ਪੰਜਾਬੀ, ਹਿੰਦੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ",
+        "key": "ਨਿਤਨੇਮ"
+      }
+    },
+    {
+      "id": "simran",
+      "tone": "night",
+      "screens": [
+        "104-GroupGlobe.light",
+        "124-SimranCountsSitting.dark"
+      ],
+      "en": {
+        "title": "Simran with the world",
+        "sub": "See the sangat in Simran right now, city by city. Never by name.",
+        "chips": [
+          "You",
+          "Live today",
+          "Here today"
+        ],
+        "primary": "Sit in Waheguru Simran with a gentle recitation and a timer, and watch the globe light up as the sangat joins, city by city. Make a group for your family and share a paath goal.",
+        "headline": "Naam Simran with the sangat",
+        "description": "Free. No ads. No login.",
+        "key": "world"
+      },
+      "pa": {
+        "title": "ਦੁਨੀਆ ਭਰ ਦੀ ਸੰਗਤ ਨਾਲ ਸਿਮਰਨ",
+        "sub": "ਇਸ ਵੇਲੇ ਸਿਮਰਨ ਕਰ ਰਹੀ ਸੰਗਤ ਵੇਖੋ, ਸ਼ਹਿਰ-ਸ਼ਹਿਰ। ਕਿਸੇ ਦਾ ਨਾਮ ਨਹੀਂ।",
+        "chips": [
+          "ਤੁਸੀਂ",
+          "ਅੱਜ ਹਾਜ਼ਰ",
+          "ਅੱਜ ਇੱਥੇ"
+        ],
+        "primary": "ਵਾਹਿਗੁਰੂ ਸਿਮਰਨ ਵਿੱਚ ਬੈਠੋ, ਮਿੱਠੇ ਪਾਠ ਅਤੇ ਟਾਈਮਰ ਨਾਲ, ਅਤੇ ਵੇਖੋ ਕਿਵੇਂ ਸ਼ਹਿਰ-ਸ਼ਹਿਰ ਤੋਂ ਸੰਗਤ ਜੁੜਦੀ ਹੈ। ਆਪਣੇ ਪਰਿਵਾਰ ਦਾ ਗਰੁੱਪ ਬਣਾਓ ਅਤੇ ਮਿਲ ਕੇ ਪਾਠ ਦਾ ਟੀਚਾ ਪੂਰਾ ਕਰੋ।",
+        "headline": "ਸੰਗਤ ਨਾਲ ਨਾਮ ਸਿਮਰਨ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।",
+        "key": "ਸੰਗਤ"
+      }
+    },
+    {
+      "id": "quiz",
+      "tone": "navy",
+      "screens": [
+        "116-QuizBoard.light",
+        "114-QuizQuestion.light"
+      ],
+      "en": {
+        "title": "How well do you know Sikh history?",
+        "sub": "340 questions in 17 topics. A new quiz every day.",
+        "chips": [
+          "The ten Gurus",
+          "Five Takhts",
+          "Sikh heroes"
+        ],
+        "primary": "Five questions a day on the Gurus, the Takhts, historic Gurdwaras and Sikh heroes. Make a free profile to earn points and climb the leaderboard.",
+        "headline": "Take today's Gurmat Quiz",
+        "description": "Free. No ads.",
+        "key": "Sikh history"
+      },
+      "pa": {
+        "title": "ਸਿੱਖ ਇਤਿਹਾਸ ਬਾਰੇ ਤੁਸੀਂ ਕਿੰਨਾ ਜਾਣਦੇ ਹੋ?",
+        "sub": "17 ਵਿਸ਼ਿਆਂ ਦੇ 340 ਸਵਾਲ। ਹਰ ਰੋਜ਼ ਨਵਾਂ ਕੁਇਜ਼।",
+        "chips": [
+          "ਦਸ ਗੁਰੂ ਸਾਹਿਬਾਨ",
+          "ਪੰਜ ਤਖ਼ਤ",
+          "ਸਿੱਖ ਯੋਧੇ"
+        ],
+        "primary": "ਗੁਰੂ ਸਾਹਿਬਾਨ, ਤਖ਼ਤ ਸਾਹਿਬਾਨ, ਇਤਿਹਾਸਕ ਗੁਰਦੁਆਰਿਆਂ ਅਤੇ ਸਿੱਖ ਯੋਧਿਆਂ ਬਾਰੇ ਹਰ ਰੋਜ਼ ਪੰਜ ਸਵਾਲ। ਮੁਫ਼ਤ ਪ੍ਰੋਫਾਈਲ ਬਣਾ ਕੇ ਅੰਕ ਕਮਾਓ ਅਤੇ ਲੀਡਰਬੋਰਡ 'ਤੇ ਚੜ੍ਹੋ। (ਸਵਾਲ ਅਜੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹਨ।)",
+        "headline": "ਅੱਜ ਦਾ ਗੁਰਮਤਿ ਕੁਇਜ਼ ਖੇਡੋ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।",
+        "key": "ਸਿੱਖ ਇਤਿਹਾਸ"
+      }
+    }
+  ]
+}
