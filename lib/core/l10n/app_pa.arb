@@ -1005,6 +1005,7 @@
   "sangatJoinTitle": "ਗਰੁੱਪ ਵਿੱਚ ਜੁੜੋ",
   "sangatCodeLabel": "ਸੱਦਾ ਕੋਡ",
   "sangatLeaveConfirm": "{group} ਛੱਡਣਾ ਹੈ? ਤੁਹਾਡਾ ਯੋਗਦਾਨ ਇਸ ਦੇ ਕੁੱਲ ਵਿੱਚ ਰਹੇਗਾ।",
+  "sangatDeleteConfirmMembers": "ਕੀ {group} ਸਾਰਿਆਂ ਲਈ ਮਿਟਾਉਣਾ ਹੈ? ਇਸਦੇ {count} ਮੈਂਬਰਾਂ ਕੋਲੋਂ ਇਹ ਗਰੁੱਪ, ਇਸਦਾ ਟੀਚਾ ਅਤੇ ਇਤਿਹਾਸ ਹਟ ਜਾਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
   "sangatDeleteConfirm": "{group} ਮਿਟਾਉਣਾ ਹੈ? ਇਹ ਗਰੁੱਪ ਅਤੇ ਇਸ ਵਿੱਚ ਸਭ ਕੁਝ ਹਟਾ ਦਿੰਦਾ ਹੈ।",
   "sangatRemoveConfirm": "{name} ਨੂੰ ਗਰੁੱਪ ਵਿੱਚੋਂ ਹਟਾਉਣਾ ਹੈ? ਉਨ੍ਹਾਂ ਦਾ ਯੋਗਦਾਨ ਰਹੇਗਾ।",
   "sangatReportNote": "ਨੋਟ (ਲੋੜ ਨਹੀਂ)",

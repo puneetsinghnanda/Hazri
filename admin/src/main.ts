@@ -348,7 +348,8 @@ async function group(id: string): Promise<void> {
   const del = document.getElementById('delete')!;
   del.onclick = async () => {
     const name = g.names?.en ?? g.name ?? '';
-    const typed = prompt(`Type the group's name to delete it and everything in it:\n${name}`);
+    const people = g.memberCount > 1 ? ` Its ${g.memberCount} members lose it.` : '';
+    const typed = prompt(`Type the group's name to delete it and everything in it.${people}\n${name}`);
     if (typed === null) return;
     try {
       await api('DELETE', `/groups/${id}`, { confirmName: typed });

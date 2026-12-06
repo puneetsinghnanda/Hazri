@@ -440,8 +440,8 @@ export function sangatRouter(deps: Deps): Router {
       const groupId = param(req, 'groupId');
       let code: string | null = null;
       await db.runTransaction(async (tx) => {
+        // CG8 (owner, 2026-12-06): the creator may delete the group with its members in it.
         const { g } = await creatorGroup(tx, groupId, caller);
-        if (g.memberCount > 1) throw new ApiError(409, 'GROUP_HAS_MEMBERS', 'The group still has other members');
         code = g.inviteCode;
         // Mark it first so nothing can join while the documents are removed.
         tx.update(db.doc(`groups/${groupId}`), { status: 'DISABLED', endReason: 'ADMIN', updatedAt: FieldValue.serverTimestamp() });

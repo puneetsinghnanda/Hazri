@@ -659,7 +659,8 @@ before the file, which wins where they differ. Data: ARCHITECTURE §3.5, §5.6,
   can change, and only by the creator. When its target is met the next day
   starts the same goal again with the same members (owner, 2026-12-05); when
   its end day passes unmet it is inactive and stays readable. The creator can remove
-  members, cannot leave, and can delete only while alone (CG1–CG10).
+  members, cannot leave, and can delete the group for everyone, members and
+  all, after a warning (owner, 2026-12-06) (CG1–CG10).
 - **Joining without a profile** is allowed, as "Sangat member"; creating a
   profile later carries the memberships with it (MB1–MB5).
 - **Invites:** any member shares a link and a code (`XXXX-XXXX`, valid 30

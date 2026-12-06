@@ -3360,6 +3360,11 @@ class LEn extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return 'Delete $group for everyone? Its $count members lose it, with its goal and history. This cannot be undone.';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return 'Delete $group? This removes it and everything in it.';
   }

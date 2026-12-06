@@ -88,7 +88,7 @@ A Sangat group is a set of people working together toward one shared goal with a
 - **CG6. Target met: the same group again** (owner, 2026-12-05: "keep the members same but reset the target after completion"). When the target is met the goal completes at once, mid-day, and nothing more counts toward it (CT7); the group stays active with every member, and can still be joined. The next group day (`sangatRollover`, 00:05 IST) a new goal starts with the same bani or minutes and target and the same length in days (the met goal's end day − start day + 1), counted from that day; the met goal stays as history with its total and every member's contribution, as BI4. Until then the group shows `sangatTargetMetNewGoal`. Before 2026-12-05 a met target made the group inactive and the creator could only start a new group, with nobody in it; such a group (`INACTIVE`, `TARGET_MET`) is reopened the same way at the next rollover.
 - **CG6a. Inactive** after the end day has passed with the target unmet (or the creator ended it early, CG7). An inactive group is read-only: its goal, total, history and every member's contribution stay and can be opened. It cannot be joined, and nothing more counts toward it.
 - **CG7. Ending early.** The creator sets the end day to today; the group becomes inactive after today.
-- **CG8. Deleting** is allowed only while the creator is the only member. It removes the group and everything in it. Otherwise there is no delete.
+- **CG8. Deleting** (owner, 2026-12-06: "there is no way to remove the custom group"). The creator can delete the group at any time, with or without other members, from the group's ⋮ menu. With members in it the confirmation says so (`sangatDeleteConfirmMembers`); alone, it is `sangatDeleteConfirm`. It removes the group and everything in it for everyone: it leaves every member's My groups, its invite stops working, and what members read stays in their own Diary but no longer counts toward any group. Nobody is notified. The admin can delete any group the same way (11-admin 4.3, 4.3a).
 - **CG9. The creator cannot leave.** The creator can remove any other member (MB4).
 - **CG10.** Group type (family, Gurdwara, circle) is not stored: every custom group behaves the same.
 
@@ -268,6 +268,7 @@ The tab follows **design 102** ("dashboard tiles", owner, 2026-10-10).
 | `sangatEnds` | Ends |
 | `sangatEndsNewGoal` | Ends; new goal starts {date} |
 | `sangatTargetMetNewGoal` | Target met · new goal tomorrow (CG6, BI4: an open group whose goal was met) |
+| `sangatDeleteConfirmMembers` | Delete {group} for everyone? Its {count} members lose it, with its goal and history. This cannot be undone. (CG8) |
 | `sangatNewGoalTomorrow` | New goal starts tomorrow (the timeline's end, and a built-in goal that ran out) |
 | `sangatFigureSangatToday` | Sangat today |
 | `sangatFigureYoursToday` | Yours today |
@@ -308,7 +309,8 @@ As `02-notifications.md` §4.5 and §8, plus the two added on 2026-10-07: "{name
 | S-19 | Built-in goal ends unmet | Next day | Same reset |
 | S-20 | Creator sets end date to today | After today | Inactive, history kept |
 | S-21 | Creator alone in the group | Delete | Deleted |
-| S-22 | Group with members | Creator tries to leave or delete | Not offered; server refuses |
+| S-22 | Group with members | Creator tries to leave | Not offered; server refuses |
+| S-22a | Group with three members | Creator deletes, confirming the warning | Gone from all three My groups; the invite code invalid; opening it says not found (owner, 2026-12-06) |
 | S-23 | Creator removes a member | — | Row shows as left; contribution stays in the total |
 | S-24 | Group of 500 | Opened | 50 rows, names alphabetical then "Sangat member", then "450 more members" |
 | S-25 | Group at 1,000 members | Somebody joins | `sangatGroupFull` |

@@ -3349,6 +3349,11 @@ class LHi extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return '$group सबके लिए मिटाना है? इसके $count सदस्यों से यह ग्रुप, इसका लक्ष्य और इतिहास हट जाएगा। यह वापस नहीं हो सकता।';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return '$group मिटाना है? यह ग्रुप और इसमें सब कुछ हटा देता है।';
   }
