@@ -49,7 +49,8 @@ String goalTotalOf(L l, SangatGoal g) {
   return g.isSimran ? l.sangatTotalOfMinutes(total, target) : l.sangatTotalOf(total, target);
 }
 
-/// Whether the group or its goal has finished (CG6, BI4).
+/// Whether the group or its goal has finished (CG6, BI4). An open group
+/// whose goal has finished starts the next one the next group day.
 bool groupEnded(SangatGroup group) {
   final g = group.goal;
   return !group.isActive || (g != null && g.status != 'ACTIVE');
@@ -59,6 +60,11 @@ bool groupEnded(SangatGroup group) {
 String goalWhen(BuildContext context, SangatGroup group) {
   final l = L.of(context);
   final g = group.goal;
+  // BI4, CG6 (2026-12-05): a finished goal in an open group is followed by
+  // the next one the next group day, with the same members.
+  if (group.isActive && g != null && g.status != 'ACTIVE') {
+    return g.status == 'COMPLETED' ? l.sangatTargetMetNewGoal : l.sangatNewGoalTomorrow;
+  }
   if (!group.isActive || g == null || g.status != 'ACTIVE') {
     final end = group.endedOn ?? g?.endDay;
     return end == null ? '' : l.sangatEndedOn(HazriDates.of(context).shortDate(parseLocalDateKey(end)));
@@ -238,7 +244,7 @@ class GroupGridTile extends ConsumerWidget {
                 ),
                 Text(
                   goalWhen(context, group),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: HazriText.caption.copyWith(color: line, height: 1.3),
                 ),

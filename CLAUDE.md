@@ -595,7 +595,11 @@ is true of the code now, then what is live, then what is still open.
   menu with a confirmation -- private custom groups with one goal
   and an end date, invites by link or code, the outbox in `user.db` (queued
   only while `sangat_member_v1` says the install is in a group), reports, and
-  the push token. Totals are **maintained by the server** from shards
+  the push token. **Since 2026-12-05 a custom group whose target is met
+  starts the same goal again the next day with every member** (CG6; before,
+  it ended and the creator had to start a new, empty group), and the admin
+  website adds and removes people in any group (`11-admin.md` 4.3a).
+  Totals are **maintained by the server** from shards
   (`sangatTotals`, every minute) -- never written by a client. **Each group
   has its own globe** (GG1-GG10, designs 104/105): members as counts per
   city, every dot tied to the ring by a dashed line (GG4a), the last hour's

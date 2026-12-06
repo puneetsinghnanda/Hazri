@@ -147,10 +147,14 @@ function readForm(): { names: { en: string; pa: string; hi: string }; goalTempla
 async function groups(): Promise<void> {
   html('<p class="muted">Loading…</p>');
   await loadBanis();
-  const list = (await api<{ groups: Group[] }>('GET', '/groups?kind=BUILT_IN')).groups;
+  const [list, custom] = await Promise.all([
+    api<{ groups: Group[] }>('GET', '/groups?kind=BUILT_IN').then((r) => r.groups),
+    api<{ groups: Group[]; next: string | null }>('GET', '/groups?kind=CUSTOM'),
+  ]);
   html(`<h2>Built-in groups</h2><div class="card">${groupTable(list, true)}</div>
     <div class="card"><h3>Create a built-in group</h3>${templateForm(null, null)}<button id="create">Create</button>
-    <p class="muted">Creating does not start it: open it and press Start.</p></div>`);
+    <p class="muted">Creating does not start it: open it and press Start.</p></div>
+    <h2>Custom groups</h2><div class="card" id="custom">${groupTable(custom.groups, true)}</div>`);
   document.getElementById('create')!.onclick = async () => {
     try {
       const r = await api<{ group: Group }>('POST', '/groups/built-in', readForm());
@@ -158,6 +162,145 @@ async function groups(): Promise<void> {
     } catch (e) {
       fail(e);
     }
+  };
+  // Custom groups, 50 a page, by id.
+  let next = custom.next;
+  const box = document.getElementById('custom')!;
+  const more = () => {
+    box.querySelector('#more-custom')?.remove();
+    if (!next) return;
+    const b = document.createElement('button');
+    b.id = 'more-custom';
+    b.className = 'quiet';
+    b.textContent = 'Show more';
+    b.onclick = async () => {
+      try {
+        const r = await api<{ groups: Group[]; next: string | null }>('GET', `/groups?kind=CUSTOM&cursor=${encodeURIComponent(next!)}`);
+        next = r.next;
+        const rows = document.createElement('tbody');
+        rows.innerHTML = groupTable(r.groups, true).replace(/^<table>|<\/table>$/g, '').replace(/<tr><th>.*?<\/tr>/s, '');
+        box.querySelector('table')?.append(...Array.from(rows.children));
+        more();
+      } catch (e) {
+        fail(e);
+      }
+    };
+    box.append(b);
+  };
+  more();
+}
+
+/** 11-admin 4.3a (owner, 2026-12-05): a group's members, Remove on each, and Add a person. */
+interface AdminMember {
+  memberKey: string;
+  profileId: string | null;
+  name: string | null;
+  role: 'CREATOR' | 'MEMBER';
+  status: 'ACTIVE' | 'LEFT' | 'REMOVED';
+  joinedDay: string | null;
+  contribution: number;
+  contributionGoalId: string | null;
+}
+
+interface FoundPerson {
+  profileId: string;
+  name: string;
+  city: string;
+  email: string | null;
+}
+
+function membersCard(g: Group): string {
+  const canAdd = g.status === 'ACTIVE';
+  return `<div class="card"><h3>Members</h3>
+    ${
+      canAdd
+        ? `<div class="row"><label style="flex:1"><span>Add a person: type a name or an email</span><input id="find" placeholder="Simran Kaur or name@example.com"></label><button id="search" class="quiet">Search</button></div>
+           <div id="found"></div>`
+        : `<p class="muted">People can be added only while the group is active.</p>`
+    }
+    <div id="members"><p class="muted">Loading…</p></div></div>`;
+}
+
+async function wireMembers(g: Group, reload: () => void): Promise<void> {
+  const id = g.groupId;
+  const box = document.getElementById('members')!;
+  const rows: AdminMember[] = [];
+  let next: string | null = null;
+  const draw = () => {
+    const goalId = g.currentGoal?.goalId ?? null;
+    box.innerHTML = rows.length === 0
+      ? '<p class="muted">No members.</p>'
+      : `<table><tr><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th>This goal</th><th></th></tr>${rows
+          .map((m) => {
+            const name = m.name ? esc(m.name) : '<span class="muted">Sangat member (no profile)</span>';
+            const mine = goalId !== null && m.contributionGoalId === goalId ? m.contribution : 0;
+            const remove = m.status === 'ACTIVE' && m.role !== 'CREATOR'
+              ? `<button class="danger" data-remove-member="${esc(m.memberKey)}" data-name="${esc(m.name ?? 'Sangat member')}">Remove</button>`
+              : '';
+            return `<tr><td>${name}</td><td>${m.role === 'CREATOR' ? 'Creator' : 'Member'}</td><td>${esc(m.status.toLowerCase())}</td><td>${esc(m.joinedDay ?? '')}</td><td>${mine.toLocaleString('en-IN')}</td><td>${remove}</td></tr>`;
+          })
+          .join('')}</table>${next ? '<button id="more-members" class="quiet">Show more</button>' : ''}`;
+    box.querySelectorAll<HTMLButtonElement>('[data-remove-member]').forEach((b) => {
+      b.onclick = async () => {
+        if (!confirm(`Remove ${b.dataset.name} from this group?\n\nWhat they have read stays in the group's totals.`)) return;
+        try {
+          await api('DELETE', `/groups/${encodeURIComponent(id)}/members/${encodeURIComponent(b.dataset.removeMember!)}`);
+          reload();
+        } catch (e) {
+          fail(e);
+        }
+      };
+    });
+    const more = document.getElementById('more-members');
+    if (more) more.onclick = () => void page().catch(fail);
+  };
+  const page = async () => {
+    const r = await api<{ members: AdminMember[]; next: string | null }>(
+      'GET',
+      `/groups/${encodeURIComponent(id)}/members${next ? `?after=${encodeURIComponent(next)}` : ''}`,
+    );
+    rows.push(...r.members);
+    next = r.next;
+    draw();
+  };
+  await page();
+
+  const find = document.getElementById('find') as HTMLInputElement | null;
+  if (!find) return;
+  const found = document.getElementById('found')!;
+  const search = async () => {
+    const q = find.value.trim();
+    if (q.length < 2) {
+      found.innerHTML = '<p class="muted">Type at least two letters.</p>';
+      return;
+    }
+    found.innerHTML = '<p class="muted">Searching…</p>';
+    const people = (await api<{ people: FoundPerson[] }>('GET', `/people/search?q=${encodeURIComponent(q)}`)).people;
+    const inGroup = new Set(rows.filter((m) => m.status === 'ACTIVE' && m.profileId).map((m) => m.profileId));
+    found.innerHTML = people.length === 0
+      ? '<p class="muted">Nobody with a profile matches. A person needs a profile to be added; add one on the People page.</p>'
+      : `<table>${people
+          .map(
+            (p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.city)}</td><td>${esc(p.email ?? '—')}</td>
+            <td>${inGroup.has(p.profileId) ? '<span class="muted">In the group</span>' : `<button data-add="${esc(p.profileId)}">Add</button>`}</td></tr>`,
+          )
+          .join('')}</table>`;
+    found.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => {
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await api('POST', `/groups/${encodeURIComponent(id)}/members`, { profileId: b.dataset.add });
+          reload();
+        } catch (e) {
+          b.disabled = false;
+          fail(e);
+        }
+      };
+    });
+  };
+  document.getElementById('search')!.onclick = () => void search().catch(fail);
+  find.onkeydown = (e) => {
+    if (e.key === 'Enter') void search().catch(fail);
   };
 }
 
@@ -168,7 +311,7 @@ async function group(id: string): Promise<void> {
   const history = (await api<{ goals: Record<string, unknown>[] }>('GET', `/groups/${encodeURIComponent(id)}/history`)).goals;
   const builtIn = g.kind === 'BUILT_IN';
   html(`
-    <p><a href="#/${builtIn ? 'groups' : 'reports'}">← Back</a></p>
+    <p><a href="#/groups">← Back</a></p>
     <h2>${esc(g.names?.en ?? g.name)}</h2>
     <div class="card">
       <p>${esc(g.kind)} · ${esc(g.status)} · ${g.memberCount} members${g.creatorKey ? ` · creator ${esc(g.creatorKey)}` : ''}</p>
@@ -191,7 +334,9 @@ async function group(id: string): Promise<void> {
         : `<table><tr><th>Dates</th><th>Total</th><th>Target</th><th>Status</th><th>Members</th></tr>${history
             .map((h) => `<tr><td>${esc(h.startDay)} → ${esc(h.endDay)}</td><td>${esc(h.total)}</td><td>${esc(h.target)}</td><td>${esc(h.status)}</td><td>${esc(h.memberCount ?? '')}</td></tr>`)
             .join('')}</table>`
-    }</div>`);
+    }</div>
+    ${membersCard(g)}`);
+  void wireMembers(g, () => void group(id).catch(fail)).catch(fail);
   const on = (bid: string, fn: () => Promise<unknown>) => {
     const b = document.getElementById(bid);
     if (b) b.onclick = () => fn().then(() => group(id)).catch(fail);
@@ -203,11 +348,12 @@ async function group(id: string): Promise<void> {
   const del = document.getElementById('delete')!;
   del.onclick = async () => {
     const name = g.names?.en ?? g.name ?? '';
-    const typed = prompt(`Type the group's name to delete it and everything in it:\n${name}`);
+    const people = g.memberCount > 1 ? ` Its ${g.memberCount} members lose it.` : '';
+    const typed = prompt(`Type the group's name to delete it and everything in it.${people}\n${name}`);
     if (typed === null) return;
     try {
       await api('DELETE', `/groups/${id}`, { confirmName: typed });
-      location.hash = builtIn ? '#/groups' : '#/reports';
+      location.hash = '#/groups';
     } catch (e) {
       fail(e);
     }

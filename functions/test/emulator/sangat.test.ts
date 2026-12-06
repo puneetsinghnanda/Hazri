@@ -118,14 +118,14 @@ describeEmu('sangat (08-sangat §7)', () => {
     await h.as('member').post('/api/v1/sangat/contributions', { items: [japji(5, '2026-10-08T03:00:00Z', 'DIARY')] });
     expect((await h.as('member').get(`/api/v1/sangat/groups/${id}`)).body.group.goal.total).toBe(3);
 
-    // Reader paath is not capped; the 5th reaches the target: inactive at once (CG6, S-17).
+    // Reader paath is not capped; the 5th meets the target at once; the group stays open (CG6, S-17).
     await h.as('member').post('/api/v1/sangat/contributions', { items: [japji(6), japji(7)] });
     g = (await h.as('member').get(`/api/v1/sangat/groups/${id}`)).body.group;
-    expect(g).toMatchObject({ status: 'INACTIVE', endReason: 'TARGET_MET', goal: { status: 'COMPLETED', total: 5, pct: 100 } });
+    expect(g).toMatchObject({ status: 'ACTIVE', endReason: null, goal: { status: 'COMPLETED', total: 5, pct: 100 } });
     await h.as('member').post('/api/v1/sangat/contributions', { items: [japji(8)] });
     expect((await h.as('member').get(`/api/v1/sangat/groups/${id}`)).body.group.goal.total).toBe(5); // CT7
     expect((await h.as('member').post('/api/v1/sangat/join', { code })).body.result).toBe('ALREADY_MEMBER');
-    expect((await h.as('late').post('/api/v1/sangat/join', { code })).body.error.code).toBe('GROUP_INACTIVE');
+    expect((await h.as('late').post('/api/v1/sangat/join', { code })).body.result).toBe('JOINED');
 
     // Members list: names first, alphabetically, then "Sangat member" (VS4).
     const list = (await h.as('creator').get(`/api/v1/sangat/groups/${second.id}`)).body.group;
@@ -168,13 +168,13 @@ describeEmu('sangat (08-sangat §7)', () => {
     expect(audit.docs.map((d) => d.get('action'))).toEqual(expect.arrayContaining(['UPDATE_GROUP']));
   });
 
-  it('creator rules: cannot leave, delete only alone, remove a member (CG8, CG9, MB4, S-21, S-22, S-23)', async () => {
+  it('creator rules: cannot leave, remove a member, delete (CG8, CG9, MB4, S-21, S-22, S-23)', async () => {
     await createProfile(h, 'creator');
     const { id, code } = await customGroup(h, 'creator');
     expect((await h.as('creator').post(`/api/v1/sangat/groups/${id}/leave`)).body.error.code).toBe('CREATOR_CANNOT_LEAVE');
     await h.as('m1').post('/api/v1/sangat/join', { code });
     await h.as('m1').post('/api/v1/sangat/contributions', { items: [japji(1)] });
-    expect((await h.as('creator').del(`/api/v1/sangat/groups/${id}`)).body.error.code).toBe('GROUP_HAS_MEMBERS');
+    expect((await h.as('m1').del(`/api/v1/sangat/groups/${id}`)).body.error.code).toBe('NOT_CREATOR');
     expect((await h.as('m1').del(`/api/v1/sangat/groups/${id}/members/u_m1`)).body.error.code).toBe('NOT_CREATOR');
     expect((await h.as('creator').del(`/api/v1/sangat/groups/${id}/members/u_nobody`)).body.error.code).toBe('MEMBER_NOT_FOUND');
     expect((await h.as('creator').del(`/api/v1/sangat/groups/${id}/members/u_m1`)).body.result).toBe('MEMBER_REMOVED');
@@ -242,7 +242,7 @@ describeEmu('sangat (08-sangat §7)', () => {
     expect(goal.total).toBe(0);
     await h.as('creator').post('/api/v1/sangat/contributions', { items: [sit(2, 15 * 60), sit(3, 6 * 60)] });
     const group = (await h.as('creator').get(`/api/v1/sangat/groups/${id}`)).body.group;
-    expect(group).toMatchObject({ status: 'INACTIVE', endReason: 'TARGET_MET', goal: { total: 21, status: 'COMPLETED' } });
+    expect(group).toMatchObject({ status: 'ACTIVE', goal: { total: 21, status: 'COMPLETED' } });
     expect(group.members[0].contribution).toBe(21);
   });
 
@@ -292,8 +292,8 @@ describeEmu('sangat (08-sangat §7)', () => {
     h.clock.set('2026-10-08T18:35:00Z'); // 00:05 IST on the 9th
     const first = await runSangatRollover(h.db, h.clock.now());
     const second = await runSangatRollover(h.db, h.clock.now());
-    expect(first).toEqual({ expired: 1, groupsEnded: 1, goalsStarted: 1 });
-    expect(second).toEqual({ expired: 0, groupsEnded: 0, goalsStarted: 0 });
+    expect(first).toEqual({ expired: 1, groupsEnded: 1, goalsStarted: 1, groupsReopened: 0 });
+    expect(second).toEqual({ expired: 0, groupsEnded: 0, goalsStarted: 0, groupsReopened: 0 });
 
     const custom = (await h.as('creator').get(`/api/v1/sangat/groups/${id}`)).body.group;
     expect(custom).toMatchObject({ status: 'INACTIVE', endedOn: '2026-10-09', endReason: 'END_DATE', goal: { status: 'EXPIRED' } });
@@ -303,6 +303,127 @@ describeEmu('sangat (08-sangat §7)', () => {
     const history = await h.admin().get(`/api/v1/admin/groups/${builtIn}/history`);
     expect(history.body.goals).toEqual([expect.objectContaining({ goalId: 'g0001', total: 10, memberCount: 1, status: 'COMPLETED' })]);
     expect((await h.db.doc(`groups/${builtIn}/goals/g0001/members/u_m1`).get()).get('contribution')).toBe(10);
+  });
+
+  it('the creator deletes a group with members in it: gone for everyone (CG8, S-22a, owner 2026-12-06)', async () => {
+    await createProfile(h, 'creator');
+    const { id, code } = await customGroup(h, 'creator');
+    await h.as('m1').post('/api/v1/sangat/join', { code });
+    await h.as('m2').post('/api/v1/sangat/join', { code });
+    await h.as('m1').post('/api/v1/sangat/contributions', { items: [japji(1)] });
+    expect((await h.as('creator').del(`/api/v1/sangat/groups/${id}`)).body).toEqual({ result: 'GROUP_DELETED', groupId: id });
+    expect((await h.db.doc(`groups/${id}`).get()).exists).toBe(false);
+    for (const u of ['creator', 'm1', 'm2']) {
+      expect((await h.as(u).get('/api/v1/sangat/groups/mine')).body.groups).toEqual([]);
+    }
+    expect((await h.as('m1').get(`/api/v1/sangat/groups/${id}`)).body.error.code).toBe('GROUP_NOT_FOUND');
+    expect((await h.as('m3').post('/api/v1/sangat/join', { code })).body.error.code).toBe('CODE_INVALID');
+    expect((await h.db.doc(`contributions/u_m1_${uuid(1)}`).get()).get('groupIds')).toEqual([]);
+  });
+
+  it('a custom group that meets its target starts again the next day with every member (CG6, S-17a, owner 2026-12-05)', async () => {
+    await createProfile(h, 'creator', { email: 'c@example.com', name: 'Gurdev Singh' });
+    const { id, code } = await customGroup(h, 'creator', { type: 'BANI', baniId: 'JAPJ', target: 3, endDay: '2026-10-17' });
+    await h.as('m1').post('/api/v1/sangat/join', { code });
+    await h.as('m2').post('/api/v1/sangat/join', { code });
+    await h.as('m1').post('/api/v1/sangat/contributions', { items: [japji(1), japji(2)] });
+    await h.as('m2').post('/api/v1/sangat/contributions', { items: [japji(3)] });
+    let g = (await h.as('creator').get(`/api/v1/sangat/groups/${id}`)).body.group;
+    expect(g).toMatchObject({ status: 'ACTIVE', memberCount: 3, goal: { goalId: 'g0001', status: 'COMPLETED', total: 3 } });
+
+    h.clock.set('2026-10-08T18:35:00Z'); // 00:05 IST on the 9th
+    expect(await runSangatRollover(h.db, h.clock.now())).toEqual({ expired: 0, groupsEnded: 0, goalsStarted: 1, groupsReopened: 0 });
+    expect(await runSangatRollover(h.db, h.clock.now())).toEqual({ expired: 0, groupsEnded: 0, goalsStarted: 0, groupsReopened: 0 });
+
+    g = (await h.as('m1').get(`/api/v1/sangat/groups/${id}`)).body.group;
+    // Same bani and target, the same ten days, from today; nobody removed.
+    expect(g).toMatchObject({ status: 'ACTIVE', memberCount: 3 });
+    expect(g.goal).toMatchObject({ goalId: 'g0002', sequence: 2, baniId: 'JAPJ', target: 3, startDay: '2026-10-09', endDay: '2026-10-18', total: 0, status: 'ACTIVE' });
+    expect(g.members.map((m: { status: string; contribution: number }) => [m.status, m.contribution])).toEqual([
+      ['ACTIVE', 0],
+      ['ACTIVE', 0],
+      ['ACTIVE', 0],
+    ]);
+    // The met goal keeps every contribution (history).
+    expect((await h.db.doc(`groups/${id}/goals/g0001/members/u_m1`).get()).get('contribution')).toBe(2);
+    expect((await h.db.doc(`groups/${id}/goals/g0001/members/u_m2`).get()).get('contribution')).toBe(1);
+    // The new goal counts.
+    await h.as('m2').post('/api/v1/sangat/contributions', { items: [japji(4, '2026-10-09T02:00:00Z')] });
+    g = (await h.as('m2').get(`/api/v1/sangat/groups/${id}`)).body.group;
+    expect(g.goal.total).toBe(1);
+    expect(g.members.find((m: { isYou: boolean }) => m.isYou).contribution).toBe(1);
+  });
+
+  it('a custom group ended on its target before 2026-12-05 is reopened with its members', async () => {
+    await createProfile(h, 'creator');
+    const { id, code } = await customGroup(h, 'creator', { type: 'BANI', baniId: 'JAPJ', target: 1, endDay: '2026-10-10' });
+    await h.as('m1').post('/api/v1/sangat/join', { code });
+    await h.as('m1').post('/api/v1/sangat/contributions', { items: [japji(1)] });
+    // As the old rule left it.
+    await h.db.doc(`groups/${id}`).update({ status: 'INACTIVE', endedOn: '2026-10-08', endReason: 'TARGET_MET' });
+    h.clock.set('2026-10-20T18:35:00Z');
+    expect(await runSangatRollover(h.db, h.clock.now())).toEqual({ expired: 0, groupsEnded: 0, goalsStarted: 1, groupsReopened: 1 });
+    expect(await runSangatRollover(h.db, h.clock.now())).toEqual({ expired: 0, groupsEnded: 0, goalsStarted: 0, groupsReopened: 0 });
+    const g = (await h.as('m1').get(`/api/v1/sangat/groups/${id}`)).body.group;
+    expect(g).toMatchObject({ status: 'ACTIVE', endedOn: null, endReason: null, memberCount: 2 });
+    expect(g.goal).toMatchObject({ goalId: 'g0002', startDay: '2026-10-21', endDay: '2026-10-23', target: 1, total: 0 });
+  });
+
+  it('admin adds and removes people in custom and built-in groups (11-admin 4.3a)', async () => {
+    const builtIn = await builtInGroup(h, { type: 'BANI', baniId: 'JAPJ', target: 100, lengthDays: 30 });
+    const creator = await createProfile(h, 'creator', { email: 'c@example.com', name: 'Gurdev Singh' });
+    const person = await createProfile(h, 'p1', { email: 'simran@example.com', name: 'Simran Kaur' });
+    const { id } = await customGroup(h, 'creator');
+
+    // Search: by name (folded) and by email.
+    expect((await h.admin().get('/api/v1/admin/people/search?q=simr')).body.people).toEqual([
+      expect.objectContaining({ profileId: person.profileId, name: 'Simran Kaur' }),
+    ]);
+    expect((await h.admin().get('/api/v1/admin/people/search?q=SIMRAN@example.com')).body.people).toHaveLength(1);
+    expect((await h.admin().get('/api/v1/admin/people/search?q=s')).status).toBe(400);
+
+    for (const gid of [id, builtIn]) {
+      const add = await h.admin().post(`/api/v1/admin/groups/${gid}/members`, { profileId: person.profileId });
+      expect(add.body).toEqual({ result: 'MEMBER_ADDED', groupId: gid, memberKey: `p_${person.profileId}` });
+      expect((await h.admin().post(`/api/v1/admin/groups/${gid}/members`, { profileId: person.profileId })).body.result).toBe('ALREADY_MEMBER');
+    }
+    // The person sees both groups as theirs, and counts in them.
+    const mine = (await h.as('p1').get('/api/v1/sangat/groups/mine')).body.groups.map((g: { groupId: string }) => g.groupId);
+    expect(mine.sort()).toEqual([id, builtIn].sort());
+    expect((await h.as('creator').get(`/api/v1/sangat/groups/${id}`)).body.group.memberCount).toBe(2);
+    const listed = (await h.admin().get(`/api/v1/admin/groups/${id}/members`)).body;
+    expect(listed.members.map((m: { name: string; role: string; status: string }) => [m.name, m.role, m.status])).toEqual([
+      ['Gurdev Singh', 'CREATOR', 'ACTIVE'],
+      ['Simran Kaur', 'MEMBER', 'ACTIVE'],
+    ]);
+    expect(listed.next).toBeNull();
+
+    // Remove: the creator never; the person from both.
+    const noCreator = await h.admin().del(`/api/v1/admin/groups/${id}/members/p_${creator.profileId}`);
+    expect(noCreator.body.error.code).toBe('CREATOR_CANNOT_BE_REMOVED');
+    for (const gid of [id, builtIn]) {
+      expect((await h.admin().del(`/api/v1/admin/groups/${gid}/members/p_${person.profileId}`)).body.result).toBe('MEMBER_REMOVED');
+    }
+    expect((await h.admin().del(`/api/v1/admin/groups/${id}/members/p_${person.profileId}`)).body.error.code).toBe('MEMBER_NOT_FOUND');
+    expect((await h.as('p1').get('/api/v1/sangat/groups/mine')).body.groups).toEqual([]);
+    expect((await h.as('creator').get(`/api/v1/sangat/groups/${id}`)).body.group.memberCount).toBe(1);
+    const actions = (await h.db.collection('adminAudit').get()).docs.map((d) => d.get('action') as string);
+    expect(actions.filter((a) => a === 'ADD_MEMBER')).toHaveLength(2);
+    expect(actions.filter((a) => a === 'REMOVE_MEMBER')).toHaveLength(2);
+
+    // Not into an ended or a disabled group, nor a person who does not exist.
+    await h.db.doc(`groups/${id}`).update({ status: 'INACTIVE' });
+    expect((await h.admin().post(`/api/v1/admin/groups/${id}/members`, { profileId: person.profileId })).body.error.code).toBe('GROUP_INACTIVE');
+    await h.admin().patch(`/api/v1/admin/groups/${builtIn}`, { status: 'DISABLED' });
+    expect((await h.admin().post(`/api/v1/admin/groups/${builtIn}/members`, { profileId: person.profileId })).body.error.code).toBe('GROUP_DISABLED');
+    expect((await h.admin().post(`/api/v1/admin/groups/${builtIn}/members`, { profileId: 'nobody' })).status).toBe(400);
+
+    // The admin deletes a custom group with people in it (4.3a, owner 2026-12-06).
+    const other = await customGroup(h, 'creator');
+    await h.admin().post(`/api/v1/admin/groups/${other.id}/members`, { profileId: person.profileId });
+    const gone = await h.admin().del(`/api/v1/admin/groups/${other.id}`, { confirmName: 'Gill Parivar' });
+    expect(gone.body).toEqual({ result: 'GROUP_DELETED', groupId: other.id });
+    expect((await h.as('p1').get('/api/v1/sangat/groups/mine')).body.groups).toEqual([]);
   });
 
   it('Satsangi joins: once per person per group, never the creator, stop at 5 (SF2, B-10, B-11)', async () => {

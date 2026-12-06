@@ -251,6 +251,10 @@ void main() {
       expect(tester.state<GroupArrivalsState>(find.byType(GroupArrivals)).queued, isEmpty);
       // The globe stays as it was.
       expect(find.bySemanticsLabel(l.sangatGlobeKey('11', '12', '4')), findsOneWidget);
+      // CG6 (2026-12-05): the group stays open and its next goal starts tomorrow, with its members.
+      expect(find.text(l.sangatTargetMetNewGoal), findsOneWidget);
+      expect(find.text(l.sangatNewGoalTomorrow), findsOneWidget);
+      expect(find.text(l.sangatEndedHeading), findsNothing);
       await drain(tester);
     });
   });

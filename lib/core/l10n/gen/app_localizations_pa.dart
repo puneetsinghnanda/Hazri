@@ -3355,6 +3355,11 @@ class LPa extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return 'ਕੀ $group ਸਾਰਿਆਂ ਲਈ ਮਿਟਾਉਣਾ ਹੈ? ਇਸਦੇ $count ਮੈਂਬਰਾਂ ਕੋਲੋਂ ਇਹ ਗਰੁੱਪ, ਇਸਦਾ ਟੀਚਾ ਅਤੇ ਇਤਿਹਾਸ ਹਟ ਜਾਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return '$group ਮਿਟਾਉਣਾ ਹੈ? ਇਹ ਗਰੁੱਪ ਅਤੇ ਇਸ ਵਿੱਚ ਸਭ ਕੁਝ ਹਟਾ ਦਿੰਦਾ ਹੈ।';
   }
@@ -3719,6 +3724,12 @@ class LPa extends L {
   String sangatEndsNewGoal(String date) {
     return 'ਸਮਾਪਤੀ; ਨਵਾਂ ਟੀਚਾ $date ਤੋਂ';
   }
+
+  @override
+  String get sangatTargetMetNewGoal => 'ਟੀਚਾ ਪੂਰਾ · ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ';
+
+  @override
+  String get sangatNewGoalTomorrow => 'ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ';
 
   @override
   String get sangatFigureSangatToday => 'ਅੱਜ ਸੰਗਤ';
