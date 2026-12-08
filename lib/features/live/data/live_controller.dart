@@ -166,8 +166,8 @@ class LiveListener extends Notifier<String?> {
     return p != null && def != null && p.isLooping && p.currentSlug == def.slug && p.isPlaying;
   }
 
-  /// What is loaded for [def], when it is: a test reads it.
-  @visibleForTesting
+  /// What is loaded for [def], when it is: the captions follow it
+  /// (23-live-captions LC14), and a test reads it.
   LivePlayable? get loaded => _loaded;
 
   /// Loads [what] for [def] at [at]. A downloaded recording the player

@@ -125,7 +125,13 @@ export function linesOf(raw: unknown, seconds: number): CaptionLine[] {
 
 /** Gurmukhi letters and signs only: no spaces, dandas, numerals or Latin. */
 export function normalise(s: string): string {
-  return (s.match(/[ਁ-੥ੰ-੿]/g) ?? []).join('');
+  let out = '';
+  for (const c of s) {
+    const n = c.codePointAt(0)!;
+    // The Gurmukhi block, less its digits (U+0A66-U+0A6F); U+0A74 stays.
+    if ((n >= 0x0a01 && n <= 0x0a65) || (n >= 0x0a70 && n <= 0x0a7f)) out += c;
+  }
+  return out;
 }
 
 const BANIS: string[] = Object.values(gurbaniText as Record<string, string>);

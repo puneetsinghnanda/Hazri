@@ -145,3 +145,5 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Editing users' goals, diaries or profiles beyond the group limit.
 - Scheduling an announcement, sending to some people only, or pictures in one.
 - Sending notifications or emails from the website.
+
+- **Captions** (owner, 2026-12-08, `23-live-captions.md`): every version with a recording has a Captions link to its own page: the words pasted or loaded from a .txt or .lrc, Tap to time, each time typed, nudged ±0.1 s, set to now or played from, Shift lines, the style (size, colour, place, next line, dark band), a phone-sized preview of the live page driven by the player, Save, and Done (publish the draft with its captions, or send new captions for the version playing). Every Gurmukhi line is marked ✓, ✗ or — against the app's bani text (LC1).

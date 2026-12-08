@@ -22,6 +22,8 @@ It is **not live streaming** (owner, 2026-12-03). The sound is always played
 from a file on the phone; only the choice of file comes from the server.
 LS1a stands: the sangat is live, the audio is on the phone.
 
+Since 2026-12-08 an uploaded recording can carry captions: `23-live-captions.md`.
+
 ## 2. Rules
 
 ### What the phone holds

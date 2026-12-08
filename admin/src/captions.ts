@@ -178,7 +178,7 @@ export async function captionsPage(
             <h3 style="margin:0">Lines</h3>
             <span class="row small" style="align-items:center">Shift lines from #<input id="cap-shiftfrom" type="number" min="1" value="1" style="width:64px"> by <input id="cap-shiftby" type="number" step="0.1" value="0.5" style="width:72px"> s <button id="cap-shift" class="quiet">Shift</button></span>
           </div>
-          <table style="margin-top:8px"><thead><tr><th>#</th><th>Starts</th><th></th><th>Words</th><th></th></tr></thead><tbody id="cap-rows"></tbody></table>
+          <table style="margin-top:8px"><thead><tr><th>#</th><th>Starts, then the words</th></tr></thead><tbody id="cap-rows"></tbody></table>
           <p><button id="cap-add" class="quiet">Add a line</button></p>
         </div>
       </div>
@@ -252,11 +252,19 @@ export async function captionsPage(
     rows.innerHTML = lines
       .map(
         (l, i) => `<tr data-i="${i}">
-          <td class="muted">${i + 1}</td>
-          <td style="white-space:nowrap"><input data-t="${i}" value="${esc(clock(l.t))}" placeholder="—" style="width:76px${l.t == null ? ';border-color:var(--danger)' : ''}"></td>
-          <td style="white-space:nowrap"><button class="quiet" data-nudge="${i}:-0.1" title="0.1 s earlier">−0.1</button> <button class="quiet" data-nudge="${i}:0.1" title="0.1 s later">+0.1</button> <button class="quiet" data-now="${i}" title="The player's time now">Now</button> <button class="quiet" data-play="${i}" title="Play from a second before">▶</button></td>
-          <td style="width:100%"><input data-text="${i}" value="${esc(l.text)}" placeholder="(pause)" style="width:100%;font-size:16px"></td>
-          <td style="white-space:nowrap">${mark(l.check)} <button class="quiet" data-del="${i}" title="Remove this line">✕</button></td>
+          <td class="muted" style="width:28px">${i + 1}</td>
+          <td>
+            <div class="row" style="align-items:center;gap:6px">
+              <input data-t="${i}" value="${esc(clock(l.t))}" placeholder="—" style="width:76px${l.t == null ? ';border-color:var(--danger)' : ''}">
+              <button class="quiet" style="padding:4px 10px" data-nudge="${i}:-0.1" title="0.1 s earlier">−0.1</button>
+              <button class="quiet" style="padding:4px 10px" data-nudge="${i}:0.1" title="0.1 s later">+0.1</button>
+              <button class="quiet" style="padding:4px 10px" data-now="${i}" title="The player's time now">Now</button>
+              <button class="quiet" style="padding:4px 10px" data-play="${i}" title="Play from a second before">▶</button>
+              <span style="margin-left:auto">${mark(l.check)}</span>
+              <button class="quiet" style="padding:4px 10px" data-del="${i}" title="Remove this line">✕</button>
+            </div>
+            <input data-text="${i}" value="${esc(l.text)}" placeholder="(pause)" style="width:100%;font-size:17px;margin-top:6px">
+          </td>
         </tr>`,
       )
       .join('');

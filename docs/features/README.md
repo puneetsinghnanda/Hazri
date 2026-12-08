@@ -25,6 +25,7 @@ behaviour has to survive.
 | 17 | In-app updates (option B, built 2026-11-29) | [`17-app-updates.md`](17-app-updates.md) |
 | 18 | Rate the app (4 asks, built 2026-11-29) | [`18-rate-app.md`](18-rate-app.md) |
 | 22 | Noor, the Sangat guide (built 2026-12-04) | [`22-noor.md`](22-noor.md) |
+| 23 | Live captions: words in step with a live group's recording (built 2026-12-08) | [`23-live-captions.md`](23-live-captions.md) |
 
 `00-platform.md` holds what they all share: the backend, the data model, and
 the testing rule that comes out of how this went wrong.

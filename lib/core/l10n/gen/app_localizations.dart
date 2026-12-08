@@ -8389,7 +8389,7 @@ abstract class L {
   /// Privacy screen, 21-live-audio LA16
   ///
   /// In en, this message translates to:
-  /// **'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone'**
+  /// **'A live group\'s new recording and its captions, when Hazri publishes them: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone'**
   String get privacyPhoneLiveAudio;
 
   /// Privacy screen, 21-live-audio LA16

@@ -925,6 +925,12 @@ Designed 2026-11-17 and 2026-11-18 with the owner; **built 2026-11-18**.
   own Chaupai Sahib, each looped with its seam crossfaded into the file.
 - **Adds two lines to §8**: a listening mark every five minutes while a live
   page plays, and what joining shows, with a profile only.
+- **Captions** (owner, 2026-12-08, `23-live-captions.md`): an uploaded
+  recording can carry timed words, written, tapped to time, corrected, styled
+  and previewed on the admin website's Captions page. Done publishes them as a
+  second file beside the recording, and the live page shows the line being
+  said in step with the voice. Every Gurmukhi line is checked against the
+  app's own bani text (LC1, which amends CLAUDE.md rule 3 for this feature).
 
 ---
 
@@ -1062,7 +1068,7 @@ sends nothing without a profile. The closed list for Phase 2:
 | **The leaderboards** | With a profile | Shown to every Hazri user on the boards a player has scored on: the profile's first name, the initial of its last name, its city and the points. Nothing else about the profile |
 | **A recitation download** | Once, when Sukhmani Sahib is first played or on the first Wi-Fi (added 2026-11-19) | A plain request for the file from the Hazri website (`/audio/sukhmani-sahib.ogg`), with nothing about the person; like any web request it carries the phone's IP address. Checked against its SHA-256 and kept on the phone |
 | **A listening mark** | With a profile, every five minutes while a live group's page plays (added 2026-11-18, `15-live-sangat.md` LS15) | The group; the server takes the city from the profile. It counts the listener for 24 hours and adds five minutes to the sangat's. Minutes listened are counted on the phone and never sent |
-| **A live recording download** | When the admin publishes a new recording for a live group (added 2026-12-03, `21-live-audio.md` LA6, LA16) | A plain request for the file from the project's Firebase Storage (`firebasestorage.googleapis.com`), with nothing about the person; like any web request it carries the phone's IP address. Every phone, with or without a profile. Checked against its SHA-256 and kept on the phone |
+| **A live recording download** | When the admin publishes a new recording for a live group, or its captions (added 2026-12-03, `21-live-audio.md` LA6, LA16; captions 2026-12-08, `23-live-captions.md` LC19) | A plain request for the file, and for its caption file when it has one, from the project's Firebase Storage (`firebasestorage.googleapis.com`), with nothing about the person; like any web request it carries the phone's IP address. Every phone, with or without a profile. Each checked against its SHA-256 and kept on the phone |
 | **A live recording downloaded** | With a profile, once per recording, after the download is checked (added 2026-12-03, LA11) | The group and the recording's version number; the admin sees only how many phones have it |
 | **Joining a live group** | With a profile, when the reader joins one | Shown to everybody on that group's page: the first name, the initial of the last name, the city, and the minutes there this month (LS8, LS9) |
 | **An update check and the rating card** | Install from Google Play only (added 2026-11-29, `17-app-updates.md`, `18-rate-app.md`) | Nothing by Hazri. The check, the download and the rating card are between the phone and the Play Store app, as Play's own updates are; Hazri is never told a rating or whether one was written |

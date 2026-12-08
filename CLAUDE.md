@@ -36,7 +36,10 @@ git history and is not a reference.
    would be (owner, 2026-10-21; `docs/features/13-saakhi.md` SK2). Every line of Gurbani and
    every meaning in the app comes from `content/source/` through
    `tools/content_pipeline/build_content_db.py`. Nothing Gurbani-related is
-   typed into Dart.
+   typed into Dart. **One exception** (owner, 2026-12-08): a live group's
+   captions are typed or pasted by the owner on the admin website, and every
+   Gurmukhi line is checked against `content/source/` before it goes out
+   (`docs/features/23-live-captions.md` LC1).
 4. **No ad SDKs, no third-party tracking or attribution SDKs, no login,
    ever.** Phase 1 goes further: it makes no network requests at all and
    `INTERNET` is removed from the merged manifest. **Phase 2 restores

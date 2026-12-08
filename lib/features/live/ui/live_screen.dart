@@ -20,6 +20,7 @@ import '../../quiz/ui/quiz_widgets.dart' show cityName;
 import '../../simran/data/simran_controller.dart';
 import '../data/live_controller.dart';
 import '../domain/live_group.dart';
+import 'live_captions_view.dart';
 import 'live_cards.dart';
 import 'live_scene.dart';
 import '../../noor/ui/noor_spot.dart';
@@ -267,6 +268,9 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
               ),
             ),
           ),
+          // 23-live-captions: the words in step with the voice, hidden while
+          // sitting (LC16).
+          if (!sittingNow) LiveCaptionsView(def: def),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),

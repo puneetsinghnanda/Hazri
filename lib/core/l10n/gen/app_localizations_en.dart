@@ -4807,7 +4807,7 @@ class LEn extends L {
 
   @override
   String get privacyPhoneLiveAudio =>
-      'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone';
+      'A live group\'s new recording and its captions, when Hazri publishes them: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone';
 
   @override
   String get privacyProfileLiveAudio =>

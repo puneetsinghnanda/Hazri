@@ -13,6 +13,7 @@ import '../../../core/backend/api_exception.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../audio/data/recitation_downloads.dart' show AccumulatorSink;
 import '../../profile/data/profile_controller.dart';
+import '../domain/live_captions.dart';
 import '../domain/live_group.dart';
 
 /// Where a live group's downloaded recording is kept (21-live-audio LA1).
@@ -30,7 +31,14 @@ final liveAudioHttpProvider = Provider<http.Client>((ref) => http.Client());
 /// A live group's downloaded recording, kept and checked (LA1, LA9).
 @immutable
 class KeptLiveAudio {
-  const KeptLiveAudio({required this.version, required this.path, required this.length, this.reported = false});
+  const KeptLiveAudio({
+    required this.version,
+    required this.path,
+    required this.length,
+    this.reported = false,
+    this.captionsRev,
+    this.captionsPath,
+  });
 
   final int version;
   final String path;
@@ -39,11 +47,37 @@ class KeptLiveAudio {
   /// The server has counted this phone for it (LA11).
   final bool reported;
 
-  KeptLiveAudio copyWith({bool? reported}) =>
-      KeptLiveAudio(version: version, path: path, length: length, reported: reported ?? this.reported);
+  /// Its caption file, checked and kept (23-live-captions LC13), or null.
+  final int? captionsRev;
+  final String? captionsPath;
 
-  Map<String, Object?> toJson() =>
-      {'version': version, 'path': path, 'lengthMs': length.inMilliseconds, 'reported': reported};
+  KeptLiveAudio copyWith({bool? reported}) => KeptLiveAudio(
+        version: version,
+        path: path,
+        length: length,
+        reported: reported ?? this.reported,
+        captionsRev: captionsRev,
+        captionsPath: captionsPath,
+      );
+
+  /// The same recording with [rev]'s caption file at [path], or none.
+  KeptLiveAudio withCaptions(int? rev, String? path) => KeptLiveAudio(
+        version: version,
+        path: this.path,
+        length: length,
+        reported: reported,
+        captionsRev: path == null ? null : rev,
+        captionsPath: path,
+      );
+
+  Map<String, Object?> toJson() => {
+        'version': version,
+        'path': path,
+        'lengthMs': length.inMilliseconds,
+        'reported': reported,
+        if (captionsPath != null) 'captionsRev': captionsRev,
+        if (captionsPath != null) 'captionsPath': captionsPath,
+      };
 
   static KeptLiveAudio? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -51,7 +85,17 @@ class KeptLiveAudio {
     final p = j['path'];
     final ms = j['lengthMs'];
     if (v is! int || p is! String || ms is! int || ms <= 0) return null;
-    return KeptLiveAudio(version: v, path: p, length: Duration(milliseconds: ms), reported: j['reported'] == true);
+    final cRev = j['captionsRev'];
+    final cPath = j['captionsPath'];
+    final captioned = cRev is int && cPath is String;
+    return KeptLiveAudio(
+      version: v,
+      path: p,
+      length: Duration(milliseconds: ms),
+      reported: j['reported'] == true,
+      captionsRev: captioned ? cRev : null,
+      captionsPath: captioned ? cPath : null,
+    );
   }
 }
 
@@ -142,7 +186,10 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
   /// or removed recording goes at the first check after it stops sounding.
   Future<void> _sweep() async {
     final dir = await ref.read(liveAudioDirProvider.future);
-    final keep = {for (final k in state.values) k.path, if (inUse != null) inUse!};
+    final keep = {
+      for (final k in state.values) ...[k.path, ?k.captionsPath],
+      if (inUse != null) inUse!,
+    };
     for (final f in dir.listSync().whereType<File>()) {
       if (!keep.contains(f.path) && !f.path.endsWith('.part')) _delete(f.path);
     }
@@ -169,7 +216,9 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
           continue;
         }
         if (have != null && have.version == want.version && File(have.path).existsSync()) {
-          if (!have.reported) await _report(def.id, have);
+          await _syncCaptions(def.id, want.captions);
+          final now = state[def.id];
+          if (now != null && !now.reported) await _report(def.id, now);
           continue;
         }
         // Refused twice by the player: not fetched again this session.
@@ -177,22 +226,60 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
         final kept = await _download(def.id, want);
         if (kept == null) continue;
         await _save({...state, def.id: kept});
-        await _report(def.id, kept);
+        // 23-live-captions LC13: the words right after the recording, which
+        // never waits for them.
+        await _syncCaptions(def.id, want.captions);
+        await _report(def.id, state[def.id] ?? kept);
       } on Object catch (e) {
         debugPrint('Hazri: live audio ${def.id} not updated ($e)');
       }
     }
   }
 
+  /// Brings the kept recording's captions in line with [want] (LC12, LC13):
+  /// none deletes them, a new rev is fetched alone, a failure is left for
+  /// the next check with the recording playing on without words.
+  Future<void> _syncCaptions(String groupId, LiveCaptionsInfo? want) async {
+    final have = state[groupId];
+    if (have == null) return;
+    if (want == null) {
+      if (have.captionsPath != null) await _save({...state, groupId: have.withCaptions(null, null)});
+      return;
+    }
+    final path = have.captionsPath;
+    if (have.captionsRev == want.rev && path != null && File(path).existsSync()) return;
+    final name = '$groupId-${have.version}.captions.${want.rev}.json';
+    final got = await _fetch(want.url, want.size, want.sha256, name, what: '$groupId v${have.version} captions ${want.rev}');
+    if (got == null) return;
+    // LC17: a file this app cannot read is not kept.
+    if (LiveCaptions.parse(File(got).readAsStringSync()) == null) {
+      debugPrint('Hazri: live captions $groupId rev ${want.rev} not readable; none shown');
+      _delete(got);
+      return;
+    }
+    final now = state[groupId];
+    if (now == null || now.version != have.version) {
+      _delete(got);
+      return;
+    }
+    await _save({...state, groupId: now.withCaptions(want.rev, got)});
+  }
+
   /// Fetches [a] to a `.part`, checks its size and SHA-256 (LA9), and only
   /// then gives it its name. Null when it could not be had.
   Future<KeptLiveAudio?> _download(String groupId, LiveAudioInfo a) async {
+    final path = await _fetch(a.url, a.size, a.sha256, '$groupId-${a.version}.ogg', what: '$groupId v${a.version}');
+    return path == null ? null : KeptLiveAudio(version: a.version, path: path, length: a.length);
+  }
+
+  /// [url] to `<dir>/<name>`, by way of a `.part` whose size and SHA-256 must
+  /// be [size] and [sum] (LA9, LC13). The kept path, or null.
+  Future<String?> _fetch(String url, int size, String sum, String name, {required String what}) async {
     final dir = await ref.read(liveAudioDirProvider.future);
-    final name = '$groupId-${a.version}.ogg';
     final part = File('${dir.path}/$name.part');
     IOSink? sink;
     try {
-      final res = await ref.read(liveAudioHttpProvider).send(http.Request('GET', Uri.parse(a.url)));
+      final res = await ref.read(liveAudioHttpProvider).send(http.Request('GET', Uri.parse(url)));
       if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}');
       sink = part.openWrite();
       final digest = AccumulatorSink<Digest>();
@@ -202,18 +289,17 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
         sink.add(chunk);
         hasher.add(chunk);
         received += chunk.length;
-        if (received > a.size) throw StateError('longer than ${a.size}');
+        if (received > size) throw StateError('longer than $size');
       }
       await sink.close();
       sink = null;
       hasher.close();
-      if (received != a.size) throw StateError('size $received, not ${a.size}');
-      final sum = digest.events.single.toString();
-      if (sum != a.sha256) throw StateError('checksum $sum');
-      final kept = part.renameSync('${dir.path}/$name');
-      return KeptLiveAudio(version: a.version, path: kept.path, length: a.length);
+      if (received != size) throw StateError('size $received, not $size');
+      final got = digest.events.single.toString();
+      if (got != sum) throw StateError('checksum $got');
+      return part.renameSync('${dir.path}/$name').path;
     } on Object catch (e) {
-      debugPrint('Hazri: live audio $groupId v${a.version} not downloaded ($e)');
+      debugPrint('Hazri: live audio $what not downloaded ($e)');
       return null;
     } finally {
       await sink?.close();
@@ -241,3 +327,18 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
     if (now != null && now.version == k.version) await _save({...state, groupId: now.copyWith(reported: true)});
   }
 }
+
+/// A kept caption file, read once per path (23-live-captions LC14). Null
+/// when it is gone or unreadable: the page then shows no words (LC17).
+final liveCaptionsFileProvider = Provider.family<LiveCaptions?, String>((ref, path) {
+  try {
+    final f = File(path);
+    if (!f.existsSync()) return null;
+    final c = LiveCaptions.parse(f.readAsStringSync());
+    if (c == null) debugPrint('Hazri: live captions at $path not readable; none shown');
+    return c;
+  } on Object catch (e) {
+    debugPrint('Hazri: live captions not read ($e)');
+    return null;
+  }
+});
