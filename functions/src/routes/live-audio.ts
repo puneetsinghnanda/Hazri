@@ -18,6 +18,18 @@ import {
   VersionDoc,
   versionRef,
 } from '../live/audio';
+import {
+  CaptionsFile,
+  captionsFileBytes,
+  captionsPath,
+  checkLine,
+  DEFAULT_STYLE,
+  linesOf,
+  MAX_LINES,
+  noCaptionsHere,
+  sha256Of,
+  styleOf,
+} from '../live/captions';
 import { requireProfile } from '../profile/profile';
 import { addDays, dayIst, toIso } from '../time';
 import { audit } from './admin';
@@ -86,6 +98,10 @@ export function liveAudioRouter(deps: Deps): Router {
                 seconds: v.seconds ?? null,
                 size: v.size ?? null,
                 url: v.fileDeleted ? null : (v.url ?? null),
+                // 23-live-captions: how many lines, and whether phones have them.
+                captionLines: v.captions?.lines.length ?? 0,
+                captionsRev: v.captionsFile?.rev ?? null,
+                captionsDirty: v.captionsDirty === true,
                 downloaded,
                 days,
               };
@@ -147,23 +163,54 @@ export function liveAudioRouter(deps: Deps): Router {
       const n = versionNumber(param(req, 'n'));
       const store = storeOf(deps);
       const now = Timestamp.fromDate(clock.now());
+      // 23-live-captions LC10, LC11: captions saved since the last publish go
+      // out as a new file first, so the version never names a file that is
+      // not there yet.
+      const pre = await versionRef(db, groupId, n).get();
+      if (!pre.exists) throw noVersion();
+      const preDoc = pre.data() as VersionDoc;
+      let captionsFile: CaptionsFile | null = preDoc.captionsFile ?? null;
+      let captionsRev = preDoc.captionsRev ?? 0;
+      const replaced = preDoc.captionsDirty ? (preDoc.captionsFile?.path ?? null) : null;
+      if (preDoc.captionsDirty && preDoc.url && !preDoc.fileDeleted) {
+        const draft = preDoc.captions;
+        if (draft && draft.lines.length) {
+          captionsRev += 1;
+          const path = captionsPath(groupId, n, captionsRev);
+          const bytes = captionsFileBytes(groupId, n, captionsRev, draft);
+          await store.put(path, bytes, 'application/json');
+          captionsFile = { rev: captionsRev, path, url: store.url(path), size: bytes.length, sha256: sha256Of(bytes) };
+        } else {
+          captionsFile = null;
+        }
+      }
       const before = await db.runTransaction(async (tx) => {
         const [g, v] = await Promise.all([tx.get(groupRef(db, groupId)), tx.get(versionRef(db, groupId, n))]);
         if (!v.exists) throw noVersion();
-        const doc = v.data() as VersionDoc;
+        const doc = { ...(v.data() as VersionDoc), captionsFile };
         const audio = audioDtoOf(doc);
         if (!(doc.state === 'draft' || doc.state === 'retired' || doc.state === 'published') || doc.fileDeleted || !audio) {
           throw new ApiError(409, 'NOT_READY', 'This version cannot be published');
         }
         const current = (g.get('current') as number | null | undefined) ?? null;
         if (current !== null && current !== n) tx.update(versionRef(db, groupId, current), { state: 'retired', retiredAt: now });
-        tx.update(v.ref, { state: 'published', publishedAt: now, retiredAt: null });
+        tx.update(v.ref, {
+          state: 'published',
+          publishedAt: doc.state === 'published' ? (doc.publishedAt ?? now) : now,
+          retiredAt: null,
+          captionsFile,
+          captionsRev,
+          captionsDirty: false,
+        });
         tx.set(groupRef(db, groupId), { current: n, audio }, { merge: true });
         return current;
       });
       await invalidateSnapshot(db);
+      // The caption file this one replaced: a phone that still asks for it
+      // finds nothing and asks again at its next check (LC13).
+      if (replaced && replaced !== captionsFile?.path) await store.remove(replaced);
       await deleteOldFiles(db, store, groupId, clock.now());
-      await audit(db, by(res), 'liveAudio.publish', `${groupId}/${n}`, { current: before }, { current: n });
+      await audit(db, by(res), 'liveAudio.publish', `${groupId}/${n}`, { current: before }, { current: n, captionsRev: captionsFile?.rev ?? null });
       res.json({ result: 'PUBLISHED', current: n });
     }),
   );
@@ -211,6 +258,72 @@ export function liveAudioRouter(deps: Deps): Router {
       await ref.delete();
       await audit(db, by(res), 'liveAudio.delete', `${groupId}/${n}`, { fileName: doc.fileName }, null);
       res.json({ result: 'DELETED' });
+    }),
+  );
+
+  // POST /admin/live-audio/check {lines: [text]}: each line found in the
+  // app's bani text, not found, or not Gurmukhi (23-live-captions LC1).
+  r.post(
+    `${P}/check`,
+    h(async (req, res) => {
+      const raw = bodyOf(req).lines;
+      if (!Array.isArray(raw) || raw.length > MAX_LINES) throw Errors.validation({ lines: `A list of at most ${MAX_LINES} lines` });
+      res.json({ checks: raw.map((t) => checkLine(typeof t === 'string' ? t : '')) });
+    }),
+  );
+
+  // GET /admin/live-audio/:id/versions/:n/captions: the version's recording
+  // and its captions as last saved (LC9).
+  r.get(
+    `${P}/:id/versions/:n/captions`,
+    h(async (req, res) => {
+      const groupId = param(req, 'id');
+      if (!isLiveGroup(groupId)) throw notLive();
+      const n = versionNumber(param(req, 'n'));
+      const v = await versionRef(db, groupId, n).get();
+      if (!v.exists) throw noVersion();
+      const doc = v.data() as VersionDoc;
+      const lines = doc.captions?.lines ?? [];
+      res.json({
+        groupId,
+        version: n,
+        state: doc.state,
+        url: doc.fileDeleted ? null : (doc.url ?? null),
+        seconds: doc.seconds ?? null,
+        fileName: doc.fileName,
+        lines,
+        style: doc.captions?.style ?? DEFAULT_STYLE,
+        checks: lines.map((l) => checkLine(l.text)),
+        savedAt: doc.captions?.savedAt ? toIso(doc.captions.savedAt) : null,
+        publishedRev: doc.captionsFile?.rev ?? null,
+        dirty: doc.captionsDirty === true,
+      });
+    }),
+  );
+
+  // PUT /admin/live-audio/:id/versions/:n/captions {lines, style}: Save
+  // (LC9). Phones get nothing until Done publishes them (LC10).
+  r.put(
+    `${P}/:id/versions/:n/captions`,
+    h(async (req, res) => {
+      const groupId = param(req, 'id');
+      if (!isLiveGroup(groupId)) throw notLive();
+      const n = versionNumber(param(req, 'n'));
+      const ref = versionRef(db, groupId, n);
+      const v = await ref.get();
+      if (!v.exists) throw noVersion();
+      const doc = v.data() as VersionDoc;
+      const playable = doc.state === 'draft' || doc.state === 'published' || doc.state === 'retired';
+      if (!playable || !doc.url || !doc.seconds || doc.fileDeleted) throw noCaptionsHere();
+      const body = bodyOf(req);
+      const lines = linesOf(body.lines, doc.seconds);
+      const style = styleOf(body.style);
+      await ref.update({
+        captions: { lines, style, savedAt: Timestamp.fromDate(clock.now()), savedBy: by(res) },
+        captionsDirty: true,
+      });
+      await audit(db, by(res), 'liveAudio.captions', `${groupId}/${n}`, null, { lines: lines.length, style });
+      res.json({ result: 'SAVED', checks: lines.map((l) => checkLine(l.text)), dirty: true });
     }),
   );
 

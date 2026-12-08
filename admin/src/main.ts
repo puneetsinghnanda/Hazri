@@ -2,6 +2,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { api, ApiError, apiUpload, Bani, Group, Template } from './api';
+import { canLeave, captionsPage } from './captions';
 
 initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY as string,
@@ -831,6 +832,10 @@ interface LiveVersion {
   url: string | null;
   downloaded: number;
   days: { day: string; count: number }[];
+  /** 23-live-captions.md. */
+  captionLines: number;
+  captionsRev: number | null;
+  captionsDirty: boolean;
 }
 
 interface LiveAudioGroup {
@@ -874,9 +879,17 @@ function versionRow(g: LiveAudioGroup, v: LiveVersion): string {
       : '',
     v.state === 'draft' || v.state === 'failed' ? `<button class="quiet" data-delete="${g.groupId}/${v.version}">Delete</button>` : '',
   ].join(' ');
+  // 23-live-captions: the words over the live page, timed to this recording.
+  const captions = v.url && (v.state === 'draft' || v.state === 'published' || v.state === 'retired')
+    ? `<br><a href="#/live-audio/${g.groupId}/${v.version}/captions">Captions</a> <span class="muted small">${
+        v.captionLines === 0
+          ? 'none'
+          : `${v.captionLines} lines${v.state === 'published' ? (v.captionsDirty ? ' · not on phones yet' : v.captionsRev ? ' · on phones' : '') : ''}`
+      }</span>`
+    : '';
   return `<tr><td>${v.version}</td>
     <td>${esc(v.fileName)}<br><span class="muted small">${esc(when(v.uploadedAt))} · ${esc(length(v.seconds))} ${esc(megabytes(v.size))}</span>${player ? `<br>${player}` : ''}</td>
-    <td>${state}${v.publishedAt ? `<br><span class="muted small">Published ${esc(when(v.publishedAt))}</span>` : ''}</td>
+    <td>${state}${v.publishedAt ? `<br><span class="muted small">Published ${esc(when(v.publishedAt))}</span>` : ''}${captions}</td>
     <td>${counted}</td><td>${actions}</td></tr>`;
 }
 
@@ -974,12 +987,22 @@ async function liveAudio(): Promise<void> {
 
 // ------------------------------------------------------------------- routing
 
+let lastHash = location.hash;
+
 async function route(): Promise<void> {
+  // A Captions page with unsaved changes asks first (23-live-captions LC9).
+  if (location.hash !== lastHash && !canLeave()) {
+    history.replaceState(null, '', lastHash);
+    return;
+  }
+  lastHash = location.hash;
   const hash = location.hash || '#/dashboard';
   nav.querySelectorAll('a').forEach((a) => a.classList.toggle('on', hash.startsWith(a.getAttribute('href')!)));
   const m = hash.match(/^#\/groups\/(.+)$/);
+  const cap = hash.match(/^#\/live-audio\/([a-z-]+)\/(\d+)\/captions$/);
   try {
-    if (m) await group(decodeURIComponent(m[1]));
+    if (cap) await captionsPage(app, cap[1], Number(cap[2]), { esc, fail });
+    else if (m) await group(decodeURIComponent(m[1]));
     else if (hash.startsWith('#/groups')) await groups();
     else if (hash.startsWith('#/reports')) await reports();
     else if (hash.startsWith('#/people')) await people();
