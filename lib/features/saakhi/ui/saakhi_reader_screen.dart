@@ -8,6 +8,7 @@ import 'package:just_audio/just_audio.dart';
 import '../../../app/router.dart';
 import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/screen_awake.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../data/saakhi_repository.dart';
 import '../domain/saakhi.dart';
@@ -44,6 +45,9 @@ class SaakhiReaderScreen extends ConsumerStatefulWidget {
 }
 
 class _SaakhiReaderScreenState extends ConsumerState<SaakhiReaderScreen> {
+  /// The screen stays on while the narration plays (13-saakhi SK8a).
+  static const screenAwakeName = 'saakhi';
+
   AudioPlayer? _player;
   String? _loadedAsset;
   StreamSubscription<Duration>? _positionSub;
@@ -57,6 +61,7 @@ class _SaakhiReaderScreenState extends ConsumerState<SaakhiReaderScreen> {
 
   @override
   void dispose() {
+    ScreenAwake.instance.release(screenAwakeName);
     _positionSub?.cancel();
     _stateSub?.cancel();
     _player?.dispose();
@@ -164,6 +169,7 @@ class _SaakhiReaderScreenState extends ConsumerState<SaakhiReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ScreenAwake.instance.set(screenAwakeName, _playing);
     final s = ref.watch(saakhiProvider(widget.id)).value;
     if (s == null) {
       return const Scaffold(backgroundColor: SaakhiColors.night);

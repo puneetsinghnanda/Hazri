@@ -828,6 +828,7 @@ collection: camelCase fields, server timestamps, rules deny all
 | `announcements/{id}`, `.../opens/{profileId}` | Announcements and who opened each | §5.15 |
 | `sangatNotices/{groupId}_{goalId}_{milestone}` | A milestone notice, sent once | §7.2 |
 | `adminAudit/{autoId}` | Every admin change | `11-admin.md` AC5 |
+| `appConfig/counts` | The count base added to the counts phones are shown | §5.17 |
 | `quizSessions/{sessionId}` | One quiz: its five questions, then its choices and points | §5.13 |
 | `quizPlayers/{memberKey}` | A player's own totals, recent questions and daily count | §5.13 |
 | `quizScores/{boardId}_{memberKey}` | A player's score on one board (a period and a topic, or everyone) | §5.13 |
@@ -1550,6 +1551,16 @@ read only by the admin page:
 has sent on it; the sixth in a day is refused (FB6). Ordered by `createdAt`
 alone, so no composite index.
 
+### 5.17 The count base (`11-admin.md` 4.1a, 2026-12-08)
+
+`appConfig/counts`: `{ base, updatedBy, updatedAt }`, written only by
+`PUT /admin/count-base`. `base` is a whole number from 0 to 100,000; while
+the document is missing or holds anything else the server uses 100
+(`COUNT_BASE_DEFAULT`, `functions/src/count-base.ts`). Each instance keeps
+the value a minute. `GET /live` adds it to every group's `listening`
+(`15-live-sangat.md` LS7c) and `GET /presence/globe` to the top-level
+`counted` (`07-simran.md` CT4); nothing stored is changed.
+
 ## 6. The API
 
 One HTTPS Cloud Function, `api` (Express, `asia-south1`), reached through the
@@ -1956,6 +1967,8 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `GET /cities?q=` | `{ cities: [{ id, country, name }] }`: with `q`, the listed cities with a word of the name starting with it, 30 at most; without, the 92 and `zones: [{ id, country }]`, every `tz:` id, for the Add a person form (11-admin 4.4a) |
 | `DELETE /people/{profileId}` | Deletes the person and everything held about them (`11-admin.md` 4.4, 2026-12-02); `{ result: "PROFILE_DELETED", profileId, name, removed }`, `404` when there is none |
 | `GET /banis` | Bani IDs and names for the goal form |
+| `GET /count-base` | `{ base, stored, updatedAt, updatedBy }`, the count base and whether it was ever saved (11-admin 4.1a) |
+| `PUT /count-base` | `{ base }`, 0-100,000: `{ result: "COUNT_BASE_SET", base }`, `400 VALIDATION_ERROR` otherwise |
 
 Errors: `403 NOT_ADMIN`, `404 NOT_FOUND`, `400 VALIDATION_ERROR`, `409 CONFIRM_MISMATCH`.
 

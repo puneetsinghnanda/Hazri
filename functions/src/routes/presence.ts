@@ -2,6 +2,7 @@
 import { gzipSync } from 'node:zlib';
 import { Router } from 'express';
 import { callerUid } from '../auth';
+import { countBase } from '../count-base';
 import { GLOBE_CACHE_SECONDS } from '../config';
 import type { Deps } from '../deps';
 import { ApiError, Errors } from '../errors';
@@ -45,7 +46,11 @@ export function presenceRouter(deps: Deps): Router {
         const snap = await db.doc('presenceSnapshot/current').get();
         if (!snap.exists) throw new ApiError(503, 'GLOBE_NOT_READY', 'The globe has not been built yet');
         const data = snap.data() ?? {};
-        const json = JSON.stringify({ ...data, builtAt: toIso(data.builtAt) });
+        // CT4: the admin's base joins the counted total, so "here today"
+        // (counted less live) carries it; the cities and dots stay real.
+        const base = await countBase(db, nowMs);
+        const counted = typeof data.counted === 'number' ? data.counted : 0;
+        const json = JSON.stringify({ ...data, counted: counted + base, builtAt: toIso(data.builtAt) });
         cache = { at: nowMs, json, gzip: gzipSync(json) };
       }
       res.setHeader('Content-Type', 'application/json; charset=utf-8');

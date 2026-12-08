@@ -4,6 +4,7 @@ import { deleteProfile } from '../profile/delete';
 import { Router } from 'express';
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { AggregateField, FieldPath, FieldValue, Timestamp } from 'firebase-admin/firestore';
+import { COUNT_BASE_DEFAULT, COUNT_BASE_DOC, COUNT_BASE_MAX, forgetCountBase, validCountBase } from '../count-base';
 import { CUSTOM_GROUP_MAX_MEMBERS, CUSTOM_GROUPS_ACTIVE_DEFAULT, GROUP_LIMIT_MAX, GROUP_LIMIT_MIN } from '../config';
 import type { Deps, VerifiedToken } from '../deps';
 import { ApiError, Errors } from '../errors';
@@ -117,6 +118,36 @@ export function adminRouter(deps: Deps): Router {
         sangatPaathToday: paath.data().n ?? 0,
         openReports: openReports.data().count,
       });
+    }),
+  );
+
+  // 4.1a The count base (owner, 2026-12-08): the number added to every live
+  // group's "listening" and to the Simran tab's "here today" on the phones.
+  r.get(
+    `${P}/count-base`,
+    h(async (_req, res) => {
+      const snap = await db.doc(COUNT_BASE_DOC).get();
+      const v = snap.get('base');
+      res.json({
+        base: validCountBase(v) ? v : COUNT_BASE_DEFAULT,
+        stored: snap.exists,
+        updatedAt: toIso(snap.get('updatedAt')),
+        updatedBy: (snap.get('updatedBy') as string | undefined) ?? null,
+      });
+    }),
+  );
+
+  r.put(
+    `${P}/count-base`,
+    h(async (req, res) => {
+      const base = bodyOf(req).base;
+      if (!validCountBase(base)) throw Errors.validation({ base: `base must be a whole number from 0 to ${COUNT_BASE_MAX}` });
+      const ref = db.doc(COUNT_BASE_DOC);
+      const before = await ref.get();
+      await ref.set({ base, updatedBy: by(res), updatedAt: FieldValue.serverTimestamp() });
+      await audit(db, by(res), 'SET_COUNT_BASE', COUNT_BASE_DOC, before.exists ? { base: before.get('base') } : null, { base });
+      forgetCountBase();
+      res.json({ result: 'COUNT_BASE_SET', base });
     }),
   );
 

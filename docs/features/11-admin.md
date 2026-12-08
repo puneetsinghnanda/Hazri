@@ -48,6 +48,17 @@ the owner.
 | Active custom groups | `groups` with `kind` `CUSTOM` and `status` `ACTIVE` |
 | Built-in groups | Each with member count, current goal, total and percentage |
 | Sangat paath today | Contributions counted today (IST) across all groups |
+
+### 4.1a The count base (owner, 2026-12-08)
+
+A card on the dashboard, **Count base**: one whole number, 0 to 100,000, and
+Save. It is added to every live group's listening count
+(`15-live-sangat.md` LS7c) and to the Simran tab's here today
+(`07-simran.md` CT4) on every phone, so the owner can raise it from time to
+time without a release. Until it is saved the server uses 100. Kept in
+`appConfig/counts` (ARCHITECTURE §5.17), written to `adminAudit` like every
+change; each server instance reads it at most once a minute, so phones see a
+new value within about two minutes. The dashboard's own figures stay real.
 | Open reports | `groupReports` with `status` `OPEN` |
 
 Figures are counted with `count()` aggregations when the page opens and when the admin presses Refresh. Nothing polls.

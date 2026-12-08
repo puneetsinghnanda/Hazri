@@ -181,6 +181,7 @@ describeEmu('presence (07-simran §6)', () => {
 
   it('globe: 503 before the first build; counts across a day change; built twice is the same (G-7, G-14)', async () => {
     expect((await h.as('x').get('/api/v1/presence/globe')).body.error.code).toBe('GLOBE_NOT_READY');
+    await h.db.doc('appConfig/counts').set({ base: 0 });
     await createProfile(h, 'a', { email: 'a@example.com', cityId: 'new_delhi' });
     await createProfile(h, 'b', { email: 'b@example.com', cityId: 'new_delhi' });
     await createProfile(h, 'c', { email: 'c@example.com', cityId: 'amritsar' });

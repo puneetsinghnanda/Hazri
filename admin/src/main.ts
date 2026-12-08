@@ -76,8 +76,45 @@ async function dashboard(): Promise<void> {
     <div class="card"><h3>New profiles per day, last 30 days</h3>
       <div class="bars">${d.newProfilesPerDay.map((p) => `<div title="${esc(p.day)}: ${p.count}" style="height:${(p.count / max) * 100}%"></div>`).join('')}</div>
     </div>
+    <div class="card" id="count-base"><p class="muted">Reading the count base…</p></div>
     <div class="card"><h3>Built-in groups</h3>${groupTable(d.builtInGroups)}</div>`);
   document.getElementById('refresh')!.onclick = () => dashboard().catch(fail);
+  await countBaseCard();
+}
+
+// 4.1a The count base (owner, 2026-12-08): added to every live group's
+// "listening" and to the Simran tab's "here today" on the phones.
+interface CountBase {
+  base: number;
+  stored: boolean;
+  updatedAt: string | null;
+  updatedBy: string | null;
+}
+
+async function countBaseCard(): Promise<void> {
+  const box = document.getElementById('count-base');
+  if (!box) return;
+  const c = await api<CountBase>('GET', '/count-base');
+  box.innerHTML = `
+    <h3>Count base</h3>
+    <p class="muted">Added to the real count of every live group's “listening” and to the Simran tab's “here today”.
+      Phones show the new number within about two minutes.</p>
+    <div class="row">
+      <input id="cb-value" type="number" min="0" max="100000" step="1" value="${c.base}" style="width:8em">
+      <button id="cb-save">Save</button>
+      <span id="cb-note" class="muted">${c.stored ? `Set${c.updatedAt ? ` ${esc(new Date(c.updatedAt).toLocaleString('en-IN'))}` : ''}${c.updatedBy ? ` by ${esc(c.updatedBy)}` : ''}` : 'Not set yet: the default is used'}</span>
+    </div>`;
+  document.getElementById('cb-save')!.onclick = async () => {
+    const input = document.getElementById('cb-value') as HTMLInputElement;
+    const base = Number(input.value);
+    const note = document.getElementById('cb-note')!;
+    try {
+      await api('PUT', '/count-base', { base });
+      note.textContent = `Saved: ${base.toLocaleString('en-IN')}`;
+    } catch (e) {
+      fail(e);
+    }
+  };
 }
 
 const fig = (n: number, label: string) => `<div class="card fig"><b>${n.toLocaleString('en-IN')}</b><span>${esc(label)}</span></div>`;

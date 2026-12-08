@@ -9,6 +9,7 @@
 import { FieldValue, Firestore, Timestamp } from 'firebase-admin/firestore';
 import { Router } from 'express';
 import { callerUid } from '../auth';
+import { countBase } from '../count-base';
 import type { Deps } from '../deps';
 import { ApiError } from '../errors';
 import { h, param } from '../http';
@@ -93,7 +94,7 @@ export function liveRouter(deps: Deps): Router {
     h(async (_req, res) => {
       const uid = callerUid(res);
       const now = clock.now();
-      const snap = await readSnapshot(db, now);
+      const [snap, base] = await Promise.all([readSnapshot(db, now), countBase(db, now.getTime())]);
       const profileId = await ownerProfileId(db, uid);
       const mine: Record<string, { joined: boolean; myMinutesMonth: number; youCounted: boolean }> = {};
       if (profileId) {
@@ -121,6 +122,8 @@ export function liveRouter(deps: Deps): Router {
         groups: LIVE_GROUPS.map((id) => ({
           id,
           ...snap.groups[id],
+          // LS7c: the admin's base is added to the real count on the way out.
+          listening: (snap.groups[id]?.listening ?? 0) + base,
           // "Joined from" shows only the last day's joins (owner, 2026-11-19),
           // so old names do not sit there when nobody is listening.
           joins: (snap.groups[id]?.joins ?? []).filter((j) => now.getTime() - Date.parse(j.at) < JOINS_SHOWN_SECONDS * 1000),

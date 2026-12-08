@@ -153,7 +153,8 @@ points. Its screens are designs 113-119.
 owner's recordings, Chaupai Sahib from the app's own recitation) bundled in
 `assets/live/` with the seam crossfaded into each file by
 `tools/live/build_loops.py`, and played on repeat at `(seconds since 00:00
-IST) mod length` on every phone; real listening counts and joins from
+IST) mod length` on every phone; listening counts (the real count plus the
+admin's count base, 100 by default since 2026-12-08, LS7c) and joins from
 `functions/src/routes/live.ts` (ARCHITECTURE §5.14, §6.8); minutes listened
 counted on the phone (`user.db` schema 8, `live_listening`); the Sangat tab
 as two tabs, Discover and My groups. It added the listening mark and "joined

@@ -95,6 +95,12 @@ every phone is at the same second. It plays on with the screen locked, like a
 recitation, and stops when you leave the page, press pause or the sleep
 timer runs out. It needs no connection.
 
+**LS6a. The screen stays on** (owner, 2026-12-08) while the group plays on
+its page, and may sleep again once the sound is paused, the sleep timer stops
+it, or you leave the page. It is held under its own name in `ScreenAwake`
+(`lib/core/platform/screen_awake.dart`), so a sitting that ends inside the
+page does not switch it off while the group still plays.
+
 **LS7. Listening count** (`liveListening`): people who had a live group's
 page playing in the last **24 hours** (owner, 2026-11-19; it was ten
 minutes), counted by the server (§8) and shown as a number, never as names.
@@ -113,6 +119,14 @@ listened, with or without a profile and joined or not. Once the server's
 count holds you (`youCounted`) the phone stops adding you, so you are never
 counted twice. When you listened is kept on the phone (`live_heard_v1`) and
 never sent.
+
+**LS7c. The count base** (owner, 2026-12-08). Every phone is shown the
+listening count plus a base the owner sets on the admin website
+(`11-admin.md` 4.1a), 100 until it is changed, so a new reader does not find
+a group with one or two in it. The server adds it as `GET /live` answers;
+`liveSnapshot`, the cities and the admin's own figures stay the real counts.
+The same base is added to the Simran tab's here today (`07-simran.md` CT4).
+A change reaches phones within about two minutes and needs no release.
 
 **LS7a. Minutes listened** (owner, 2026-11-18). Every minute a live group's
 page plays is counted, for you and for the sangat. Yours are counted on the
