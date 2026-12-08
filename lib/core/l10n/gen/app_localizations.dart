@@ -5950,6 +5950,12 @@ abstract class L {
   /// **'Leave {group}? What you contributed stays in its total.'**
   String sangatLeaveConfirm(String group);
 
+  /// No description provided for @sangatDeleteConfirmMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {group} for everyone? Its {count} members lose it, with its goal and history. This cannot be undone.'**
+  String sangatDeleteConfirmMembers(String group, String count);
+
   /// No description provided for @sangatDeleteConfirm.
   ///
   /// In en, this message translates to:
@@ -6567,6 +6573,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Ends; new goal starts {date}'**
   String sangatEndsNewGoal(String date);
+
+  /// No description provided for @sangatTargetMetNewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Target met · new goal tomorrow'**
+  String get sangatTargetMetNewGoal;
+
+  /// No description provided for @sangatNewGoalTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal starts tomorrow'**
+  String get sangatNewGoalTomorrow;
 
   /// No description provided for @sangatFigureSangatToday.
   ///

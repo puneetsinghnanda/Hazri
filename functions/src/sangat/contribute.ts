@@ -3,7 +3,6 @@
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore';
 import { FieldPath, FieldValue } from 'firebase-admin/firestore';
 import { BUILT_IN_SHARDS } from '../config';
-import { dayIst } from '../time';
 import { amountFor, capDocId, contributionDocId, countDecision, groupDayOf, OutboxItem } from './counting';
 import type { GoalDoc, GroupDoc, MemberDoc } from './model';
 
@@ -27,7 +26,7 @@ interface Target {
  * one for a bani, its minutes for Naam Simran (CT1). Shard for built-in, goal
  * for custom (§6.4).
  */
-function bumpGoal(tx: Transaction, t: Target, day: string, delta: number, rand: Rand, now: Date): void {
+function bumpGoal(tx: Transaction, t: Target, day: string, delta: number, rand: Rand): void {
   const inc = FieldValue.increment(delta);
   if (t.group.kind === 'BUILT_IN') {
     const shard = t.goalRef.collection('shards').doc(String(rand(BUILT_IN_SHARDS)));
@@ -38,7 +37,9 @@ function bumpGoal(tx: Transaction, t: Target, day: string, delta: number, rand: 
   if (!completes) {
     tx.update(t.goalRef, new FieldPath('total'), inc, new FieldPath('dayTotals', day), inc);
   } else {
-    // CG6: a custom group is inactive at once when its target is met.
+    // CG6 (owner, 2026-12-05): the goal is met at once and nothing more counts
+    // toward it (CT7); the group stays active with its members, and the
+    // rollover starts the next goal with the same settings the next group day.
     tx.update(
       t.goalRef,
       new FieldPath('total'),
@@ -50,12 +51,6 @@ function bumpGoal(tx: Transaction, t: Target, day: string, delta: number, rand: 
       new FieldPath('completedAt'),
       FieldValue.serverTimestamp(),
     );
-    tx.update(t.groupRef, {
-      status: 'INACTIVE',
-      endedOn: dayIst(now),
-      endReason: 'TARGET_MET',
-      updatedAt: FieldValue.serverTimestamp(),
-    });
   }
 }
 
@@ -153,7 +148,7 @@ export async function processItem(
   db: Firestore,
   contributor: Contributor,
   item: OutboxItem,
-  now: Date,
+  _now: Date,
   rand: Rand = defaultRand,
 ): Promise<ProcessOutcome> {
   const { memberKey, cityId } = contributor;
@@ -185,7 +180,7 @@ export async function processItem(
         const d = countDecision({ item, day, group: t.group, goal: t.goal, member: t.member, diaryCount: caps.get(t.groupId) ?? 0 });
         if (!d.counts) continue;
         const amount = amountFor(item, t.goal);
-        bumpGoal(tx, t, day, amount, rand, now);
+        bumpGoal(tx, t, day, amount, rand);
         bumpMember(tx, t, amount, day, cityId);
         if (t.capRef) {
           tx.set(
@@ -258,7 +253,7 @@ export async function processItem(
         t.goal,
       );
       if (amount === 0) continue;
-      bumpGoal(tx, t, cDay, -amount, rand, now);
+      bumpGoal(tx, t, cDay, -amount, rand);
       bumpMember(tx, t, -amount, cDay, cityId);
       if (t.capRef) tx.set(t.capRef, { diaryCount: FieldValue.increment(-1) }, { merge: true });
     }

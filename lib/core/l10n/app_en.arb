@@ -1900,6 +1900,17 @@
       }
     }
   },
+  "sangatDeleteConfirmMembers": "Delete {group} for everyone? Its {count} members lose it, with its goal and history. This cannot be undone.",
+  "@sangatDeleteConfirmMembers": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "sangatDeleteConfirm": "Delete {group}? This removes it and everything in it.",
   "@sangatDeleteConfirm": {
     "placeholders": {
@@ -2198,6 +2209,8 @@
       }
     }
   },
+  "sangatTargetMetNewGoal": "Target met · new goal tomorrow",
+  "sangatNewGoalTomorrow": "New goal starts tomorrow",
   "sangatFigureSangatToday": "Sangat today",
   "sangatFigureYoursToday": "Yours today",
   "sangatFigureYoursGoal": "Yours toward the goal",

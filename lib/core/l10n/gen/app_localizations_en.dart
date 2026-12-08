@@ -3360,6 +3360,11 @@ class LEn extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return 'Delete $group for everyone? Its $count members lose it, with its goal and history. This cannot be undone.';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return 'Delete $group? This removes it and everything in it.';
   }
@@ -3730,6 +3735,12 @@ class LEn extends L {
   String sangatEndsNewGoal(String date) {
     return 'Ends; new goal starts $date';
   }
+
+  @override
+  String get sangatTargetMetNewGoal => 'Target met · new goal tomorrow';
+
+  @override
+  String get sangatNewGoalTomorrow => 'New goal starts tomorrow';
 
   @override
   String get sangatFigureSangatToday => 'Sangat today';

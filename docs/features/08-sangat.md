@@ -27,7 +27,7 @@ A Sangat group is a set of people working together toward one shared goal with a
 | K4 | Creating a custom group needs a profile; joining one does not | 4.2, 4.3 |
 | K5 | Custom groups are private, joined by invite link or code, with no approval | 4.3, 4.4 |
 | K6 | Each group has one goal for its whole life: one bani, or minutes of Naam Simran, with a target and an end date of at most 365 days | 4.2, 4.5 |
-| K7 | A group becomes inactive when its target is met or its end date passes, and keeps its history | 4.2 |
+| K7 | A custom group becomes inactive when its end date passes, and keeps its history; when its target is met it starts again the next day with the same members (owner, 2026-12-05) | 4.2 |
 | K8 | A creator may have 5 active custom groups; support can raise it | 4.2, `11-admin.md` |
 | K9 | Invites are shared through any app with a link and a code; the code lasts 30 days; installing from the link joins automatically | 4.4 |
 | K10 | Every member's contribution is visible; the first 50 members are listed, then "N more members" | 4.6 |
@@ -83,11 +83,12 @@ A Sangat group is a set of people working together toward one shared goal with a
 - **CG1. Creating** needs a profile (`ProfileLoaded`). Without one, Create shows the profile banner of `07-simran.md` NP3 with `sangatCreateNeedsProfile`.
 - **CG2. Name:** 1–64 characters after trimming, any script. It is shown to members only.
 - **CG3. Goal straight after.** Creating a group leads at once to setting its goal: `BANI` with a bani from `content.db`, or `SIMRAN` (minutes of Naam Simran); a target; and an end day from today (IST) to today + 364. The start day is the day the goal is set. A group with no goal yet can be shared but counts nothing.
-- **CG4. One goal for life.** The goal's type, bani, minutes and target cannot change. Only the end day can be changed, by the creator, to any day from today to start + 364.
+- **CG4. One goal for life.** The goal's type, bani, minutes and target cannot change. Only the end day can be changed, by the creator, to any day from today to start + 364. Each goal that follows a met one (CG6) has the same type, bani and target.
 - **CG5. Limit.** A creator may have at most their limit of **active** custom groups (default 5). Inactive groups do not count. Over the limit, Create shows `sangatLimitReached` with the support address.
-- **CG6. Inactive** when the target is met (at once, mid-day) or after the end day has passed. An inactive group is read-only: its goal, total, history and every member's contribution stay and can be opened. It cannot be joined, and nothing more counts toward it.
+- **CG6. Target met: the same group again** (owner, 2026-12-05: "keep the members same but reset the target after completion"). When the target is met the goal completes at once, mid-day, and nothing more counts toward it (CT7); the group stays active with every member, and can still be joined. The next group day (`sangatRollover`, 00:05 IST) a new goal starts with the same bani or minutes and target and the same length in days (the met goal's end day − start day + 1), counted from that day; the met goal stays as history with its total and every member's contribution, as BI4. Until then the group shows `sangatTargetMetNewGoal`. Before 2026-12-05 a met target made the group inactive and the creator could only start a new group, with nobody in it; such a group (`INACTIVE`, `TARGET_MET`) is reopened the same way at the next rollover.
+- **CG6a. Inactive** after the end day has passed with the target unmet (or the creator ended it early, CG7). An inactive group is read-only: its goal, total, history and every member's contribution stay and can be opened. It cannot be joined, and nothing more counts toward it.
 - **CG7. Ending early.** The creator sets the end day to today; the group becomes inactive after today.
-- **CG8. Deleting** is allowed only while the creator is the only member. It removes the group and everything in it. Otherwise there is no delete.
+- **CG8. Deleting** (owner, 2026-12-06: "there is no way to remove the custom group"). The creator can delete the group at any time, with or without other members, from the group's ⋮ menu. With members in it the confirmation says so (`sangatDeleteConfirmMembers`); alone, it is `sangatDeleteConfirm`. It removes the group and everything in it for everyone: it leaves every member's My groups, its invite stops working, and what members read stays in their own Diary but no longer counts toward any group. Nobody is notified. The admin can delete any group the same way (11-admin 4.3, 4.3a).
 - **CG9. The creator cannot leave.** The creator can remove any other member (MB4).
 - **CG10.** Group type (family, Gurdwara, circle) is not stored: every custom group behaves the same.
 
@@ -266,6 +267,9 @@ The tab follows **design 102** ("dashboard tiles", owner, 2026-10-10).
 | `sangatStarted` | Started |
 | `sangatEnds` | Ends |
 | `sangatEndsNewGoal` | Ends; new goal starts {date} |
+| `sangatTargetMetNewGoal` | Target met · new goal tomorrow (CG6, BI4: an open group whose goal was met) |
+| `sangatDeleteConfirmMembers` | Delete {group} for everyone? Its {count} members lose it, with its goal and history. This cannot be undone. (CG8) |
+| `sangatNewGoalTomorrow` | New goal starts tomorrow (the timeline's end, and a built-in goal that ran out) |
 | `sangatFigureSangatToday` | Sangat today |
 | `sangatFigureYoursToday` | Yours today |
 | `sangatFigureYoursGoal` | Yours toward the goal |
@@ -299,12 +303,14 @@ As `02-notifications.md` §4.5 and §8, plus the two added on 2026-10-07: "{name
 | S-14 | S-13 sent twice after a lost reply | — | Counted once |
 | S-15 | Diary "−" on a counted Japji | — | Taken back from each group |
 | S-16 | A Simran group | A 7-minute sitting, then a 40-second one | 7 minutes added, then nothing; Hazri marked by the first |
-| S-17 | Target reached at 14:00 | — | Goal completed; custom group inactive at once; later paath not counted |
+| S-17 | Target reached at 14:00 | — | Goal completed at once; later paath not counted toward it; the custom group stays active and can be joined |
+| S-17a | Custom goal met on the 8th, 10-day goal, three members | 00:05 IST on the 9th | A new goal with the same bani and target, 9th to 18th, total 0; all three members still in it, each at 0; the met goal's contributions in its history (owner, 2026-12-05) |
 | S-18 | Built-in goal met on the 10th | 00:05 IST on the 11th | New goal with the same settings; the old one in history |
 | S-19 | Built-in goal ends unmet | Next day | Same reset |
 | S-20 | Creator sets end date to today | After today | Inactive, history kept |
 | S-21 | Creator alone in the group | Delete | Deleted |
-| S-22 | Group with members | Creator tries to leave or delete | Not offered; server refuses |
+| S-22 | Group with members | Creator tries to leave | Not offered; server refuses |
+| S-22a | Group with three members | Creator deletes, confirming the warning | Gone from all three My groups; the invite code invalid; opening it says not found (owner, 2026-12-06) |
 | S-23 | Creator removes a member | — | Row shows as left; contribution stays in the total |
 | S-24 | Group of 500 | Opened | 50 rows, names alphabetical then "Sangat member", then "450 more members" |
 | S-25 | Group at 1,000 members | Somebody joins | `sangatGroupFull` |
