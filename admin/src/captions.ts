@@ -3,16 +3,33 @@
 // look, watch them on a phone-sized live page, and Done sends phones the
 // recording and its caption file together (LC4-LC10).
 import { api, ApiError } from './api';
+import { runScene } from './scenes';
+import serifMedium from '../../assets/fonts/NotoSerifGurmukhi-Medium.ttf?url';
+import serifBold from '../../assets/fonts/NotoSerifGurmukhi-Bold.ttf?url';
+import roundedMedium from '../../assets/fonts/BalooPaaji2-Medium.ttf?url';
+import roundedBold from '../../assets/fonts/BalooPaaji2-Bold.ttf?url';
 
 type Check = 'found' | 'missing' | 'other';
 
 interface Style {
-  size: 'small' | 'medium' | 'large';
-  colour: 'white' | 'saffron' | 'gold';
+  size: 'small' | 'medium' | 'large' | 'xlarge';
+  colour: 'white' | 'cream' | 'saffron' | 'gold' | 'sky';
+  font: 'serif' | 'rounded';
+  weight: 'regular' | 'bold';
+  effect: 'fade' | 'rise' | 'sweep' | 'none';
+  band: 'none' | 'dark' | 'light';
   place: 'top' | 'middle' | 'bottom';
   next: boolean;
-  shade: boolean;
+  glow: boolean;
 }
+
+/** One click to a whole look; every field can still be changed after. */
+const PRESETS: Array<{ name: string; style: Style }> = [
+  { name: 'Classic', style: { size: 'medium', colour: 'white', font: 'serif', weight: 'regular', effect: 'fade', band: 'none', place: 'middle', next: true, glow: false } },
+  { name: 'Kirtan', style: { size: 'large', colour: 'gold', font: 'serif', weight: 'bold', effect: 'sweep', band: 'none', place: 'middle', next: true, glow: true } },
+  { name: 'Gentle', style: { size: 'medium', colour: 'cream', font: 'rounded', weight: 'regular', effect: 'rise', band: 'dark', place: 'bottom', next: true, glow: false } },
+  { name: 'Big and clear', style: { size: 'xlarge', colour: 'white', font: 'rounded', weight: 'bold', effect: 'fade', band: 'dark', place: 'top', next: false, glow: false } },
+];
 
 interface Line {
   t: number | null;
@@ -41,16 +58,29 @@ const NAMES: Record<string, { latin: string; kind: string }> = {
   'chaupai-sahib': { latin: 'Chaupai Sahib', kind: 'JAAP' },
 };
 
-/** The live page's scene behind the words, roughly (designs 125-129). */
-const SCENES: Record<string, string> = {
-  'naam-simran': 'radial-gradient(circle at 50% 58%, #1d3a6b 0, #0b1633 34%, #03040f 70%)',
-  'mool-mantar': 'radial-gradient(circle at 50% 45%, #2a2250 0, #0d0b26 40%, #03040f 75%)',
-  'chaupai-sahib': 'radial-gradient(circle at 50% 52%, #5a3412 0, #24140a 36%, #03040f 72%)',
-};
-
 /** LC7, as the app draws them (live_captions_view.dart). */
-const SIZE_SP: Record<Style['size'], number> = { small: 20, medium: 24, large: 30 };
-const COLOUR: Record<Style['colour'], string> = { white: '#FFFFFF', saffron: '#F2A24E', gold: '#F2C27A' };
+const SIZE_SP: Record<Style['size'], number> = { small: 20, medium: 24, large: 30, xlarge: 36 };
+const COLOUR: Record<Style['colour'], string> = { white: '#FFFFFF', cream: '#FFF3D6', saffron: '#F2A24E', gold: '#F2C27A', sky: '#BFE0FF' };
+const FAMILY: Record<Style['font'], string> = { serif: "'Hazri Serif Gurmukhi', serif", rounded: "'Hazri Baloo Paaji', sans-serif" };
+
+/** The app's own Gurmukhi fonts, and the two ways a line arrives (LC7). */
+function addStyles(): void {
+  if (document.getElementById('cap-styles')) return;
+  const el = document.createElement('style');
+  el.id = 'cap-styles';
+  el.textContent = `
+    @font-face { font-family: 'Hazri Serif Gurmukhi'; font-weight: 500; src: url(${serifMedium}); }
+    @font-face { font-family: 'Hazri Serif Gurmukhi'; font-weight: 700; src: url(${serifBold}); }
+    @font-face { font-family: 'Hazri Baloo Paaji'; font-weight: 500; src: url(${roundedMedium}); }
+    @font-face { font-family: 'Hazri Baloo Paaji'; font-weight: 700; src: url(${roundedBold}); }
+    @keyframes cap-fade { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes cap-rise { from { opacity: 0; transform: translateY(35%) } to { opacity: 1; transform: none } }
+    .cap-fade { animation: cap-fade .25s ease-out }
+    .cap-rise { animation: cap-rise .35s cubic-bezier(.22,1,.36,1) }
+    .presets button { padding: 4px 12px }`;
+  document.head.appendChild(el);
+}
+const opt = (pairs: Array<[string, string]>) => pairs.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
 /** The preview's scale: the phone is 390 x 844 dp (CLAUDE.md rule 1). */
 const SCALE = 0.75;
 
@@ -185,17 +215,25 @@ export async function captionsPage(
       <div>
         <div class="card" style="position:sticky;top:12px">
           <h3 style="margin-top:0">How it looks</h3>
+          <div class="row small presets" style="align-items:center;margin-bottom:4px">Looks: ${PRESETS.map((p, i) => `<button class="quiet" data-preset="${i}">${p.name}</button>`).join(' ')}</div>
           <div class="row">
-            <label><span>Size</span><select id="cap-size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
-            <label><span>Colour</span><select id="cap-colour"><option value="white">White</option><option value="saffron">Saffron</option><option value="gold">Gold</option></select></label>
-            <label><span>Place</span><select id="cap-place"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select></label>
+            <label><span>Size</span><select id="cap-size">${opt([['small', 'Small'], ['medium', 'Medium'], ['large', 'Large'], ['xlarge', 'Extra large']])}</select></label>
+            <label><span>Colour</span><select id="cap-colour">${opt([['white', 'White'], ['cream', 'Cream'], ['saffron', 'Saffron'], ['gold', 'Gold'], ['sky', 'Sky blue']])}</select></label>
+            <label><span>Font</span><select id="cap-font">${opt([['serif', 'Gurmukhi serif'], ['rounded', 'Rounded']])}</select></label>
+            <label><span>Weight</span><select id="cap-weight">${opt([['regular', 'Regular'], ['bold', 'Bold']])}</select></label>
+          </div>
+          <div class="row">
+            <label><span>New line</span><select id="cap-effect">${opt([['fade', 'Fades in'], ['rise', 'Rises in'], ['sweep', 'Light sweeps as it is said'], ['none', 'At once']])}</select></label>
+            <label><span>Behind the words</span><select id="cap-band">${opt([['none', 'Nothing'], ['dark', 'Dark band'], ['light', 'Light band']])}</select></label>
+            <label><span>Place</span><select id="cap-place">${opt([['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']])}</select></label>
           </div>
           <div class="row">
             <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cap-next"> Next line, faded</label>
-            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cap-shade"> Dark band behind</label>
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cap-glow"> Glow round the letters</label>
           </div>
-          <div id="cap-phone" style="position:relative;width:${390 * SCALE}px;height:${844 * SCALE}px;border-radius:${36 * SCALE}px;overflow:hidden;margin:10px auto 0;background:${SCENES[groupId] ?? '#03040f'};box-shadow:0 0 0 6px #111, 0 8px 24px rgba(0,0,0,.25);font-family:system-ui,sans-serif">
-            <div style="position:absolute;inset:0;background:linear-gradient(#0007,#0000 45%,#0009)"></div>
+          <div id="cap-phone" style="position:relative;width:${390 * SCALE}px;height:${844 * SCALE}px;border-radius:${36 * SCALE}px;overflow:hidden;margin:10px auto 0;background:#03040f;box-shadow:0 0 0 6px #111, 0 8px 24px rgba(0,0,0,.25);font-family:system-ui,sans-serif">
+            <canvas id="cap-scene" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+            <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 45%,rgba(0,0,0,.6))"></div>
             <div style="position:absolute;left:${16 * SCALE}px;top:${52 * SCALE}px;right:${16 * SCALE}px;color:#fff">
               <span style="display:inline-block;background:#e0412f;border-radius:999px;padding:1px 8px;font:700 ${11 * SCALE}px system-ui">● LIVE</span>
               <span style="font:600 ${13 * SCALE}px system-ui;margin-left:6px">listening now</span>
@@ -209,7 +247,7 @@ export async function captionsPage(
             </div>
             <div style="position:absolute;left:0;right:0;bottom:0;height:${92 * SCALE}px;background:#fbf7f1;border-radius:${22 * SCALE}px ${22 * SCALE}px 0 0"></div>
           </div>
-          <p class="muted small" style="text-align:center">The live page at a phone's size. Play or drag the player to check any line.</p>
+          <p class="muted small" style="text-align:center">The live page at a phone's size, its scene moving as on the phone. Play or drag the player to check any line.</p>
           <div class="row" style="align-items:center;justify-content:center">
             <button id="cap-save" class="quiet">Save</button>
             <button id="cap-done"></button>
@@ -338,47 +376,79 @@ export async function captionsPage(
 
   // ---- the style (LC7)
   const sel = (id: string) => $<HTMLSelectElement>(id);
-  sel('cap-size').value = style.size;
-  sel('cap-colour').value = style.colour;
-  sel('cap-place').value = style.place;
-  $<HTMLInputElement>('cap-next').checked = style.next;
-  $<HTMLInputElement>('cap-shade').checked = style.shade;
+  const SELECTS = ['size', 'colour', 'font', 'weight', 'effect', 'band', 'place'] as const;
+  const CHECKS = ['next', 'glow'] as const;
+  const showStyle = () => {
+    SELECTS.forEach((k) => (sel(`cap-${k}`).value = style[k]));
+    CHECKS.forEach((k) => ($<HTMLInputElement>(`cap-${k}`).checked = style[k]));
+  };
+  showStyle();
   const readStyle = () => {
-    style = {
-      size: sel('cap-size').value as Style['size'],
-      colour: sel('cap-colour').value as Style['colour'],
-      place: sel('cap-place').value as Style['place'],
-      next: $<HTMLInputElement>('cap-next').checked,
-      shade: $<HTMLInputElement>('cap-shade').checked,
-    };
+    const next = { ...style } as Record<string, string | boolean>;
+    SELECTS.forEach((k) => (next[k] = sel(`cap-${k}`).value));
+    CHECKS.forEach((k) => (next[k] = $<HTMLInputElement>(`cap-${k}`).checked));
+    style = next as unknown as Style;
     shown = -2;
     changed();
   };
-  ['cap-size', 'cap-colour', 'cap-place', 'cap-next', 'cap-shade'].forEach((id) => ($(id).onchange = readStyle));
+  [...SELECTS, ...CHECKS].forEach((k) => ($(`cap-${k}`).onchange = readStyle));
+  app.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => {
+    b.onclick = () => {
+      style = { ...PRESETS[Number(b.dataset.preset)].style };
+      showStyle();
+      shown = -2;
+      changed();
+    };
+  });
 
   // ---- the preview, driven by the player (LC8)
   let shown = -2;
+  addStyles();
+  // The scene moves on its own clock, as on the phone.
+  const t0 = performance.now();
+  runScene($<HTMLCanvasElement>('cap-scene'), groupId, () => (performance.now() - t0) / 1000 + 8);
   function paint(): void {
     if (!document.body.contains(words)) return;
     const timed = lines.filter((l) => l.t != null);
     const i = lineAt(timed, audio.currentTime);
     if (i !== shown) {
+      const first = shown === -2;
       shown = i;
       const now = i >= 0 ? timed[i].text : '';
       const next = style.next && i + 1 < timed.length ? timed[i + 1].text : '';
       const px = SIZE_SP[style.size] * SCALE;
-      const top = style.place === 'top' ? 0.36 : style.place === 'middle' ? 0.52 : 0.7;
+      const top = style.place === 'top' ? 0.36 : style.place === 'middle' ? 0.52 : 0.66;
       words.style.top = `${top * 100}%`;
-      const band = style.shade && (now || next) ? `background:rgba(0,0,0,.45);border-radius:${14 * SCALE}px;padding:${10 * SCALE}px ${14 * SCALE}px;display:inline-block` : 'display:inline-block';
-      words.innerHTML = `<div style="${band}">
-        <div style="color:${COLOUR[style.colour]};font:500 ${px}px/1.45 'Noto Serif Gurmukhi','Noto Sans Gurmukhi',serif;text-shadow:0 1px 6px #0009">${esc(now)}</div>
-        ${next ? `<div style="color:#fff;opacity:.5;margin-top:${6 * SCALE}px;font:500 ${px * 0.72}px/1.45 'Noto Serif Gurmukhi','Noto Sans Gurmukhi',serif">${esc(next)}</div>` : ''}
+      const weight = style.weight === 'bold' ? 700 : 500;
+      const colour = COLOUR[style.colour];
+      const shadow = `0 1px 6px #0009${style.glow ? `, 0 0 ${px * 0.6}px ${colour}d9` : ''}`;
+      const bandBg = style.band === 'dark' ? 'rgba(0,0,0,.45)' : style.band === 'light' ? 'rgba(255,255,255,.14)' : '';
+      const band = bandBg && (now || next) ? `background:${bandBg};border-radius:${14 * SCALE}px;padding:${10 * SCALE}px ${14 * SCALE}px;display:inline-block` : 'display:inline-block';
+      const anim = first || style.effect === 'none' ? '' : style.effect === 'rise' ? 'cap-rise' : 'cap-fade';
+      words.innerHTML = `<div class="${anim}" style="${band}">
+        <div id="cap-now" style="color:${colour};font:${weight} ${px}px/1.45 ${FAMILY[style.font]};text-shadow:${shadow}">${esc(now)}</div>
+        ${next ? `<div style="color:#fff;opacity:.5;margin-top:${6 * SCALE}px;font:${weight} ${px * 0.72}px/1.45 ${FAMILY[style.font]}">${esc(next)}</div>` : ''}
       </div>`;
       // The row being said is lit in the list.
       rows.querySelectorAll('tr').forEach((tr) => (tr.style.background = ''));
       const at = i >= 0 ? lines.indexOf(timed[i]) : -1;
       const tr = rows.querySelector<HTMLElement>(`tr[data-i="${at}"]`);
       if (tr) tr.style.background = '#fdf1e2';
+    }
+    // The sweep: a light passes along the line as it is said (LC7).
+    const nowEl = document.getElementById('cap-now');
+    if (nowEl) {
+      if (style.effect === 'sweep' && i >= 0) {
+        const from = timed[i].t!;
+        const to = i + 1 < timed.length ? timed[i + 1].t! : seconds;
+        const m = Math.min(1, Math.max(0, (audio.currentTime - from) / Math.max(0.001, to - from))) * 100;
+        const mask = `linear-gradient(90deg,#fff 0%,#fff ${Math.max(0, m - 8)}%,#fff ${m}%,rgba(255,255,255,.6) ${Math.min(100, m + 8)}%,rgba(255,255,255,.6) 100%)`;
+        nowEl.style.setProperty('-webkit-mask-image', mask);
+        nowEl.style.setProperty('mask-image', mask);
+      } else {
+        nowEl.style.removeProperty('-webkit-mask-image');
+        nowEl.style.removeProperty('mask-image');
+      }
     }
     requestAnimationFrame(paint);
   }

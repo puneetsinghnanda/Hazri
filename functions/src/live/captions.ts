@@ -11,23 +11,45 @@ import gurbaniText from './gurbani-text.json';
 export const MAX_LINES = 500;
 export const MAX_CHARS = 200;
 
-export type CaptionSize = 'small' | 'medium' | 'large';
-export type CaptionColour = 'white' | 'saffron' | 'gold';
+export type CaptionSize = 'small' | 'medium' | 'large' | 'xlarge';
+export type CaptionColour = 'white' | 'cream' | 'saffron' | 'gold' | 'sky';
+export type CaptionFont = 'serif' | 'rounded';
+export type CaptionWeight = 'regular' | 'bold';
+export type CaptionEffect = 'fade' | 'rise' | 'sweep' | 'none';
+export type CaptionBand = 'none' | 'dark' | 'light';
 export type CaptionPlace = 'top' | 'middle' | 'bottom';
 
 /** LC7: the choices, and what a version without any gets. */
 export interface CaptionStyle {
   size: CaptionSize;
   colour: CaptionColour;
+  font: CaptionFont;
+  weight: CaptionWeight;
+  effect: CaptionEffect;
+  band: CaptionBand;
   place: CaptionPlace;
   next: boolean;
-  shade: boolean;
+  glow: boolean;
 }
 
-export const DEFAULT_STYLE: CaptionStyle = { size: 'medium', colour: 'white', place: 'middle', next: true, shade: false };
+export const DEFAULT_STYLE: CaptionStyle = {
+  size: 'medium',
+  colour: 'white',
+  font: 'serif',
+  weight: 'regular',
+  effect: 'fade',
+  band: 'none',
+  place: 'middle',
+  next: true,
+  glow: false,
+};
 
-const SIZES: readonly CaptionSize[] = ['small', 'medium', 'large'];
-const COLOURS: readonly CaptionColour[] = ['white', 'saffron', 'gold'];
+const SIZES: readonly CaptionSize[] = ['small', 'medium', 'large', 'xlarge'];
+const COLOURS: readonly CaptionColour[] = ['white', 'cream', 'saffron', 'gold', 'sky'];
+const FONTS: readonly CaptionFont[] = ['serif', 'rounded'];
+const WEIGHTS: readonly CaptionWeight[] = ['regular', 'bold'];
+const EFFECTS: readonly CaptionEffect[] = ['fade', 'rise', 'sweep', 'none'];
+const BANDS: readonly CaptionBand[] = ['none', 'dark', 'light'];
 const PLACES: readonly CaptionPlace[] = ['top', 'middle', 'bottom'];
 
 /** LC2: a line and when it starts, in seconds from the loop's 0:00. */
@@ -76,9 +98,13 @@ export function styleOf(raw: unknown): CaptionStyle {
   return {
     size: pick(s.size, SIZES, DEFAULT_STYLE.size),
     colour: pick(s.colour, COLOURS, DEFAULT_STYLE.colour),
+    font: pick(s.font, FONTS, DEFAULT_STYLE.font),
+    weight: pick(s.weight, WEIGHTS, DEFAULT_STYLE.weight),
+    effect: pick(s.effect, EFFECTS, DEFAULT_STYLE.effect),
+    band: pick(s.band, BANDS, DEFAULT_STYLE.band),
     place: pick(s.place, PLACES, DEFAULT_STYLE.place),
     next: typeof s.next === 'boolean' ? s.next : DEFAULT_STYLE.next,
-    shade: typeof s.shade === 'boolean' ? s.shade : DEFAULT_STYLE.shade,
+    glow: typeof s.glow === 'boolean' ? s.glow : DEFAULT_STYLE.glow,
   };
 }
 

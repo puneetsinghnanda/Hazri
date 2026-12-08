@@ -4,9 +4,21 @@ import 'package:flutter/foundation.dart';
 
 /// 23-live-captions.md LC7: how the words look, chosen on the admin website
 /// from a fixed set.
-enum LiveCaptionSize { small, medium, large }
+enum LiveCaptionSize { small, medium, large, xlarge }
 
-enum LiveCaptionColour { white, saffron, gold }
+enum LiveCaptionColour { white, cream, saffron, gold, sky }
+
+/// Noto Serif Gurmukhi, or the rounded Baloo Paaji 2.
+enum LiveCaptionFont { serif, rounded }
+
+enum LiveCaptionWeight { regular, bold }
+
+/// How a new line arrives: fading in, rising into place, with a light that
+/// passes along it as it is said, or at once.
+enum LiveCaptionEffect { fade, rise, sweep, none }
+
+/// What sits behind the words.
+enum LiveCaptionBand { none, dark, light }
 
 enum LiveCaptionPlace { top, middle, bottom }
 
@@ -22,40 +34,58 @@ class LiveCaptionStyle {
   const LiveCaptionStyle({
     this.size = LiveCaptionSize.medium,
     this.colour = LiveCaptionColour.white,
+    this.font = LiveCaptionFont.serif,
+    this.weight = LiveCaptionWeight.regular,
+    this.effect = LiveCaptionEffect.fade,
+    this.band = LiveCaptionBand.none,
     this.place = LiveCaptionPlace.middle,
     this.next = true,
-    this.shade = false,
+    this.glow = false,
   });
 
   final LiveCaptionSize size;
   final LiveCaptionColour colour;
+  final LiveCaptionFont font;
+  final LiveCaptionWeight weight;
+  final LiveCaptionEffect effect;
+  final LiveCaptionBand band;
   final LiveCaptionPlace place;
 
   /// The next line shown faded under the current one.
   final bool next;
 
-  /// A dark rounded band behind the words.
-  final bool shade;
+  /// A soft light of the words' own colour round the letters.
+  final bool glow;
 
-  /// Gurmukhi size in logical pixels (LC7: 20, 24, 30).
+  /// Gurmukhi size in logical pixels (LC7: 20, 24, 30, 36).
   double get fontSize => switch (size) {
         LiveCaptionSize.small => 20,
         LiveCaptionSize.medium => 24,
         LiveCaptionSize.large => 30,
+        LiveCaptionSize.xlarge => 36,
       };
 
   /// ARGB, as the admin's preview draws them.
   int get argb => switch (colour) {
         LiveCaptionColour.white => 0xFFFFFFFF,
+        LiveCaptionColour.cream => 0xFFFFF3D6,
         LiveCaptionColour.saffron => 0xFFF2A24E,
         LiveCaptionColour.gold => 0xFFF2C27A,
+        LiveCaptionColour.sky => 0xFFBFE0FF,
       };
+
+  String get fontFamily => switch (font) {
+        LiveCaptionFont.serif => 'NotoSerifGurmukhi',
+        LiveCaptionFont.rounded => 'BalooPaaji2',
+      };
+
+  int get fontWeight => weight == LiveCaptionWeight.bold ? 700 : 500;
 
   /// Where the words' middle sits, as a share of the page's height.
   double get centreAt => switch (place) {
         LiveCaptionPlace.top => 0.36,
         LiveCaptionPlace.middle => 0.52,
-        LiveCaptionPlace.bottom => 0.70,
+        LiveCaptionPlace.bottom => 0.66,
       };
 
   factory LiveCaptionStyle.fromJson(Object? raw) {
@@ -63,9 +93,13 @@ class LiveCaptionStyle {
     return LiveCaptionStyle(
       size: _pick(LiveCaptionSize.values, j['size'], LiveCaptionSize.medium),
       colour: _pick(LiveCaptionColour.values, j['colour'], LiveCaptionColour.white),
+      font: _pick(LiveCaptionFont.values, j['font'], LiveCaptionFont.serif),
+      weight: _pick(LiveCaptionWeight.values, j['weight'], LiveCaptionWeight.regular),
+      effect: _pick(LiveCaptionEffect.values, j['effect'], LiveCaptionEffect.fade),
+      band: _pick(LiveCaptionBand.values, j['band'], LiveCaptionBand.none),
       place: _pick(LiveCaptionPlace.values, j['place'], LiveCaptionPlace.middle),
       next: j['next'] is bool ? j['next'] as bool : true,
-      shade: j['shade'] is bool ? j['shade'] as bool : false,
+      glow: j['glow'] is bool ? j['glow'] as bool : false,
     );
   }
 }
@@ -115,6 +149,17 @@ class LiveCaptions {
     } on Object {
       return null;
     }
+  }
+
+  /// How far through line [index] [position] is, 0 to 1: up to the next
+  /// line's start, or the loop's end [length] for the last (LC7's sweep).
+  double progressAt(int index, Duration position, Duration length) {
+    if (index < 0 || index >= lines.length) return 0;
+    final from = lines[index].at;
+    final to = index + 1 < lines.length ? lines[index + 1].at : length;
+    final span = (to - from).inMicroseconds;
+    if (span <= 0) return 1;
+    return ((position - from).inMicroseconds / span).clamp(0.0, 1.0);
   }
 
   /// The line showing at [position]: the last that has started, or -1

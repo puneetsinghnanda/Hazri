@@ -52,14 +52,11 @@ describe('live captions (23-live-captions.md)', () => {
 
   it('turns any style into one of the choices (LC7)', () => {
     expect(styleOf(undefined)).toEqual(DEFAULT_STYLE);
-    expect(styleOf({ size: 'large', colour: 'gold', place: 'bottom', next: false, shade: true })).toEqual({
-      size: 'large',
-      colour: 'gold',
-      place: 'bottom',
-      next: false,
-      shade: true,
-    });
-    expect(styleOf({ size: 'huge', colour: '#ff0000', place: 'left', next: 'yes' })).toEqual(DEFAULT_STYLE);
+    const all = { size: 'xlarge', colour: 'sky', font: 'rounded', weight: 'bold', effect: 'sweep', band: 'light', place: 'bottom', next: false, glow: true };
+    expect(styleOf(all)).toEqual(all);
+    expect(styleOf({ size: 'huge', colour: '#ff0000', font: 'comic', effect: 'spin', band: 'red', place: 'left', next: 'yes', glow: 1 })).toEqual(
+      DEFAULT_STYLE,
+    );
   });
 
   it('finds a bani line letter for letter, spaces, dandas and numerals aside (LC1)', () => {

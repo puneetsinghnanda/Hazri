@@ -130,7 +130,9 @@ describeEmu('live audio uploads', () => {
     const P = '/api/v1/admin/live-audio/mool-mantar/versions/1/captions';
     const empty = await h.admin().get(P);
     expect(empty.body).toMatchObject({ version: 1, state: 'draft', lines: [], publishedRev: null, dirty: false });
-    expect(empty.body.style).toEqual({ size: 'medium', colour: 'white', place: 'middle', next: true, shade: false });
+    expect(empty.body.style).toEqual({
+      size: 'medium', colour: 'white', font: 'serif', weight: 'regular', effect: 'fade', band: 'none', place: 'middle', next: true, glow: false,
+    });
 
     // Untimed and out-of-order lines are refused with their numbers (LC3, LC5).
     const untimed = await h.admin().put(P, { lines: [{ t: 1, text: 'a' }, { text: 'b' }], style: {} });
@@ -155,7 +157,7 @@ describeEmu('live audio uploads', () => {
     expect(a1.captions.size).toBe(f1.length);
     const json = JSON.parse(f1.toString('utf8'));
     expect(json).toMatchObject({ format: 1, version: 1, rev: 1, lines });
-    expect(json.style).toEqual({ size: 'large', colour: 'gold', place: 'bottom', next: true, shade: false });
+    expect(json.style).toMatchObject({ size: 'large', colour: 'gold', place: 'bottom', next: true, band: 'none', effect: 'fade' });
 
     // A correction on the version playing: a new rev at a new path, the old
     // file gone, the recording the same (LC11).

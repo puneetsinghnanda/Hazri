@@ -65,15 +65,29 @@ live stream and so no delay to allow for.
 ### How they look
 
 - **LC7. The style** is chosen per recording from a fixed set, so every
-  choice fits the live page: **size** small, medium (default) or large
-  (20, 24, 30 sp in Gurmukhi); **colour** white (default), saffron
-  (`#F2A24E`) or gold (`#F2C27A`); **place** top (under the group's name),
-  middle (default) or bottom (above the buttons); **next line** shown faded
-  under the current one, on (default) or off; **shade**, a dark rounded band
-  behind the words, on or off (default).
+  choice fits the live page (owner, 2026-12-08, widened the same day):
+  **size** small, medium (default), large or extra large (20, 24, 30, 36 sp);
+  **colour** white (default), cream (`#FFF3D6`), saffron (`#F2A24E`), gold
+  (`#F2C27A`) or sky blue (`#BFE0FF`); **font** the app's Gurmukhi serif
+  (Noto Serif Gurmukhi, default) or rounded (Baloo Paaji 2), both already in
+  the app; **weight** regular (default) or bold; **how a new line arrives**:
+  fades in (default, 250 ms), rises in (350 ms), a light sweeps along it as it
+  is said (the part already said in full colour, the rest at 60 %, the light
+  at the point the line has reached by time), or at once; **behind the
+  words** nothing (default), a dark band or a light band; **place** top
+  (under the group's name), middle (default) or bottom (above the buttons);
+  **next line** shown faded under the current one, on (default) or off; and a
+  **glow** of the words' own colour round the letters, on or off (default).
+  Four ready **looks** set every field at once and can be changed after:
+  Classic, Kirtan (gold, large, bold, sweep, glow), Gentle (cream, rounded,
+  rises in, dark band, bottom) and Big and clear (extra large, rounded, bold,
+  dark band, top).
 - **LC8. The preview** on the Captions page is the live page at the phone's
-  size (390 x 844, scaled): the group's dark scene colour, its name, and the
-  captions in the chosen style, driven by the admin's player. Scrubbing the
+  size (390 x 844, scaled): **the group's own scene, moving** (the globe
+  turning under ਵਾਹਿਗੁਰੂ, ੴ among the stars, the jot in the shield, drawn by
+  the same `tools/design/live_scenes.js` the designs use, placed as the app's
+  live page places them), the veil, LIVE, the group's name, and the captions
+  in the chosen style and font, driven by the admin's player. Scrubbing the
   player moves the captions, so any line can be checked without waiting for
   it.
 

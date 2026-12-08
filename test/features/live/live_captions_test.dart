@@ -140,6 +140,29 @@ void main() {
     expect(c.indexAt(const Duration(seconds: 30)), 2, reason: 'an empty line is a pause');
     // A style it does not know is the default.
     expect(LiveCaptionStyle.fromJson({'size': 'huge', 'colour': 'red'}).fontSize, 24);
+    final all = LiveCaptionStyle.fromJson({
+      'size': 'xlarge',
+      'colour': 'sky',
+      'font': 'rounded',
+      'weight': 'bold',
+      'effect': 'sweep',
+      'band': 'light',
+      'next': false,
+      'glow': true,
+    });
+    expect(all.fontSize, 36);
+    expect(all.argb, 0xFFBFE0FF);
+    expect(all.fontFamily, 'BalooPaaji2');
+    expect(all.fontWeight, 700);
+    expect(all.effect, LiveCaptionEffect.sweep);
+    expect(all.band, LiveCaptionBand.light);
+    expect(all.next, isFalse);
+    expect(all.glow, isTrue);
+    // The sweep's progress: through line 1 from 3.25 s to the pause at 8 s,
+    // and the last line runs to the loop's end.
+    expect(c.progressAt(1, const Duration(milliseconds: 5625), const Duration(seconds: 40)), closeTo(0.5, 1e-9));
+    expect(c.progressAt(2, const Duration(seconds: 24), const Duration(seconds: 40)), closeTo(0.5, 1e-9));
+    expect(c.progressAt(-1, Duration.zero, const Duration(seconds: 40)), 0);
   });
 
   test('a file this app cannot read is nothing (LC17)', () {

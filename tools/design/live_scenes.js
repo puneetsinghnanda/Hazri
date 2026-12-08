@@ -99,7 +99,7 @@ function globe(ctx, W, H, t, o){
 // Mool Mantar: ੴ among the stars; thirteen stars join into a circle round
 // it through the first half of the loop and let go through the second.
 function ikonkar(ctx, W, H, t, o){
-  const p = t / LOOP, b = breathAt(t), cx = W / 2, cy = H * (o.cy || 0.5), M = Math.min(W, H) * 0.4;
+  const p = t / LOOP, b = breathAt(t), cx = W / 2, cy = H * (o.cy || 0.5), M = Math.min(W, H) * (o.m || 0.4);
   let g = ctx.createRadialGradient(cx, cy, 5, cx, cy, Math.max(W, H) * 0.8);
   g.addColorStop(0, '#2A2052'); g.addColorStop(0.6, '#0D0C2A'); g.addColorStop(1, '#05040F');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -133,7 +133,7 @@ function jot(ctx, W, H, t, o){
   let g = ctx.createRadialGradient(cx, by, 10, cx, by, Math.max(W, H));
   g.addColorStop(0, '#3A1606'); g.addColorStop(0.5, '#170A12'); g.addColorStop(1, '#07050E');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const R = Math.min(W * 0.42, H * 0.62);
+  const R = Math.min(W * 0.42, H * (o.rh || 0.62));
   ctx.globalCompositeOperation = 'lighter';
   glow(ctx, cx, by - R * 0.25, R * 1.2, [[0, 'rgba(255,170,70,.32)'], [1, 'rgba(255,120,30,0)']]);
   for (let k = 0; k < 9; k++){
@@ -166,6 +166,9 @@ function jot(ctx, W, H, t, o){
 }
 
 const SCENES = { globe, ikonkar, jot };
+// The admin website's Captions page draws a scene itself, frame by frame, so
+// it sees the live page as it moves (23-live-captions LC8).
+if (window.HAZRI_SCENES_MANUAL){ window.HazriLiveScenes = { draw: SCENES, LOOP }; return; }
 const play = /[?&]play\b/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const all = [...document.querySelectorAll('[data-scene]')].map(el => {
   const cv = document.createElement('canvas');
