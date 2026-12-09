@@ -1,0 +1,214 @@
+{
+  "_comment": "Instagram / Meta and Google App campaign ads, drawn by build.js (2026-12-05, samples for the owner). Each ad shows two current design screens (design/canvas.html). `en` and `pa` hold the words on the image and the words typed into the ad platform. No line quotes Gurbani (CLAUDE.md rule 3): bani names are names, not quotations. The Punjabi is Claude's draft and wants a native read before it runs.",
+  "ads": [
+    {
+      "id": "nitnem",
+      "tone": "dawn",
+      "screens": [
+        "121-NitnemTinted.light",
+        "13-ReaderFollowing.light"
+      ],
+      "en": {
+        "title": "Your Nitnem, every day",
+        "sub": "Every bani with its own recitation. Each line lights up as it is recited.",
+        "chips": [
+          "No ads",
+          "No login",
+          "Works offline"
+        ],
+        "primary": "Japji Sahib, Jaap Sahib, Rehras Sahib, Kirtan Sohila, Sukhmani Sahib and more, each with its own recitation. Read along, set a daily goal and mark your Hazri. No ads, no login.",
+        "headline": "Nitnem with audio. Free, no ads.",
+        "description": "Punjabi, Hindi and English",
+        "key": "every day"
+      },
+      "pa": {
+        "title": "ਹਰ ਰੋਜ਼ ਤੁਹਾਡਾ ਨਿਤਨੇਮ",
+        "sub": "ਹਰ ਬਾਣੀ ਆਪਣੇ ਪਾਠ ਨਾਲ। ਜਿਵੇਂ ਪਾਠ ਚੱਲਦਾ ਹੈ, ਹਰ ਪੰਗਤੀ ਰੌਸ਼ਨ ਹੁੰਦੀ ਹੈ।",
+        "chips": [
+          "ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ",
+          "ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ",
+          "ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ"
+        ],
+        "primary": "ਜਪੁਜੀ ਸਾਹਿਬ, ਜਾਪੁ ਸਾਹਿਬ, ਰਹਿਰਾਸ ਸਾਹਿਬ, ਕੀਰਤਨ ਸੋਹਿਲਾ, ਸੁਖਮਨੀ ਸਾਹਿਬ ਅਤੇ ਹੋਰ ਬਾਣੀਆਂ, ਹਰ ਇੱਕ ਆਪਣੇ ਪਾਠ ਨਾਲ। ਨਾਲ-ਨਾਲ ਪੜ੍ਹੋ, ਰੋਜ਼ ਦਾ ਟੀਚਾ ਰੱਖੋ ਅਤੇ ਆਪਣੀ ਹਾਜ਼ਰੀ ਲਗਾਓ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ, ਕੋਈ ਲੌਗਇਨ ਨਹੀਂ।",
+        "headline": "ਆਡੀਓ ਨਾਲ ਨਿਤਨੇਮ। ਮੁਫ਼ਤ, ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ।",
+        "description": "ਪੰਜਾਬੀ, ਹਿੰਦੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ",
+        "key": "ਨਿਤਨੇਮ"
+      }
+    },
+    {
+      "id": "simran",
+      "tone": "night",
+      "screens": [
+        "104-GroupGlobe.light",
+        "124-SimranCountsSitting.dark"
+      ],
+      "en": {
+        "title": "Simran with the world",
+        "sub": "See the sangat in Simran right now, city by city. Never by name.",
+        "chips": [
+          "You",
+          "Live today",
+          "Here today"
+        ],
+        "primary": "Sit in Waheguru Simran with a gentle recitation and a timer, and watch the globe light up as the sangat joins, city by city. Make a group for your family and share a paath goal.",
+        "headline": "Naam Simran with the sangat",
+        "description": "Free. No ads. No login.",
+        "key": "world"
+      },
+      "pa": {
+        "title": "ਦੁਨੀਆ ਭਰ ਦੀ ਸੰਗਤ ਨਾਲ ਸਿਮਰਨ",
+        "sub": "ਇਸ ਵੇਲੇ ਸਿਮਰਨ ਕਰ ਰਹੀ ਸੰਗਤ ਵੇਖੋ, ਸ਼ਹਿਰ-ਸ਼ਹਿਰ। ਕਿਸੇ ਦਾ ਨਾਮ ਨਹੀਂ।",
+        "chips": [
+          "ਤੁਸੀਂ",
+          "ਅੱਜ ਹਾਜ਼ਰ",
+          "ਅੱਜ ਇੱਥੇ"
+        ],
+        "primary": "ਵਾਹਿਗੁਰੂ ਸਿਮਰਨ ਵਿੱਚ ਬੈਠੋ, ਮਿੱਠੇ ਪਾਠ ਅਤੇ ਟਾਈਮਰ ਨਾਲ, ਅਤੇ ਵੇਖੋ ਕਿਵੇਂ ਸ਼ਹਿਰ-ਸ਼ਹਿਰ ਤੋਂ ਸੰਗਤ ਜੁੜਦੀ ਹੈ। ਆਪਣੇ ਪਰਿਵਾਰ ਦਾ ਗਰੁੱਪ ਬਣਾਓ ਅਤੇ ਮਿਲ ਕੇ ਪਾਠ ਦਾ ਟੀਚਾ ਪੂਰਾ ਕਰੋ।",
+        "headline": "ਸੰਗਤ ਨਾਲ ਨਾਮ ਸਿਮਰਨ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।",
+        "key": "ਸੰਗਤ"
+      }
+    },
+    {
+      "id": "quiz",
+      "tone": "navy",
+      "screens": [
+        "116-QuizBoard.light",
+        "114-QuizQuestion.light"
+      ],
+      "en": {
+        "title": "How well do you know Sikh history?",
+        "sub": "340 questions in 17 topics. A new quiz every day.",
+        "chips": [
+          "The ten Gurus",
+          "Five Takhts",
+          "Sikh heroes"
+        ],
+        "primary": "Five questions a day on the Gurus, the Takhts, historic Gurdwaras and Sikh heroes. Make a free profile to earn points and climb the leaderboard.",
+        "headline": "Take today's Gurmat Quiz",
+        "description": "Free. No ads.",
+        "key": "Sikh history"
+      },
+      "pa": {
+        "title": "ਸਿੱਖ ਇਤਿਹਾਸ ਬਾਰੇ ਤੁਸੀਂ ਕਿੰਨਾ ਜਾਣਦੇ ਹੋ?",
+        "sub": "17 ਵਿਸ਼ਿਆਂ ਦੇ 340 ਸਵਾਲ। ਹਰ ਰੋਜ਼ ਨਵਾਂ ਕੁਇਜ਼।",
+        "chips": [
+          "ਦਸ ਗੁਰੂ ਸਾਹਿਬਾਨ",
+          "ਪੰਜ ਤਖ਼ਤ",
+          "ਸਿੱਖ ਯੋਧੇ"
+        ],
+        "primary": "ਗੁਰੂ ਸਾਹਿਬਾਨ, ਤਖ਼ਤ ਸਾਹਿਬਾਨ, ਇਤਿਹਾਸਕ ਗੁਰਦੁਆਰਿਆਂ ਅਤੇ ਸਿੱਖ ਯੋਧਿਆਂ ਬਾਰੇ ਹਰ ਰੋਜ਼ ਪੰਜ ਸਵਾਲ। ਮੁਫ਼ਤ ਪ੍ਰੋਫਾਈਲ ਬਣਾ ਕੇ ਅੰਕ ਕਮਾਓ ਅਤੇ ਲੀਡਰਬੋਰਡ 'ਤੇ ਚੜ੍ਹੋ। (ਸਵਾਲ ਅਜੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹਨ।)",
+        "headline": "ਅੱਜ ਦਾ ਗੁਰਮਤਿ ਕੁਇਜ਼ ਖੇਡੋ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।",
+        "key": "ਸਿੱਖ ਇਤਿਹਾਸ"
+      }
+    },
+    {
+      "id": "live",
+      "tone": "night",
+      "live": true,
+      "screens": [
+        "125-SangatDiscover.light",
+        "127-LiveGroup.light"
+      ],
+      "en": {
+        "title": "Listen live with the sangat",
+        "key": "live",
+        "sub": "Naam Simran, Mool Mantar and Chaupai Sahib play around the clock, at the same moment on every phone.",
+        "chips": [
+          "Naam Simran",
+          "Mool Mantar",
+          "Chaupai Sahib"
+        ],
+        "primary": "Open a live group and listen together with everyone who is there right now. See how many are listening and where they joined from, and sit for as long as you like.",
+        "headline": "Live sangat, always on",
+        "description": "Free. No ads. No login."
+      },
+      "pa": {
+        "title": "ਸੰਗਤ ਨਾਲ ਲਾਈਵ ਸੁਣੋ",
+        "key": "ਲਾਈਵ",
+        "sub": "ਨਾਮ ਸਿਮਰਨ, ਮੂਲ ਮੰਤਰ ਅਤੇ ਚੌਪਈ ਸਾਹਿਬ ਦਿਨ-ਰਾਤ ਚੱਲਦੇ ਹਨ, ਹਰ ਫ਼ੋਨ 'ਤੇ ਇੱਕੋ ਵੇਲੇ।",
+        "chips": [
+          "ਨਾਮ ਸਿਮਰਨ",
+          "ਮੂਲ ਮੰਤਰ",
+          "ਚੌਪਈ ਸਾਹਿਬ"
+        ],
+        "primary": "ਲਾਈਵ ਗਰੁੱਪ ਖੋਲ੍ਹੋ ਅਤੇ ਇਸ ਵੇਲੇ ਜੁੜੀ ਸਾਰੀ ਸੰਗਤ ਨਾਲ ਮਿਲ ਕੇ ਸੁਣੋ। ਵੇਖੋ ਕਿੰਨੇ ਸੁਣ ਰਹੇ ਹਨ ਅਤੇ ਕਿੱਥੋਂ ਜੁੜੇ ਹਨ, ਅਤੇ ਜਿੰਨਾ ਚਾਹੋ ਬੈਠੋ।",
+        "headline": "ਲਾਈਵ ਸੰਗਤ, ਹਮੇਸ਼ਾ ਜਾਰੀ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।"
+      }
+    },
+    {
+      "id": "sangat",
+      "tone": "dawn",
+      "screens": [
+        "126-SangatMyGroups.light",
+        "135-InviteSheet.light"
+      ],
+      "en": {
+        "title": "Paath together as a family",
+        "key": "together",
+        "sub": "Make a private group, set a shared goal and watch it fill as everyone does their paath.",
+        "chips": [
+          "Invite by link",
+          "Shared goal",
+          "Private"
+        ],
+        "primary": "Make a group for your family, Gurdwara or friends: so many Japji Sahib or Sukhmani Sahib paath, or minutes of Naam Simran, by a date you choose. Invite them on WhatsApp in Punjabi, Hindi or English.",
+        "headline": "Sangat groups for your family",
+        "description": "Free. No ads. No login."
+      },
+      "pa": {
+        "title": "ਪਰਿਵਾਰ ਨਾਲ ਮਿਲ ਕੇ ਪਾਠ",
+        "key": "ਮਿਲ ਕੇ",
+        "sub": "ਆਪਣਾ ਗਰੁੱਪ ਬਣਾਓ, ਸਾਂਝਾ ਟੀਚਾ ਰੱਖੋ ਅਤੇ ਵੇਖੋ ਕਿਵੇਂ ਸਭ ਦੇ ਪਾਠ ਨਾਲ ਇਹ ਪੂਰਾ ਹੁੰਦਾ ਹੈ।",
+        "chips": [
+          "ਲਿੰਕ ਨਾਲ ਸੱਦਾ",
+          "ਸਾਂਝਾ ਟੀਚਾ",
+          "ਨਿੱਜੀ ਗਰੁੱਪ"
+        ],
+        "primary": "ਪਰਿਵਾਰ, ਗੁਰਦੁਆਰੇ ਜਾਂ ਦੋਸਤਾਂ ਲਈ ਗਰੁੱਪ ਬਣਾਓ: ਜਪੁਜੀ ਸਾਹਿਬ ਜਾਂ ਸੁਖਮਨੀ ਸਾਹਿਬ ਦੇ ਇੰਨੇ ਪਾਠ, ਜਾਂ ਨਾਮ ਸਿਮਰਨ ਦੇ ਇੰਨੇ ਮਿੰਟ, ਤੁਹਾਡੀ ਚੁਣੀ ਤਾਰੀਖ਼ ਤੱਕ। ਵਟਸਐਪ 'ਤੇ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸੱਦਾ ਭੇਜੋ।",
+        "headline": "ਪਰਿਵਾਰ ਲਈ ਸੰਗਤ ਗਰੁੱਪ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।"
+      }
+    },
+    {
+      "id": "saakhi",
+      "tone": "navy",
+      "screens": [
+        "111-SaakhiLibrary.light"
+      ],
+      "covers": [
+        "bhai-lalo-malik-bhago",
+        "the-saint-soldier",
+        "why-was-the-hut-broken"
+      ],
+      "en": {
+        "title": "Saakhis for all ages",
+        "key": "Saakhis",
+        "sub": "Illustrated stories from Sikh history, narrated in Punjabi, with a lesson at the end.",
+        "chips": [
+          "Read",
+          "Listen",
+          "For children too"
+        ],
+        "primary": "Illustrated saakhis from Sikh history and the lives of the Gurus. Read them, or listen as the pages turn with the Punjabi narration. A lesson at the end of each.",
+        "headline": "Sikh saakhis, read or listen",
+        "description": "Free. No ads. No login."
+      },
+      "pa": {
+        "title": "ਹਰ ਉਮਰ ਲਈ ਸਾਖੀਆਂ",
+        "key": "ਸਾਖੀਆਂ",
+        "sub": "ਸਿੱਖ ਇਤਿਹਾਸ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸਾਖੀਆਂ, ਪੰਜਾਬੀ ਆਵਾਜ਼ ਵਿੱਚ, ਅੰਤ ਵਿੱਚ ਸਿੱਖਿਆ ਨਾਲ।",
+        "chips": [
+          "ਪੜ੍ਹੋ",
+          "ਸੁਣੋ",
+          "ਬੱਚਿਆਂ ਲਈ ਵੀ"
+        ],
+        "primary": "ਸਿੱਖ ਇਤਿਹਾਸ ਅਤੇ ਗੁਰੂ ਸਾਹਿਬਾਨ ਦੇ ਜੀਵਨ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵਾਲੀਆਂ ਸਾਖੀਆਂ। ਪੜ੍ਹੋ, ਜਾਂ ਪੰਜਾਬੀ ਆਵਾਜ਼ ਨਾਲ ਪੰਨੇ ਪਲਟਦੇ ਸੁਣੋ। ਹਰ ਸਾਖੀ ਦੇ ਅੰਤ ਵਿੱਚ ਇੱਕ ਸਿੱਖਿਆ।",
+        "headline": "ਸਿੱਖ ਸਾਖੀਆਂ, ਪੜ੍ਹੋ ਜਾਂ ਸੁਣੋ",
+        "description": "ਮੁਫ਼ਤ। ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ।"
+      }
+    }
+  ]
+}
