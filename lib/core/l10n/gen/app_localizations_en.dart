@@ -4873,4 +4873,400 @@ class LEn extends L {
 
   @override
   String get noorTopic7 => 'The group\'s globe';
+
+  @override
+  String get compEyebrow => 'Quiz competition';
+
+  @override
+  String compRoundOf(int n, int total) {
+    return 'Round $n of $total';
+  }
+
+  @override
+  String compRoundTitle(int n, String title) {
+    return 'Round $n · $title';
+  }
+
+  @override
+  String compYourPlace(int place) {
+    return 'You\'re #$place';
+  }
+
+  @override
+  String compClosesIn(String time) {
+    return 'closes in $time';
+  }
+
+  @override
+  String compHoursMinutes(int h, int m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String get compPlay => 'Play';
+
+  @override
+  String compPlayRound(int n) {
+    return 'Play round $n';
+  }
+
+  @override
+  String compDoneToday(int n) {
+    return 'Round $n done today';
+  }
+
+  @override
+  String get compLeaderboard => 'Leaderboard';
+
+  @override
+  String get compInviteFamily => 'Invite family';
+
+  @override
+  String compInviteText(String name, String date, String link) {
+    return 'Join me in the $name on Hazri: one round a day, five questions, from $date. $link';
+  }
+
+  @override
+  String get compLiveNow => 'LIVE NOW';
+
+  @override
+  String get compPrizesTop3 => 'Prizes for top 3';
+
+  @override
+  String get compCertForAll => 'Everyone who plays gets a certificate';
+
+  @override
+  String get compSee => 'See';
+
+  @override
+  String compStartsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Starts in $count days',
+      one: 'Starts tomorrow',
+      zero: 'Starts today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compStartsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get compDays => 'days';
+
+  @override
+  String get compHrs => 'hrs';
+
+  @override
+  String get compMins => 'min';
+
+  @override
+  String get compStatRounds => 'rounds';
+
+  @override
+  String compStatSeconds(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get compStatAQuestion => 'a question';
+
+  @override
+  String get compStatPrizes => 'top 3 prizes';
+
+  @override
+  String get compHowItWorks => 'How it works';
+
+  @override
+  String compRuleRounds(int count) {
+    return '$count rounds, one each day, open from midnight to midnight (India time)';
+  }
+
+  @override
+  String compRuleQuestions(int questions, int seconds) {
+    return '$questions questions a round, $seconds seconds each, 10 points a right answer';
+  }
+
+  @override
+  String compRuleOneTry(String date) {
+    return 'One try a round. The answers are not shown until $date';
+  }
+
+  @override
+  String get compRuleTie => 'Same points? The faster total time ranks higher';
+
+  @override
+  String get compRuleProfile =>
+      'Your place, your certificate and any prize need your Hazri card: your name and city';
+
+  @override
+  String get compMakeProfile => 'Make your Hazri card to take part';
+
+  @override
+  String get compRounds => 'Rounds';
+
+  @override
+  String compRoundScore(int points, String time) {
+    return '$points points · $time';
+  }
+
+  @override
+  String get compRoundOpenToday => 'Open today';
+
+  @override
+  String get compRoundMissed => 'Not played';
+
+  @override
+  String compRoundOpens(String date) {
+    return 'Opens $date';
+  }
+
+  @override
+  String get compPrizes => 'Prizes';
+
+  @override
+  String get compTest => 'Test';
+
+  @override
+  String compReadyBody(int questions, int seconds, String date) {
+    return '$questions questions, $seconds seconds each. One try only. Right and wrong are not shown until $date.';
+  }
+
+  @override
+  String get compReadyLeave => 'If you leave, the clock keeps running.';
+
+  @override
+  String get compStart => 'Start';
+
+  @override
+  String compQuestionOf(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String compResultTitle(int n) {
+    return 'Round $n done';
+  }
+
+  @override
+  String compPoints(int points) {
+    return '$points points';
+  }
+
+  @override
+  String compInTime(String time) {
+    return 'in $time';
+  }
+
+  @override
+  String compAnswersOnDate(String date) {
+    return 'Which answers were right opens on $date.';
+  }
+
+  @override
+  String get compBackToToday => 'Done';
+
+  @override
+  String get compOverall => 'Overall';
+
+  @override
+  String compRoundShort(int n) {
+    return 'Round $n';
+  }
+
+  @override
+  String compAfterRounds(int played, int total) {
+    return 'after $played of $total';
+  }
+
+  @override
+  String get compAroundYou => 'Around you';
+
+  @override
+  String get compYou => 'You';
+
+  @override
+  String compFaster(int seconds, int place) {
+    return '$seconds seconds faster on the same points would put you #$place.';
+  }
+
+  @override
+  String get compSeeTop => 'See the top 20';
+
+  @override
+  String get compBoardEmpty => 'Nobody has played yet.';
+
+  @override
+  String compPlayed(int count) {
+    return '$count played';
+  }
+
+  @override
+  String get compPlayToSee => 'Play a round to see your place.';
+
+  @override
+  String get compAnswers => 'The answers';
+
+  @override
+  String compYourAnswer(String choice) {
+    return 'Your answer: $choice';
+  }
+
+  @override
+  String get compNotAnswered => 'Not answered';
+
+  @override
+  String compAnswersClosed(String date) {
+    return 'The answers open on $date.';
+  }
+
+  @override
+  String get compResultsOut => 'The results are out';
+
+  @override
+  String compYourResult(int points, int place, int players) {
+    return '$points points · #$place of $players';
+  }
+
+  @override
+  String get compCertificate => 'Your certificate';
+
+  @override
+  String get compCertParticipation => 'Certificate of Participation';
+
+  @override
+  String get compCertMerit => 'Certificate of Merit';
+
+  @override
+  String get compCertPresented => 'This is presented to';
+
+  @override
+  String compCertFor(String name) {
+    return 'for taking part in the $name';
+  }
+
+  @override
+  String compCertForMerit(int place, String name) {
+    return 'for finishing #$place in the $name';
+  }
+
+  @override
+  String get compCertShare => 'Share';
+
+  @override
+  String get compCertNeedPlay => 'Play a round to earn your certificate.';
+
+  @override
+  String compCertShareText(String name, String link) {
+    return 'My certificate from the $name on Hazri. $link';
+  }
+
+  @override
+  String get compPast => 'Past competitions';
+
+  @override
+  String get compRoundClosed => 'This round is not open now.';
+
+  @override
+  String get compAlreadyPlayed => 'You have played this round.';
+
+  @override
+  String get compOffline => 'No connection. Check the internet and try again.';
+
+  @override
+  String get notifKindCompetition => 'Quiz competition';
+
+  @override
+  String get notifKindCompetitionSub => 'A reminder on each round\'s day';
+
+  @override
+  String get notifChannelCompetition => 'Quiz competition';
+
+  @override
+  String compReminderTitle(String name, int n) {
+    return '$name · Round $n';
+  }
+
+  @override
+  String compReminderBody(String title) {
+    return 'Today: $title. Five questions, 30 seconds each. Open till midnight.';
+  }
+
+  @override
+  String compLastCallBody(int n, String title) {
+    return 'Last call: round $n closes at midnight. $title.';
+  }
+
+  @override
+  String get privacyProfileCompetition =>
+      'When you play a quiz competition: the round and each answer, timed on the server; and on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, Hazri only fetches the competition\'s days, with the anonymous sign-in';
+
+  @override
+  String get compPointsLabel => 'Your points';
+
+  @override
+  String get compPlaceLabel => 'Your place';
+
+  @override
+  String get compPlayingLabel => 'Playing';
+
+  @override
+  String get compQuestionsLabel => 'questions';
+
+  @override
+  String get compEachLabel => 'each';
+
+  @override
+  String get compTryLabel => 'try';
+
+  @override
+  String get compLeaveTitle => 'Leave this round?';
+
+  @override
+  String compLeaveBody(int n) {
+    return 'Your answers so far count. The clock keeps running, and round $n can\'t be played again.';
+  }
+
+  @override
+  String get compLeave => 'Leave';
+
+  @override
+  String get compKeepGoing => 'Keep going';
+
+  @override
+  String get compTimeUpNext => 'Time\'s up. This one counts as not answered.';
+
+  @override
+  String get compLockedNext => 'Answer saved · next question…';
+
+  @override
+  String compTapToLock(String date) {
+    return 'Tap an answer to lock it in. Right answers are shown on $date.';
+  }
+
+  @override
+  String get compThisRound => 'This round';
+
+  @override
+  String compNextOpens(int n) {
+    return 'Round $n opens at midnight (India time)';
+  }
+
+  @override
+  String get compRetry => 'Try again';
+
+  @override
+  String compYouGot(int right, int total) {
+    return 'you got $right of $total';
+  }
+
+  @override
+  String get compRight => 'Right';
+
+  @override
+  String get compWrong => 'Wrong';
 }

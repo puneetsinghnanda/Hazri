@@ -8511,6 +8511,624 @@ abstract class L {
   /// In en, this message translates to:
   /// **'The group\'s globe'**
   String get noorTopic7;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz competition'**
+  String get compEyebrow;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} of {total}'**
+  String compRoundOf(int n, int total);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} · {title}'**
+  String compRoundTitle(int n, String title);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re #{place}'**
+  String compYourPlace(int place);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'closes in {time}'**
+  String compClosesIn(String time);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String compHoursMinutes(int h, int m);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get compPlay;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Play round {n}'**
+  String compPlayRound(int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} done today'**
+  String compDoneToday(int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get compLeaderboard;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Invite family'**
+  String get compInviteFamily;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Join me in the {name} on Hazri: one round a day, five questions, from {date}. {link}'**
+  String compInviteText(String name, String date, String link);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE NOW'**
+  String get compLiveNow;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes for top 3'**
+  String get compPrizesTop3;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who plays gets a certificate'**
+  String get compCertForAll;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'See'**
+  String get compSee;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Starts today} =1{Starts tomorrow} other{Starts in {count} days}}'**
+  String compStartsIn(int count);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String compStartsOn(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get compDays;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'hrs'**
+  String get compHrs;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get compMins;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'rounds'**
+  String get compStatRounds;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String compStatSeconds(int seconds);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'a question'**
+  String get compStatAQuestion;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'top 3 prizes'**
+  String get compStatPrizes;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get compHowItWorks;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rounds, one each day, open from midnight to midnight (India time)'**
+  String compRuleRounds(int count);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} questions a round, {seconds} seconds each, 10 points a right answer'**
+  String compRuleQuestions(int questions, int seconds);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'One try a round. The answers are not shown until {date}'**
+  String compRuleOneTry(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Same points? The faster total time ranks higher'**
+  String get compRuleTie;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your place, your certificate and any prize need your Hazri card: your name and city'**
+  String get compRuleProfile;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Make your Hazri card to take part'**
+  String get compMakeProfile;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get compRounds;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points · {time}'**
+  String compRoundScore(int points, String time);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Open today'**
+  String get compRoundOpenToday;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Not played'**
+  String get compRoundMissed;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {date}'**
+  String compRoundOpens(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes'**
+  String get compPrizes;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get compTest;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{questions} questions, {seconds} seconds each. One try only. Right and wrong are not shown until {date}.'**
+  String compReadyBody(int questions, int seconds, String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave, the clock keeps running.'**
+  String get compReadyLeave;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get compStart;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String compQuestionOf(int n, int total);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} done'**
+  String compResultTitle(int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points'**
+  String compPoints(int points);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'in {time}'**
+  String compInTime(String time);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Which answers were right opens on {date}.'**
+  String compAnswersOnDate(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get compBackToToday;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get compOverall;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n}'**
+  String compRoundShort(int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'after {played} of {total}'**
+  String compAfterRounds(int played, int total);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Around you'**
+  String get compAroundYou;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get compYou;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds faster on the same points would put you #{place}.'**
+  String compFaster(int seconds, int place);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'See the top 20'**
+  String get compSeeTop;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has played yet.'**
+  String get compBoardEmpty;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{count} played'**
+  String compPlayed(int count);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Play a round to see your place.'**
+  String get compPlayToSee;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'The answers'**
+  String get compAnswers;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {choice}'**
+  String compYourAnswer(String choice);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get compNotAnswered;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'The answers open on {date}.'**
+  String compAnswersClosed(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'The results are out'**
+  String get compResultsOut;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points · #{place} of {players}'**
+  String compYourResult(int points, int place, int players);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your certificate'**
+  String get compCertificate;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate of Participation'**
+  String get compCertParticipation;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate of Merit'**
+  String get compCertMerit;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'This is presented to'**
+  String get compCertPresented;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'for taking part in the {name}'**
+  String compCertFor(String name);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'for finishing #{place} in the {name}'**
+  String compCertForMerit(int place, String name);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get compCertShare;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Play a round to earn your certificate.'**
+  String get compCertNeedPlay;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'My certificate from the {name} on Hazri. {link}'**
+  String compCertShareText(String name, String link);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Past competitions'**
+  String get compPast;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'This round is not open now.'**
+  String get compRoundClosed;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'You have played this round.'**
+  String get compAlreadyPlayed;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check the internet and try again.'**
+  String get compOffline;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz competition'**
+  String get notifKindCompetition;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder on each round\'s day'**
+  String get notifKindCompetitionSub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz competition'**
+  String get notifChannelCompetition;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · Round {n}'**
+  String compReminderTitle(String name, int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {title}. Five questions, 30 seconds each. Open till midnight.'**
+  String compReminderBody(String title);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Last call: round {n} closes at midnight. {title}.'**
+  String compLastCallBody(int n, String title);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'When you play a quiz competition: the round and each answer, timed on the server; and on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, Hazri only fetches the competition\'s days, with the anonymous sign-in'**
+  String get privacyProfileCompetition;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your points'**
+  String get compPointsLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your place'**
+  String get compPlaceLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Playing'**
+  String get compPlayingLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'questions'**
+  String get compQuestionsLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'each'**
+  String get compEachLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'try'**
+  String get compTryLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this round?'**
+  String get compLeaveTitle;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers so far count. The clock keeps running, and round {n} can\'t be played again.'**
+  String compLeaveBody(int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get compLeave;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get compKeepGoing;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Time\'s up. This one counts as not answered.'**
+  String get compTimeUpNext;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Answer saved · next question…'**
+  String get compLockedNext;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer to lock it in. Right answers are shown on {date}.'**
+  String compTapToLock(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'This round'**
+  String get compThisRound;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Round {n} opens at midnight (India time)'**
+  String compNextOpens(int n);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get compRetry;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'you got {right} of {total}'**
+  String compYouGot(int right, int total);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get compRight;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong'**
+  String get compWrong;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

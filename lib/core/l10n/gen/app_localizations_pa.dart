@@ -4855,4 +4855,400 @@ class LPa extends L {
 
   @override
   String get noorTopic7 => 'ਗਰੁੱਪ ਦਾ ਗਲੋਬ';
+
+  @override
+  String get compEyebrow => 'ਕੁਇਜ਼ ਮੁਕਾਬਲਾ';
+
+  @override
+  String compRoundOf(int n, int total) {
+    return 'ਗੇੜ $n / $total';
+  }
+
+  @override
+  String compRoundTitle(int n, String title) {
+    return 'ਗੇੜ $n · $title';
+  }
+
+  @override
+  String compYourPlace(int place) {
+    return 'ਤੁਹਾਡਾ ਸਥਾਨ #$place';
+  }
+
+  @override
+  String compClosesIn(String time) {
+    return '$time ਵਿੱਚ ਬੰਦ';
+  }
+
+  @override
+  String compHoursMinutes(int h, int m) {
+    return '$hਘੰ $mਮਿੰ';
+  }
+
+  @override
+  String get compPlay => 'ਖੇਡੋ';
+
+  @override
+  String compPlayRound(int n) {
+    return 'ਗੇੜ $n ਖੇਡੋ';
+  }
+
+  @override
+  String compDoneToday(int n) {
+    return 'ਅੱਜ ਦਾ ਗੇੜ $n ਹੋ ਗਿਆ';
+  }
+
+  @override
+  String get compLeaderboard => 'ਲੀਡਰਬੋਰਡ';
+
+  @override
+  String get compInviteFamily => 'ਪਰਿਵਾਰ ਨੂੰ ਸੱਦੋ';
+
+  @override
+  String compInviteText(String name, String date, String link) {
+    return 'ਹਜ਼ਰੀ ਵਿੱਚ $name ਵਿੱਚ ਮੇਰੇ ਨਾਲ ਖੇਡੋ: ਹਰ ਦਿਨ ਇੱਕ ਗੇੜ, ਪੰਜ ਸਵਾਲ, $date ਤੋਂ। $link';
+  }
+
+  @override
+  String get compLiveNow => 'ਹੁਣ ਚੱਲ ਰਿਹਾ';
+
+  @override
+  String get compPrizesTop3 => 'ਪਹਿਲੇ 3 ਲਈ ਇਨਾਮ';
+
+  @override
+  String get compCertForAll => 'ਖੇਡਣ ਵਾਲੇ ਹਰ ਕਿਸੇ ਨੂੰ ਸਰਟੀਫ਼ਿਕੇਟ ਮਿਲਦਾ ਹੈ';
+
+  @override
+  String get compSee => 'ਵੇਖੋ';
+
+  @override
+  String compStartsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ਦਿਨਾਂ ਵਿੱਚ ਸ਼ੁਰੂ',
+      one: 'ਕੱਲ੍ਹ ਸ਼ੁਰੂ',
+      zero: 'ਅੱਜ ਸ਼ੁਰੂ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compStartsOn(String date) {
+    return '$date ਤੋਂ ਸ਼ੁਰੂ';
+  }
+
+  @override
+  String get compDays => 'ਦਿਨ';
+
+  @override
+  String get compHrs => 'ਘੰਟੇ';
+
+  @override
+  String get compMins => 'ਮਿੰਟ';
+
+  @override
+  String get compStatRounds => 'ਗੇੜ';
+
+  @override
+  String compStatSeconds(int seconds) {
+    return '$seconds ਸਕਿੰਟ';
+  }
+
+  @override
+  String get compStatAQuestion => 'ਹਰ ਸਵਾਲ';
+
+  @override
+  String get compStatPrizes => 'ਪਹਿਲੇ 3 ਇਨਾਮ';
+
+  @override
+  String get compHowItWorks => 'ਇਹ ਕਿਵੇਂ ਚੱਲਦਾ ਹੈ';
+
+  @override
+  String compRuleRounds(int count) {
+    return '$count ਗੇੜ, ਹਰ ਦਿਨ ਇੱਕ, ਅੱਧੀ ਰਾਤ ਤੋਂ ਅੱਧੀ ਰਾਤ ਤੱਕ (ਭਾਰਤ ਦਾ ਸਮਾਂ)';
+  }
+
+  @override
+  String compRuleQuestions(int questions, int seconds) {
+    return 'ਹਰ ਗੇੜ ਵਿੱਚ $questions ਸਵਾਲ, ਹਰ ਇੱਕ ਲਈ $seconds ਸਕਿੰਟ, ਸਹੀ ਜਵਾਬ ਦੇ 10 ਅੰਕ';
+  }
+
+  @override
+  String compRuleOneTry(String date) {
+    return 'ਹਰ ਗੇੜ ਇੱਕ ਵਾਰ। ਜਵਾਬ $date ਤੱਕ ਨਹੀਂ ਵਿਖਾਏ ਜਾਂਦੇ';
+  }
+
+  @override
+  String get compRuleTie => 'ਬਰਾਬਰ ਅੰਕ? ਘੱਟ ਕੁੱਲ ਸਮੇਂ ਵਾਲਾ ਅੱਗੇ';
+
+  @override
+  String get compRuleProfile =>
+      'ਤੁਹਾਡੇ ਸਥਾਨ, ਸਰਟੀਫ਼ਿਕੇਟ ਅਤੇ ਇਨਾਮ ਲਈ ਤੁਹਾਡਾ ਹਜ਼ਰੀ ਕਾਰਡ ਚਾਹੀਦਾ ਹੈ: ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ';
+
+  @override
+  String get compMakeProfile => 'ਹਿੱਸਾ ਲੈਣ ਲਈ ਆਪਣਾ ਹਜ਼ਰੀ ਕਾਰਡ ਬਣਾਓ';
+
+  @override
+  String get compRounds => 'ਗੇੜ';
+
+  @override
+  String compRoundScore(int points, String time) {
+    return '$points ਅੰਕ · $time';
+  }
+
+  @override
+  String get compRoundOpenToday => 'ਅੱਜ ਖੁੱਲ੍ਹਾ';
+
+  @override
+  String get compRoundMissed => 'ਨਹੀਂ ਖੇਡਿਆ';
+
+  @override
+  String compRoundOpens(String date) {
+    return '$date ਨੂੰ ਖੁੱਲ੍ਹੇਗਾ';
+  }
+
+  @override
+  String get compPrizes => 'ਇਨਾਮ';
+
+  @override
+  String get compTest => 'ਟੈਸਟ';
+
+  @override
+  String compReadyBody(int questions, int seconds, String date) {
+    return '$questions ਸਵਾਲ, ਹਰ ਇੱਕ ਲਈ $seconds ਸਕਿੰਟ। ਸਿਰਫ਼ ਇੱਕ ਵਾਰ। ਸਹੀ ਅਤੇ ਗ਼ਲਤ $date ਤੱਕ ਨਹੀਂ ਵਿਖਾਏ ਜਾਂਦੇ।';
+  }
+
+  @override
+  String get compReadyLeave => 'ਜੇ ਤੁਸੀਂ ਛੱਡ ਕੇ ਜਾਂਦੇ ਹੋ, ਘੜੀ ਚੱਲਦੀ ਰਹਿੰਦੀ ਹੈ।';
+
+  @override
+  String get compStart => 'ਸ਼ੁਰੂ ਕਰੋ';
+
+  @override
+  String compQuestionOf(int n, int total) {
+    return 'ਸਵਾਲ $n / $total';
+  }
+
+  @override
+  String compResultTitle(int n) {
+    return 'ਗੇੜ $n ਹੋ ਗਿਆ';
+  }
+
+  @override
+  String compPoints(int points) {
+    return '$points ਅੰਕ';
+  }
+
+  @override
+  String compInTime(String time) {
+    return '$time ਵਿੱਚ';
+  }
+
+  @override
+  String compAnswersOnDate(String date) {
+    return 'ਕਿਹੜੇ ਜਵਾਬ ਸਹੀ ਸਨ, ਇਹ $date ਨੂੰ ਖੁੱਲ੍ਹੇਗਾ।';
+  }
+
+  @override
+  String get compBackToToday => 'ਹੋ ਗਿਆ';
+
+  @override
+  String get compOverall => 'ਕੁੱਲ';
+
+  @override
+  String compRoundShort(int n) {
+    return 'ਗੇੜ $n';
+  }
+
+  @override
+  String compAfterRounds(int played, int total) {
+    return '$total ਵਿੱਚੋਂ $played ਤੋਂ ਬਾਅਦ';
+  }
+
+  @override
+  String get compAroundYou => 'ਤੁਹਾਡੇ ਆਸ-ਪਾਸ';
+
+  @override
+  String get compYou => 'ਤੁਸੀਂ';
+
+  @override
+  String compFaster(int seconds, int place) {
+    return 'ਇਨ੍ਹਾਂ ਹੀ ਅੰਕਾਂ ਨਾਲ $seconds ਸਕਿੰਟ ਤੇਜ਼ ਹੁੰਦੇ ਤਾਂ ਤੁਸੀਂ #$place ਹੁੰਦੇ।';
+  }
+
+  @override
+  String get compSeeTop => 'ਪਹਿਲੇ 20 ਵੇਖੋ';
+
+  @override
+  String get compBoardEmpty => 'ਹਾਲੇ ਕਿਸੇ ਨੇ ਨਹੀਂ ਖੇਡਿਆ।';
+
+  @override
+  String compPlayed(int count) {
+    return '$count ਨੇ ਖੇਡਿਆ';
+  }
+
+  @override
+  String get compPlayToSee => 'ਆਪਣਾ ਸਥਾਨ ਵੇਖਣ ਲਈ ਇੱਕ ਗੇੜ ਖੇਡੋ।';
+
+  @override
+  String get compAnswers => 'ਜਵਾਬ';
+
+  @override
+  String compYourAnswer(String choice) {
+    return 'ਤੁਹਾਡਾ ਜਵਾਬ: $choice';
+  }
+
+  @override
+  String get compNotAnswered => 'ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ';
+
+  @override
+  String compAnswersClosed(String date) {
+    return 'ਜਵਾਬ $date ਨੂੰ ਖੁੱਲ੍ਹਣਗੇ।';
+  }
+
+  @override
+  String get compResultsOut => 'ਨਤੀਜੇ ਆ ਗਏ ਹਨ';
+
+  @override
+  String compYourResult(int points, int place, int players) {
+    return '$points ਅੰਕ · $players ਵਿੱਚੋਂ #$place';
+  }
+
+  @override
+  String get compCertificate => 'ਤੁਹਾਡਾ ਸਰਟੀਫ਼ਿਕੇਟ';
+
+  @override
+  String get compCertParticipation => 'ਭਾਗੀਦਾਰੀ ਸਰਟੀਫ਼ਿਕੇਟ';
+
+  @override
+  String get compCertMerit => 'ਯੋਗਤਾ ਸਰਟੀਫ਼ਿਕੇਟ';
+
+  @override
+  String get compCertPresented => 'ਇਹ ਸਨਮਾਨ ਨਾਲ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ';
+
+  @override
+  String compCertFor(String name) {
+    return '$name ਵਿੱਚ ਹਿੱਸਾ ਲੈਣ ਲਈ';
+  }
+
+  @override
+  String compCertForMerit(int place, String name) {
+    return '$name ਵਿੱਚ #$place ਸਥਾਨ ਲਈ';
+  }
+
+  @override
+  String get compCertShare => 'ਸਾਂਝਾ ਕਰੋ';
+
+  @override
+  String get compCertNeedPlay => 'ਆਪਣਾ ਸਰਟੀਫ਼ਿਕੇਟ ਲੈਣ ਲਈ ਇੱਕ ਗੇੜ ਖੇਡੋ।';
+
+  @override
+  String compCertShareText(String name, String link) {
+    return 'ਹਜ਼ਰੀ ਉੱਤੇ $name ਦਾ ਮੇਰਾ ਸਰਟੀਫ਼ਿਕੇਟ। $link';
+  }
+
+  @override
+  String get compPast => 'ਪਿਛਲੇ ਮੁਕਾਬਲੇ';
+
+  @override
+  String get compRoundClosed => 'ਇਹ ਗੇੜ ਹੁਣ ਖੁੱਲ੍ਹਾ ਨਹੀਂ।';
+
+  @override
+  String get compAlreadyPlayed => 'ਤੁਸੀਂ ਇਹ ਗੇੜ ਖੇਡ ਲਿਆ ਹੈ।';
+
+  @override
+  String get compOffline => 'ਇੰਟਰਨੈੱਟ ਨਹੀਂ। ਜਾਂਚ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get notifKindCompetition => 'ਕੁਇਜ਼ ਮੁਕਾਬਲਾ';
+
+  @override
+  String get notifKindCompetitionSub => 'ਹਰ ਗੇੜ ਵਾਲੇ ਦਿਨ ਯਾਦ';
+
+  @override
+  String get notifChannelCompetition => 'ਕੁਇਜ਼ ਮੁਕਾਬਲਾ';
+
+  @override
+  String compReminderTitle(String name, int n) {
+    return '$name · ਗੇੜ $n';
+  }
+
+  @override
+  String compReminderBody(String title) {
+    return 'ਅੱਜ: $title। ਪੰਜ ਸਵਾਲ, ਹਰ ਇੱਕ ਲਈ 30 ਸਕਿੰਟ। ਅੱਧੀ ਰਾਤ ਤੱਕ ਖੁੱਲ੍ਹਾ।';
+  }
+
+  @override
+  String compLastCallBody(int n, String title) {
+    return 'ਆਖ਼ਰੀ ਮੌਕਾ: ਗੇੜ $n ਅੱਧੀ ਰਾਤ ਨੂੰ ਬੰਦ। $title।';
+  }
+
+  @override
+  String get privacyProfileCompetition =>
+      'ਜਦ ਤੁਸੀਂ ਕੁਇਜ਼ ਮੁਕਾਬਲਾ ਖੇਡਦੇ ਹੋ: ਗੇੜ ਅਤੇ ਹਰ ਜਵਾਬ, ਜਿਸ ਦਾ ਸਮਾਂ ਸਰਵਰ ਉੱਤੇ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ; ਅਤੇ ਇਸ ਦੇ ਲੀਡਰਬੋਰਡ ਉੱਤੇ ਤੁਹਾਡਾ ਪਹਿਲਾ ਨਾਮ, ਆਖ਼ਰੀ ਨਾਮ ਦਾ ਪਹਿਲਾ ਅੱਖਰ, ਸ਼ਹਿਰ, ਅੰਕ ਅਤੇ ਸਮਾਂ। ਪ੍ਰੋਫਾਈਲ ਤੋਂ ਬਿਨਾਂ, ਹਜ਼ਰੀ ਬੇਨਾਮ ਸਾਈਨ-ਇਨ ਨਾਲ ਸਿਰਫ਼ ਮੁਕਾਬਲੇ ਦੇ ਦਿਨ ਲਿਆਉਂਦੀ ਹੈ';
+
+  @override
+  String get compPointsLabel => 'ਤੁਹਾਡੇ ਅੰਕ';
+
+  @override
+  String get compPlaceLabel => 'ਤੁਹਾਡਾ ਸਥਾਨ';
+
+  @override
+  String get compPlayingLabel => 'ਖੇਡ ਰਹੇ';
+
+  @override
+  String get compQuestionsLabel => 'ਸਵਾਲ';
+
+  @override
+  String get compEachLabel => 'ਹਰ ਇੱਕ';
+
+  @override
+  String get compTryLabel => 'ਵਾਰ';
+
+  @override
+  String get compLeaveTitle => 'ਕੀ ਇਹ ਗੇੜ ਛੱਡਣਾ ਹੈ?';
+
+  @override
+  String compLeaveBody(int n) {
+    return 'ਹੁਣ ਤੱਕ ਦੇ ਜਵਾਬ ਗਿਣੇ ਜਾਣਗੇ। ਘੜੀ ਚੱਲਦੀ ਰਹੇਗੀ, ਅਤੇ ਗੇੜ $n ਮੁੜ ਨਹੀਂ ਖੇਡਿਆ ਜਾ ਸਕਦਾ।';
+  }
+
+  @override
+  String get compLeave => 'ਛੱਡੋ';
+
+  @override
+  String get compKeepGoing => 'ਜਾਰੀ ਰੱਖੋ';
+
+  @override
+  String get compTimeUpNext => 'ਸਮਾਂ ਖ਼ਤਮ। ਇਹ ਸਵਾਲ ਬਿਨਾਂ ਜਵਾਬ ਗਿਣਿਆ ਜਾਵੇਗਾ।';
+
+  @override
+  String get compLockedNext => 'ਜਵਾਬ ਸਾਂਭਿਆ · ਅਗਲਾ ਸਵਾਲ…';
+
+  @override
+  String compTapToLock(String date) {
+    return 'ਜਵਾਬ ਪੱਕਾ ਕਰਨ ਲਈ ਛੂਹੋ। ਸਹੀ ਜਵਾਬ $date ਨੂੰ ਵਿਖਾਏ ਜਾਣਗੇ।';
+  }
+
+  @override
+  String get compThisRound => 'ਇਹ ਗੇੜ';
+
+  @override
+  String compNextOpens(int n) {
+    return 'ਗੇੜ $n ਅੱਧੀ ਰਾਤ ਨੂੰ ਖੁੱਲ੍ਹੇਗਾ (ਭਾਰਤ ਦਾ ਸਮਾਂ)';
+  }
+
+  @override
+  String get compRetry => 'ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+
+  @override
+  String compYouGot(int right, int total) {
+    return 'ਤੁਹਾਡੇ $total ਵਿੱਚੋਂ $right ਸਹੀ';
+  }
+
+  @override
+  String get compRight => 'ਸਹੀ';
+
+  @override
+  String get compWrong => 'ਗ਼ਲਤ';
 }

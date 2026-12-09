@@ -772,6 +772,7 @@ scheduled notification can ever appear (CLAUDE.md, "Known gaps").
 | Gurpurab and events | `event:{eventId}` | `sikh_calendar` (Android: `sikh_calendar_v2`) | `notifChannelCalendar` (Gurpurab and Sikh events) |
 | Hazri nudge | `hazri-nudge` | `hazri_nudge` (Android: `hazri_nudge_v2`) | `notifChannelHazri` (Hazri reminder) |
 | Sangat | (push) | `sangat` (Android: `sangat_v2`) | `notifChannelSangat` (Sangat) |
+| Quiz competition (2026-12-09, `24-quiz-competition.md` QC18) | `competition:{n}`, `competition-last:{n}` | `quiz_competition` (Android: `quiz_competition_v2`) | `notifChannelCompetition` (Quiz competition) |
 
 On upgrade the old channels `nitnem_reminders`, `daily_simran`, `gurpurab` and `paath_goals` are deleted, so system settings shows only these five.
 
@@ -1561,6 +1562,28 @@ the value a minute. `GET /live` adds it to every group's `listening`
 (`15-live-sangat.md` LS7c) and `GET /presence/globe` to the top-level
 `counted` (`07-simran.md` CT4); nothing stored is changed.
 
+### 5.18 The quiz competition (`24-quiz-competition.md`, 2026-12-09)
+
+- `competitions/{id}`: `{ title, subtitle, prizes }` as `{en, pa, hi}`;
+  `status` `DRAFT | TEST | PUBLISHED`; `promoFromDay`, `resultsUntilDay`;
+  `rounds: [{ n, day, title, reminder? }]` (IST `YYYY-MM-DD`, at most 14);
+  `reminderMorning`, `reminderLastCall` (`HH:MM` or null); `testers` (emails
+  that see a TEST competition); `createdAt`, `updatedAt`. Written only by the
+  admin routes (§6.6a). The phone sees one: the published one whose window
+  holds today, else a TEST one listing the caller's email (QC19).
+- `competitions/{id}/questions/r{n}`: `{ questions: [{ q, options[4],
+  answer: 'A'-'D', explanation }] }`, five a round; never sent while the
+  competition runs, except one question at a time without its answer (QC3).
+- `compPlays/{compId}_{n}_{memberKey}`: one play, `status OPEN | DONE`,
+  `index`, `servedAtMs`, `choices[]`, `timesMs[]`, `points`, `timeMs`,
+  `startedAtMs`, `finishedAtMs`. Each question is timed from when the server
+  served it; 30 s plus 5 s grace, after which it counts unanswered at 30 s.
+- `compScores/{board}_{memberKey}`, `board` = `{compId}_all` or
+  `{compId}_r{n}`: `{ board, compId, memberKey, displayName, cityId,
+  cityName, points, timeMs, at }` (the overall row also `rounds`). Ranked
+  points desc, timeMs asc, at asc; indexes in `firestore.indexes.json`.
+- `compBoards/{board}`: the top 20 and `played`, rebuilt at most every 60 s.
+
 ## 6. The API
 
 One HTTPS Cloud Function, `api` (Express, `asia-south1`), reached through the
@@ -1993,6 +2016,37 @@ writes, plus one `count()` for `placeToday`. A board: 1 read while it is
 fresh; a rebuild is one query of 20 and one `count()`; the caller's place is
 1 read and one `count()`. `/me`: 1 read and three `count()`s. A thousand
 players taking three quizzes a day is about 30,000 writes a day.
+
+### 6.7a The quiz competition (`24-quiz-competition.md`, 2026-12-09)
+
+`functions/src/routes/competition.ts`, anonymous sign-in for the schedule,
+a profile for the rest (`409 NO_PROFILE`):
+
+- `GET /api/v1/competition` -> `{ today, competition | null, me | null }`:
+  the competition with its `phase`, days, rounds, reminder times, `seconds`,
+  `questions` and `players`; `me` with a profile: points, time, place and
+  each round played. The phone keeps it (`competition_v1`).
+- `POST /api/v1/competition/:id/rounds/:n/start` -> `{ question }` (index,
+  total, q, options, secondsLeft); a play already open carries on.
+  `409 COMP_ROUND_CLOSED` off its day, `409 COMP_ALREADY_PLAYED`.
+- `POST /api/v1/competition/:id/rounds/:n/answer { index, choice: 'A'-'D' |
+  null }` -> the next `{ question }` or `{ result: { points, timeMs,
+  answered, place, overallPoints, overallPlace } }`. A repeat is harmless.
+- `GET /api/v1/competition/:id/board?round=all|n` -> `{ played, rows (top
+  20), me, above, below }`.
+- `GET /api/v1/competition/:id/answers` -> every round's questions with the
+  answer, the explanation and `mine`; `409 COMP_ANSWERS_CLOSED` before the
+  day after the last round.
+
+### 6.6a Admin: competitions
+
+`functions/src/routes/admin-competition.ts`, under
+`/api/v1/admin/competitions`: list, create, read (with questions), update,
+`PUT /:id/rounds/:n/questions` (refused once a published round has opened),
+`PUT /:id/status` (each round needs five questions; TEST needs testers),
+`GET /:id/live` (players per round, plays under 2 s a question flagged),
+`GET /:id/results` (top 20 with email and phone), `DELETE /:id/results`
+(not while PUBLISHED; clears a test). Each change is audited.
 
 ### 6.8 Live sangat (`15-live-sangat.md`)
 

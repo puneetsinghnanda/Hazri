@@ -1068,6 +1068,8 @@ sends nothing without a profile. The closed list for Phase 2:
 | **An announcement opened** | With a profile, when the reader opens one (added 2026-11-19) | That this profile opened it; the admin sees the name and city with the time (AN5, AN6) |
 | **A quiz** | With a profile, when the reader starts a Gurmat Quiz online (added 2026-10-27) | The topic and the content version, then the five answers chosen; the server keeps the points under the profile |
 | **The leaderboards** | With a profile | Shown to every Hazri user on the boards a player has scored on: the profile's first name, the initial of its last name, its city and the points. Nothing else about the profile |
+| **A quiz competition's schedule** | Every install, at app open and on its pages, with the anonymous sign-in (added 2026-12-09, `24-quiz-competition.md` QC18) | Nothing about the person: the server answers with the competition's days, rounds and reminder times, which the phone keeps to plan its own reminders |
+| **A quiz competition round** | With a profile, when the reader plays a round (added 2026-12-09, QC5-QC8) | The round, then each answer (A-D or none), one at a time; the server times each question. On the competition's boards, shown to every Hazri user: the first name, the initial of the last name, the city, the points and the time. For a prize, the admin sees the profile's email and phone |
 | **A recitation download** | Once, when Sukhmani Sahib is first played or on the first Wi-Fi (added 2026-11-19) | A plain request for the file from the Hazri website (`/audio/sukhmani-sahib.ogg`), with nothing about the person; like any web request it carries the phone's IP address. Checked against its SHA-256 and kept on the phone |
 | **A listening mark** | With a profile, every five minutes while a live group's page plays (added 2026-11-18, `15-live-sangat.md` LS15) | The group; the server takes the city from the profile. It counts the listener for 24 hours and adds five minutes to the sangat's. Minutes listened are counted on the phone and never sent |
 | **A live recording download** | When the admin publishes a new recording for a live group, or its captions (added 2026-12-03, `21-live-audio.md` LA6, LA16; captions 2026-12-08, `23-live-captions.md` LC19) | A plain request for the file, and for its caption file when it has one, from the project's Firebase Storage (`firebasestorage.googleapis.com`), with nothing about the person; like any web request it carries the phone's IP address. Every phone, with or without a profile. Each checked against its SHA-256 and kept on the phone |
@@ -1107,7 +1109,9 @@ rewritten again in the change that ships the Gurmat Quiz: that with a
 profile, starting a quiz online sends its answers, and that with a profile your first name,
 initial, city and quiz points are on the leaderboards. It is rewritten
 again in the change that ships the live sangat (2026-11-18): the listening
-mark, and what joining a live group shows. It is rewritten again in 1.0.2
+mark, and what joining a live group shows. It is rewritten again for the
+quiz competition (2026-12-09, `24-quiz-competition.md` §3): what a round
+sends and what its boards show. It is rewritten again in 1.0.2
 (2026-12-02) for crash reports: what one holds, what it never holds, and
 the switch (`19-crash-reports.md` CR6), and for feedback: what a message
 carries when the reader sends one (`20-feedback.md` FB8). In Phase 3

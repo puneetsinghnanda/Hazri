@@ -27,6 +27,7 @@ import 'package:intl/intl.dart';
 import '../../goals/data/goals_controller.dart';
 import '../../goals/domain/day_verdict.dart';
 import '../../goals/ui/set_goal_card.dart';
+import '../../competition/ui/comp_today.dart';
 import '../../quiz/ui/quiz_today_card.dart';
 import '../../saakhi/ui/saakhi_library_screen.dart';
 import '../../vichar/ui/vichar_card.dart';
@@ -72,6 +73,8 @@ class TodayScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    // QC15: the competition's hero card while its rounds run.
+                    const CompTodayCard(),
                     if (hasBanner) ...[const ProfileBanner(), const SizedBox(height: 12)],
                     const HazriBanner(),
                     // T12: while any of the last seven days has hazri.
@@ -101,6 +104,8 @@ class TodayScreen extends ConsumerWidget {
                     const QuizPickCard(),
                     const SizedBox(height: 18),
                     const SaakhiTodayRow(),
+                    // QC17: the competition's sheet, once a day before it starts.
+                    const CompPromoGate(),
                   ],
                 ),
               ),
@@ -178,6 +183,8 @@ class _TodayAppBar extends ConsumerWidget {
           ),
           const SizedBox(height: 2),
           Text(date, style: HazriText.caption.copyWith(color: white.withValues(alpha: 0.78), fontSize: 13)),
+          // QC17, P2: the competition's notice under the greeting.
+          const CompHeaderNotice(),
         ],
       ),
     );

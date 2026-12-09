@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,8 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/solar.dart';
+import '../../competition/data/competition_repository.dart' show CompetitionApi;
+import '../../competition/domain/competition.dart';
 import '../../gurpurab/domain/calendar_display.dart';
 import '../../nitnem/domain/bani.dart';
 import '../../goals/domain/day_verdict.dart';
@@ -113,7 +116,37 @@ class ReminderScheduler {
         NotificationKind.calendar: l.notifChannelCalendar,
         NotificationKind.hazriNudge: l.notifChannelHazri,
         NotificationKind.sangat: l.notifChannelSangat,
+        NotificationKind.competition: l.notifChannelCompetition,
       };
+
+  /// QC18: the competition's reminders from the schedule kept by the last
+  /// GET /competition. Nothing when there is none or it is not visible.
+  List<PlannerCompReminder> _competitionReminders(DateTime now, String lang) {
+    final raw = _ref.read(sharedPreferencesProvider).getString(CompetitionApi.savedKey);
+    if (raw == null) return const [];
+    try {
+      final j = jsonDecode(raw) as Map<String, Object?>;
+      final cj = j['competition'];
+      if (cj is! Map<String, Object?>) return const [];
+      final comp = Competition.fromJson(cj);
+      final me = j['me'] is Map<String, Object?> ? CompMe.fromJson(j['me']! as Map<String, Object?>) : null;
+      final played = {for (final e in (me?.rounds ?? const <int, CompMyRound>{}).entries) if (e.value.done) e.key};
+      return [
+        for (final r in compRemindersFrom(comp, now, played))
+          PlannerCompReminder(
+            n: r.round.n,
+            at: r.at,
+            name: comp.title.of(lang),
+            roundTitle: r.round.title.of(lang),
+            lastCall: r.lastCall,
+            text: r.round.reminder?.of(lang),
+          ),
+      ];
+    } on Object catch (e) {
+      debugPrint('Hazri: competition reminders ($e)');
+      return const [];
+    }
+  }
 
   /// Everything [ReminderPlanner.plan] reads, from the databases and settings.
   Future<PlannerInput> buildInput() async {
@@ -170,6 +203,7 @@ class ReminderScheduler {
       events: events,
       streakThroughToday: streak,
       quietUntil: _quietUntil,
+      competition: _competitionReminders(clock.now(), lang),
     );
   }
 }

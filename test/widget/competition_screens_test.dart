@@ -1,0 +1,235 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hazri/core/l10n/gen/app_localizations.dart';
+import 'package:hazri/core/settings/settings_controller.dart';
+import 'package:hazri/core/theme/hazri_theme.dart';
+import 'package:hazri/features/competition/data/competition_repository.dart';
+import 'package:hazri/features/competition/domain/competition.dart';
+import 'package:hazri/features/competition/ui/comp_board_screen.dart';
+import 'package:hazri/features/competition/ui/comp_certificate_screen.dart';
+import 'package:hazri/features/competition/ui/comp_play_screen.dart';
+import 'package:hazri/features/competition/ui/competition_screen.dart';
+import 'package:hazri/features/profile/data/profile_controller.dart';
+import 'package:hazri/features/profile/domain/profile.dart';
+import 'package:hazri/features/quiz/data/quiz_repository.dart';
+import 'package:hazri/features/quiz/ui/quiz_home_screen.dart';
+import 'package:hazri/features/today/ui/today_screen.dart';
+
+import '../app_harness.dart';
+
+Map<String, Object?> _schedule({Map<String, Object?>? me}) => {
+  'today': '2026-12-23',
+  'competition': {
+    'id': 'sahibzade-2026',
+    'status': 'PUBLISHED',
+    'title': {'en': 'Sahibzade Shaheedi Quiz'},
+    'subtitle': {'en': 'A round each day of the Saka.'},
+    'prizes': {'en': 'A Sikh history book set'},
+    'promoFromDay': '2026-12-15',
+    'resultsUntilDay': '2026-12-31',
+    'reminderMorning': '07:00',
+    'reminderLastCall': '21:00',
+    'seconds': 30,
+    'questions': 5,
+    'players': 1840,
+    'rounds': [
+      for (var n = 1; n <= 8; n++)
+        {
+          'n': n,
+          'day': '2026-12-${(20 + n).toString().padLeft(2, '0')}',
+          'title': {'en': n == 3 ? 'Saka Chamkaur Sahib' : 'Round title $n'},
+        },
+    ],
+  },
+  'me': me,
+};
+
+class _FakeApi implements CompetitionApi {
+  _FakeApi(this.json);
+
+  final Map<String, Object?> json;
+  final sent = <String?>[];
+
+  @override
+  Map<String, Object?>? saved() => json;
+
+  @override
+  Future<Map<String, Object?>> fetch() async => json;
+
+  @override
+  Future<CompStep> start(String id, int n) async => const CompStep(
+    question: CompQuestion(index: 0, total: 5, q: 'At Chamkaur, how many Singhs?', options: ['Two', 'Five', 'Eleven', 'Forty'], secondsLeft: 30),
+  );
+
+  @override
+  Future<CompStep> answer(String id, int n, int index, String? choice) async {
+    sent.add(choice);
+    return const CompStep(
+      result: CompRoundResult(points: 40, timeMs: 112000, answered: 5, place: 58, overallPoints: 130, overallPlace: 26),
+    );
+  }
+
+  @override
+  Future<CompBoard> board(String id, String round) async => CompBoard.fromJson({
+    'played': 1840,
+    'rows': [
+      {'place': 1, 'name': 'Manpreet S.', 'cityName': 'Amritsar', 'points': 150, 'timeMs': 281000},
+      {'place': 2, 'name': 'Gurleen K.', 'cityName': 'Brampton', 'points': 150, 'timeMs': 302000},
+      {'place': 3, 'name': 'Jasleen K.', 'cityName': 'Delhi', 'points': 140, 'timeMs': 295000},
+    ],
+    'above': {'place': 25, 'name': 'Ravinder S.', 'points': 130, 'timeMs': 341000},
+    'me': {'place': 26, 'name': 'Harleen K.', 'points': 130, 'timeMs': 352000, 'you': true},
+    'below': {'place': 27, 'name': 'Amrit K.', 'points': 130, 'timeMs': 363000},
+  });
+
+  @override
+  Future<List<CompAnswerRound>> answers(String id) async => const [];
+}
+
+const _profile = Profile(profileId: 'p1', name: 'Harleen Kaur', email: null, cityId: 'ludhiana', emailVerified: false);
+
+/// 24-quiz-competition's screens: Today's card (QC15), the quiz page (QC16),
+/// the promotion (QC17), a round (QC5-QC8), the board (QC9, QC10).
+void main() {
+  late TestApp app;
+  late _FakeApi api;
+
+  Future<void> pumpAt(
+    WidgetTester tester,
+    String location, {
+    required DateTime now,
+    Map<String, Object?>? me,
+    bool profile = true,
+    Map<String, Object> prefs = const {},
+  }) async {
+    api = _FakeApi(_schedule(me: me));
+    app = await TestApp.create(
+      prefs: {'onboarding_done': true, ...prefs},
+      now: now,
+      extra: [
+        competitionApiProvider.overrideWithValue(api),
+        quizOnlineProvider.overrideWithValue(false),
+        if (profile) profileProvider.overrideWithValue(_profile),
+      ],
+    );
+    addTearDown(app.dispose);
+    usePhoneFrame(tester);
+    final router = GoRouter(
+      initialLocation: location,
+      routes: [
+        GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
+        GoRoute(path: '/quiz', builder: (_, _) => const QuizHomeScreen()),
+        GoRoute(path: '/competition', builder: (_, _) => const CompetitionScreen()),
+        GoRoute(path: '/competition/play/:n', builder: (_, s) => CompPlayScreen(n: int.parse(s.pathParameters['n']!))),
+        GoRoute(path: '/competition/board', builder: (_, s) => CompBoardScreen(round: s.uri.queryParameters['round'])),
+        GoRoute(path: '/competition/certificate', builder: (_, _) => const CompCertificateScreen()),
+        GoRoute(path: '/profile-setup', builder: (_, _) => const Scaffold(body: Text('setup'))),
+      ],
+    );
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: app.container,
+        child: MaterialApp.router(
+          locale: const Locale('en'),
+          localizationsDelegates: L.localizationsDelegates,
+          supportedLocales: L.supportedLocales,
+          theme: HazriTheme.light(),
+          routerConfig: router,
+        ),
+      ),
+    );
+    await settle(tester);
+  }
+
+  testWidgets('QC15: on a round day Today leads with the card and Play opens the round', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 23, 9), me: {'points': 90, 'timeMs': 200000, 'place': 31, 'rounds': {'1': {'points': 50, 'timeMs': 94000, 'done': true}, '2': {'points': 40, 'timeMs': 118000, 'done': true}}});
+    expect(find.text('Sahibzade Shaheedi Quiz'), findsOneWidget);
+    expect(find.text('Round 3 · Saka Chamkaur Sahib'), findsOneWidget);
+    expect(find.textContaining("You're #31"), findsOneWidget);
+    await tester.tap(find.text('Play'));
+    await settle(tester);
+    expect(find.text('Saka Chamkaur Sahib'), findsOneWidget);
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    expect(find.text('At Chamkaur, how many Singhs?'), findsOneWidget);
+    // QC12: nothing says right or wrong.
+    await tester.tap(find.text('Five'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('Answer saved'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect(api.sent, ['B']);
+    expect(find.text('Round 3 done'), findsOneWidget);
+    expect(find.text('#58'), findsOneWidget);
+    expect(find.text('#26'), findsOneWidget);
+  });
+
+  testWidgets('QC15: once today\'s round is played the card says so', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 23, 9), me: {'points': 130, 'timeMs': 300000, 'place': 26, 'rounds': {'3': {'points': 40, 'timeMs': 125000, 'done': true}}});
+    expect(find.text('Round 3 done today'), findsOneWidget);
+    expect(find.text('Play'), findsNothing);
+  });
+
+  testWidgets('QC17: before it starts, a sheet once a day and a notice under the greeting', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 16, 9));
+    await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
+    expect(find.text('How it works'), findsOneWidget);
+    expect(app.container.read(sharedPreferencesProvider).getString(compPromoShownKey), '2026-12-16');
+    await tester.tap(find.textContaining('Close'));
+    await settle(tester);
+    expect(find.text('How it works'), findsNothing);
+    expect(find.textContaining('Starts in 5 days'), findsOneWidget);
+  });
+
+  testWidgets('QC17: the sheet is not shown twice the same day', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 16, 9), prefs: {compPromoShownKey: '2026-12-16'});
+    await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
+    expect(find.text('How it works'), findsNothing);
+  });
+
+  testWidgets('QC16: the quiz page leads with the competition, live and with prizes', (tester) async {
+    await pumpAt(tester, '/quiz', now: DateTime(2026, 12, 23, 9));
+    expect(find.text('LIVE NOW'), findsOneWidget);
+    expect(find.text('Prizes for top 3'), findsOneWidget);
+    expect(find.text('Everyone who plays gets a certificate'), findsOneWidget);
+    expect(find.text('Play round 3'), findsOneWidget);
+  });
+
+  testWidgets('QC14: the competition page lists the rounds and how it works', (tester) async {
+    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 23, 9));
+    expect(find.text('Saka Chamkaur Sahib'), findsOneWidget);
+    expect(find.text('Open today'), findsOneWidget);
+    expect(find.text('1840'), findsOneWidget);
+  });
+
+  testWidgets('QC9, QC10: the board shows the podium, me between my neighbours, and the seconds to pass', (tester) async {
+    await pumpAt(tester, '/competition/board', now: DateTime(2026, 12, 23, 9));
+    expect(find.text('Manpreet S.'), findsOneWidget);
+    expect(find.text('You'), findsOneWidget);
+    expect(find.text('Ravinder S.'), findsOneWidget);
+    expect(find.textContaining('11 seconds faster'), findsOneWidget);
+  });
+
+  testWidgets('QC13: without a profile the certificate asks for one', (tester) async {
+    await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 23, 9), profile: false);
+    expect(find.text('Make your Hazri card to take part'), findsOneWidget);
+  });
+
+  testWidgets('QC13: with a round played, the certificate of participation', (tester) async {
+    await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 320, 'timeMs': 900000, 'place': 41, 'rounds': {'1': {'points': 40, 'timeMs': 100000, 'done': true}}});
+    expect(find.text('Certificate of Participation'), findsOneWidget);
+    expect(find.text('Harleen Kaur'), findsOneWidget);
+  });
+
+  test('the kept schedule parses', () {
+    final v = CompView.parse(jsonDecode(jsonEncode(_schedule())) as Map<String, Object?>, '2026-12-23');
+    expect(v.phase, CompPhase.live);
+    expect(v.todaysRound?.n, 3);
+  });
+}

@@ -16,7 +16,10 @@ enum NotificationKind {
   /// Gurpurabs and other Sikh events share one switch and one channel (§9).
   calendar('sikh_calendar'),
   hazriNudge('hazri_nudge'),
-  sangat('sangat');
+  sangat('sangat'),
+
+  /// A quiz competition's round days (24-quiz-competition QC18).
+  competition('quiz_competition');
 
   const NotificationKind(this.channelId);
 
@@ -120,6 +123,31 @@ class PlannerEvent {
   final bool remind;
 }
 
+/// One quiz competition reminder (QC18): a round's morning, or its last
+/// call when the round is not yet played. Its words are the admin's.
+@immutable
+class PlannerCompReminder {
+  const PlannerCompReminder({
+    required this.n,
+    required this.at,
+    required this.name,
+    required this.roundTitle,
+    required this.lastCall,
+    this.text,
+  });
+
+  final int n;
+  final DateTime at;
+
+  /// The competition's name and the round's title in the planned language.
+  final String name;
+  final String roundTitle;
+  final bool lastCall;
+
+  /// The admin's own words for the morning, if any.
+  final String? text;
+}
+
 /// Everything the planner reads (§6.2). Built by the scheduler from the
 /// databases, the profile and the settings; the planner itself is pure.
 @immutable
@@ -138,6 +166,7 @@ class PlannerInput {
     this.streakThroughToday,
     this.liveCount,
     this.quietUntil,
+    this.competition = const [],
   });
 
   final DateTime now;
@@ -170,6 +199,9 @@ class PlannerInput {
 
   /// A Simran sitting runs until then: nothing fires before it (CM5).
   final DateTime? quietUntil;
+
+  /// The quiz competition's reminders, from its kept schedule (QC18).
+  final List<PlannerCompReminder> competition;
 }
 
 /// Reader slugs by `content.db` bani id, for notification routes.
@@ -257,6 +289,13 @@ abstract final class ReminderPlanner {
       }
     }
 
+    if (input.enabled.contains(NotificationKind.competition)) {
+      final end = today.add(const Duration(days: windowDays));
+      for (final r in input.competition) {
+        if (r.at.isBefore(end)) out.add(_competition(l, r));
+      }
+    }
+
     final quiet = input.quietUntil;
     final due = <PlannedNotification>[
       for (final n in out)
@@ -266,6 +305,18 @@ abstract final class ReminderPlanner {
     ]..sort((a, b) => a.at.compareTo(b.at));
     return due.length <= maxPlanned ? due : due.sublist(0, maxPlanned);
   }
+
+  /// QC18: the round's morning and, if it is still not played, its last call.
+  static PlannedNotification _competition(L l, PlannerCompReminder r) => PlannedNotification(
+        reminderId: r.lastCall ? 'competition-last:${r.n}' : 'competition:${r.n}',
+        kind: NotificationKind.competition,
+        at: r.at,
+        title: l.compReminderTitle(r.name, r.n),
+        body: r.lastCall
+            ? l.compLastCallBody(r.n, r.roundTitle)
+            : (r.text != null && r.text!.isNotEmpty ? r.text! : l.compReminderBody(r.roundTitle)),
+        route: '/competition',
+      );
 
   static PlannedNotification _moved(PlannedNotification n, DateTime to) => PlannedNotification(
         reminderId: n.reminderId,

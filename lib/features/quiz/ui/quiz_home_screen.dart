@@ -14,6 +14,7 @@ import '../../settings/ui/screen_scaffold.dart';
 import '../data/quiz_repository.dart';
 import '../domain/quiz.dart';
 import 'quiz_widgets.dart';
+import '../../competition/ui/comp_quiz_card.dart';
 
 /// Design 6A (14-quiz.md QZ33): the total, Coming up on the calendar, the
 /// featured categories as drawn tiles, and the chosen category's quizzes.
@@ -78,6 +79,8 @@ class _QuizHomeScreenState extends ConsumerState<QuizHomeScreen> {
             ),
           )
         else ...[
+          // QC16, design D2: the competition as the page's hero.
+          const CompQuizCard(),
           if (!online)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
