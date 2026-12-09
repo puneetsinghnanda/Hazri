@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/db/content_repository.dart';
 import '../../../core/db/user_repository.dart';
+import '../../../core/platform/screen_awake.dart';
 import '../../audio/data/audio_controller.dart';
 import '../../../core/db/user_db.dart' show SittingSource;
 import '../../goals/data/goals_controller.dart';
@@ -104,7 +104,7 @@ class SimranController extends Notifier<SimranSession> {
       total: length ?? defaultTotal,
       active: true,
     );
-    unawaited(WakelockPlus.enable());
+    ScreenAwake.instance.hold('simran');
     // CM5: nothing fires before the sitting ends.
     ref.read(reminderSchedulerProvider).setQuietUntil(DateTime.now().add(state.total));
     // Before the audio, not after it. Loading a five-minute recitation and
@@ -144,7 +144,7 @@ class SimranController extends Notifier<SimranSession> {
       active: true,
     );
     unawaited(ref.read(paathPlayerProvider)?.pause() ?? Future<void>.value());
-    unawaited(WakelockPlus.disable());
+    ScreenAwake.instance.release('simran');
   }
 
   void resume() {
@@ -156,7 +156,7 @@ class SimranController extends Notifier<SimranSession> {
       total: state.total,
       active: true,
     );
-    unawaited(WakelockPlus.enable());
+    ScreenAwake.instance.hold('simran');
     unawaited(ref.read(paathPlayerProvider)?.play() ?? Future<void>.value());
     _start();
   }
@@ -209,7 +209,7 @@ class SimranController extends Notifier<SimranSession> {
     ref.read(reminderSchedulerProvider).setQuietUntil(null);
     await ref.read(paathPlayerProvider)?.stop();
     if (completed) await HapticFeedback.mediumImpact();
-    await WakelockPlus.disable();
+    ScreenAwake.instance.release('simran');
     return completed;
   }
 }

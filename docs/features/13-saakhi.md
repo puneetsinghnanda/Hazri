@@ -72,6 +72,10 @@ of the pankti, the Gurbani row opens by itself so it can be read along. A
 language with no recording shows its text and a disabled play button that
 says the narration is coming.
 
+**SK8a. The screen stays on while the narration plays** (owner, 2026-12-08),
+and may sleep again once it is paused or ends, or the reader is closed
+(`ScreenAwake`, `lib/core/platform/screen_awake.dart`).
+
 **SK9. Languages.** Every string on these screens is in the ARB files in pa,
 hi and en (CLAUDE.md rule 5). A saakhi's own text ships in the languages it
 has; the first ships in English and Punjabi, with English narration first.

@@ -3355,6 +3355,11 @@ class LPa extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return 'ਕੀ $group ਸਾਰਿਆਂ ਲਈ ਮਿਟਾਉਣਾ ਹੈ? ਇਸਦੇ $count ਮੈਂਬਰਾਂ ਕੋਲੋਂ ਇਹ ਗਰੁੱਪ, ਇਸਦਾ ਟੀਚਾ ਅਤੇ ਇਤਿਹਾਸ ਹਟ ਜਾਵੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return '$group ਮਿਟਾਉਣਾ ਹੈ? ਇਹ ਗਰੁੱਪ ਅਤੇ ਇਸ ਵਿੱਚ ਸਭ ਕੁਝ ਹਟਾ ਦਿੰਦਾ ਹੈ।';
   }
@@ -3719,6 +3724,12 @@ class LPa extends L {
   String sangatEndsNewGoal(String date) {
     return 'ਸਮਾਪਤੀ; ਨਵਾਂ ਟੀਚਾ $date ਤੋਂ';
   }
+
+  @override
+  String get sangatTargetMetNewGoal => 'ਟੀਚਾ ਪੂਰਾ · ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ';
+
+  @override
+  String get sangatNewGoalTomorrow => 'ਨਵਾਂ ਟੀਚਾ ਕੱਲ੍ਹ ਤੋਂ';
 
   @override
   String get sangatFigureSangatToday => 'ਅੱਜ ਸੰਗਤ';
@@ -4789,7 +4800,7 @@ class LPa extends L {
 
   @override
   String get privacyPhoneLiveAudio =>
-      'ਲਾਈਵ ਗਰੁੱਪ ਦੀ ਨਵੀਂ ਰਿਕਾਰਡਿੰਗ, ਜਦੋਂ ਹਾਜ਼ਰੀ ਕੋਈ ਜਾਰੀ ਕਰੇ: ਹਾਜ਼ਰੀ ਦੀ ਫ਼ਾਈਲ ਸਟੋਰੇਜ (Firebase Storage) ਤੋਂ ਡਾਊਨਲੋਡ ਹੁੰਦੀ ਹੈ, ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਭੇਜੇ ਬਿਨਾਂ, ਫਿਰ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ';
+      'ਲਾਈਵ ਗਰੁੱਪ ਦੀ ਨਵੀਂ ਰਿਕਾਰਡਿੰਗ ਅਤੇ ਉਸ ਦੇ ਕੈਪਸ਼ਨ, ਜਦੋਂ ਹਾਜ਼ਰੀ ਜਾਰੀ ਕਰੇ: ਹਾਜ਼ਰੀ ਦੀ ਫ਼ਾਈਲ ਸਟੋਰੇਜ (Firebase Storage) ਤੋਂ ਡਾਊਨਲੋਡ ਹੁੰਦੇ ਹਨ, ਤੁਹਾਡੇ ਬਾਰੇ ਕੁਝ ਭੇਜੇ ਬਿਨਾਂ, ਫਿਰ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ';
 
   @override
   String get privacyProfileLiveAudio =>

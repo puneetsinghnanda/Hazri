@@ -828,6 +828,7 @@ collection: camelCase fields, server timestamps, rules deny all
 | `announcements/{id}`, `.../opens/{profileId}` | Announcements and who opened each | §5.15 |
 | `sangatNotices/{groupId}_{goalId}_{milestone}` | A milestone notice, sent once | §7.2 |
 | `adminAudit/{autoId}` | Every admin change | `11-admin.md` AC5 |
+| `appConfig/counts` | The count base added to the counts phones are shown | §5.17 |
 | `quizSessions/{sessionId}` | One quiz: its five questions, then its choices and points | §5.13 |
 | `quizPlayers/{memberKey}` | A player's own totals, recent questions and daily count | §5.13 |
 | `quizScores/{boardId}_{memberKey}` | A player's score on one board (a period and a topic, or everyone) | §5.13 |
@@ -1490,7 +1491,7 @@ Functions write, with the Admin SDK.
 | Collection | Fields | Written by |
 |---|---|---|
 | `liveAudio/{g}` | `next` (the last version number given), `current` (a version or null), `audio: { version, url, size, sha256, seconds }` or null | Upload (`next`), publish, remove |
-| `liveAudio/{g}/versions/{n}` | `groupId`, `version`, `state` (`converting`, `failed`, `draft`, `published`, `retired`), `failure` (`UNREADABLE`, `TOO_SHORT`, `TOO_LONG`), `fileName`, `uploadedBy`, `uploadedAt`, `path`, `url`, `size`, `sha256`, `seconds`, `publishedAt`, `retiredAt`, `fileDeleted` | Upload (create), `liveAudioConvert`, publish, remove, delete |
+| `liveAudio/{g}/versions/{n}` | `groupId`, `version`, `state` (`converting`, `failed`, `draft`, `published`, `retired`), `failure` (`UNREADABLE`, `TOO_SHORT`, `TOO_LONG`), `fileName`, `uploadedBy`, `uploadedAt`, `path`, `url`, `size`, `sha256`, `seconds`, `publishedAt`, `retiredAt`, `fileDeleted`; since 2026-12-08 (`23-live-captions.md`) `captions: { lines: [{ t, text }], style: { size, colour, font, weight, effect, band, place, next, glow }, savedAt, savedBy }` (the saved draft), `captionsDirty` (saved since the last publish), `captionsFile: { rev, path, url, size, sha256 }` or null (what phones have), `captionsRev` (the last rev given) | Upload (create), `liveAudioConvert`, publish, remove, delete, captions save |
 | `liveAudio/{g}/versions/{n}/phones/{profileId}` | `day` (IST), `at` | `POST /live/{g}/audio-downloaded`, once |
 
 The count is a `count()` over `phones`, never a counter on one document, so a
@@ -1499,6 +1500,19 @@ reads `liveAudio/{g}` into each group's `audio` (three reads per rebuild,
 none per phone), and publish and remove set the snapshot's `builtAt` to 0. A
 retired version's file is deleted at the first publish or remove 30 days
 after it was replaced (LA-2), and `fileDeleted` set.
+
+**Captions** (`23-live-captions.md`, 2026-12-08). Publishing a version whose
+captions were saved since the last publish writes them to
+`live/{g}/{n}.captions.{rev}.json` (public like the loop, never overwritten:
+each publish is a new rev) **before** the transaction that names it, then
+deletes the rev it replaced. The file is `{ format: 1, group, version, rev,
+style, lines: [{ t, text }] }`, `t` in seconds from the loop's 0:00 to the
+millisecond. Publishing with no lines sets `captionsFile` to null. The
+check of LC1 reads `functions/src/live/gurbani-text.json`, written by
+`tools/live/build_caption_check.py` from `content/source/` (rerun it when a
+bani's source changes). On the phone, `live_audio_v1` keeps
+`captionsRev` and `captionsPath` beside each recording, and the file sits in
+the same folder as `{g}-{n}.captions.{rev}.json`.
 
 ### 5.15 Announcements (`02-notifications.md` AN1-AN9, 2026-11-19)
 
@@ -1536,6 +1550,16 @@ read only by the admin page:
 `feedbackQuota/{uid}`: `{ day, count }`, the IST day and how many that install
 has sent on it; the sixth in a day is refused (FB6). Ordered by `createdAt`
 alone, so no composite index.
+
+### 5.17 The count base (`11-admin.md` 4.1a, 2026-12-08)
+
+`appConfig/counts`: `{ base, updatedBy, updatedAt }`, written only by
+`PUT /admin/count-base`. `base` is a whole number from 0 to 100,000; while
+the document is missing or holds anything else the server uses 100
+(`COUNT_BASE_DEFAULT`, `functions/src/count-base.ts`). Each instance keeps
+the value a minute. `GET /live` adds it to every group's `listening`
+(`15-live-sangat.md` LS7c) and `GET /presence/globe` to the top-level
+`counted` (`07-simran.md` CT4); nothing stored is changed.
 
 ## 6. The API
 
@@ -1814,7 +1838,7 @@ All under `/api/v1/sangat`, following `01-accounts.md` §6.0. Every endpoint wor
 | 7.4 | `POST /groups` | `{ name }` | Creates a custom group with the caller as creator. Needs a profile. | `400 VALIDATION_ERROR`, `404 NO_PROFILE`, `409 GROUP_LIMIT_REACHED` |
 | 7.5 | `POST /groups/{groupId}/goal` | `{ type, baniId?, target, endDay }` (a `simranMinutes` from an older app is ignored) | Sets the goal once. Creator only. | `400 VALIDATION_ERROR`, `403 NOT_CREATOR`, `409 GOAL_ALREADY_SET` |
 | 7.6 | `PATCH /groups/{groupId}/goal` | `{ endDay }` | Changes the end day (CG4, CG7). Creator only. | `400 VALIDATION_ERROR`, `403 NOT_CREATOR`, `409 GROUP_INACTIVE` |
-| 7.7 | `DELETE /groups/{groupId}` | — | Deletes when the creator is the only member (CG8) | `403 NOT_CREATOR`, `409 GROUP_HAS_MEMBERS` |
+| 7.7 | `DELETE /groups/{groupId}` | — | The creator deletes the group, with its members in it or not (CG8, 2026-12-06) | `403 NOT_CREATOR` |
 | 7.8 | `POST /join` | `{ code }` | Joins by invite (IV8) | `404 CODE_INVALID`, `409 GROUP_FULL`, `409 GROUP_INACTIVE` |
 | 7.9 | `POST /groups/{groupId}/join` and `POST /groups/{groupId}/leave` | — | Joins or leaves a built-in group; leave also works for custom-group members other than the creator | `404 GROUP_NOT_FOUND`, `409 CREATOR_CANNOT_LEAVE` |
 | 7.10 | `DELETE /groups/{groupId}/members/{memberKey}` | — | Removes a member (MB4). Creator only. | `403 NOT_CREATOR`, `404 MEMBER_NOT_FOUND` |
@@ -1832,7 +1856,7 @@ All follow `00-platform.md` §0.1 (`maxInstances: 10`, idempotent, never writing
 | Function | Trigger | Does |
 | --- | --- | --- |
 | `sangatTotals` | Every minute | Adds each active built-in goal's shards into `total`; marks a goal `COMPLETED` when `total` reaches `target` |
-| `sangatRollover` | 00:05 IST daily | Expires goals past `endDay`; makes custom groups `INACTIVE` (CG6); starts the next goal of each built-in group whose goal completed or expired (BI4) |
+| `sangatRollover` | 00:05 IST daily | Expires goals past `endDay`; makes those custom groups `INACTIVE` (CG6a); starts the next goal of each built-in group whose goal completed or expired (BI4) and of each custom group whose goal completed, members kept (CG6, 2026-12-05), reopening a custom group left `INACTIVE` with `TARGET_MET` by the old rule; archives the finished goal's contributions under `goals/{goalId}/members` for both kinds |
 | `sangatProfileSync` | Profile name change | Updates `name` and `sortName` on that member's rows |
 | `sangatMilestone`, `sangatDispatch` | As `02-notifications.md` §8.2 | Sangat notifications |
 
@@ -1929,6 +1953,10 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `POST /groups/{groupId}/start` | Start a built-in group's first goal |
 | `DELETE /groups/{groupId}` | Delete a group `{ confirmName }` |
 | `GET /groups/{groupId}/history` | Past goals |
+| `GET /groups/{groupId}/members?after=` | The member rows, by `sortName`, 50 a page: `{ members: [ { memberKey, profileId, name, role, status, joinedDay, contribution, contributionGoalId } ], next }` (11-admin 4.3a) |
+| `POST /groups/{groupId}/members` | `{ profileId }`: adds that person to a built-in or custom group as a join does (11-admin 4.3a, 2026-12-05); `{ result: "MEMBER_ADDED" \| "ALREADY_MEMBER", groupId, memberKey }`; `409 GROUP_INACTIVE`, `GROUP_DISABLED`, `GROUP_FULL`; `400` for no such profile |
+| `DELETE /groups/{groupId}/members/{memberKey}` | Removes a member as MB4 (row `REMOVED`, contributions kept); `{ result: "MEMBER_REMOVED", groupId, memberKey }`; `404 MEMBER_NOT_FOUND`, `409 CREATOR_CANNOT_BE_REMOVED` |
+| `GET /people/search?q=` | `{ people: [ { profileId, name, city, email } ] }`, 20 at most: an email by the index, anything else by name over every profile (11-admin 4.3a) |
 | `GET /reports?status=` | Reports, newest first |
 | `PATCH /reports/{reportId}` | `{ status: "DISMISSED" \| "ACTIONED" }` |
 | `GET /people?email=` | The profile of 4.4 |
@@ -1939,6 +1967,8 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `GET /cities?q=` | `{ cities: [{ id, country, name }] }`: with `q`, the listed cities with a word of the name starting with it, 30 at most; without, the 92 and `zones: [{ id, country }]`, every `tz:` id, for the Add a person form (11-admin 4.4a) |
 | `DELETE /people/{profileId}` | Deletes the person and everything held about them (`11-admin.md` 4.4, 2026-12-02); `{ result: "PROFILE_DELETED", profileId, name, removed }`, `404` when there is none |
 | `GET /banis` | Bani IDs and names for the goal form |
+| `GET /count-base` | `{ base, stored, updatedAt, updatedBy }`, the count base and whether it was ever saved (11-admin 4.1a) |
+| `PUT /count-base` | `{ base }`, 0-100,000: `{ result: "COUNT_BASE_SET", base }`, `400 VALIDATION_ERROR` otherwise |
 
 Errors: `403 NOT_ADMIN`, `404 NOT_FOUND`, `400 VALIDATION_ERROR`, `409 CONFIRM_MISMATCH`.
 
@@ -1972,16 +2002,19 @@ profile** and answer `404 NO_PROFILE` without one; the app sends nothing then
 
 | Method and path | Body | Does |
 |---|---|---|
-| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted, audio } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile); `audio` is `{ version, url, size, sha256, seconds }` or null for the bundled recording (§5.14a). Called at app start, once a session, as well as by a live page (`21-live-audio.md` LA6) |
+| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted, audio } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile); `audio` is `{ version, url, size, sha256, seconds, captions }` or null for the bundled recording (§5.14a), `captions` being `{ rev, url, size, sha256 }` or null (`23-live-captions.md` LC11). Called at app start, once a session, as well as by a live page (`21-live-audio.md` LA6) |
 | `POST /live/{id}/join` | — | Idempotent. Creates the member and puts the join at the head of the feed. `{ result: "JOINED" }` |
 | `POST /live/{id}/leave` | — | Deletes the member. `{ result: "LEFT" }` |
 | `POST /live/{id}/listen` | — | The listening mark, every five minutes while the page plays. `{ result: "COUNTED" \| "TOO_SOON", nextInSeconds: 300 }` |
 | `POST /live/{id}/audio-downloaded` | `{ version }` | With a profile, once the phone has checked the file (LA11). `{ result: "COUNTED" \| "ALREADY_COUNTED" }`; `404` for a version never published |
 | `GET /admin/live-audio` | — | Admin. `{ groups: [ { groupId, current, versions: [ { version, state, failure, fileName, uploadedBy, uploadedAt, publishedAt, retiredAt, seconds, size, url, downloaded, days } ] } ] }`, the last 20 versions each; `days` only for the current one, its last 14 IST days |
 | `POST /admin/live-audio/{id}/upload?name=` | the file (`application/octet-stream`) | Admin. An MP3 or WAV of 10 MB at most: `202 { version, state: "converting" }`; `413 FILE_TOO_LARGE`, `400 NOT_AUDIO`; `503 STORAGE_NOT_CONFIGURED` with no bucket |
-| `POST /admin/live-audio/{id}/versions/{n}/publish` | — | Admin. A draft, or a retired version whose file is kept; the current one is retired. `409 NOT_READY` otherwise |
+| `POST /admin/live-audio/{id}/versions/{n}/publish` | — | Admin. A draft, a retired version whose file is kept, or the current one again (to send new captions, `23-live-captions.md` LC10); the current one is retired. Captions saved since the last publish go out as a new rev. `409 NOT_READY` otherwise |
 | `POST /admin/live-audio/{id}/remove` | — | Admin. Back to the bundled recording |
 | `DELETE /admin/live-audio/{id}/versions/{n}` | — | Admin. A draft or failed version and its files; `409 NOT_A_DRAFT` otherwise |
+| `GET /admin/live-audio/{id}/versions/{n}/captions` | — | Admin. `{ groupId, version, state, url, seconds, fileName, lines, style, checks, savedAt, publishedRev, dirty }` (`23-live-captions.md` LC9) |
+| `PUT /admin/live-audio/{id}/versions/{n}/captions` | `{ lines: [{ t, text }], style }` | Admin. Save: `{ result: "SAVED", checks, dirty: true }`; `400 VALIDATION_ERROR` naming the untimed or out-of-order lines (LC3, LC5); `409 NOT_READY` for a version with no recording. Phones get nothing until the next publish (LC10) |
+| `POST /admin/live-audio/check` | `{ lines: [text] }` | Admin. `{ checks }`, each `found`, `missing` or `other` against the app's bani text (LC1) |
 
 The app keeps the last `GET /live` in preferences under `live_cache_v1` and
 shows it at once, saying it is waiting when the refresh fails (LS7).

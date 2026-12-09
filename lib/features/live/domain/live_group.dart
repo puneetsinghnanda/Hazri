@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'live_captions.dart';
+
 /// What kind of sitting a live group is (15-live-sangat LS1).
 enum LiveKind { meditation, jaap }
 
@@ -141,6 +143,7 @@ class LiveAudioInfo {
     required this.size,
     required this.sha256,
     required this.length,
+    this.captions,
   });
 
   final int version;
@@ -148,6 +151,9 @@ class LiveAudioInfo {
   final int size;
   final String sha256;
   final Duration length;
+
+  /// Its caption file, or null when it has none (23-live-captions LC11).
+  final LiveCaptionsInfo? captions;
 
   static LiveAudioInfo? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -165,6 +171,7 @@ class LiveAudioInfo {
       size: size,
       sha256: sha.toLowerCase(),
       length: Duration(microseconds: (secs * 1000000).round()),
+      captions: LiveCaptionsInfo.fromJson(j['captions']),
     );
   }
 }

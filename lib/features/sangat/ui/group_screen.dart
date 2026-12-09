@@ -165,7 +165,12 @@ class _GroupScreenState extends ConsumerState<GroupScreen> with WidgetsBindingOb
           await _act(() => api.leave(g.groupId), leaveScreen: true);
         }
       case 'delete':
-        if (await _confirm(l.sangatDeleteConfirm(name), l.sangatDeleteGroup)) {
+        // CG8 (owner, 2026-12-06): with members in it, the confirmation says they lose it too.
+        final others = g.memberCount - 1;
+        final ask = others > 0
+            ? l.sangatDeleteConfirmMembers(name, formatCount(l.localeName, g.memberCount))
+            : l.sangatDeleteConfirm(name);
+        if (await _confirm(ask, l.sangatDeleteGroup)) {
           await _act(() => api.delete(g.groupId), leaveScreen: true);
         }
       case 'report':
@@ -177,17 +182,16 @@ class _GroupScreenState extends ConsumerState<GroupScreen> with WidgetsBindingOb
   /// Report. A built-in group has Leave and Report only (IV1).
   Widget _menuButton(SangatGroup g) {
     final l = L.of(context);
-    final onlyMember = g.memberCount <= 1;
     return PopupMenuButton<String>(
       tooltip: l.sangatGroupMenu,
       onSelected: (v) => _menu(v, g),
       itemBuilder: (_) => [
         if (!g.isBuiltIn && g.isActive) PopupMenuItem(value: 'share', child: Text(l.sangatShareInvite)),
         if (g.isCreator && g.isActive) ...[
-          PopupMenuItem(value: 'end', child: Text(l.sangatChangeEndDate)),
+          if (g.goal?.status == 'ACTIVE') PopupMenuItem(value: 'end', child: Text(l.sangatChangeEndDate)),
           PopupMenuItem(value: 'reset', child: Text(l.sangatResetCode)),
         ],
-        if (g.isCreator && onlyMember) PopupMenuItem(value: 'delete', child: Text(l.sangatDeleteGroup)),
+        if (g.isCreator) PopupMenuItem(value: 'delete', child: Text(l.sangatDeleteGroup)),
         if (!g.isCreator && g.isMember) PopupMenuItem(value: 'leave', child: Text(l.sangatLeave)),
         PopupMenuItem(value: 'report', child: Text(l.sangatReport)),
       ],
@@ -511,9 +515,12 @@ class _Timeline extends StatelessWidget {
             children: [
               Flexible(child: Eyebrow(l.sangatThisGoal, colour: c.ink2)),
               const SizedBox(width: 8),
-              Text(
-                ended ? goalWhen(context, group) : l.sangatDayOf(day, days),
-                style: HazriText.captionStrong.copyWith(color: c.ink2, fontSize: 12.5),
+              Flexible(
+                child: Text(
+                  ended ? goalWhen(context, group) : l.sangatDayOf(day, days),
+                  textAlign: TextAlign.right,
+                  style: HazriText.captionStrong.copyWith(color: c.ink2, fontSize: 12.5),
+                ),
               ),
             ],
           ),
@@ -546,6 +553,8 @@ class _Timeline extends StatelessWidget {
                       dates.shortDate(end),
                       group.isBuiltIn && !ended
                           ? l.sangatEndsNewGoal(dates.shortDate(next))
+                          : ended && group.isActive
+                          ? l.sangatNewGoalTomorrow
                           : ended
                           ? l.sangatEndedHeading
                           : l.sangatEnds,

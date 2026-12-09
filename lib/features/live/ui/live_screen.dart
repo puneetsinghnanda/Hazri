@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/db/content_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/screen_awake.dart';
 import '../../../core/time/date_format.dart';
 import '../../../core/theme/hazri_colors.dart';
 import '../../../core/theme/hazri_text.dart';
@@ -20,6 +21,7 @@ import '../../quiz/ui/quiz_widgets.dart' show cityName;
 import '../../simran/data/simran_controller.dart';
 import '../data/live_controller.dart';
 import '../domain/live_group.dart';
+import 'live_captions_view.dart';
 import 'live_cards.dart';
 import 'live_scene.dart';
 import '../../noor/ui/noor_spot.dart';
@@ -42,6 +44,7 @@ class LiveScreen extends ConsumerStatefulWidget {
 }
 
 class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObserver {
+  static const screenAwakeName = 'live';
   late final LiveGroupDef def = liveGroupById(widget.groupId) ?? liveGroups.first;
   late final LiveListener _listener = ref.read(liveListenerProvider.notifier);
   late final SimranController _simran = ref.read(simranSessionProvider.notifier);
@@ -98,6 +101,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
     }
     WidgetsBinding.instance.removeObserver(this);
     _refresh?.cancel();
+    ScreenAwake.instance.release(screenAwakeName);
     // LS6: the sound stops when you leave the page, unless a sitting is open.
     if (!_sessionActive) unawaited(_listener.stop());
     super.dispose();
@@ -202,6 +206,8 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
     _sessionActive = session.active;
     ref.watch(playbackStateProvider); // the sound button follows the player
     final playing = _listener.isPlaying(def.id);
+    // LS6a: the screen stays on while the group plays on this page.
+    if (!widget.preview) ScreenAwake.instance.set(screenAwakeName, playing);
     // The listeners' cities and yours, read from content.db as they appear.
     final byId = ref.watch(cityCacheProvider);
     final yourCityId = ref.watch(profileProvider)?.cityId;
@@ -267,6 +273,9 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with WidgetsBindingObse
               ),
             ),
           ),
+          // 23-live-captions: the words in step with the voice, hidden while
+          // sitting (LC16).
+          if (!sittingNow) LiveCaptionsView(def: def),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),

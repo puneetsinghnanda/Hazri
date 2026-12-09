@@ -21,6 +21,7 @@ the owner.
 | AD3 | Raise a person's limit of active custom groups when they ask support | 4.4 |
 | AD5 | Add a person by hand: name and city required, email and phone optional (owner, 2026-12-03) | 4.4a |
 | AD6 | The cities people typed by hand, with how many name each (owner, 2026-12-03) | 4.4b |
+| AD7 | Add people to, and remove them from, built-in and custom groups (owner, 2026-12-05) | 4.3a |
 | AD4 | See analytics, such as how many people opened the app today | 4.1 |
 
 ## 2. Access
@@ -47,6 +48,17 @@ the owner.
 | Active custom groups | `groups` with `kind` `CUSTOM` and `status` `ACTIVE` |
 | Built-in groups | Each with member count, current goal, total and percentage |
 | Sangat paath today | Contributions counted today (IST) across all groups |
+
+### 4.1a The count base (owner, 2026-12-08)
+
+A card on the dashboard, **Count base**: one whole number, 0 to 100,000, and
+Save. It is added to every live group's listening count
+(`15-live-sangat.md` LS7c) and to the Simran tab's here today
+(`07-simran.md` CT4) on every phone, so the owner can raise it from time to
+time without a release. Until it is saved the server uses 100. Kept in
+`appConfig/counts` (ARCHITECTURE §5.17), written to `adminAudit` like every
+change; each server instance reads it at most once a minute, so phones see a
+new value within about two minutes. The dashboard's own figures stay real.
 | Open reports | `groupReports` with `status` `OPEN` |
 
 Figures are counted with `count()` aggregations when the page opens and when the admin presses Refresh. Nothing polls.
@@ -64,6 +76,14 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Open reports first: group name and ID, kind, reason, note, number of reports for that group, and when.
 - Actions on the group: **Disable** (hidden from members, invite stops working, data kept), **Enable**, **Delete** (removes the group, its goals, members and contributions' group links; asks to type the group name to confirm), **Dismiss** the report.
 - The group's page shows its name, creator's member key, member count, goal and total, so the admin can judge.
+
+### 4.3a A group's members (owner, 2026-12-05)
+
+- The **Groups** page (was Built-in groups) lists the built-in groups and, under them, every custom group, 50 at a time with *Show more*; each opens the group's page, as a reported group does.
+- The group's page has a **Members** card: every member row, names first as in the app (VS4), 50 at a time, with role, status (active, left, removed), the day they joined and what they did toward the current goal. **Remove** on an active row (not a custom group's creator, CG9) asks first, then does what the creator's Remove does (MB4): the row shows as removed, their contributions stay, and the group leaves their My groups.
+- **Add a person**, while the group is active: type a name or an email and Search (`GET /people/search?q=`: an email is looked up in the index; a name of two letters or more matches any profile's name, accents and case aside, 20 at most, reading every profile, which is fine for a page only the admin opens). **Add** puts that person in the group as a join would: they see it in My groups, their paath counts in it from that day (CT2), with no invite and nothing sent to them. Only people with a profile can be added; somebody without one can be added on People first (4.4a). A custom group still has its member limit (`GROUP_FULL`); an ended or disabled group takes nobody.
+- **Delete…** on the group's page (4.3) works on a custom group with members in it, as on any group (owner, 2026-12-06: the admin removes a custom group); now that custom groups are listed, every one can be reached.
+- `adminAudit` records `ADD_MEMBER` and `REMOVE_MEMBER` with the name. `functions/test/emulator/sangat.test.ts` ("admin adds and removes people").
 
 ### 4.4 People
 
@@ -145,3 +165,5 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Editing users' goals, diaries or profiles beyond the group limit.
 - Scheduling an announcement, sending to some people only, or pictures in one.
 - Sending notifications or emails from the website.
+
+- **Captions** (owner, 2026-12-08, `23-live-captions.md`): every version with a recording has a Captions link to its own page: the words pasted or loaded from a .txt or .lrc, Tap to time, each time typed, nudged ±0.1 s, set to now or played from, Shift lines, the style (size, colour, font, weight, how a line arrives, band, place, next line, glow, and four ready looks), a phone-sized preview of the live page with the group's own scene moving, driven by the player, Save, and Done (publish the draft with its captions, or send new captions for the version playing). Every Gurmukhi line is marked ✓, ✗ or — against the app's bani text (LC1).

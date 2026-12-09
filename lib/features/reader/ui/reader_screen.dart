@@ -5,13 +5,13 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../app/router.dart';
 import '../../../core/db/content_repository.dart';
 import '../../../core/db/user_db.dart' show CompletionSource;
 import '../../../core/db/user_repository.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/screen_awake.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../../core/theme/hazri_colors.dart';
@@ -117,7 +117,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     _itemPositions.itemPositions.removeListener(_onScroll);
     _saveTimer?.cancel();
     _saveProgress();
-    WakelockPlus.disable();
+    ScreenAwake.instance.release('reader');
     super.dispose();
   }
 
@@ -307,7 +307,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final settings = ref.watch(settingsProvider);
     final baniAsync = ref.watch(baniBySlugProvider(widget.slug));
 
-    WakelockPlus.toggle(enable: settings.keepScreenOn);
+    ScreenAwake.instance.set('reader', settings.keepScreenOn);
 
     final bani = baniAsync.value;
     if (bani == null) {

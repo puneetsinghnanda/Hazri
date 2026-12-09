@@ -11,6 +11,7 @@ import type { VerifiedToken } from '../../src/deps';
 import { MemoryMailer } from '../../src/email/mailer';
 import { MemoryMessenger } from '../../src/notifications/messenger';
 import { MemoryAudioStore } from '../../src/live/audio';
+import { forgetCountBase } from '../../src/count-base';
 
 export const PROJECT_ID = 'demo-hazri';
 export const hasEmulator = !!process.env.FIRESTORE_EMULATOR_HOST;
@@ -30,6 +31,7 @@ export async function clearFirestore(): Promise<void> {
   const host = process.env.FIRESTORE_EMULATOR_HOST;
   const res = await fetch(`http://${host}/emulator/v1/projects/${PROJECT_ID}/databases/(default)/documents`, { method: 'DELETE' });
   if (!res.ok) throw new Error(`could not clear the emulator: ${res.status}`);
+  forgetCountBase();
 }
 
 export class TestClock {

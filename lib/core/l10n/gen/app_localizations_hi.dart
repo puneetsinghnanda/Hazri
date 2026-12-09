@@ -3349,6 +3349,11 @@ class LHi extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return '$group सबके लिए मिटाना है? इसके $count सदस्यों से यह ग्रुप, इसका लक्ष्य और इतिहास हट जाएगा। यह वापस नहीं हो सकता।';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return '$group मिटाना है? यह ग्रुप और इसमें सब कुछ हटा देता है।';
   }
@@ -3712,6 +3717,12 @@ class LHi extends L {
   String sangatEndsNewGoal(String date) {
     return 'समाप्ति; नया लक्ष्य $date से';
   }
+
+  @override
+  String get sangatTargetMetNewGoal => 'लक्ष्य पूरा · नया लक्ष्य कल से';
+
+  @override
+  String get sangatNewGoalTomorrow => 'नया लक्ष्य कल से';
 
   @override
   String get sangatFigureSangatToday => 'आज संगत';
@@ -4783,7 +4794,7 @@ class LHi extends L {
 
   @override
   String get privacyPhoneLiveAudio =>
-      'लाइव समूह की नई रिकॉर्डिंग, जब हाज़री कोई जारी करे: हाज़री के फ़ाइल स्टोरेज (Firebase Storage) से डाउनलोड होती है, आपके बारे में कुछ भेजे बिना, फिर इस फ़ोन में रहती है';
+      'लाइव समूह की नई रिकॉर्डिंग और उसके कैप्शन, जब हाज़री जारी करे: हाज़री के फ़ाइल स्टोरेज (Firebase Storage) से डाउनलोड होते हैं, आपके बारे में कुछ भेजे बिना, फिर इस फ़ोन में रहते हैं';
 
   @override
   String get privacyProfileLiveAudio =>

@@ -1900,6 +1900,17 @@
       }
     }
   },
+  "sangatDeleteConfirmMembers": "Delete {group} for everyone? Its {count} members lose it, with its goal and history. This cannot be undone.",
+  "@sangatDeleteConfirmMembers": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "sangatDeleteConfirm": "Delete {group}? This removes it and everything in it.",
   "@sangatDeleteConfirm": {
     "placeholders": {
@@ -2198,6 +2209,8 @@
       }
     }
   },
+  "sangatTargetMetNewGoal": "Target met · new goal tomorrow",
+  "sangatNewGoalTomorrow": "New goal starts tomorrow",
   "sangatFigureSangatToday": "Sangat today",
   "sangatFigureYoursToday": "Yours today",
   "sangatFigureYoursGoal": "Yours toward the goal",
@@ -2647,7 +2660,7 @@
   "storyQuizAgain": "Try again",
   "@storyQuizCount": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
   "@storyQuizScore": {"placeholders": {"right": {"type": "int"}, "total": {"type": "int"}}},
-  "privacyPhoneLiveAudio": "A live group's new recording, when Hazri publishes one: downloaded from Hazri's file storage (Firebase Storage), with nothing about you, then kept on this phone",
+  "privacyPhoneLiveAudio": "A live group's new recording and its captions, when Hazri publishes them: downloaded from Hazri's file storage (Firebase Storage), with nothing about you, then kept on this phone",
   "@privacyPhoneLiveAudio": {"description": "Privacy screen, 21-live-audio LA16"},
   "privacyProfileLiveAudio": "When this phone has downloaded a live group's new recording: which one (the group and its version), so Hazri knows how many phones have it",
   "@privacyProfileLiveAudio": {"description": "Privacy screen, 21-live-audio LA16"},

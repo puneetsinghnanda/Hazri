@@ -36,7 +36,10 @@ git history and is not a reference.
    would be (owner, 2026-10-21; `docs/features/13-saakhi.md` SK2). Every line of Gurbani and
    every meaning in the app comes from `content/source/` through
    `tools/content_pipeline/build_content_db.py`. Nothing Gurbani-related is
-   typed into Dart.
+   typed into Dart. **One exception** (owner, 2026-12-08): a live group's
+   captions are typed or pasted by the owner on the admin website, and every
+   Gurmukhi line is checked against `content/source/` before it goes out
+   (`docs/features/23-live-captions.md` LC1).
 4. **No ad SDKs, no third-party tracking or attribution SDKs, no login,
    ever.** Phase 1 goes further: it makes no network requests at all and
    `INTERNET` is removed from the merged manifest. **Phase 2 restores
@@ -150,7 +153,8 @@ points. Its screens are designs 113-119.
 owner's recordings, Chaupai Sahib from the app's own recitation) bundled in
 `assets/live/` with the seam crossfaded into each file by
 `tools/live/build_loops.py`, and played on repeat at `(seconds since 00:00
-IST) mod length` on every phone; real listening counts and joins from
+IST) mod length` on every phone; listening counts (the real count plus the
+admin's count base, 100 by default since 2026-12-08, LS7c) and joins from
 `functions/src/routes/live.ts` (ARCHITECTURE §5.14, §6.8); minutes listened
 counted on the phone (`user.db` schema 8, `live_listening`); the Sangat tab
 as two tabs, Discover and My groups. It added the listening mark and "joined
@@ -595,7 +599,11 @@ is true of the code now, then what is live, then what is still open.
   menu with a confirmation -- private custom groups with one goal
   and an end date, invites by link or code, the outbox in `user.db` (queued
   only while `sangat_member_v1` says the install is in a group), reports, and
-  the push token. Totals are **maintained by the server** from shards
+  the push token. **Since 2026-12-05 a custom group whose target is met
+  starts the same goal again the next day with every member** (CG6; before,
+  it ended and the creator had to start a new, empty group), and the admin
+  website adds and removes people in any group (`11-admin.md` 4.3a).
+  Totals are **maintained by the server** from shards
   (`sangatTotals`, every minute) -- never written by a client. **Each group
   has its own globe** (GG1-GG10, designs 104/105): members as counts per
   city, every dot tied to the ring by a dashed line (GG4a), the last hour's

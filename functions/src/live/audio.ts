@@ -11,6 +11,7 @@ import { join } from 'path';
 import type { Firestore } from 'firebase-admin/firestore';
 import { Timestamp } from 'firebase-admin/firestore';
 import { logger } from 'firebase-functions';
+import { CaptionsDraft, CaptionsDto, captionsDtoOf, CaptionsFile } from './captions';
 
 /** LA13: the upload's limits and the loop's making. */
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
@@ -196,6 +197,13 @@ export interface VersionDoc {
   publishedAt?: Timestamp | null;
   retiredAt?: Timestamp | null;
   fileDeleted?: boolean;
+  /** 23-live-captions LC9: the captions as last saved, not yet on phones
+   * while `captionsDirty`. */
+  captions?: CaptionsDraft | null;
+  captionsDirty?: boolean;
+  /** LC11: the file phones have, and the last rev given. */
+  captionsFile?: CaptionsFile | null;
+  captionsRev?: number;
 }
 
 export const versionRef = (db: Firestore, groupId: string, version: number) =>
@@ -244,11 +252,20 @@ export interface LiveAudioDto {
   size: number;
   sha256: string;
   seconds: number;
+  /** 23-live-captions LC11: the caption file, or null for none. */
+  captions: CaptionsDto | null;
 }
 
 export function audioDtoOf(v: VersionDoc): LiveAudioDto | null {
   if (!v.url || !v.size || !v.sha256 || !v.seconds) return null;
-  return { version: v.version, url: v.url, size: v.size, sha256: v.sha256, seconds: v.seconds };
+  return {
+    version: v.version,
+    url: v.url,
+    size: v.size,
+    sha256: v.sha256,
+    seconds: v.seconds,
+    captions: captionsDtoOf(v.captionsFile),
+  };
 }
 
 /** Files of versions retired more than 30 days ago are deleted (LA-2), at
@@ -260,6 +277,7 @@ export async function deleteOldFiles(db: Firestore, store: AudioStore, groupId: 
     const v = d.data() as VersionDoc;
     if (v.fileDeleted || !v.retiredAt || v.retiredAt.toMillis() > cutoff.toMillis()) continue;
     if (v.path) await store.remove(v.path);
+    if (v.captionsFile?.path) await store.remove(v.captionsFile.path);
     await d.ref.update({ fileDeleted: true, url: null });
   }
 }

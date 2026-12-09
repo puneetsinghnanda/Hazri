@@ -120,4 +120,71 @@ describeEmu('live audio uploads', () => {
     expect((await h.admin().del('/api/v1/admin/live-audio/mool-mantar/versions/1')).status).toBe(200);
     expect((await list()).find((x) => x.groupId === 'mool-mantar')!.versions).toEqual([]);
   });
+
+  // 23-live-captions.md: Save keeps them on the version, Done publishes a file
+  // of their own beside the recording, a correction is a new rev, and none
+  // sends phones null (LC9-LC12).
+  it('captions: saved, published as a second file, corrected and removed (LC9-LC12)', async () => {
+    await upload('mool-mantar', mp3(30));
+    await runLiveAudioConvert(h.db, h.audio, ffmpeg, 'mool-mantar', 1);
+    const P = '/api/v1/admin/live-audio/mool-mantar/versions/1/captions';
+    const empty = await h.admin().get(P);
+    expect(empty.body).toMatchObject({ version: 1, state: 'draft', lines: [], publishedRev: null, dirty: false });
+    expect(empty.body.style).toEqual({
+      size: 'medium', colour: 'white', font: 'serif', weight: 'regular', effect: 'fade', band: 'none', place: 'middle', next: true, glow: false,
+    });
+
+    // Untimed and out-of-order lines are refused with their numbers (LC3, LC5).
+    const untimed = await h.admin().put(P, { lines: [{ t: 1, text: 'a' }, { text: 'b' }], style: {} });
+    expect(untimed.status).toBe(400);
+    expect(untimed.body.error.fields.lines).toBe('Line 2 has no time yet.');
+    expect((await h.admin().put(P, { lines: [{ t: 5, text: 'a' }, { t: 4, text: 'b' }] })).body.error.fields.lines).toContain('Line 2 starts before');
+    expect((await h.admin().put(P, { lines: [{ t: 99, text: 'a' }] })).body.error.fields.lines).toBe('Line 1 starts outside the recording.');
+
+    const lines = [{ t: 0.5, text: 'one' }, { t: 3.25, text: 'two' }, { t: 8, text: '' }];
+    const saved = await h.admin().put(P, { lines, style: { size: 'large', colour: 'gold', place: 'bottom' } });
+    expect(saved.body).toEqual({ result: 'SAVED', checks: ['other', 'other', 'other'], dirty: true });
+    // Saved is not sent: nothing reaches a phone yet (LC9).
+    expect(await audioOf('anon', 'mool-mantar')).toBeNull();
+    expect((await list()).find((g) => g.groupId === 'mool-mantar')!.versions[0]).toMatchObject({ captionLines: 3, captionsRev: null, captionsDirty: true });
+
+    // Done on a draft: the recording and its captions together (LC10, LC11).
+    expect((await h.admin().post('/api/v1/admin/live-audio/mool-mantar/versions/1/publish')).status).toBe(200);
+    const a1 = (await audioOf('anon', 'mool-mantar')) as { version: number; captions: Record<string, unknown> };
+    expect(a1.version).toBe(1);
+    expect(a1.captions).toMatchObject({ rev: 1, url: 'https://storage.test/live/mool-mantar/1.captions.1.json' });
+    const f1 = h.audio.files.get('live/mool-mantar/1.captions.1.json')!;
+    expect(a1.captions.size).toBe(f1.length);
+    const json = JSON.parse(f1.toString('utf8'));
+    expect(json).toMatchObject({ format: 1, version: 1, rev: 1, lines });
+    expect(json.style).toMatchObject({ size: 'large', colour: 'gold', place: 'bottom', next: true, band: 'none', effect: 'fade' });
+
+    // A correction on the version playing: a new rev at a new path, the old
+    // file gone, the recording the same (LC11).
+    await h.admin().put(P, { lines: [{ t: 0.5, text: 'one' }, { t: 3.75, text: 'two' }], style: json.style });
+    const published = (await list()).find((g) => g.groupId === 'mool-mantar')!.versions[0];
+    expect(published).toMatchObject({ state: 'published', captionsRev: 1, captionsDirty: true });
+    await h.admin().post('/api/v1/admin/live-audio/mool-mantar/versions/1/publish');
+    const a2 = (await audioOf('anon', 'mool-mantar')) as { version: number; sha256: string; captions: { rev: number } };
+    expect(a2.version).toBe(1);
+    expect(a2.captions.rev).toBe(2);
+    expect(h.audio.files.has('live/mool-mantar/1.captions.1.json')).toBe(false);
+    expect(JSON.parse(h.audio.files.get('live/mool-mantar/1.captions.2.json')!.toString('utf8')).lines[1].t).toBe(3.75);
+
+    // Publishing again with nothing changed writes nothing new.
+    await h.admin().post('/api/v1/admin/live-audio/mool-mantar/versions/1/publish');
+    expect(((await audioOf('anon', 'mool-mantar')) as { captions: { rev: number } }).captions.rev).toBe(2);
+
+    // No lines, then Done: phones are told there are none (LC12).
+    await h.admin().put(P, { lines: [], style: {} });
+    await h.admin().post('/api/v1/admin/live-audio/mool-mantar/versions/1/publish');
+    expect(((await audioOf('anon', 'mool-mantar')) as { captions: unknown }).captions).toBeNull();
+    expect(h.audio.files.has('live/mool-mantar/1.captions.2.json')).toBe(false);
+  });
+
+  it('checks lines against the app\'s bani text (LC1)', async () => {
+    const res = await h.admin().post('/api/v1/admin/live-audio/check', { lines: ['English', ''] });
+    expect(res.body).toEqual({ checks: ['other', 'other'] });
+    expect((await h.as('anon:u1').post('/api/v1/admin/live-audio/check', { lines: [] })).status).toBe(403);
+  });
 });

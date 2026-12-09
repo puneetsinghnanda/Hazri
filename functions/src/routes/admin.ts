@@ -4,18 +4,20 @@ import { deleteProfile } from '../profile/delete';
 import { Router } from 'express';
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { AggregateField, FieldPath, FieldValue, Timestamp } from 'firebase-admin/firestore';
-import { CUSTOM_GROUPS_ACTIVE_DEFAULT, GROUP_LIMIT_MAX, GROUP_LIMIT_MIN } from '../config';
+import { COUNT_BASE_DEFAULT, COUNT_BASE_DOC, COUNT_BASE_MAX, forgetCountBase, validCountBase } from '../count-base';
+import { CUSTOM_GROUP_MAX_MEMBERS, CUSTOM_GROUPS_ACTIVE_DEFAULT, GROUP_LIMIT_MAX, GROUP_LIMIT_MIN } from '../config';
 import type { Deps, VerifiedToken } from '../deps';
 import { ApiError, Errors } from '../errors';
 import { bodyOf, h, param, queryString } from '../http';
 import { adminOwnerUid, indexIsLive, type ProfileDoc } from '../profile/profile';
 import { BANIS, CITIES, cityOf, LISTED_CITIES, TIME_ZONES } from '../reference';
 import { noteCityUse } from '../presence/city-use';
-import { goalDto, GoalDoc, GroupDoc } from '../sangat/model';
+import { goalDto, GoalDoc, GroupDoc, MemberDoc, profileIdOfKey, profileMemberKey } from '../sangat/model';
+import { refreshTokenGroups } from '../sangat/tokenGroups';
 import { parseNames, parseTemplate, writeGoalFromTemplate } from '../sangat/goals';
 import { addDays, dayIst, istDayStart, toIso } from '../time';
 import { emailHashOf, emailNormalizedOf, normalizeEmail, validateProfileInput } from '../validation';
-import { deleteGroupEverywhere } from './sangat';
+import { deleteGroupEverywhere, writeJoin } from './sangat';
 
 const notFound = () => Errors.notFound('Not found');
 const PAGE = 50;
@@ -116,6 +118,36 @@ export function adminRouter(deps: Deps): Router {
         sangatPaathToday: paath.data().n ?? 0,
         openReports: openReports.data().count,
       });
+    }),
+  );
+
+  // 4.1a The count base (owner, 2026-12-08): the number added to every live
+  // group's "listening" and to the Simran tab's "here today" on the phones.
+  r.get(
+    `${P}/count-base`,
+    h(async (_req, res) => {
+      const snap = await db.doc(COUNT_BASE_DOC).get();
+      const v = snap.get('base');
+      res.json({
+        base: validCountBase(v) ? v : COUNT_BASE_DEFAULT,
+        stored: snap.exists,
+        updatedAt: toIso(snap.get('updatedAt')),
+        updatedBy: (snap.get('updatedBy') as string | undefined) ?? null,
+      });
+    }),
+  );
+
+  r.put(
+    `${P}/count-base`,
+    h(async (req, res) => {
+      const base = bodyOf(req).base;
+      if (!validCountBase(base)) throw Errors.validation({ base: `base must be a whole number from 0 to ${COUNT_BASE_MAX}` });
+      const ref = db.doc(COUNT_BASE_DOC);
+      const before = await ref.get();
+      await ref.set({ base, updatedBy: by(res), updatedAt: FieldValue.serverTimestamp() });
+      await audit(db, by(res), 'SET_COUNT_BASE', COUNT_BASE_DOC, before.exists ? { base: before.get('base') } : null, { base });
+      forgetCountBase();
+      res.json({ result: 'COUNT_BASE_SET', base });
     }),
   );
 
@@ -324,11 +356,120 @@ export function adminRouter(deps: Deps): Router {
           .filter((d) => d.get('status') !== 'ACTIVE')
           .map(async (d) => {
             const memberCount =
-              g.kind === 'BUILT_IN' ? (await d.ref.collection('members').count().get()).data().count : g.memberCount;
+              // A finished goal's contributions are archived for both kinds since 2026-12-05 (CG6).
+              g.kind === 'BUILT_IN' || d.get('archivedAt') ? (await d.ref.collection('members').count().get()).data().count : g.memberCount;
             return { ...goalDto(d.id, d.data() as GoalDoc, today), memberCount };
           }),
       );
       res.json({ goals: past });
+    }),
+  );
+
+  // GET /groups/{groupId}/members?after=<memberKey> (4.3a, owner 2026-12-05):
+  // the group's member rows, names first as in the app (VS4), 50 a page,
+  // with left and removed rows marked.
+  r.get(
+    `${P}/groups/:groupId/members`,
+    h(async (req, res) => {
+      const id = param(req, 'groupId');
+      const groupRef = db.doc(`groups/${id}`);
+      if (!(await groupRef.get()).exists) throw notFound();
+      let q = groupRef.collection('members').orderBy('sortName').limit(PAGE);
+      const after = queryString(req, 'after');
+      if (after) {
+        const cursor = await groupRef.collection('members').doc(after).get();
+        if (!cursor.exists) throw Errors.validation({ after: 'Not a member of this group' });
+        q = q.startAfter(cursor);
+      }
+      const snap = await q.get();
+      const keys = snap.docs.map((d) => d.id);
+      res.json({
+        members: snap.docs.map((d) => {
+          const m = d.data() as MemberDoc;
+          return {
+            memberKey: d.id,
+            profileId: profileIdOfKey(d.id),
+            name: m.name ?? null,
+            role: m.role,
+            status: m.status,
+            joinedDay: m.joinedDay ?? null,
+            contribution: m.contribution ?? 0,
+            contributionGoalId: m.contributionGoalId ?? null,
+          };
+        }),
+        next: snap.docs.length === PAGE ? keys[keys.length - 1] : null,
+      });
+    }),
+  );
+
+  // POST /groups/{groupId}/members { profileId } (4.3a): the admin adds a
+  // person with a profile to a built-in or a custom group, as a join would
+  // (MB3), with no invite and nothing sent to them. Only an active group,
+  // and a custom one only under its member limit.
+  r.post(
+    `${P}/groups/:groupId/members`,
+    h(async (req, res) => {
+      const id = param(req, 'groupId');
+      const profileId = bodyOf(req).profileId;
+      if (typeof profileId !== 'string' || profileId === '' || profileId.includes('/')) {
+        throw Errors.validation({ profileId: 'Choose a person' });
+      }
+      const groupRef = db.doc(`groups/${id}`);
+      const now = clock.now();
+      const out = await db.runTransaction(async (tx) => {
+        const [gSnap, pSnap] = await Promise.all([tx.get(groupRef), tx.get(db.doc(`profiles/${profileId}`))]);
+        if (!gSnap.exists) throw notFound();
+        const p = pSnap.data() as ProfileDoc | undefined;
+        if (!p) throw Errors.validation({ profileId: 'Not a profile' });
+        const g = gSnap.data() as GroupDoc;
+        if (g.status === 'DISABLED') throw new ApiError(409, 'GROUP_DISABLED', 'This group is disabled. Enable it first.');
+        if (g.status !== 'ACTIVE') throw new ApiError(409, 'GROUP_INACTIVE', 'This group has ended.');
+        const key = profileMemberKey(profileId);
+        const mSnap = await tx.get(groupRef.collection('members').doc(key));
+        if (mSnap.exists && mSnap.get('status') === 'ACTIVE') return { result: 'ALREADY_MEMBER', key, p };
+        if (g.kind === 'CUSTOM' && g.memberCount >= CUSTOM_GROUP_MAX_MEMBERS) throw new ApiError(409, 'GROUP_FULL', 'This group is full.');
+        writeJoin(db, tx, groupRef, { memberKey: key, name: p.name, cityId: p.cityId ?? null }, mSnap.exists ? (mSnap.data() as MemberDoc) : null, now);
+        return { result: 'MEMBER_ADDED', key, p };
+      });
+      if (out.result === 'MEMBER_ADDED') {
+        await refreshTokenGroups(db, out.p.ownerUid, out.key);
+        await audit(db, by(res), 'ADD_MEMBER', `groups/${id}/members/${out.key}`, null, { name: out.p.name });
+      }
+      res.json({ result: out.result, groupId: id, memberKey: out.key });
+    }),
+  );
+
+  // DELETE /groups/{groupId}/members/{memberKey} (4.3a): as the creator's
+  // Remove (MB4): the row shows as removed, the contributions stay. A custom
+  // group's creator cannot be removed (CG9).
+  r.delete(
+    `${P}/groups/:groupId/members/:memberKey`,
+    h(async (req, res) => {
+      const id = param(req, 'groupId');
+      const key = param(req, 'memberKey');
+      const groupRef = db.doc(`groups/${id}`);
+      const name = await db.runTransaction(async (tx) => {
+        const gSnap = await tx.get(groupRef);
+        if (!gSnap.exists) throw notFound();
+        const ref = groupRef.collection('members').doc(key);
+        const snap = await tx.get(ref);
+        if (!snap.exists || snap.get('status') !== 'ACTIVE') throw new ApiError(404, 'MEMBER_NOT_FOUND', 'Member not found');
+        if (snap.get('role') === 'CREATOR') {
+          throw new ApiError(409, 'CREATOR_CANNOT_BE_REMOVED', 'The person who started a group cannot be removed from it');
+        }
+        const ts = FieldValue.serverTimestamp();
+        tx.update(ref, { status: 'REMOVED', updatedAt: ts });
+        tx.update(groupRef, { memberCount: FieldValue.increment(-1), updatedAt: ts });
+        tx.set(db.doc(`memberships/${key}`), { groupIds: FieldValue.arrayRemove(id), updatedAt: ts }, { merge: true });
+        return (snap.get('name') as string | null) ?? null;
+      });
+      const profileId = profileIdOfKey(key);
+      if (profileId) {
+        const p = await db.doc(`profiles/${profileId}`).get();
+        if (p.exists) await refreshTokenGroups(db, p.get('ownerUid') as string, key);
+      }
+      await audit(db, by(res), 'REMOVE_MEMBER', `groups/${id}/members/${key}`, { name }, null);
+      res.json({ result: 'MEMBER_REMOVED', groupId: id, memberKey: key });
     }),
   );
 
@@ -441,6 +582,35 @@ export function adminRouter(deps: Deps): Router {
           ),
         })),
         next: profiles.length === PEOPLE_PAGE ? profiles[profiles.length - 1].profileId : null,
+      });
+    }),
+  );
+
+  // GET /people/search?q= (4.3a): people to add to a group. An email is
+  // looked up in the index; anything else matches names, case and accents
+  // folded, over every profile (one read each: admin only, by hand). 20 at most.
+  r.get(
+    `${P}/people/search`,
+    h(async (req, res) => {
+      const raw = (queryString(req, 'q') ?? '').trim();
+      if (raw.length < 2) throw Errors.validation({ q: 'Type at least two letters' });
+      let found: ProfileDoc[] = [];
+      if (raw.includes('@')) {
+        const norm = emailNormalizedOf(normalizeEmail(raw));
+        const idx = await db.doc(`emailIndex/${emailHashOf(norm)}`).get();
+        const p = idx.exists ? ((await db.doc(`profiles/${idx.get('profileId') as string}`).get()).data() as ProfileDoc | undefined) : undefined;
+        if (p && p.emailNormalized === norm) found = [p];
+      } else {
+        const q = foldName(raw);
+        const snap = await db.collection('profiles').select('profileId', 'name', 'cityId', 'cityName', 'email').get();
+        found = snap.docs
+          .map((d) => ({ ...(d.data() as ProfileDoc), profileId: d.id }))
+          .filter((p) => foldName(p.name ?? '').includes(q))
+          .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''))
+          .slice(0, 20);
+      }
+      res.json({
+        people: found.map((p) => ({ profileId: p.profileId, name: p.name, city: cityLabelOf(p), email: p.email ?? null })),
       });
     }),
   );

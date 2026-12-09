@@ -106,6 +106,9 @@ void main() {
     server.on('GET', '/sangat/groups/built-in', 200, {'groups': []});
     server.on('GET', '/sangat/groups/simran', 200, {'group': simran});
     server.on('GET', '/sangat/groups/gill', 200, {'group': gill});
+    server.on('GET', '/sangat/groups/mygill', 200, {
+      'group': {...gill, 'groupId': 'mygill', 'role': 'CREATOR'},
+    });
     server.on('POST', '/sangat/contributions', 200, {'processed': []});
     final app = await TestApp.create(
       prefs: {'onboarding_done': true},
@@ -271,6 +274,17 @@ void main() {
     expect(find.text(l.sangatShareInvite), findsNWidgets(2));
     expect(find.text(l.sangatLeave), findsOneWidget);
     expect(find.text(l.sangatReport), findsOneWidget);
+    await drain(tester);
+  });
+
+  testWidgets('CG8: the creator can delete a group with members in it, warned that they lose it', (tester) async {
+    await boot(tester, 'mygill');
+    await tester.tap(find.byTooltip(l.sangatGroupMenu));
+    await settle(tester);
+    expect(find.text(l.sangatLeave), findsNothing);
+    await tester.tap(find.text(l.sangatDeleteGroup));
+    await settle(tester);
+    expect(find.text(l.sangatDeleteConfirmMembers('Gill Parivar', '3')), findsOneWidget);
     await drain(tester);
   });
 

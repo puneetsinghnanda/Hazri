@@ -8,6 +8,8 @@ describeEmu('live sangat', () => {
     await clearFirestore();
     h = harness();
     h.clock.set('2026-11-18T06:00:00Z'); // 11:30 IST
+    // The real counts: the base the phones are shown is tested in count-base.test.ts.
+    await h.db.doc('appConfig/counts').set({ base: 0 });
   });
 
   const live = async (uid: string) => {

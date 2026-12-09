@@ -3360,6 +3360,11 @@ class LEn extends L {
   }
 
   @override
+  String sangatDeleteConfirmMembers(String group, String count) {
+    return 'Delete $group for everyone? Its $count members lose it, with its goal and history. This cannot be undone.';
+  }
+
+  @override
   String sangatDeleteConfirm(String group) {
     return 'Delete $group? This removes it and everything in it.';
   }
@@ -3730,6 +3735,12 @@ class LEn extends L {
   String sangatEndsNewGoal(String date) {
     return 'Ends; new goal starts $date';
   }
+
+  @override
+  String get sangatTargetMetNewGoal => 'Target met · new goal tomorrow';
+
+  @override
+  String get sangatNewGoalTomorrow => 'New goal starts tomorrow';
 
   @override
   String get sangatFigureSangatToday => 'Sangat today';
@@ -4807,7 +4818,7 @@ class LEn extends L {
 
   @override
   String get privacyPhoneLiveAudio =>
-      'A live group\'s new recording, when Hazri publishes one: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone';
+      'A live group\'s new recording and its captions, when Hazri publishes them: downloaded from Hazri\'s file storage (Firebase Storage), with nothing about you, then kept on this phone';
 
   @override
   String get privacyProfileLiveAudio =>
