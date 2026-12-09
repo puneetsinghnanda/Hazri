@@ -8,8 +8,10 @@ import { ADMIN_ORIGINS } from './config';
 import type { Deps } from './deps';
 import { ApiError, Errors } from './errors';
 import { adminRouter } from './routes/admin';
+import { adminCompetitionRouter } from './routes/admin-competition';
 import { announcementsRouter } from './routes/announcements';
 import { backupRouter } from './routes/backup';
+import { competitionRouter } from './routes/competition';
 import { feedbackRouter } from './routes/feedback';
 import { liveRouter } from './routes/live';
 import { liveAudioRouter } from './routes/live-audio';
@@ -52,10 +54,12 @@ export function createApp(deps: Deps): express.Express {
   app.use(sangatRouter(deps));
   app.use(backupRouter(deps));
   app.use(quizRouter(deps));
+  app.use(competitionRouter(deps));
   app.use(liveRouter(deps));
   app.use(liveAudioRouter(deps));
   app.use(miscRouter(deps));
   app.use(adminRouter(deps));
+  app.use(adminCompetitionRouter(deps));
   app.use(announcementsRouter(deps));
   app.use(feedbackRouter(deps));
 

@@ -1,0 +1,152 @@
+# 24 · Quiz competition (Sahibzade Shaheedi Quiz)
+
+Asked for by the owner on 2026-12-08 ("Shaheedi divas is coming and I want
+people to play quiz ... a time sensitive quiz"), designed with the owner over
+five rounds on 2026-12-08 and 2026-12-09 and **locked on 2026-12-09**. The
+design and its boards are in the project's files (`quiz-competition/v2` to
+`v6`) and in the design doc "Sahibzade Shaheedi Quiz competition: design
+proposal". It sits inside the Gurmat Quiz (`14-quiz.md`) and does not change
+it. Schema and API: `ARCHITECTURE.md` §5.13a and §6.7a.
+
+---
+
+## 1. What it is
+
+A competition runs for a fixed run of IST days, one **round** a day. Every
+round has the same five questions for everybody, 30 seconds a question, and
+**one try**. Ten points a right answer; ties are broken by the total time the
+server measured, then by who finished first. There is an overall board and a
+board per round, separate from the practice boards, and the practice quiz
+carries on as before. The answers are **never shown while it runs**: they
+open the day after the last round. Everybody who plays gets a certificate;
+the top three get a merit certificate and a prize in kind, which the owner
+arranges by email. The owner creates, schedules and watches it on the admin
+website.
+
+The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
+(6 to 13 Poh 558), with results until 31 December.
+
+## 2. Rules
+
+### The competition
+
+- **QC1. One competition at a time** is shown to the phones: the published one
+  whose window (promotion start to results end) is open, else the most recent
+  one that ended (as a past competition). A competition is `DRAFT`, `TEST` or
+  `PUBLISHED`. A `TEST` one is shown only to profiles whose email the admin
+  listed as testers, so it can be played on a phone before it goes live; its
+  results can be cleared from the admin website.
+- **QC2. Days are IST.** Round *n* is open on its day from 00:00 to 23:59:59
+  IST. Phases, from the competition's days: `promo` from the promotion day to
+  the day before the start; `live` from the first round's day to the last;
+  `results` from the day after the last round to the results-until day;
+  `past` after that.
+- **QC3. Questions are held on the server.** They are typed or imported on the
+  admin website, five a round, each with four options, the answer and an
+  explanation. They are never in `content.db`, never sent to a phone with
+  their answer before the answers open (QC12), and **no question quotes
+  Gurbani** (CLAUDE.md rule 3, as QZ2).
+
+### Playing a round
+
+- **QC4. A profile is needed to play** (as QZ14). Without one, the
+  competition's pages show, and Play offers "Make your Hazri card to take
+  part".
+- **QC5. One try.** Starting round *n* creates the caller's play for it. A
+  second start returns the play where it stands: the question that is still
+  open, with the seconds it has left, or the next one; a finished play is
+  refused with `COMP_ALREADY_PLAYED`. A round can be started only on its day
+  (`COMP_ROUND_CLOSED` otherwise).
+- **QC6. One question at a time.** The server sends a question only when the
+  one before it is answered or its time is up, and marks when it sent it. An
+  answer counts if it arrives within 30 seconds of that, plus a 5 second
+  allowance for the network; the time counted is the seconds taken, at most
+  30. A late answer, or none, is wrong and counts 30 seconds.
+- **QC7. Leaving part-way.** The open question's clock keeps running. On
+  coming back, a question whose time is up is counted as unanswered and the
+  next one is sent. Questions never sent count as unanswered at 30 seconds
+  each, so a play's time on the board is always the time of five questions.
+- **QC8. Nothing about right or wrong is shown while the competition runs**:
+  after an answer the phone shows only that it is locked in; after the round,
+  the points, the total time and the place, never which answers were right.
+
+### The boards
+
+- **QC9. Ranking.** Points (higher first), then total time (lower first),
+  then who finished first. The overall board adds every round's points and
+  time. A round's board is that round alone.
+- **QC10. What the board shows.** The top three on a podium (2 · 1 · 3), the
+  player just above and just below you with your row between, and when the
+  one above has the same points, how many seconds faster would have put you
+  in their place. "See the top 20" opens the list. Names are first name and
+  initial, with the city (as QZ28). A board is rebuilt at most once a minute.
+
+### Answers, results and certificates
+
+- **QC11. Results.** From the day after the last round the boards are final.
+  The top three of the overall board are the winners.
+- **QC12. Answers open** the day after the last round: every question, its
+  answer, its explanation, and with a profile your own choice.
+- **QC13. Certificates** are drawn on the phone from the competition's
+  result, 1080 x 1350, and shared as a picture: a certificate of
+  participation for everyone who played a round, a certificate of merit for
+  the top three. Nothing is sent to make one.
+- **QC14. Prizes are in kind** (books, langar seva), never cash, never a lucky
+  draw. The owner contacts the winners by email from the admin website's
+  results; the app collects no address.
+
+### Where it shows
+
+- **QC15. Today.** While `live`: the hero card (design A1, Shaheedi maroon and
+  gold) under the header, with the eight rounds as steps, your place, the
+  time left and Play; after playing it shows today's points, your place and
+  when the next round opens. While `results`: the card shows the results.
+- **QC16. The Gurmat Quiz page.** While `live` and `results`, the
+  competition card (maroon and gold, LIVE NOW and Prizes for top 3 chips, a
+  footer "Everyone who plays gets a certificate · See ›") is the page's hero,
+  above the practice quizzes. While `past`: a "Past competitions" row.
+- **QC17. Promotion.** While `promo`, a sheet once a day at the first calm
+  moment on Today; Close turns it into a notice inside the header, under
+  "Welcome, {name}", for the rest of that day.
+- **QC18. Reminders are local** (02-notifications), so they reach everybody,
+  with or without a profile: the competition's schedule is fetched when Hazri
+  opens and kept on the phone, and each round day has a reminder at the
+  morning time the admin set (07:00 by default) and, if the admin set one, a
+  last call at its time when the round is not yet played. They have their own
+  switch, "Quiz competition", and channel.
+
+### Admin
+
+- **QC19. The admin website's Competitions page** creates a competition, sets
+  its titles (en, pa, hi), days, promotion day, results-until day, prizes and
+  reminder times; edits each round's title and five questions (or imports
+  them as tab-separated rows); publishes, sets it to test with testers'
+  emails, or back to draft. A published competition's questions can still be
+  corrected until its round opens. Live shows the players per round and
+  flags plays answered in under two seconds a question; Results lists the
+  top twenty with their email and phone for the prize.
+
+## 3. What is sent (PRD §8)
+
+Without a profile, Hazri fetches the competition's schedule with the
+anonymous sign-in, like the Vichar list. With a profile, playing sends the
+round and each answer, and the first name, initial, city, points and time go
+on the competition's boards.
+
+## 4. Scenarios
+
+- Given round 3 is open and I have a profile, when I play it, then I get five
+  questions one at a time with a 30-second timer, never see right or wrong,
+  and end on my points, my time and my place.
+- Given I played round 3 today, when I open it again, then I see my result
+  and cannot play it again.
+- Given I closed Hazri on question 2 and come back 40 seconds later, then
+  question 2 is counted as unanswered and question 3 is shown.
+- Given two players with 40 points, when one took 1m 52s and the other 1m 41s,
+  then the 1m 41s player ranks higher.
+- Given it is 29 December, when I open the competition, then I can read every
+  answer and its explanation and make my certificate.
+- Given I have no profile, when I tap Play, then I am asked to make my Hazri
+  card, and nothing is sent.
+- Given the competition is `TEST` with my email as a tester, when I open
+  Hazri, then I see it; somebody else does not.
