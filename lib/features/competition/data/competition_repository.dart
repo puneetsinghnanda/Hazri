@@ -137,5 +137,3 @@ final compAnswersProvider = FutureProvider.autoDispose.family<List<CompAnswerRou
   (ref, id) => ref.watch(competitionApiProvider).answers(id),
 );
 
-/// QC17: the promotion sheet once a day. The IST day it was last shown.
-const compPromoShownKey = 'competition_promo_shown_v1';

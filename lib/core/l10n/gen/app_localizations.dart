@@ -9141,6 +9141,323 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Your points would put you at #{place}'**
   String compWouldPlace(int place);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String compDateRange(String from, String to);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get compHours;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'prizes'**
+  String get compPrizesShort;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get compInvite;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String compInDays(int count);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Top 3'**
+  String get compTop3;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get compPrizeDetails;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Play now · {hours}h left'**
+  String compPlayNowLeft(int hours);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'One round a day'**
+  String get compHowRoundTitle;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Opens at midnight, closes at 11:59 PM (India time)'**
+  String get compHowRoundSub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String compHowQTitle(int count);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'The same for everyone that day'**
+  String get compHowQSub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{count} seconds each'**
+  String compHowSecTitle(int count);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'10 points a right answer; unanswered counts as wrong'**
+  String get compHowSecSub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'One try'**
+  String get compHowTryTitle;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Answers open on {date}'**
+  String compHowTrySub(String date);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Ties: faster wins'**
+  String get compHowTieTitle;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Time is counted by the server'**
+  String get compHowTieSub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your Hazri card'**
+  String get compHowCardTitle;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Puts your name on the leaderboard'**
+  String get compHowCardSub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Invite family to play'**
+  String get compInviteToPlay;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'They get the picture and a link to Hazri'**
+  String get compInviteToPlaySub;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'How well do you know the Saka?'**
+  String get compInviteHook;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Join the {name}, {dates}, with Sikh families around the world.'**
+  String compInviteJoin(String name, String dates);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Win Sikh history books'**
+  String get compInviteWhyPrizes;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'A certificate in your name'**
+  String get compInviteWhyCert;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Play with the whole family'**
+  String get compInviteWhyFamily;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Free · no ads · no sign-up'**
+  String get compInviteFree;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'FREE ON'**
+  String get compFreeOn;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get compGooglePlay;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'questions'**
+  String get compMiniQuestions;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'each'**
+  String get compMiniEach;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh 🙏\n\nHow well do we know the Saka of the Chaar Sahibzade? From {from} to {to}, Hazri is holding the {name}: five questions a day, prizes for the top 3, and a certificate for everyone who plays.\n\nLet\'s play as a family. Hazri is free, with no ads and no sign-up 👇\n{link}'**
+  String compInviteMessage(String name, String from, String to, String link);
+
+  /// 05-today
+  ///
+  /// In en, this message translates to:
+  /// **'days so far'**
+  String get todayStreakNone;
+
+  /// 05-today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayStreakToday;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'CERTIFICATE'**
+  String get compCertWord;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'OF PARTICIPATION'**
+  String get compCertOfParticipation;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'OF MERIT'**
+  String get compCertOfMerit;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'This is proudly presented to'**
+  String get compCertProudly;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'for taking part in the {name}, held on Hazri from {from} to {to}, in remembrance of the Chaar Sahibzade and Mata Gujri Ji.'**
+  String compCertForLong(String name, String from, String to);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'for securing {place} place in the {name}, held on Hazri from {from} to {to}, in remembrance of the Chaar Sahibzade and Mata Gujri Ji.'**
+  String compCertForMeritLong(
+    String place,
+    String name,
+    String from,
+    String to,
+  );
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'1st'**
+  String get compPlace1st;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'2nd'**
+  String get compPlace2nd;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'3rd'**
+  String get compPlace3rd;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'{played} of {total}'**
+  String compCertRoundsOf(int played, int total);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'ROUNDS'**
+  String get compCertRoundsLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'POINTS'**
+  String get compCertPointsLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'PLACE'**
+  String get compCertPlaceLabel;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'DATE OF ISSUE'**
+  String get compCertDateOfIssue;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'FOR HAZRI'**
+  String get compCertSignedFor;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number}'**
+  String compCertNumber(String number);
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in'**
+  String get compStartsInLabel;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

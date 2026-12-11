@@ -18,7 +18,7 @@ import '../../profile/data/profile_controller.dart';
 import '../data/competition_repository.dart';
 import '../domain/competition.dart';
 import 'comp_style.dart';
-import 'comp_today.dart' show shareCompInvite;
+import 'comp_invite.dart' show shareCompInvite;
 
 enum _Stage { ready, starting, asking, sending, result, problem }
 
@@ -680,7 +680,7 @@ class _Result extends ConsumerWidget {
             onPressed: () => context.pushReplacement(Routes.compBoard(round: '${round.n}')),
           ),
           const SizedBox(height: 10),
-          PrimaryButton(label: l.compInviteFamily, secondary: true, onPressed: () => shareCompInvite(context, comp, language)),
+          PrimaryButton(label: l.compInviteFamily, secondary: true, onPressed: () => shareCompInvite(context, ref, comp)),
           const SizedBox(height: 6),
           TextButton(onPressed: onClose, child: Text(l.compBackToToday)),
         ],

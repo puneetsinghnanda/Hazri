@@ -1,0 +1,159 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hazri/core/l10n/gen/app_localizations.dart';
+import 'package:hazri/core/theme/hazri_theme.dart';
+import 'package:hazri/features/competition/data/competition_repository.dart';
+import 'package:hazri/features/competition/domain/competition.dart';
+import 'package:hazri/features/competition/ui/comp_certificate_screen.dart';
+import 'package:hazri/features/competition/ui/comp_invite.dart';
+import 'package:hazri/features/competition/ui/competition_screen.dart';
+import 'package:hazri/features/profile/data/profile_controller.dart';
+import 'package:hazri/features/profile/domain/profile.dart';
+import 'package:hazri/features/quiz/data/quiz_repository.dart';
+import 'package:hazri/features/today/ui/today_screen.dart';
+
+import 'app_harness.dart';
+
+/// Renders the quiz competition's round-7 screens (24-quiz-competition QC13,
+/// QC14, QC16, QC17; 05-today T12) to /tmp/comp-*.png with the real fonts.
+/// Not a `*_test.dart`: run it by name when they need checking by eye.
+///
+///     flutter test test/comp_render_check.dart
+Map<String, Object?> _schedule(String today, {Map<String, Object?>? me}) => {
+  'today': today,
+  'competition': {
+    'id': 'sahibzade-2026',
+    'status': 'PUBLISHED',
+    'title': {'en': 'Sahibzade Shaheedi Quiz', 'pa': 'ਸਾਹਿਬਜ਼ਾਦੇ ਸ਼ਹੀਦੀ ਕੁਇਜ਼', 'hi': 'साहिबज़ादे शहीदी क्विज़'},
+    'subtitle': {'en': 'A round each day of the Saka, from leaving Sri Anandpur Sahib to the shaheedi at Sirhind'},
+    'prizes': {'en': 'Books + langar seva in your name\nSikh history books\nSikh history books'},
+    'promoFromDay': '2026-12-10',
+    'resultsUntilDay': '2026-12-31',
+    'reminderMorning': '07:00',
+    'seconds': 30,
+    'questions': 5,
+    'players': 1840,
+    'rounds': [
+      for (final (i, t) in const [
+        'Leaving Sri Anandpur Sahib', 'Separation at the Sirsa', 'Saka Chamkaur Sahib', 'Bhai Sangat Singh Ji',
+        'Mata Gujri Ji and the Thanda Burj', 'The court at Sirhind', 'The steadfastness of the Sahibzade', 'Shaheedi of the younger Sahibzade',
+      ].indexed)
+        {'n': i + 1, 'day': '2026-12-${21 + i}', 'title': {'en': t}},
+    ],
+  },
+  'me': me,
+};
+
+class _Api implements CompetitionApi {
+  _Api(this.json);
+  final Map<String, Object?> json;
+  @override
+  Map<String, Object?>? saved() => json;
+  @override
+  Future<Map<String, Object?>> fetch() async => json;
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+const _profile = Profile(profileId: 'p1', name: 'Harleen Kaur', email: null, cityId: 'ludhiana', emailVerified: false);
+const _me = {'points': 340, 'timeMs': 900000, 'place': 26, 'rounds': {'1': {'points': 50, 'timeMs': 94000, 'done': true}, '2': {'points': 40, 'timeMs': 112000, 'done': true}}};
+
+void main() {
+  setUpAll(() async {
+    Future<void> font(String family, List<String> files) async {
+      final loader = FontLoader(family);
+      for (final f in files) {
+        loader.addFont(Future.value(File(f).readAsBytesSync().buffer.asByteData()));
+      }
+      await loader.load();
+    }
+
+    await font('Mukta', ['assets/fonts/Mukta-Regular.ttf', 'assets/fonts/Mukta-Medium.ttf', 'assets/fonts/Mukta-SemiBold.ttf', 'assets/fonts/Mukta-Bold.ttf']);
+    await font('BalooPaaji2', ['assets/fonts/BalooPaaji2-Medium.ttf', 'assets/fonts/BalooPaaji2-SemiBold.ttf', 'assets/fonts/BalooPaaji2-Bold.ttf']);
+    await font('NotoSerifGurmukhi', ['assets/fonts/NotoSerifGurmukhi-Regular.ttf', 'assets/fonts/NotoSerifGurmukhi-Medium.ttf', 'assets/fonts/NotoSerifGurmukhi-SemiBold.ttf']);
+    await font('NotoSerifDevanagari', ['assets/fonts/NotoSerifDevanagari-Regular.ttf', 'assets/fonts/NotoSerifDevanagari-Medium.ttf']);
+    await font('MaterialIcons', ['/opt/flutter-sdk/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
+  });
+
+  Future<void> shoot(WidgetTester tester, String name) async {
+    final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const ValueKey('shot')));
+    await tester.runAsync(() async {
+      final image = await boundary.toImage(pixelRatio: 2);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      File('/tmp/comp-$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+    });
+  }
+
+  Future<void> screen(WidgetTester tester, String name, String location, String today, DateTime now, {Locale locale = const Locale('en'), double height = 844, Map<String, Object?>? me}) async {
+    final app = await TestApp.create(
+      prefs: {'onboarding_done': true},
+      now: now,
+      extra: [
+        competitionApiProvider.overrideWithValue(_Api(jsonDecode(jsonEncode(_schedule(today, me: me))) as Map<String, Object?>)),
+        quizOnlineProvider.overrideWithValue(false),
+        profileProvider.overrideWithValue(_profile),
+      ],
+    );
+    addTearDown(app.dispose);
+    tester.view.physicalSize = Size(390 * 3, height * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final router = GoRouter(initialLocation: location, routes: [
+      GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
+      GoRoute(path: '/competition', builder: (_, _) => const CompetitionScreen()),
+      GoRoute(path: '/competition/certificate', builder: (_, _) => const CompCertificateScreen()),
+    ]);
+    await tester.pumpWidget(RepaintBoundary(
+      key: const ValueKey('shot'),
+      child: UncontrolledProviderScope(
+        container: app.container,
+        child: MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          locale: locale,
+          localizationsDelegates: L.localizationsDelegates,
+          supportedLocales: L.supportedLocales,
+          theme: HazriTheme.light(),
+          routerConfig: router,
+        ),
+      ),
+    ));
+    await settle(tester);
+    await shoot(tester, name);
+  }
+
+  for (final lang in const ['en', 'pa']) {
+    testWidgets('today promo $lang', (t) => screen(t, 'today-promo-$lang', '/today', '2026-12-11', DateTime(2026, 12, 11, 7, 42), locale: Locale(lang)));
+    testWidgets('page promo $lang', (t) => screen(t, 'page-promo-$lang', '/competition', '2026-12-11', DateTime(2026, 12, 11, 7, 42), locale: Locale(lang), height: 1900));
+    testWidgets('certificate $lang', (t) => screen(t, 'cert-$lang', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), locale: Locale(lang), me: _me));
+  }
+  testWidgets('page live', (t) => screen(t, 'page-live', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1900, me: _me));
+  testWidgets('certificate merit', (t) => screen(t, 'cert-merit', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));
+
+  for (final lang in const ['en', 'pa', 'hi']) {
+    testWidgets('invite $lang', (tester) async {
+      tester.view.physicalSize = const Size(400 * 3, 500 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.resetPhysicalSize);
+      final comp = Competition.fromJson((_schedule('2026-12-11')['competition'])! as Map<String, Object?>);
+      await tester.pumpWidget(MaterialApp(
+        debugShowCheckedModeBanner: false,
+        locale: Locale(lang),
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        theme: HazriTheme.light(),
+        home: Center(child: RepaintBoundary(key: const ValueKey('shot'), child: CompInviteCard(comp: comp, language: lang))),
+      ));
+      await tester.pump();
+      await shoot(tester, 'invite-$lang');
+    });
+  }
+}

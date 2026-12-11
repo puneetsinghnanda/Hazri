@@ -18,7 +18,8 @@ import '../../../core/widgets/surfaces.dart';
 import '../../nitnem/domain/bani.dart';
 import '../data/today_controller.dart';
 import '../../../app/menu_sheet.dart';
-import '../../hazri/ui/hazri_banner.dart';
+import '../../hazri/data/hazri_controller.dart' show hazriTodayProvider;
+import '../../hazri/ui/hazri_banner.dart' show hazriLine;
 import '../domain/today_state.dart';
 import '../../diary/ui/diary_screen.dart' show hazriStreakProvider;
 import '../../../core/db/user_repository.dart' show HazriStreak;
@@ -27,6 +28,8 @@ import 'package:intl/intl.dart';
 import '../../goals/data/goals_controller.dart';
 import '../../goals/domain/day_verdict.dart';
 import '../../goals/ui/set_goal_card.dart';
+import '../../competition/data/competition_repository.dart' show competitionProvider;
+import '../../competition/ui/comp_style.dart' show CompColors;
 import '../../competition/ui/comp_today.dart';
 import '../../quiz/ui/quiz_today_card.dart';
 import '../../saakhi/ui/saakhi_library_screen.dart';
@@ -76,9 +79,9 @@ class TodayScreen extends ConsumerWidget {
                     // QC15: the competition's hero card while its rounds run.
                     const CompTodayCard(),
                     if (hasBanner) ...[const ProfileBanner(), const SizedBox(height: 12)],
-                    const HazriBanner(),
-                    // T12: while any of the last seven days has hazri.
-                    if (streak != null && streakView != null) ...[
+                    // T1, T12, design 2B (owner, 2026-12-11): the week card,
+                    // with today's hazri in one line under its dots.
+                    if (streak != null) ...[
                       _StreakCard(streak: streak, view: streakView),
                       const SizedBox(height: 12),
                     ],
@@ -104,8 +107,6 @@ class TodayScreen extends ConsumerWidget {
                     const QuizPickCard(),
                     const SizedBox(height: 18),
                     const SaakhiTodayRow(),
-                    // QC17: the competition's sheet, once a day before it starts.
-                    const CompPromoGate(),
                   ],
                 ),
               ),
@@ -131,6 +132,9 @@ class _TodayAppBar extends ConsumerWidget {
     final now = ref.watch(clockProvider).now();
     final dark = Theme.of(context).brightness == Brightness.dark;
     final band = dark ? c.card2 : c.primary;
+    // QC17, design 1A: the band turns Shaheedi maroon while the competition
+    // is announced.
+    final promo = compPromoShowing(ref.watch(competitionProvider));
     const white = Colors.white;
     final calendar = ref.watch(nanakshahiCalendarProvider).value;
     final ns = calendar?.dateFor(DateTime(now.year, now.month, now.day));
@@ -152,10 +156,11 @@ class _TodayAppBar extends ConsumerWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: band,
+        color: promo ? null : band,
+        gradient: promo ? CompColors.maroonGradient : null,
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
-      padding: EdgeInsets.fromLTRB(HazriSize.gutter, MediaQuery.paddingOf(context).top + 10, HazriSize.gutter, 52),
+      padding: EdgeInsets.fromLTRB(HazriSize.gutter, MediaQuery.paddingOf(context).top + 10, HazriSize.gutter, promo ? 40 : 52),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -183,8 +188,9 @@ class _TodayAppBar extends ConsumerWidget {
           ),
           const SizedBox(height: 2),
           Text(date, style: HazriText.caption.copyWith(color: white.withValues(alpha: 0.78), fontSize: 13)),
-          // QC17, P2: the competition's notice under the greeting.
-          const CompHeaderNotice(),
+          // QC17, design 1A: before the first round the header itself
+          // carries the competition.
+          const CompHeaderBanner(),
         ],
       ),
     );
@@ -208,19 +214,27 @@ class _TodayAppBar extends ConsumerWidget {
   return lit == 0 ? null : (count: lit, run: false);
 }
 
-/// T12, canvas option Streak 3: the number over its caption, and the last
-/// seven days, saffron for a day that counts, today ringed. Opens the Diary.
+/// T12, canvas option Streak 3, with T1 folded in (design 2B, owner
+/// 2026-12-11): the number over its caption and the last seven days, saffron
+/// for a day that counts; today's dot carries a tick once today's hazri is
+/// marked and is an empty saffron ring until then, and one line under the dots
+/// says which ("Marked at 5:10 AM, with Japji Sahib", or not yet). With no
+/// hazri in seven days it shows 0, grey dots and how hazri is marked.
+/// Opens the Diary.
 class _StreakCard extends ConsumerWidget {
   const _StreakCard({required this.streak, required this.view});
 
   final HazriStreak streak;
-  final ({int count, bool run}) view;
+  final ({int count, bool run})? view;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final l = L.of(context);
     final today = ref.watch(clockProvider).today();
+    final hazri = ref.watch(hazriTodayProvider);
+    final marked = hazri.isMarked;
+    final v = view;
     final days = [for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))];
     String initial(DateTime d) {
       try {
@@ -230,47 +244,98 @@ class _StreakCard extends ConsumerWidget {
       }
     }
 
-    return HazriCard(
-      onTap: () => context.go(Routes.diary),
-      child: Row(
-        children: [
-          Flexible(
-            flex: 2,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.todayStreakDays(view.count),
-                  style: HazriText.display22.copyWith(color: c.kesri, fontSize: 30, height: 1.1),
-                ),
-                Text(view.run ? l.todayStreakCaption : l.todayStreakWeekCaption, maxLines: 3, style: HazriText.caption.copyWith(color: c.muted)),
-              ],
-            ),
+    Widget dot(DateTime d) {
+      final isToday = d == today;
+      final lit = streak.days.contains(localDateKey(d)) || (isToday && marked);
+      if (isToday && !lit) {
+        return Container(
+          width: 22,
+          height: 22,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: v == null ? c.muted : c.kesri, width: 2),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            flex: 3,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                for (final d in days)
-                  Column(
-                    children: [
-                      Text(initial(d), style: HazriText.caption.copyWith(color: c.muted, fontSize: 11)),
-                      const SizedBox(height: 4),
-                      Container(
-                        width: 14,
-                        height: 14,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: streak.days.contains(localDateKey(d)) ? c.kesri : c.rule,
-                          border: d == today ? Border.all(color: c.ink, width: 1.5) : null,
-                        ),
+        );
+      }
+      return Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: lit ? c.kesri : c.rule),
+        alignment: Alignment.center,
+        child: isToday && lit ? AppIcon(HazriIconData.check, size: 13, color: Colors.white) : null,
+      );
+    }
+
+    return HazriCard(
+      key: const ValueKey('today-week-card'),
+      onTap: () => context.go(Routes.diary),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Flexible(
+                flex: 2,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.todayStreakDays(v?.count ?? 0),
+                      style: HazriText.display22.copyWith(color: v == null ? c.muted : c.kesri, fontSize: 30, height: 1.1),
+                    ),
+                    Text(
+                      v == null ? l.todayStreakNone : (v.run ? l.todayStreakCaption : l.todayStreakWeekCaption),
+                      maxLines: 3,
+                      style: HazriText.caption.copyWith(color: c.muted),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                flex: 4,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (final d in days)
+                      Column(
+                        children: [
+                          Text(
+                            d == today ? l.todayStreakToday : initial(d),
+                            maxLines: 1,
+                            style: HazriText.caption.copyWith(
+                              color: d == today ? c.kesriInk : c.muted,
+                              fontSize: d == today ? 10 : 11,
+                              fontWeight: d == today ? FontWeight.w700 : null,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          dot(d),
+                        ],
                       ),
-                    ],
-                  ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              if (marked) ...[
+                AppIcon(HazriIconData.check, size: 14, color: c.sage),
+                const SizedBox(width: 4),
               ],
-            ),
+              Flexible(
+                child: Text(
+                  marked ? hazriLine(context, ref, hazri) : (v == null ? l.hazriHow : l.hazriNotYet),
+                  key: const ValueKey('today-hazri-line'),
+                  textAlign: TextAlign.end,
+                  style: HazriText.captionStrong.copyWith(color: marked ? c.sage : c.ink2, fontSize: 12.5),
+                ),
+              ),
+            ],
           ),
         ],
       ),

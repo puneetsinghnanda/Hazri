@@ -5,12 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
-import 'package:hazri/core/settings/settings_controller.dart';
 import 'package:hazri/core/theme/hazri_theme.dart';
 import 'package:hazri/features/competition/data/competition_repository.dart';
 import 'package:hazri/features/competition/domain/competition.dart';
 import 'package:hazri/features/competition/ui/comp_board_screen.dart';
 import 'package:hazri/features/competition/ui/comp_certificate_screen.dart';
+import 'package:hazri/features/competition/ui/comp_invite.dart';
 import 'package:hazri/features/competition/ui/comp_play_screen.dart';
 import 'package:hazri/features/competition/ui/competition_screen.dart';
 import 'package:hazri/features/profile/data/profile_controller.dart';
@@ -176,30 +176,28 @@ void main() {
     expect(find.text('Play'), findsNothing);
   });
 
-  testWidgets('QC17: before it starts, a sheet once a day and a notice under the greeting', (tester) async {
+  testWidgets('QC17, design 1A: before it starts, the header turns maroon with the countdown, and How it works opens the page', (tester) async {
     await pumpAt(tester, '/today', now: DateTime(2026, 12, 16, 9));
-    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Sahibzade Shaheedi Quiz'), findsOneWidget);
+    expect(find.text('hours'), findsOneWidget);
+    expect(find.text('Invite'), findsOneWidget);
+    // No sheet any more: nothing to close.
+    expect(find.textContaining('Close'), findsNothing);
+    await tester.tap(find.text('How it works'));
     await settle(tester);
-    expect(find.text('How it works'), findsOneWidget);
-    expect(app.container.read(sharedPreferencesProvider).getString(compPromoShownKey), '2026-12-16');
-    await tester.tap(find.textContaining('Close'));
-    await settle(tester);
-    expect(find.text('How it works'), findsNothing);
-    expect(find.textContaining('Starts in 5 days'), findsOneWidget);
+    expect(find.text('Starts in'), findsOneWidget);
+    expect(find.text('Top 3'), findsOneWidget);
+    expect(find.text('One round a day'), findsOneWidget);
+  });
+
+  testWidgets('QC17: during the rounds the header is navy again', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 23, 9));
+    expect(find.text('hours'), findsNothing);
   });
 
   testWidgets('QC17: the server answer itself, in the promotion, for a tester', (tester) async {
     await pumpAt(tester, '/today', now: DateTime(2026, 12, 11, 17), realJson: r'''{"today":"2026-12-11","competition":{"id":"mRS9hp4cEbEAEeD5ScAG","status":"TEST","title":{"en":"Sahibzade Shaheedi Quiz","pa":"","hi":""},"subtitle":{"en":"s","pa":"","hi":""},"prizes":{"en":"p","pa":"","hi":""},"phase":"promo","promoFromDay":"2026-12-10","firstDay":"2026-12-21","lastDay":"2026-12-22","answersDay":"2026-12-23","resultsUntilDay":"2026-12-31","reminderMorning":"07:00","reminderLastCall":"21:00","seconds":30,"questions":5,"rounds":[{"n":1,"day":"2026-12-21","title":{"en":"Round 1","pa":"","hi":""},"reminder":null},{"n":2,"day":"2026-12-22","title":{"en":"Round 2","pa":"","hi":""},"reminder":null}],"players":0},"me":{"ranked":true,"points":0,"timeMs":0,"place":null,"rounds":{}}}''');
-    await tester.pump(const Duration(seconds: 2));
-    await settle(tester);
     expect(find.text('How it works'), findsOneWidget);
-  });
-
-  testWidgets('QC17: the sheet is not shown twice the same day', (tester) async {
-    await pumpAt(tester, '/today', now: DateTime(2026, 12, 16, 9), prefs: {compPromoShownKey: '2026-12-16'});
-    await tester.pump(const Duration(seconds: 2));
-    await settle(tester);
-    expect(find.text('How it works'), findsNothing);
   });
 
   testWidgets('QC16: the quiz page leads with the competition, live and with prizes', (tester) async {
@@ -210,11 +208,64 @@ void main() {
     expect(find.text('Play round 3'), findsOneWidget);
   });
 
-  testWidgets('QC14: the competition page lists the rounds and how it works', (tester) async {
-    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 23, 9));
+  testWidgets('QC14, design P1: the rounds as a timeline, the podium, how it works as tiles', (tester) async {
+    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 23, 9), me: {'points': 90, 'timeMs': 200000, 'place': 31, 'rounds': {'1': {'points': 50, 'timeMs': 94000, 'done': true}}});
     expect(find.text('Saka Chamkaur Sahib'), findsOneWidget);
-    expect(find.text('Open today'), findsOneWidget);
+    expect(find.textContaining('Play now'), findsOneWidget);
+    expect(find.text('50 points · 1m 34s'), findsOneWidget);
     expect(find.text('1840'), findsOneWidget);
+    expect(find.text('#31'), findsOneWidget);
+    expect(find.text('Everyone who plays gets a certificate'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Invite family to play'), 200);
+    expect(find.text('Ties: faster wins'), findsOneWidget);
+    await tester.tap(find.textContaining('Play now'));
+    await settle(tester);
+    expect(find.text('Start'), findsOneWidget);
+  });
+
+  testWidgets('QC14: three prize lines go one on each place of the podium', (tester) async {
+    final json = _schedule();
+    (json['competition']! as Map)['prizes'] = {'en': 'Books and langar seva\nSikh history books\nA book'};
+    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 16, 9), realJson: jsonEncode(json));
+    expect(find.text('Books and langar seva'), findsOneWidget);
+    expect(find.text('A book'), findsOneWidget);
+  });
+
+  testWidgets('QC16, design I1: the invite picture sells the quiz and the app', (tester) async {
+    final comp = CompView.parse(jsonDecode(jsonEncode(_schedule())) as Map<String, Object?>, '2026-12-16').competition!;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        theme: HazriTheme.light(),
+        home: Center(child: CompInviteCard(comp: comp, language: 'en')),
+      ),
+    );
+    expect(find.text('How well do you know the Saka?'), findsOneWidget);
+    expect(find.text('Win Sikh history books'), findsOneWidget);
+    expect(find.text('Free · no ads · no sign-up'), findsOneWidget);
+    expect(find.text('hazri.me'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('QC16: the invite message names the dates and the link, not the rounds', (tester) async {
+    late L l;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        home: Builder(builder: (c) {
+          l = L.of(c);
+          return const SizedBox();
+        }),
+      ),
+    );
+    final text = l.compInviteMessage('Sahibzade Shaheedi Quiz', '21 Dec', '28 Dec', kCompetitionLink);
+    expect(text, contains('From 21 Dec to 28 Dec'));
+    expect(text, contains('https://hazri.me/competition'));
+    expect(text, isNot(contains('8 rounds')));
   });
 
   testWidgets('QC9, QC10: the board shows the podium, me between my neighbours, and the seconds to pass', (tester) async {
@@ -251,8 +302,26 @@ void main() {
 
   testWidgets('QC13: with a round played, the certificate of participation', (tester) async {
     await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 320, 'timeMs': 900000, 'place': 41, 'rounds': {'1': {'points': 40, 'timeMs': 100000, 'done': true}}});
-    expect(find.text('Certificate of Participation'), findsOneWidget);
+    expect(find.text('CERTIFICATE'), findsOneWidget);
+    expect(find.text('OF PARTICIPATION'), findsOneWidget);
     expect(find.text('Harleen Kaur'), findsOneWidget);
+    expect(find.text('FOR HAZRI'), findsOneWidget);
+    expect(find.textContaining('HZ-SSQ26-'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('QC13, design R2: the top three get a certificate of merit with their place', (tester) async {
+    await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 400, 'timeMs': 900000, 'place': 2, 'rounds': {'1': {'points': 50, 'timeMs': 100000, 'done': true}}});
+    expect(find.text('OF MERIT'), findsOneWidget);
+    expect(find.textContaining('for securing 2nd place'), findsOneWidget);
+  });
+
+  test('QC13: a certificate number is the same each time for the same person', () {
+    final comp = CompView.parse(jsonDecode(jsonEncode(_schedule())) as Map<String, Object?>, '2026-12-23').competition!;
+    final a = compCertificateNumber(comp, 'p1');
+    expect(a, matches(RegExp(r'^HZ-SSQ26-\d{5}$')));
+    expect(compCertificateNumber(comp, 'p1'), a);
+    expect(compCertificateNumber(comp, 'p2'), isNot(a));
   });
 
   test('the kept schedule parses', () {

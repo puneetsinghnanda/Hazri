@@ -42,8 +42,7 @@ call to action does not know about goals.
 | --- | --- | --- | --- |
 | 1 | App bar: menu, the Hazri mark and name, a person icon opening `/profile`; under them the greeting (`Welcome, {name}` in `ProfileLoaded`, else `Welcome`) and the date | Always | T11, T8, `01-accounts.md` §8.4 |
 | 2 | `ProfileBanner`: "Set up your profile" | Only in `ProfileNone` or `ProfileUnavailable`. Not dismissible | `01-accounts.md` §8.4 |
-| 3 | Hazri banner | Always, unless marked and closed for the day | T1, T1a |
-| 4 | Streak card | While any of the last 7 days has hazri (owner, 2026-11-25; was: a streak of 2 days or more) | T12 |
+| 3 | Week card with today's hazri (design 2B, owner 2026-12-11; replaced the separate hazri banner and the streak card) | Always | T1, T12 |
 | 5 | Set Goal card, or the goal widget | Always, one or the other | `04-goals.md` §7.1 |
 | 6 | Call to action | When `content.db` has a bani to offer | T4 |
 | 7 | The day's event (T13, option A, owner 2026-11-30, design 113; replaced the Sikh calendar card): the next event however far ahead, with its Vichar story's picture, Read the story and a Sikh calendar link. Past the shipped calendar, the Gurpurab calendar and today's Nanakshahi date. The calendar also has its own row in the menu, after Vichar | Always, in elder mode too (T13) | 2026-11-30 |
@@ -62,18 +61,21 @@ menu (`08-sangat.md` §8.1).
 
 ## 5.4 The behaviour
 
-**T1. Hazri is the first card, always.** Only the app bar and, when there is
-no profile, the profile banner sit above it. It reads only
+**T1. Hazri is the first card, always.** Only the app bar, the competition's
+hero card while its rounds run (`24-quiz-competition.md` QC15) and, when there
+is no profile, the profile banner sit above it. Since 2026-12-11 (owner,
+design 2B) it is not a card of its own but one line under the week card's
+dots (T12): "Marked at {time}, with {bani}" in green with a tick once marked,
+"Today's hazri is not marked yet" before that, and "One paath, or one sitting
+of simran, marks it" for somebody with no hazri in seven days. There is no
+Begin button. It reads only
 `hazri(today)` (`04-goals.md` HZ1–HZ4: any completion, or a sitting of 300
 seconds or more). It needs no profile, no network and no goal, and it is never
 hidden before it is marked.
 
-**T1a. A marked banner can be closed for the day** (owner, 2026-10-10). Once
-today's hazri is marked the banner carries a close button (`actionClose`).
-Closing it folds the banner away in about 300 ms and the cards below move up
-with it; the day is kept in `hazri_banner_closed_v1` (a local date key), so it
-stays closed through restarts that day. The next day it is back, unmarked. An
-unmarked banner has no close button.
+**T1a. Withdrawn 2026-12-11.** The separate banner, and closing it for the
+day (`hazri_banner_closed_v1`, 2026-10-10), went with design 2B: one line in
+the week card takes no room worth closing.
 
 **T2. One banner of each kind, none stacking.** The profile banner shows only
 without a profile and goes the moment one exists. The join-the-sangat banner is
@@ -145,17 +147,19 @@ other tab keeps its own tab header.
 - A band across the top, `primary` (Neela `#262C63`) in light and `card2` in dark, with bottom corners of radius 28 dp and white text.
 - First row: the menu button (44 dp, white at 12% behind it), the sunrise mark and `appBarTitle` ("Hazri") in Baloo Paaji 2 at 22 sp, and the round person button (44 dp) on the right (T8).
 - Second row: the greeting at 24 sp and, under it, the date (Gregorian and Nanakshahi) at 13 sp in white at 78%.
-- The first card below overlaps the band by 32 dp: the profile banner when it is shown, else the hazri banner.
+- The first card below overlaps the band by 32 dp: the profile banner when it is shown, else the week card.
 - In elder mode the band keeps its layout and the type grows with the rest of the screen.
 
-**T12. The streak card** (owner, 2026-10-07: canvas option Streak 3). Under the
-hazri banner, a card with the number of days (`todayStreakDays`, e.g. "12") over
+**T12. The week card** (owner, 2026-10-07: canvas option Streak 3; with T1
+folded in, design 2B, 2026-12-11). A card with the number of days (`todayStreakDays`, e.g. "12") over
 `todayStreakCaption` ("days of Hazri in a row", owner 2026-10-10), and a strip of the last seven
 days: a weekday initial over a dot, saffron for a day that counts toward the
-streak and unlit otherwise, today's dot ringed. Tapping it opens the Diary.
+streak and unlit otherwise; today is labelled `todayStreakToday` and its dot
+carries a tick once today's hazri is marked, or is an empty saffron ring until
+then. Under the dots, T1's line. Tapping it opens the Diary.
 
 - The number is `current` from `hazriStreak(today)` (`09-diary.md` D12), the same function the Diary uses.
-- **The card is shown while any day of its strip, today and the six before, has hazri** (owner, 2026-11-25), and goes once there has been none for seven days. It used to go the day a run broke and come back with the next paath, which read as the card flickering. `streakCardView` in `lib/features/today/ui/today_screen.dart` is the rule.
+- **The card is always shown** (2026-12-11). With no hazri in any day of its strip, today and the six before, it shows "0" over `todayStreakNone` ("days so far"), grey dots and a grey ring for today (it used to be hidden then, owner 2026-11-25). It used to go the day a run broke and come back with the next paath, which read as the card flickering. `streakCardView` in `lib/features/today/ui/today_screen.dart` is the rule.
 - With `current` at 2 or more, the number is the run and the caption `todayStreakCaption`. Below 2, the number is how many of the seven days had hazri and the caption is `todayStreakWeekCaption` ("of the last 7 days with Hazri" · "ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਹਾਜ਼ਰੀ ਵਾਲੇ ਦਿਨ" · "पिछले 7 दिनों में हाज़िरी वाले दिन", Claude's draft). So there is still no "0 days" and no "1 day in a row", and nothing is said when a streak ends.
 - A grace day keeps the count going and its dot is unlit, saying nothing (`09-diary.md` D8).
 - Today's dot lights the moment today's Nitnem is done; until then the count is the streak through yesterday.
@@ -169,7 +173,7 @@ Streak card (T12, 2026-11-25; `test/features/streak_card_test.dart`):
 | T-s1 | Hazri four days running, then yesterday missed | The card stays: "4 of the last 7 days with Hazri" |
 | T-s2 | One hazri, six days ago, none since | The card stays, "1", that dot lit |
 | T-s3 | No hazri for weeks, then a paath today | The card is back, "1", today's dot lit |
-| T-s4 | No hazri today or in the six days before | No card |
+| T-s4 | No hazri today or in the six days before | "0 days so far", grey dots, "One paath, or one sitting of simran, marks it" (2026-12-11; was: no card) |
 
 
 | # | Given | When | Then |

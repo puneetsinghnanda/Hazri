@@ -83,6 +83,9 @@ void main() {
       'vicharCardWhatsApp',
       'vicharMeaningPunjabi',
       'vicharMeaningEnglish',
+      // 24-quiz-competition: two dates and a dash; the store's own name.
+      'compDateRange',
+      'compGooglePlay',
     };
     var identical = 0;
     for (final key in keys(en)) {

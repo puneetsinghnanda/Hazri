@@ -96,9 +96,27 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
 - **QC13. Certificates** are drawn on the phone from the competition's
   result, 1080 x 1350, and shared as a picture: a certificate of
   participation for everyone who played a round, a certificate of merit for
-  the top three. Nothing is sent to make one.
+  the top three. Nothing is sent to make one. Design R2 (owner, 2026-12-11):
+  upright and made to look printed: parchment, a rope border, corner
+  ornaments, the Hazri mark with HAZRI.ME, "CERTIFICATE / OF PARTICIPATION"
+  (or OF MERIT), "This is proudly presented to", the name on a gold line and
+  the city, what it was for ("for taking part in" or "for securing 1st place
+  in" the competition and year, held on Hazri, in remembrance of the Chaar
+  Sahibzade and Mata Gujri Ji), rounds, points and place, the date of issue
+  (the answers day once the rounds are over), a gold seal with the
+  competition's name round it (the place inside for merit), "For Hazri" under
+  a drawn flourish, and a number `HZ-SSQ26-nnnnn` made from the competition
+  and the profile (`compCertificateNumber`). The signature line and the site
+  are `compCertSignedFor` and `kCompetitionSite`, to change in one place.
 - **QC14. Prizes are in kind** (books, langar seva), never cash, never a lucky
-  draw. The owner contacts the winners by email from the admin website's
+  draw. The competition's page (design P1, owner 2026-12-11) is a maroon
+  hero with three figures (before the rounds: starts in, rounds, Top 3; from
+  the first round: your points, your place, playing), the prizes as a 2-1-3
+  podium (three lines of the admin's prize text go one on each place; fewer
+  lines stand above it as written), "Everyone who plays gets a certificate ·
+  See ›" once under it, the rounds as a dated timeline (done in green with
+  points and time, today's open round with "Play now · Nh left"), How it
+  works as six tiles, and Invite family to play at the foot. The owner contacts the winners by email from the admin website's
   results; the app collects no address.
 
 ### Where it shows
@@ -111,9 +129,24 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   competition card (maroon and gold, LIVE NOW and Prizes for top 3 chips, a
   footer "Everyone who plays gets a certificate · See ›") is the page's hero,
   above the practice quizzes. While `past`: a "Past competitions" row.
-- **QC17. Promotion.** While `promo`, a sheet once a day at the first calm
-  moment on Today; Close turns it into a notice inside the header, under
-  "Welcome, {name}", for the rest of that day.
+- **QC17. Promotion.** While `promo`, Today's header itself turns Shaheedi
+  maroon (design 1A, owner 2026-12-11) and, under "Welcome, {name}" and the
+  date, carries the competition: eyebrow and dates, the title with the four
+  flames, a countdown in days and hours, the rounds and "3 prizes", How it
+  works (opens the page) and Invite. It replaced the daily sheet and the boxed
+  notice (`competition_promo_shown_v1` is no longer kept), and there is no
+  separate first-open version.
+- **QC17a. Invite family** (design I1, owner 2026-12-11) shares a picture and
+  a message. The picture, drawn on the phone at 1080 x 1350, is the challenge
+  card: the Hazri mark, "How well do you know the Saka?", the dates, the app
+  on a phone, three reasons (Win Sikh history books, A certificate in your
+  name, Play with the whole family) and "Free · no ads · no sign-up ·
+  hazri.me" over a Google Play badge. It does not count rounds. The message
+  (`compInviteMessage`) opens with the Fateh, asks the same question, gives
+  the dates, five questions a day, prizes for the top 3 and a certificate for
+  all, and ends with the link `kCompetitionLink`, https://hazri.me/competition
+  for now: `public/competition/` (en, pa, hi; a Get Hazri button; it collects
+  nothing), which needs `firebase deploy --only hosting:public`.
 - **QC18. Reminders are local** (02-notifications), so they reach everybody,
   with or without a profile: the competition's schedule is fetched when Hazri
   opens and kept on the phone, and each round day has a reminder at the
