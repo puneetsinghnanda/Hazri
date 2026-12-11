@@ -36,24 +36,24 @@ class CompetitionApi {
   }
 
   Future<Map<String, Object?>> fetch() async {
-    final j = await _api.get('/api/v1/competition');
+    final j = await _api.get('/competition');
     await _prefs.setString(savedKey, jsonEncode(j));
     return j;
   }
 
   Future<CompStep> start(String id, int n) async =>
-      CompStep.fromJson(await _api.post('/api/v1/competition/${Uri.encodeComponent(id)}/rounds/$n/start'));
+      CompStep.fromJson(await _api.post('/competition/${Uri.encodeComponent(id)}/rounds/$n/start'));
 
   Future<CompStep> answer(String id, int n, int index, String? choice) async => CompStep.fromJson(
-    await _api.post('/api/v1/competition/${Uri.encodeComponent(id)}/rounds/$n/answer', {'index': index, 'choice': choice}),
+    await _api.post('/competition/${Uri.encodeComponent(id)}/rounds/$n/answer', {'index': index, 'choice': choice}),
   );
 
   Future<CompBoard> board(String id, String round) async => CompBoard.fromJson(
-    await _api.get('/api/v1/competition/${Uri.encodeComponent(id)}/board', query: {'round': round}),
+    await _api.get('/competition/${Uri.encodeComponent(id)}/board', query: {'round': round}),
   );
 
   Future<List<CompAnswerRound>> answers(String id) async {
-    final j = await _api.get('/api/v1/competition/${Uri.encodeComponent(id)}/answers');
+    final j = await _api.get('/competition/${Uri.encodeComponent(id)}/answers');
     return [
       for (final r in (j['rounds'] as List? ?? const []))
         if (r is Map<String, Object?>) CompAnswerRound.fromJson(r),
