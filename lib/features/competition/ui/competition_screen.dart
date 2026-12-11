@@ -128,7 +128,7 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
             children: [
               stat(l.compPointsLabel, '${me?.points ?? 0}', small: ' / $max'),
               const SizedBox(width: 8),
-              stat(l.compPlaceLabel, me?.place == null ? '–' : '#${me!.place}'),
+              stat(l.compPlaceLabel, me?.place == null || !me!.ranked ? '–' : '#${me.place}'),
               const SizedBox(width: 8),
               stat(l.compPlayingLabel, '${comp.players}'),
             ],
@@ -172,9 +172,9 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(l.compMakeProfile, style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
+                              Text(l.compMakeCard, style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
                               const SizedBox(height: 4),
-                              Text(l.compRuleProfile, style: HazriText.bodySmall.copyWith(color: c.ink2)),
+                              Text(l.compNoCardNote, style: HazriText.bodySmall.copyWith(color: c.ink2)),
                             ],
                           ),
                         ),

@@ -243,6 +243,8 @@ export function parseCompetition(body: Record<string, unknown>): { doc: Omit<Com
   if (isValidDay(resultsUntilDay) && last && resultsUntilDay <= last) errors.resultsUntilDay = 'After the last round';
   const testers = (Array.isArray(body.testers) ? body.testers : [])
     .filter((t): t is string => typeof t === 'string')
+    // Typed as a list with commas, an address once kept its comma (2026-12-11).
+    .flatMap((t) => t.split(/[\s,;]+/))
     .map((t) => t.trim().toLowerCase())
     .filter(Boolean)
     .slice(0, 20);

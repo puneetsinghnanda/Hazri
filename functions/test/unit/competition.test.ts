@@ -53,6 +53,11 @@ describe('which competition a caller sees (QC1)', () => {
     expect(pickCompetition([live, test], '2026-12-22', 'someone@example.com')?.id).toBe('live');
     expect(pickCompetition([live, test], '2026-12-22', 'owner@example.com')?.id).toBe('test');
   });
+  it('a tester kept with a stray comma still matches (2026-12-11)', () => {
+    const t = { id: 'test', doc: comp({ status: 'TEST', testers: ['owner@example.com,', ' Two@Example.com'] }) };
+    expect(pickCompetition([t], '2026-12-22', 'owner@example.com')?.id).toBe('test');
+    expect(pickCompetition([t], '2026-12-22', 'two@example.com')?.id).toBe('test');
+  });
   it('none before its promotion; the last one once it ended', () => {
     expect(pickCompetition([live], '2026-12-01', null)).toBeNull();
     expect(pickCompetition([live], '2027-02-01', null)?.id).toBe('live');

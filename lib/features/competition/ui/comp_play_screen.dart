@@ -68,9 +68,6 @@ class _CompPlayScreenState extends ConsumerState<CompPlayScreen> {
         case 'COMP_ROUND_CLOSED' || 'COMP_NOT_FOUND':
           text = l.compRoundClosed;
           retry = false;
-        case 'NO_PROFILE':
-          text = l.compMakeProfile;
-          retry = false;
       }
     }
     setState(() {
@@ -289,21 +286,23 @@ class _Ready extends ConsumerWidget {
               const Spacer(),
               if (!hasProfile) ...[
                 Text(
-                  l.compRuleProfile,
+                  l.compNoCardNote,
                   textAlign: TextAlign.center,
-                  style: HazriText.bodySmall.copyWith(color: Colors.white.withValues(alpha: 0.85)),
+                  style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.85)),
                 ),
-                const SizedBox(height: 12),
-                CompGoldButton(label: l.compMakeProfile, onPressed: () => context.push(Routes.profileSetup)),
-              ] else ...[
-                CompGoldButton(label: starting ? '…' : l.compStart, onPressed: starting ? null : onStart, height: 52),
-                const SizedBox(height: 10),
-                Text(
-                  l.compReadyLeave,
-                  textAlign: TextAlign.center,
-                  style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.7)),
+                TextButton(
+                  onPressed: () => context.push(Routes.profileSetup),
+                  child: Text(l.compMakeCard, style: HazriText.bodyStrong.copyWith(color: CompColors.gold)),
                 ),
+                const SizedBox(height: 4),
               ],
+              CompGoldButton(label: starting ? '…' : l.compStart, onPressed: starting ? null : onStart, height: 52),
+              const SizedBox(height: 10),
+              Text(
+                l.compReadyLeave,
+                textAlign: TextAlign.center,
+                style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.7)),
+              ),
               const SizedBox(height: 16),
             ],
           ),
@@ -630,6 +629,23 @@ class _Result extends ConsumerWidget {
               tile(l.compOverall, '#${result.overallPlace}', l.compPoints(result.overallPoints)),
             ],
           ),
+          if (!result.ranked) ...[
+            const SizedBox(height: 10),
+            HazriCard(
+              colour: c.kesriSoft,
+              onTap: () => context.push(Routes.profileSetup),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.compWouldPlace(result.overallPlace), style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
+                  const SizedBox(height: 2),
+                  Text(l.compNoCardNote, style: HazriText.caption.copyWith(color: c.ink2)),
+                  const SizedBox(height: 8),
+                  Text('${l.compMakeCard} ›', style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 10),
           HazriCard(
             child: Row(

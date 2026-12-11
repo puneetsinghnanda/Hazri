@@ -42,7 +42,7 @@ class CompTodayCard extends ConsumerWidget {
     final Widget footer;
     if (phase == CompPhase.results) {
       eyebrow = l.compResultsOut.toUpperCase();
-      line = me != null && me.place != null && me.played > 0
+      line = me != null && me.ranked && me.place != null && me.played > 0
           ? l.compYourResult(me.points, me.place!, c.players)
           : l.compPlayed(c.players);
       footer = Row(
@@ -58,7 +58,7 @@ class CompTodayCard extends ConsumerWidget {
         if (c.test) l.compTest.toUpperCase(),
       ].join(' · ');
       line = round == null ? l.compStartsOn(HazriDates.of(context).shortDate(dateOfDay(c.firstDay))) : l.compRoundTitle(round.n, round.title.of(language));
-      final place = me?.place;
+      final place = me != null && me.ranked ? me.place : null;
       final status = played
           ? l.compDoneToday(round.n)
           : [

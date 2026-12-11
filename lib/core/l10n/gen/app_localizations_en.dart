@@ -5001,10 +5001,7 @@ class LEn extends L {
 
   @override
   String get compRuleProfile =>
-      'Your place, your certificate and any prize need your Hazri card: your name and city';
-
-  @override
-  String get compMakeProfile => 'Make your Hazri card to take part';
+      'Anyone can play. Your name on the leaderboard, your certificate and any prize need your Hazri card: your name and city';
 
   @override
   String get compRounds => 'Rounds';
@@ -5203,7 +5200,7 @@ class LEn extends L {
 
   @override
   String get privacyProfileCompetition =>
-      'When you play a quiz competition: the round and each answer, timed on the server; and on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, Hazri only fetches the competition\'s days, with the anonymous sign-in';
+      'When you play a quiz competition: the round and each answer, timed on the server; with a profile, on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, the answers go with the anonymous sign-in and appear on no leaderboard';
 
   @override
   String get compPointsLabel => 'Your points';
@@ -5269,4 +5266,16 @@ class LEn extends L {
 
   @override
   String get compWrong => 'Wrong';
+
+  @override
+  String get compMakeCard => 'Make your Hazri card';
+
+  @override
+  String get compNoCardNote =>
+      'You can play without it. To show your name on the leaderboard, and for a certificate and prizes, make your Hazri card: your name and city.';
+
+  @override
+  String compWouldPlace(int place) {
+    return 'Your points would put you at #$place';
+  }
 }

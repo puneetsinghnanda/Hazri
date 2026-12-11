@@ -196,7 +196,7 @@ async function details(app: HTMLElement, c: Competition | null, h: Helpers): Pro
         resultsUntilDay: val('until'),
         reminderMorning: val('morning'),
         reminderLastCall: val('lastcall') || null,
-        testers: val('testers').split(/\s+/).filter(Boolean),
+        testers: val('testers').split(/[\s,;]+/).filter(Boolean),
         rounds: readRounds(),
       };
       const note = document.getElementById('note')!;

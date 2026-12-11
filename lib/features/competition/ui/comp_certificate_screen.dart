@@ -80,7 +80,7 @@ class _CompCertificateScreenState extends ConsumerState<CompCertificateScreen> {
             style: HazriText.body.copyWith(color: c.ink2),
           ),
           const SizedBox(height: 12),
-          if (profile == null) PrimaryButton(label: l.compMakeProfile, onPressed: () => context.push(Routes.profileSetup)),
+          if (profile == null) PrimaryButton(label: l.compMakeCard, onPressed: () => context.push(Routes.profileSetup)),
         ],
       );
     }

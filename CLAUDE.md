@@ -59,9 +59,10 @@ git history and is not a reference.
    the quiz sends nothing and earns no points (`docs/features/14-quiz.md`,
    2026-10-27). From 2026-12-09, **a quiz competition**
    (`docs/features/24-quiz-competition.md`): every install fetches its
-   schedule with the anonymous sign-in, and with a profile a round sends each
-   answer, timed on the server, with the first name, initial, city, points and
-   time on its boards. From 1.0.2, **a message the reader sends** from Send feedback
+   schedule with the anonymous sign-in, and a round sends each answer, timed
+   on the server (without a profile with the anonymous sign-in and on no
+   board, 2026-12-11), and with a profile the first name, initial, city,
+   points and time on its boards. From 1.0.2, **a message the reader sends** from Send feedback
    (`docs/features/20-feedback.md`, owner 2026-12-02): the message, its kind, the
    email or phone if given, and with a profile the name and city, read only on
    the admin website. From 2026-12-03, **a live group's new recording** is

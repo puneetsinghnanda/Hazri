@@ -49,9 +49,15 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
 
 ### Playing a round
 
-- **QC4. A profile is needed to play** (as QZ14). Without one, the
-  competition's pages show, and Play offers "Make your Hazri card to take
-  part".
+- **QC4a. Anyone can play; the boards need a profile** (owner, 2026-12-11,
+  replacing QC4, "a profile is needed to play"). Without a profile a round is
+  played and scored the same way, kept under the install (`u_{uid}`), and
+  appears on no board: the result shows the points and where they would
+  stand ("Your points would put you at #N") with **Make your Hazri card** to
+  put the name on the leaderboard. Today, the quiz page and the competition
+  page claim no place for it. The certificate and any prize still need a
+  profile. A test competition is still seen only by a profile whose email is
+  among its testers (QC1); a tester typed with a comma still matches.
 - **QC5. One try.** Starting round *n* creates the caller's play for it. A
   second start returns the play where it stands: the question that is still
   open, with the seconds it has left, or the next one; a finished play is

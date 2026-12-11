@@ -8695,14 +8695,8 @@ abstract class L {
   /// 24-quiz-competition
   ///
   /// In en, this message translates to:
-  /// **'Your place, your certificate and any prize need your Hazri card: your name and city'**
+  /// **'Anyone can play. Your name on the leaderboard, your certificate and any prize need your Hazri card: your name and city'**
   String get compRuleProfile;
-
-  /// 24-quiz-competition
-  ///
-  /// In en, this message translates to:
-  /// **'Make your Hazri card to take part'**
-  String get compMakeProfile;
 
   /// 24-quiz-competition
   ///
@@ -9013,7 +9007,7 @@ abstract class L {
   /// 24-quiz-competition
   ///
   /// In en, this message translates to:
-  /// **'When you play a quiz competition: the round and each answer, timed on the server; and on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, Hazri only fetches the competition\'s days, with the anonymous sign-in'**
+  /// **'When you play a quiz competition: the round and each answer, timed on the server; with a profile, on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, the answers go with the anonymous sign-in and appear on no leaderboard'**
   String get privacyProfileCompetition;
 
   /// 24-quiz-competition
@@ -9129,6 +9123,24 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Wrong'**
   String get compWrong;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Make your Hazri card'**
+  String get compMakeCard;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'You can play without it. To show your name on the leaderboard, and for a certificate and prizes, make your Hazri card: your name and city.'**
+  String get compNoCardNote;
+
+  /// 24-quiz-competition
+  ///
+  /// In en, this message translates to:
+  /// **'Your points would put you at #{place}'**
+  String compWouldPlace(int place);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

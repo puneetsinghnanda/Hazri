@@ -1574,7 +1574,8 @@ the value a minute. `GET /live` adds it to every group's `listening`
 - `competitions/{id}/questions/r{n}`: `{ questions: [{ q, options[4],
   answer: 'A'-'D', explanation }] }`, five a round; never sent while the
   competition runs, except one question at a time without its answer (QC3).
-- `compPlays/{compId}_{n}_{memberKey}`: one play, `status OPEN | DONE`,
+- `compPlays/{compId}_{n}_{memberKey}` (`p_{profileId}`, or `u_{uid}`
+  without a profile, QC4a): one play, `status OPEN | DONE`,
   `index`, `servedAtMs`, `choices[]`, `timesMs[]`, `points`, `timeMs`,
   `startedAtMs`, `finishedAtMs`. Each question is timed from when the server
   served it; 30 s plus 5 s grace, after which it counts unanswered at 30 s.
@@ -2019,19 +2020,20 @@ players taking three quizzes a day is about 30,000 writes a day.
 
 ### 6.7a The quiz competition (`24-quiz-competition.md`, 2026-12-09)
 
-`functions/src/routes/competition.ts`, anonymous sign-in for the schedule,
-a profile for the rest (`409 NO_PROFILE`):
+`functions/src/routes/competition.ts`, anonymous sign-in for all of it;
+without a profile a round is kept under `u_{uid}` and on no board (QC4a,
+2026-12-11), and `me` and the result carry `ranked: false`:
 
 - `GET /api/v1/competition` -> `{ today, competition | null, me | null }`:
   the competition with its `phase`, days, rounds, reminder times, `seconds`,
-  `questions` and `players`; `me` with a profile: points, time, place and
-  each round played. The phone keeps it (`competition_v1`).
+  `questions` and `players`; `me`: `ranked`, points, time, place (without
+  a profile, where the points would stand) and each round played. The phone keeps it (`competition_v1`).
 - `POST /api/v1/competition/:id/rounds/:n/start` -> `{ question }` (index,
   total, q, options, secondsLeft); a play already open carries on.
   `409 COMP_ROUND_CLOSED` off its day, `409 COMP_ALREADY_PLAYED`.
 - `POST /api/v1/competition/:id/rounds/:n/answer { index, choice: 'A'-'D' |
   null }` -> the next `{ question }` or `{ result: { points, timeMs,
-  answered, place, overallPoints, overallPlace } }`. A repeat is harmless.
+  answered, place, overallPoints, overallPlace, ranked } }`. A repeat is harmless.
 - `GET /api/v1/competition/:id/board?round=all|n` -> `{ played, rows (top
   20), me, above, below }`.
 - `GET /api/v1/competition/:id/answers` -> every round's questions with the

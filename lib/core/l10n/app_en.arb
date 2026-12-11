@@ -2742,10 +2742,8 @@
   "@compRuleOneTry": {"description": "24-quiz-competition", "placeholders": {"date": {"type": "String"}}},
   "compRuleTie": "Same points? The faster total time ranks higher",
   "@compRuleTie": {"description": "24-quiz-competition"},
-  "compRuleProfile": "Your place, your certificate and any prize need your Hazri card: your name and city",
+  "compRuleProfile": "Anyone can play. Your name on the leaderboard, your certificate and any prize need your Hazri card: your name and city",
   "@compRuleProfile": {"description": "24-quiz-competition"},
-  "compMakeProfile": "Make your Hazri card to take part",
-  "@compMakeProfile": {"description": "24-quiz-competition"},
   "compRounds": "Rounds",
   "@compRounds": {"description": "24-quiz-competition"},
   "compRoundScore": "{points} points · {time}",
@@ -2848,7 +2846,7 @@
   "@compReminderBody": {"description": "24-quiz-competition", "placeholders": {"title": {"type": "String"}}},
   "compLastCallBody": "Last call: round {n} closes at midnight. {title}.",
   "@compLastCallBody": {"description": "24-quiz-competition", "placeholders": {"n": {"type": "int"}, "title": {"type": "String"}}},
-  "privacyProfileCompetition": "When you play a quiz competition: the round and each answer, timed on the server; and on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, Hazri only fetches the competition's days, with the anonymous sign-in",
+  "privacyProfileCompetition": "When you play a quiz competition: the round and each answer, timed on the server; with a profile, on its leaderboards your first name, the first letter of your last name, your city, your points and your time. Without a profile, the answers go with the anonymous sign-in and appear on no leaderboard",
   "@privacyProfileCompetition": {"description": "24-quiz-competition"},
   "compPointsLabel": "Your points",
   "@compPointsLabel": {"description": "24-quiz-competition"},
@@ -2887,5 +2885,11 @@
   "compRight": "Right",
   "@compRight": {"description": "24-quiz-competition"},
   "compWrong": "Wrong",
-  "@compWrong": {"description": "24-quiz-competition"}
+  "@compWrong": {"description": "24-quiz-competition"},
+  "compMakeCard": "Make your Hazri card",
+  "@compMakeCard": {"description": "24-quiz-competition"},
+  "compNoCardNote": "You can play without it. To show your name on the leaderboard, and for a certificate and prizes, make your Hazri card: your name and city.",
+  "@compNoCardNote": {"description": "24-quiz-competition"},
+  "compWouldPlace": "Your points would put you at #{place}",
+  "@compWouldPlace": {"description": "24-quiz-competition", "placeholders": {"place": {"type": "int"}}}
 }

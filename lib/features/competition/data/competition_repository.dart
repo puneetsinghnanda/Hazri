@@ -14,7 +14,7 @@ import '../../reminders/data/reminders_controller.dart';
 import '../domain/competition.dart';
 
 /// The competition's calls (ARCHITECTURE §6.7a). The schedule is read with
-/// the anonymous sign-in by every install; playing needs a profile (QC4).
+/// the anonymous sign-in by every install; anyone plays, the boards need a profile (QC4a).
 class CompetitionApi {
   CompetitionApi(this._api, this._prefs);
 

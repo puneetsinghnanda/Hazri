@@ -54,11 +54,11 @@ class CompQuizCard extends ConsumerWidget {
     if (view.phase == CompPhase.promo) {
       line = l.compStartsOn(HazriDates.of(context).shortDate(dateOfDay(comp.firstDay)));
     } else if (view.phase == CompPhase.results) {
-      line = me?.place != null && me!.played > 0 ? l.compYourResult(me.points, me.place!, comp.players) : l.compResultsOut;
+      line = me?.place != null && me!.ranked && me.played > 0 ? l.compYourResult(me.points, me.place!, comp.players) : l.compResultsOut;
     } else {
       line = [
         if (round != null) l.compRoundOf(round.n, comp.rounds.length),
-        if (me?.place != null) l.compYourPlace(me!.place!),
+        if (me?.place != null && me!.ranked) l.compYourPlace(me.place!),
         if (round != null && !played) l.compClosesIn(compCountdown(l, compLeftToday(now))),
         if (played) l.compDoneToday(round.n),
       ].join(' · ');

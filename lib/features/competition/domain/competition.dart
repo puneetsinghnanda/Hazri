@@ -62,8 +62,11 @@ class CompMyRound {
 
 @immutable
 class CompMe {
-  const CompMe({required this.points, required this.timeMs, this.place, this.rounds = const {}});
+  const CompMe({required this.points, required this.timeMs, this.place, this.rounds = const {}, this.ranked = true});
 
+  /// False without a profile (QC4a): the rounds count, but on no board, and
+  /// [place] is where the points would stand.
+  final bool ranked;
   final int points;
   final int timeMs;
 
@@ -77,6 +80,7 @@ class CompMe {
     points: (j['points'] as num?)?.toInt() ?? 0,
     timeMs: (j['timeMs'] as num?)?.toInt() ?? 0,
     place: (j['place'] as num?)?.toInt(),
+    ranked: j['ranked'] != false,
     rounds: {
       for (final e in ((j['rounds'] as Map?) ?? const {}).entries)
         if (e.value is Map)
@@ -195,8 +199,11 @@ class CompRoundResult {
     required this.place,
     required this.overallPoints,
     required this.overallPlace,
+    this.ranked = true,
   });
 
+  /// False without a profile (QC4a): the places are where it would stand.
+  final bool ranked;
   final int points;
   final int timeMs;
   final int answered;
@@ -211,6 +218,7 @@ class CompRoundResult {
     place: (j['place'] as num).toInt(),
     overallPoints: (j['overallPoints'] as num?)?.toInt() ?? 0,
     overallPlace: (j['overallPlace'] as num?)?.toInt() ?? 0,
+    ranked: j['ranked'] != false,
   );
 }
 

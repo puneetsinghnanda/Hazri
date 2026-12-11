@@ -66,7 +66,7 @@ describeEmu('Quiz competition', () => {
     const res = await h.as('anon1').get('/api/v1/competition');
     expect(res.body.competition.phase).toBe('live');
     expect(res.body.competition.rounds).toHaveLength(3);
-    expect(res.body.me).toBeNull();
+    expect(res.body.me).toMatchObject({ ranked: false, points: 0 });
     expect(JSON.stringify(res.body)).not.toContain('question 1?');
   });
 
@@ -118,11 +118,26 @@ describeEmu('Quiz competition', () => {
     expect(next.body.question.index).toBe(1);
   });
 
-  it('without a profile, playing is refused and nothing is stored (QC4)', async () => {
+  it('without a profile, a round is played and scored but on no board (QC4a)', async () => {
     await publish();
-    const res = await h.as('anon1').post(`/api/v1/competition/${id}/rounds/1/start`);
-    expect(res.status).toBe(404);
-    expect((await h.db.collection('compPlays').get()).size).toBe(0);
+    await createProfile(h, 'u1');
+    await playRound('u1', 1, ['C', 'C', 'A', 'A', 'A'], 5);
+    const res = await playRound('anon1', 1, ['C', 'C', 'C', 'C', 'A'], 5) as unknown as { points: number; place: number; ranked: boolean };
+    expect(res.points).toBe(40);
+    expect(res.ranked).toBe(false);
+    expect(res.place).toBe(1); // where they would stand
+    const plays = await h.db.collection('compPlays').get();
+    const keys = plays.docs.map((d) => d.data().memberKey as string);
+    expect(keys).toContain('u_anon1');
+    expect(keys.filter((k) => k.startsWith('p_'))).toHaveLength(1);
+    expect((await h.db.collection('compScores').get()).docs.every((d) => d.data().memberKey !== 'u_anon1')).toBe(true);
+    const board = await h.as('u1').get(`/api/v1/competition/${id}/board?round=all`);
+    expect(board.body.rows).toHaveLength(1);
+    const me = (await h.as('anon1').get('/api/v1/competition')).body.me;
+    expect(me).toMatchObject({ ranked: false, points: 40 });
+    expect(me.rounds['1']).toMatchObject({ points: 40, done: true });
+    const again = await h.as('anon1').post(`/api/v1/competition/${id}/rounds/1/start`);
+    expect(again.body.error.code).toBe('COMP_ALREADY_PLAYED');
   });
 
   it('the answers open the day after the last round (QC12)', async () => {

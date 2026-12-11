@@ -1,14 +1,14 @@
 // The quiz competition for the phones (24-quiz-competition.md, ARCHITECTURE
-// §6.7a). The schedule can be read by any install; playing needs a profile
-// (QC4). Questions are sent one at a time and timed here (QC6).
+// §6.7a). The schedule can be read and a round played by any install; only a
+// profile's plays reach the boards (QC4a). Questions are sent one at a time and timed here (QC6).
 import { Firestore } from 'firebase-admin/firestore';
 import { Router } from 'express';
 import { callerUid } from '../auth';
 import type { Deps } from '../deps';
 import { ApiError, Errors } from '../errors';
 import { bodyOf, h, param, queryString } from '../http';
-import { ownedProfile, requireProfile } from '../profile/profile';
-import { profileMemberKey } from '../sangat/model';
+import { ownedProfile } from '../profile/profile';
+import { anonMemberKey, profileMemberKey } from '../sangat/model';
 import { dayIst } from '../time';
 import { displayNameOf } from '../quiz/model';
 import {
@@ -76,12 +76,18 @@ export async function roundQuestions(db: Firestore, compId: string, n: number, n
  * (the latest to start), else the latest that ended. A TEST one only for a
  * tester's email.
  */
+/** Kept addresses are compared without stray commas or spaces (2026-12-11). */
+function isTester(doc: CompetitionDoc, email: string | null): boolean {
+  if (email === null) return false;
+  return (doc.testers ?? []).some((t) => t.replace(/[\s,;]+/g, '').toLowerCase() === email);
+}
+
 export function pickCompetition(
   rows: Array<{ id: string; doc: CompetitionDoc }>,
   today: string,
   email: string | null,
 ): { id: string; doc: CompetitionDoc } | null {
-  const seen = rows.filter((r) => r.doc.status === 'PUBLISHED' || (email !== null && (r.doc.testers ?? []).includes(email)));
+  const seen = rows.filter((r) => r.doc.status === 'PUBLISHED' || isTester(r.doc, email));
   const open = seen
     .filter((r) => r.doc.promoFromDay <= today && today <= r.doc.resultsUntilDay)
     .sort((a, b) => (firstDay(b.doc) > firstDay(a.doc) ? 1 : -1));
@@ -99,12 +105,15 @@ interface Caller {
   name: string;
   cityId: string | null;
   cityName: string | null;
+  /** Whose plays these are: the profile's key, else the install's (QC4a). */
+  playKey: string;
 }
 
 async function callerOf(db: Firestore, uid: string): Promise<Caller> {
   const p = await ownedProfile(db, uid);
-  if (!p) return { key: null, email: null, name: '', cityId: null, cityName: null };
+  if (!p) return { key: null, email: null, name: '', cityId: null, cityName: null, playKey: anonMemberKey(uid) };
   return {
+    playKey: profileMemberKey(p.doc.profileId),
     key: profileMemberKey(p.doc.profileId),
     email: p.doc.emailNormalized ?? null,
     name: displayNameOf(p.doc.name),
@@ -117,7 +126,7 @@ async function visible(db: Firestore, compId: string, caller: Caller, nowMs: num
   const rows = await shownCompetitions(db, nowMs);
   const row = rows.find((r) => r.id === compId);
   if (!row) throw CompErrors.notFound();
-  if (row.doc.status === 'TEST' && !(caller.email && (row.doc.testers ?? []).includes(caller.email))) throw CompErrors.notFound();
+  if (row.doc.status === 'TEST' && !isTester(row.doc, caller.email)) throw CompErrors.notFound();
   return row.doc;
 }
 
@@ -195,26 +204,34 @@ export function competitionRouter(deps: Deps): Router {
       const caller = await callerOf(db, callerUid(res));
       const row = pickCompetition(await shownCompetitions(db, now.getTime()), today, caller.email);
       if (!row) {
+        const tests = (await shownCompetitions(db, now.getTime())).filter((r) => r.doc.status === 'TEST').length;
+        if (tests > 0) console.log('competition: TEST hidden', { uid: callerUid(res), profile: caller.key !== null, email: caller.email !== null });
         res.json({ competition: null, today });
         return;
       }
       const { id, doc } = row;
       let me: Record<string, unknown> | null = null;
-      if (caller.key) {
+      {
         const [overall, plays] = await Promise.all([
-          db.doc(`compScores/${overallBoard(id)}_${caller.key}`).get(),
-          db.collection('compPlays').where('compId', '==', id).where('memberKey', '==', caller.key).get(),
+          caller.key ? db.doc(`compScores/${overallBoard(id)}_${caller.key}`).get() : Promise.resolve(null),
+          db.collection('compPlays').where('compId', '==', id).where('memberKey', '==', caller.playKey).get(),
         ]);
         const rounds: Record<string, { points: number; timeMs: number; done: boolean }> = {};
         for (const d of plays.docs) {
           const p = d.data() as PlayDoc;
           rounds[String(p.n)] = { points: p.points, timeMs: p.timeMs, done: p.status === 'DONE' };
         }
-        if (overall.exists) {
+        if (overall?.exists) {
           const o = overall.data() as ScoreDoc;
-          me = { points: o.points, timeMs: o.timeMs, place: await placeIn(db, overallBoard(id), o.points, o.timeMs), rounds };
+          me = { ranked: true, points: o.points, timeMs: o.timeMs, place: await placeIn(db, overallBoard(id), o.points, o.timeMs), rounds };
+        } else if (caller.key) {
+          me = { ranked: true, points: 0, timeMs: 0, place: null, rounds };
         } else {
-          me = { points: 0, timeMs: 0, place: null, rounds };
+          // QC4a: without a profile, the plays of this install, on no board.
+          const done = Object.values(rounds).filter((x) => x.done);
+          const points = done.reduce((a, b) => a + b.points, 0);
+          const timeMs = done.reduce((a, b) => a + b.timeMs, 0);
+          me = { ranked: false, points, timeMs, place: done.length ? await placeIn(db, overallBoard(id), points, timeMs) : null, rounds };
         }
       }
       const players = (await db.collection('compScores').where('board', '==', overallBoard(id)).count().get()).data().count;
@@ -252,14 +269,13 @@ export function competitionRouter(deps: Deps): Router {
       const compId = param(req, 'id');
       const n = Number(param(req, 'n'));
       const uid = callerUid(res);
-      await requireProfile(db, uid);
       const caller = await callerOf(db, uid);
       const doc = await visible(db, compId, caller, nowMs);
       const round = doc.rounds.find((x) => x.n === n);
       if (!round) throw CompErrors.notFound();
       const qs = await roundQuestions(db, compId, n, nowMs);
       if (qs.length !== COMP_QUESTIONS) throw CompErrors.roundClosed();
-      const ref = db.doc(`compPlays/${compId}_${n}_${caller.key}`);
+      const ref = db.doc(`compPlays/${compId}_${n}_${caller.playKey}`);
       const out = await db.runTransaction(async (tx) => {
         const snap = await tx.get(ref);
         if (snap.exists) {
@@ -269,7 +285,7 @@ export function competitionRouter(deps: Deps): Router {
           return { done: p.status === 'DONE', p };
         }
         if (dayIst(new Date(nowMs)) !== round.day) throw CompErrors.roundClosed();
-        const p = newPlay(compId, n, caller.key!, nowMs);
+        const p = newPlay(compId, n, caller.playKey, nowMs);
         tx.set(ref, p);
         return { done: false as const, p };
       });
@@ -283,6 +299,8 @@ export function competitionRouter(deps: Deps): Router {
   );
 
   async function writeScores(compId: string, n: number, caller: Caller, p: PlayDoc): Promise<void> {
+    // QC4a: a play without a profile goes on no board.
+    if (!caller.key) return;
     const at = p.finishedAtMs ?? p.startedAtMs;
     const overallRef = db.doc(`compScores/${overallBoard(compId)}_${caller.key}`);
     await db.runTransaction(async (tx) => {
@@ -311,12 +329,11 @@ export function competitionRouter(deps: Deps): Router {
       }
       if (choice !== null && !CHOICES.includes(choice as Choice)) throw Errors.validation({ choice: 'A, B, C, D or null' });
       const uid = callerUid(res);
-      await requireProfile(db, uid);
       const caller = await callerOf(db, uid);
       await visible(db, compId, caller, nowMs);
       const qs = await roundQuestions(db, compId, n, nowMs);
       if (qs.length !== COMP_QUESTIONS) throw CompErrors.notFound();
-      const ref = db.doc(`compPlays/${compId}_${n}_${caller.key}`);
+      const ref = db.doc(`compPlays/${compId}_${n}_${caller.playKey}`);
       const p = await db.runTransaction(async (tx) => {
         const snap = await tx.get(ref);
         if (!snap.exists) throw CompErrors.notStarted();
@@ -332,19 +349,29 @@ export function competitionRouter(deps: Deps): Router {
         res.json({ question: questionOut(qs, p, nowMs) });
         return;
       }
-      const [place, overall] = await Promise.all([
-        placeIn(db, roundBoard(compId, n), p.points, p.timeMs),
-        db.doc(`compScores/${overallBoard(compId)}_${caller.key}`).get(),
-      ]);
-      const o = overall.data() as ScoreDoc;
+      const place = await placeIn(db, roundBoard(compId, n), p.points, p.timeMs);
+      let overallPoints: number;
+      let overallTimeMs: number;
+      if (caller.key) {
+        const o = (await db.doc(`compScores/${overallBoard(compId)}_${caller.key}`).get()).data() as ScoreDoc;
+        overallPoints = o.points;
+        overallTimeMs = o.timeMs;
+      } else {
+        // QC4a: where this install's rounds would place it; it is on no board.
+        const plays = await db.collection('compPlays').where('compId', '==', compId).where('memberKey', '==', caller.playKey).get();
+        const done = plays.docs.map((d) => d.data() as PlayDoc).filter((x) => x.status === 'DONE');
+        overallPoints = done.reduce((a, b) => a + b.points, 0);
+        overallTimeMs = done.reduce((a, b) => a + b.timeMs, 0);
+      }
       res.json({
         result: {
+          ranked: caller.key !== null,
           points: p.points,
           timeMs: p.timeMs,
           answered: p.choices.filter((c) => c !== null).length,
           place,
-          overallPoints: o.points,
-          overallPlace: await placeIn(db, overallBoard(compId), o.points, o.timeMs),
+          overallPoints,
+          overallPlace: await placeIn(db, overallBoard(compId), overallPoints, overallTimeMs),
         },
       });
     }),
@@ -409,11 +436,9 @@ export function competitionRouter(deps: Deps): Router {
       const caller = await callerOf(db, callerUid(res));
       const doc = await visible(db, compId, caller, now.getTime());
       if (dayIst(now) < answersDay(doc)) throw CompErrors.answersClosed();
-      const plays = caller.key
-        ? await db.collection('compPlays').where('compId', '==', compId).where('memberKey', '==', caller.key).get()
-        : null;
+      const plays = await db.collection('compPlays').where('compId', '==', compId).where('memberKey', '==', caller.playKey).get();
       const mine = new Map<number, PlayDoc>();
-      for (const d of plays?.docs ?? []) mine.set(d.get('n') as number, d.data() as PlayDoc);
+      for (const d of plays.docs) mine.set(d.get('n') as number, d.data() as PlayDoc);
       const rounds = await Promise.all(
         doc.rounds.map(async (x) => ({
           n: x.n,

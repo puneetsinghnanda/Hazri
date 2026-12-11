@@ -49,9 +49,10 @@ Map<String, Object?> _schedule({Map<String, Object?>? me}) => {
 };
 
 class _FakeApi implements CompetitionApi {
-  _FakeApi(this.json);
+  _FakeApi(this.json, {this.ranked = true});
 
   final Map<String, Object?> json;
+  final bool ranked;
   final sent = <String?>[];
 
   @override
@@ -68,8 +69,8 @@ class _FakeApi implements CompetitionApi {
   @override
   Future<CompStep> answer(String id, int n, int index, String? choice) async {
     sent.add(choice);
-    return const CompStep(
-      result: CompRoundResult(points: 40, timeMs: 112000, answered: 5, place: 58, overallPoints: 130, overallPlace: 26),
+    return CompStep(
+      result: CompRoundResult(points: 40, timeMs: 112000, answered: 5, place: 58, overallPoints: 130, overallPlace: 26, ranked: ranked),
     );
   }
 
@@ -105,8 +106,9 @@ void main() {
     Map<String, Object?>? me,
     bool profile = true,
     Map<String, Object> prefs = const {},
+    String? realJson,
   }) async {
-    api = _FakeApi(_schedule(me: me));
+    api = _FakeApi(realJson != null ? Map<String, Object?>.from(jsonDecode(realJson) as Map) : _schedule(me: me), ranked: profile);
     app = await TestApp.create(
       prefs: {'onboarding_done': true, ...prefs},
       now: now,
@@ -186,6 +188,13 @@ void main() {
     expect(find.textContaining('Starts in 5 days'), findsOneWidget);
   });
 
+  testWidgets('QC17: the server answer itself, in the promotion, for a tester', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 11, 17), realJson: r'''{"today":"2026-12-11","competition":{"id":"mRS9hp4cEbEAEeD5ScAG","status":"TEST","title":{"en":"Sahibzade Shaheedi Quiz","pa":"","hi":""},"subtitle":{"en":"s","pa":"","hi":""},"prizes":{"en":"p","pa":"","hi":""},"phase":"promo","promoFromDay":"2026-12-10","firstDay":"2026-12-21","lastDay":"2026-12-22","answersDay":"2026-12-23","resultsUntilDay":"2026-12-31","reminderMorning":"07:00","reminderLastCall":"21:00","seconds":30,"questions":5,"rounds":[{"n":1,"day":"2026-12-21","title":{"en":"Round 1","pa":"","hi":""},"reminder":null},{"n":2,"day":"2026-12-22","title":{"en":"Round 2","pa":"","hi":""},"reminder":null}],"players":0},"me":{"ranked":true,"points":0,"timeMs":0,"place":null,"rounds":{}}}''');
+    await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
+    expect(find.text('How it works'), findsOneWidget);
+  });
+
   testWidgets('QC17: the sheet is not shown twice the same day', (tester) async {
     await pumpAt(tester, '/today', now: DateTime(2026, 12, 16, 9), prefs: {compPromoShownKey: '2026-12-16'});
     await tester.pump(const Duration(seconds: 2));
@@ -218,7 +227,26 @@ void main() {
 
   testWidgets('QC13: without a profile the certificate asks for one', (tester) async {
     await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 23, 9), profile: false);
-    expect(find.text('Make your Hazri card to take part'), findsOneWidget);
+    expect(find.text('Make your Hazri card'), findsOneWidget);
+  });
+
+  testWidgets('QC4a: without a profile the round is played, with the would-be place and a way to make the card', (tester) async {
+    await pumpAt(tester, '/competition/play/3', now: DateTime(2026, 12, 23, 9), profile: false);
+    expect(find.text('Make your Hazri card'), findsOneWidget);
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    await tester.tap(find.text('Five'));
+    await tester.pump(const Duration(seconds: 2));
+    await settle(tester);
+    expect(find.text('Round 3 done'), findsOneWidget);
+    expect(find.text('Your points would put you at #26'), findsOneWidget);
+    expect(find.textContaining('Make your Hazri card'), findsOneWidget);
+  });
+
+  testWidgets('QC4a: without a profile no place is claimed on Today', (tester) async {
+    await pumpAt(tester, '/today', now: DateTime(2026, 12, 23, 9), profile: false, me: {'ranked': false, 'points': 90, 'timeMs': 200000, 'place': 31, 'rounds': {'1': {'points': 50, 'timeMs': 94000, 'done': true}}});
+    expect(find.text('Round 3 · Saka Chamkaur Sahib'), findsOneWidget);
+    expect(find.textContaining("You're #31"), findsNothing);
   });
 
   testWidgets('QC13: with a round played, the certificate of participation', (tester) async {

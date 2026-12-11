@@ -10,6 +10,7 @@ import '../../../core/theme/hazri_text.dart';
 import '../../../core/theme/icon_data.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/surfaces.dart';
+import '../../profile/data/profile_controller.dart';
 import '../../quiz/ui/quiz_widgets.dart' show cityName;
 import '../data/competition_repository.dart';
 import '../domain/competition.dart';
@@ -199,7 +200,20 @@ class _BoardBody extends ConsumerWidget {
       children: [
         _Podium(rows: board.rows.take(3).toList(), city: city),
         const SizedBox(height: 16),
-        if (board.me == null)
+        if (board.me == null && ref.watch(profileProvider) == null)
+          HazriCard(
+            colour: c.kesriSoft,
+            onTap: () => context.push(Routes.profileSetup),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.compNoCardNote, style: HazriText.bodySmall.copyWith(color: c.ink2)),
+                const SizedBox(height: 6),
+                Text('${l.compMakeCard} ›', style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
+              ],
+            ),
+          )
+        else if (board.me == null)
           HazriCard(child: Text(l.compPlayToSee, style: HazriText.bodySmall.copyWith(color: c.ink2)))
         else ...[
           Text(l.compAroundYou.toUpperCase(), style: HazriText.eyebrow.copyWith(color: c.muted)),
