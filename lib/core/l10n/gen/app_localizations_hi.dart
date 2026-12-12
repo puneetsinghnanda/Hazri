@@ -5512,4 +5512,34 @@ class LHi extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get compWinnersAnnounced => 'विजेताओं की घोषणा';
+
+  @override
+  String get compYouWon1 => 'आपने पहला स्थान जीता';
+
+  @override
+  String get compYouWon2 => 'आपने दूसरा स्थान जीता';
+
+  @override
+  String get compYouWon3 => 'आपने तीसरा स्थान जीता';
+
+  @override
+  String compWinnerContact(String ways) {
+    return 'इनाम भेजने के लिए हम आपसे $ways पर संपर्क करेंगे।';
+  }
+
+  @override
+  String get compWinnerNoContact =>
+      'अपने हाज़री कार्ड में ईमेल या फ़ोन जोड़ें ताकि हम इनाम के बारे में आप तक पहुँच सकें।';
+
+  @override
+  String get compYourCertificate => 'आपका प्रमाणपत्र';
+
+  @override
+  String get compCheckDetails => 'मेरी जानकारी देखें';
+
+  @override
+  String get compAddContact => 'संपर्क जोड़ें';
 }

@@ -5537,4 +5537,34 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get compWinnersAnnounced => 'Winners announced';
+
+  @override
+  String get compYouWon1 => 'You won 1st place';
+
+  @override
+  String get compYouWon2 => 'You won 2nd place';
+
+  @override
+  String get compYouWon3 => 'You won 3rd place';
+
+  @override
+  String compWinnerContact(String ways) {
+    return 'We\'ll contact you at $ways to send your prize.';
+  }
+
+  @override
+  String get compWinnerNoContact =>
+      'Add an email or phone to your Hazri card so we can reach you about your prize.';
+
+  @override
+  String get compYourCertificate => 'Your certificate';
+
+  @override
+  String get compCheckDetails => 'Check my details';
+
+  @override
+  String get compAddContact => 'Add contact';
 }

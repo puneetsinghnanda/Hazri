@@ -9536,6 +9536,60 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{left, plural, =1{One round left. Play it today to earn your certificate.} other{{left} rounds left. Play one to earn your certificate.}}'**
   String compLateJoin(int left);
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'Winners announced'**
+  String get compWinnersAnnounced;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'You won 1st place'**
+  String get compYouWon1;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'You won 2nd place'**
+  String get compYouWon2;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'You won 3rd place'**
+  String get compYouWon3;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll contact you at {ways} to send your prize.'**
+  String compWinnerContact(String ways);
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email or phone to your Hazri card so we can reach you about your prize.'**
+  String get compWinnerNoContact;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'Your certificate'**
+  String get compYourCertificate;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'Check my details'**
+  String get compCheckDetails;
+
+  /// 24-quiz-competition QC20
+  ///
+  /// In en, this message translates to:
+  /// **'Add contact'**
+  String get compAddContact;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

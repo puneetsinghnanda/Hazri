@@ -5518,4 +5518,34 @@ class LPa extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get compWinnersAnnounced => 'ਜੇਤੂਆਂ ਦਾ ਐਲਾਨ';
+
+  @override
+  String get compYouWon1 => 'ਤੁਸੀਂ ਪਹਿਲਾ ਸਥਾਨ ਜਿੱਤਿਆ';
+
+  @override
+  String get compYouWon2 => 'ਤੁਸੀਂ ਦੂਜਾ ਸਥਾਨ ਜਿੱਤਿਆ';
+
+  @override
+  String get compYouWon3 => 'ਤੁਸੀਂ ਤੀਜਾ ਸਥਾਨ ਜਿੱਤਿਆ';
+
+  @override
+  String compWinnerContact(String ways) {
+    return 'ਇਨਾਮ ਭੇਜਣ ਲਈ ਅਸੀਂ ਤੁਹਾਡੇ ਨਾਲ $ways ਉੱਤੇ ਸੰਪਰਕ ਕਰਾਂਗੇ।';
+  }
+
+  @override
+  String get compWinnerNoContact =>
+      'ਆਪਣੇ ਹਾਜ਼ਰੀ ਕਾਰਡ ਵਿੱਚ ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ ਜੋੜੋ ਤਾਂ ਜੋ ਅਸੀਂ ਇਨਾਮ ਬਾਰੇ ਤੁਹਾਡੇ ਤੱਕ ਪਹੁੰਚ ਸਕੀਏ।';
+
+  @override
+  String get compYourCertificate => 'ਤੁਹਾਡਾ ਸਰਟੀਫ਼ਿਕੇਟ';
+
+  @override
+  String get compCheckDetails => 'ਮੇਰੇ ਵੇਰਵੇ ਵੇਖੋ';
+
+  @override
+  String get compAddContact => 'ਸੰਪਰਕ ਜੋੜੋ';
 }

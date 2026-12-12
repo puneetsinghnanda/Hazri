@@ -197,6 +197,18 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   earn your certificate." in place of "Everyone who plays gets a
   certificate".
 
+- **QC20. The winners, design W1** (owner, 2026-12-12). From the answers
+  day the competition page's header says "Winners announced · {day}" and
+  shows the overall top three on the maroon podium in place of the points,
+  place and players tiles. A winner with a profile gets a gold card under
+  it: "You won 2nd place", the prize (the admin's line for that place, or
+  the whole prize text when it is not three lines), "We'll contact you at
+  {masked email · masked phone} to send your prize.", Your certificate and
+  Check my details (Edit profile). With neither an email nor a phone it asks
+  for one. Nothing new is sent: the admin's Results page already lists the
+  winners' email and phone. The prizes stay editable on the admin website,
+  so a prize decided late needs no new APK.
+
 ### Admin
 
 - **QC19. The admin website's Competitions page** creates a competition, sets

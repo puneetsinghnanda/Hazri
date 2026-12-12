@@ -11,6 +11,9 @@ import '../../../core/theme/icon_data.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/time/date_format.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../profile/domain/profile.dart';
+import '../../quiz/ui/quiz_widgets.dart' show cityName;
+import 'comp_board_screen.dart' show CompPodium;
 import '../../../core/widgets/surfaces.dart';
 import '../../profile/data/profile_controller.dart';
 import '../data/competition_repository.dart';
@@ -93,6 +96,13 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
         ? comp.rounds.where((r) => r.n >= todays.n).length
         : null;
 
+    // QC20, design W1: once the answers are out, the winners on the header.
+    final over = phase == CompPhase.results || phase == CompPhase.past;
+    final overall = over ? ref.watch(compBoardProvider((comp.id, 'all'))).value : null;
+    final winners = overall != null && overall.rows.isNotEmpty ? overall.rows.take(3).toList() : null;
+    final myPlace = over && hasProfile && me != null && me.ranked ? me.place : null;
+    final won = myPlace != null && myPlace >= 1 && myPlace <= 3 ? myPlace : null;
+
     final startsIn = istDayStart(comp.firstDay).difference(now.toUtc());
     final daysLeft = startsIn.isNegative ? 0 : (startsIn.inHours / 24).ceil();
 
@@ -133,7 +143,10 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
           const CompFlames(size: 20),
           const SizedBox(height: 8),
           Text(
-            [l.compEyebrow, range, if (comp.test) l.compTest].join(' · ').toUpperCase(),
+            (over ? [l.compWinnersAnnounced, dates.dayMonth(dateOfDay(comp.answersDay))] : [l.compEyebrow, range])
+                .followedBy([if (comp.test) l.compTest])
+                .join(' · ')
+                .toUpperCase(),
             style: HazriText.eyebrow.copyWith(color: CompColors.gold, fontSize: 11),
           ),
           const SizedBox(height: 3),
@@ -143,7 +156,15 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
             Text(comp.subtitle.of(language), style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.85), fontSize: 13)),
           ],
           const SizedBox(height: 12),
-          Row(
+          if (winners != null)
+            CompPodium(
+              key: const ValueKey('comp-winners'),
+              rows: winners,
+              city: (r) => cityName(ref, r.cityId, language, typed: r.cityName),
+              inHeader: true,
+            )
+          else
+            Row(
             children: before
                 ? [
                     stat(l.compStartsInLabel, l.compInDays(daysLeft)),
@@ -193,6 +214,10 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                             ],
                           ),
                         ),
+                        const SizedBox(height: 12),
+                      ],
+                      if (won != null) ...[
+                        _WinnerCard(comp: comp, place: won, language: language, profile: ref.watch(profileProvider)!),
                         const SizedBox(height: 12),
                       ],
                       if (phase == CompPhase.results || phase == CompPhase.past) ...[
@@ -515,4 +540,179 @@ class _RoundStep extends StatelessWidget {
       ),
     );
   }
+}
+
+class _WinnerCard extends StatelessWidget {
+  const _WinnerCard({
+    required this.comp,
+    required this.place,
+    required this.language,
+    required this.profile,
+  });
+
+  final Competition comp;
+  final int place;
+  final String language;
+  final Profile profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final text = comp.prizes.of(language).trim();
+    final lines = [
+      for (final s in text.split('\n'))
+        if (s.trim().isNotEmpty) s.trim(),
+    ];
+    final prize = lines.length >= 3
+        ? lines[place - 1]
+        : (text.isEmpty ? null : text);
+    final email = profile.email?.trim();
+    final phone = profile.phone?.trim();
+    final ways = [
+      if (email != null && email.isNotEmpty) maskEmail(email),
+      if (phone != null && phone.isNotEmpty) maskPhone(phone),
+    ];
+    final (light, dark, ink) = switch (place) {
+      1 => (
+        const Color(0xFFF8D58A),
+        const Color(0xFFD99A2B),
+        const Color(0xFF3A1A06),
+      ),
+      2 => (
+        const Color(0xFFE9ECF2),
+        const Color(0xFFA9B0BE),
+        const Color(0xFF2A2F3E),
+      ),
+      _ => (
+        const Color(0xFFF1C7A0),
+        const Color(0xFFB8763F),
+        const Color(0xFF3A1A06),
+      ),
+    };
+    return Container(
+      key: const ValueKey('comp-winner-card'),
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFF6E0), Color(0xFFFBE7BD)],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: CompColors.goldDeep, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    center: const Alignment(-0.3, -0.4),
+                    colors: [light, dark],
+                  ),
+                ),
+                child: Text(
+                  '$place',
+                  style: HazriText.bodyStrong.copyWith(
+                    color: ink,
+                    fontSize: 19,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      switch (place) {
+                        1 => l.compYouWon1,
+                        2 => l.compYouWon2,
+                        _ => l.compYouWon3,
+                      }.toUpperCase(),
+                      style: HazriText.eyebrow.copyWith(
+                        color: CompColors.goldDeep,
+                        fontSize: 11,
+                      ),
+                    ),
+                    if (prize != null)
+                      Text(
+                        prize,
+                        style: HazriText.display22.copyWith(
+                          color: CompColors.goldInk,
+                          fontSize: 19,
+                          height: 1.15,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            ways.isEmpty
+                ? l.compWinnerNoContact
+                : l.compWinnerContact(ways.join(' · ')),
+            style: HazriText.bodySmall.copyWith(
+              color: const Color(0xFF4A3A2A),
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: CompGoldButton(
+                  label: l.compYourCertificate,
+                  onPressed: () => context.push(Routes.compCertificate),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => context.push(Routes.profileEdit),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: CompColors.goldInk,
+                    side: const BorderSide(
+                      color: CompColors.goldDeep,
+                      width: 1.5,
+                    ),
+                    minimumSize: const Size.fromHeight(44),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    ways.isEmpty ? l.compAddContact : l.compCheckDetails,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// h•••@gmail.com
+String maskEmail(String e) {
+  final at = e.indexOf('@');
+  if (at <= 0) return e;
+  return '${e[0]}•••${e.substring(at)}';
+}
+
+/// +91 98•••• 4521: the first and last digits stay.
+String maskPhone(String p) {
+  final digits = p.replaceAll(RegExp(r'[^0-9+]'), '');
+  if (digits.length < 7) return p;
+  return '${digits.substring(0, digits.length - 8 > 0 ? digits.length - 8 : 2)}•••• ${digits.substring(digits.length - 4)}';
 }

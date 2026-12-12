@@ -361,6 +361,29 @@ void main() {
     expect(find.text('Share'), findsOneWidget);
   });
 
+  testWidgets('QC20, design W1: after the rounds the header shows the winners and a winner gets the prize card', (tester) async {
+    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 29, 9), me: {'points': 150, 'timeMs': 302000, 'place': 2, 'rounds': {'1': {'points': 50, 'timeMs': 100000, 'done': true}}});
+    expect(find.byKey(const ValueKey('comp-winners')), findsOneWidget);
+    expect(find.text('Manpreet S.'), findsOneWidget);
+    expect(find.textContaining('WINNERS ANNOUNCED'), findsOneWidget);
+    expect(find.byKey(const ValueKey('comp-winner-card')), findsOneWidget);
+    expect(find.text('YOU WON 2ND PLACE'), findsOneWidget);
+    expect(find.text('A Sikh history book set'), findsWidgets);
+    // The test profile has no email or phone: it asks for one.
+    expect(find.text('Add contact'), findsOneWidget);
+  });
+
+  testWidgets('QC20: no prize card below the top three', (tester) async {
+    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 29, 9), me: {'points': 50, 'timeMs': 100000, 'place': 300, 'rounds': {'4': {'points': 50, 'timeMs': 100000, 'done': true}}});
+    expect(find.byKey(const ValueKey('comp-winners')), findsOneWidget);
+    expect(find.byKey(const ValueKey('comp-winner-card')), findsNothing);
+  });
+
+  test('QC20: the contact is masked', () {
+    expect(maskEmail('harleen@gmail.com'), 'h•••@gmail.com');
+    expect(maskPhone('+91 98123 44521'), '+9198•••• 4521');
+  });
+
   testWidgets('QC13a: no round played, no certificate', (tester) async {
     await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 0, 'timeMs': 0, 'rounds': {}});
     expect(find.text('CERTIFICATE'), findsNothing);

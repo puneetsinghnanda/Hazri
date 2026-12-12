@@ -190,7 +190,7 @@ class _BoardBody extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Podium(rows: board.rows.take(3).toList(), city: city),
+        CompPodium(rows: board.rows.take(3).toList(), city: city),
         const SizedBox(height: 16),
         if (board.me == null && ref.watch(profileProvider) == null)
           HazriCard(
@@ -246,23 +246,28 @@ class _BoardBody extends ConsumerWidget {
 
 /// C1 (owner, 2026-12-12): the top three on a maroon card, gold, silver
 /// and bronze.
-class _Podium extends StatelessWidget {
-  const _Podium({required this.rows, required this.city});
+/// The top three on C1's maroon podium; on the competition page's header
+/// (QC20, W1) it sits on the header's own maroon with [inHeader].
+class CompPodium extends StatelessWidget {
+  const CompPodium({super.key, required this.rows, required this.city, this.inHeader = false});
 
   final List<CompBoardRow> rows;
   final String Function(CompBoardRow) city;
+  final bool inHeader;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     return LeaderPodium(
-      gradient: const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xFF5A1220), Color(0xFF7A1A24), Color(0xFF8E3A12)],
-        stops: [0, 0.6, 1],
-      ),
-      shadow: const Color(0x404A0E17),
+      gradient: inHeader
+          ? const LinearGradient(colors: [Colors.transparent, Colors.transparent])
+          : const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF5A1220), Color(0xFF7A1A24), Color(0xFF8E3A12)],
+              stops: [0, 0.6, 1],
+            ),
+      shadow: inHeader ? null : const Color(0x404A0E17),
       crown: const Icon(Icons.workspace_premium, color: CompColors.gold, size: 22),
       entries: [
         for (final r in rows)
