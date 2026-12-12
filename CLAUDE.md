@@ -144,7 +144,7 @@ CI compiles the Play libraries.
 owner's 340-question bank in `content.db`, five questions drawn by the server,
 ten points a right answer **with a profile only** (without one the quiz plays
 on the phone, sends nothing and earns nothing), and top-20 leaderboards for each quiz and for
-everyone, by day and month in IST and of all time (All time replaced Week on 2026-11-19; the leaderboard opens on Month and Everyone). It is **the first points and the one
+everyone, by day and month in IST and of all time (All time replaced Week on 2026-11-19; the leaderboard opens on All time and Everyone since 2026-12-12). It is **the first points and the one
 ranking in the app**, for quiz answers only: PRD §1.3 was amended for it and
 for nothing else, and no question quotes Gurbani. **Built 2026-10-27**
 (content version 10, `lib/features/quiz/`, `functions/src/quiz/`) and

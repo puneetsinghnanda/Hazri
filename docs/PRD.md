@@ -1592,7 +1592,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `143-QuizQuestionRight` | A question, answered right | **new** | 114 answered right: green, and Right over the explanation. QZ15 |
 | `115-QuizResult` | Your answers | **new** | Result 4B, chosen 27 Oct: the score and points (or why none), the five answers, the challenge and Share the quiz, then See the leaderboard and Done. QZ23-QZ26 |
 | `116-QuizBoard` | One quiz's leaderboard | **new** | Leaderboard 5A: Today, Month and All time (All time replaced Week, 19 Nov); Everyone, then today's topic, then the rest; the top twenty, your row marked. QZ27-QZ30 |
-| `117-QuizBoardNoProfile` | Everyone, without a profile | **new** | Leaderboard 5B: the board as it opens, Month and Everyone, with Make a profile above it. QZ14, QZ29 |
+| `117-QuizBoardNoProfile` | Everyone, without a profile | **new** | Leaderboard 5B: the board as it opens, All time and Everyone (Month until 2026-12-12), with Make a profile above it. QZ14, QZ29 |
 | `118-QuizHome` | The quiz page | **new** | Design 6A: points and the leaderboard in the header, Coming up on the calendar, Your quiz, the featured categories as drawn tiles, the chosen category's quizzes. QZ33 |
 | `119-QuizMe` | Your quiz | **new** | Design 7A: name, city, total and places on a navy card; the month as a calendar of points. With a profile only. QZ34 |
 

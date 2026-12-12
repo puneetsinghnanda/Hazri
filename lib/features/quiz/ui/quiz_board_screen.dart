@@ -25,8 +25,8 @@ class QuizBoardScreen extends ConsumerStatefulWidget {
 }
 
 class _QuizBoardScreenState extends ConsumerState<QuizBoardScreen> {
-  // Month and Everyone first (owner, 2026-11-19).
-  QuizPeriod _period = QuizPeriod.month;
+  // All time and Everyone first (owner, 2026-12-12; QZ28).
+  QuizPeriod _period = QuizPeriod.all;
   late String _scope = widget.scope ?? 'all';
 
   @override

@@ -174,7 +174,7 @@ void main() {
     expect(find.byType(QuizPickCard, skipOffstage: false), findsOneWidget);
   });
 
-  testWidgets('the board opens on Month and Everyone (owner, 2026-11-19)', (tester) async {
+  testWidgets('the board opens on All time and Everyone (owner, 2026-12-12)', (tester) async {
     final asked = <(QuizPeriod, String)>[];
     final l = await pumpAt(
       tester,
@@ -186,15 +186,15 @@ void main() {
         }),
       ],
     );
-    expect(asked.first, (QuizPeriod.month, 'all'));
+    expect(asked.first, (QuizPeriod.all, 'all'));
+    expect(find.text(l.quizPlayedAllTime(1)), findsOneWidget);
     // Today, Month and All time; no Week.
     expect(find.text(l.quizPeriodToday), findsOneWidget);
-    expect(find.text(l.quizPeriodAllTime), findsOneWidget);
+    expect(find.text(l.quizPeriodMonth), findsOneWidget);
     expect(find.text('Week'), findsNothing);
-    await tester.tap(find.text(l.quizPeriodAllTime));
+    await tester.tap(find.text(l.quizPeriodMonth));
     await settle(tester);
-    expect(asked.last, (QuizPeriod.all, 'all'));
-    expect(find.text(l.quizPlayedAllTime(1)), findsOneWidget);
+    expect(asked.last, (QuizPeriod.month, 'all'));
   });
 
   testWidgets('an empty Month board points to All time, where earlier quizzes are (QZ28a)', (tester) async {
@@ -214,6 +214,8 @@ void main() {
         }),
       ],
     );
+    await tester.tap(find.text(l.quizPeriodMonth));
+    await settle(tester);
     expect(find.text(l.quizBoardEmptyMonth), findsOneWidget);
     expect(find.text('Puneet S.'), findsNothing);
     await tester.tap(find.text(l.quizSeeAllTime));

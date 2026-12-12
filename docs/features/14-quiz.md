@@ -247,8 +247,9 @@ without a profile has no points and is never listed (QZ31).
 
 **QZ28. A board is the top twenty** (owner, 2026-10-26), design 5A: chips for
 **Today**, **Month** and **All time**, then chips for **Everyone** and each
-topic (today's topic first). It opens on **Month** and **Everyone** (owner,
-2026-11-19), or on Month and that quiz when opened from a quiz's result.
+topic (today's topic first). It opens on **All time** and **Everyone** (owner,
+2026-12-12; Month and Everyone from 2026-11-19), or on All time and that quiz
+when opened from a quiz's result.
 **All time** never resets; it counts what every other board counts, the
 best per quiz per day, added up, from the quiz's first day (2026-11-19
 replaced Week with it; the server still keeps the week's board for apps
