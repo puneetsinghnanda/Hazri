@@ -3011,5 +3011,9 @@
   "@compCertOnItsWayBody": {"placeholders": {"played": {"type": "int"}, "total": {"type": "int"}}},
   "compCertShareOpens": "Share opens on {date}",
   "@compCertShareOpens": {"placeholders": {"date": {"type": "String"}}},
-  "compCertNonePlayed": "You didn't play a round of this competition, so there's no certificate this time."
+  "compCertNonePlayed": "You didn't play a round of this competition, so there's no certificate this time.",
+  "compMissedBody": "You missed round {missed}. Round {n} is open till midnight, {left, plural, =1{the last round} other{with {left} rounds left}}.",
+  "@compMissedBody": {"description": "24-quiz-competition QC18a/QC18b", "placeholders": {"missed": {"type": "int"}, "n": {"type": "int"}, "left": {"type": "int"}}},
+  "compLateJoin": "{left, plural, =1{One round left. Play it today to earn your certificate.} other{{left} rounds left. Play one to earn your certificate.}}",
+  "@compLateJoin": {"description": "24-quiz-competition QC18a/QC18b", "placeholders": {"left": {"type": "int"}}}
 }

@@ -5496,4 +5496,26 @@ class LPa extends L {
   @override
   String get compCertNonePlayed =>
       'ਤੁਸੀਂ ਇਸ ਮੁਕਾਬਲੇ ਦਾ ਕੋਈ ਗੇੜ ਨਹੀਂ ਖੇਡਿਆ, ਇਸ ਲਈ ਇਸ ਵਾਰ ਸਰਟੀਫ਼ਿਕੇਟ ਨਹੀਂ ਹੈ।';
+
+  @override
+  String compMissedBody(int missed, int n, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'ਅਜੇ $left ਰਾਊਂਡ ਬਾਕੀ ਹਨ',
+      one: 'ਇਹ ਆਖ਼ਰੀ ਰਾਊਂਡ ਹੈ',
+    );
+    return 'ਤੁਹਾਡਾ ਰਾਊਂਡ $missed ਰਹਿ ਗਿਆ। ਰਾਊਂਡ $n ਅੱਧੀ ਰਾਤ ਤੱਕ ਖੁੱਲ੍ਹਾ ਹੈ, $_temp0।';
+  }
+
+  @override
+  String compLateJoin(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left ਰਾਊਂਡ ਬਾਕੀ ਹਨ। ਇੱਕ ਵੀ ਖੇਡੋ ਤੇ ਸਰਟੀਫ਼ਿਕੇਟ ਪਾਓ।',
+      one: 'ਇੱਕ ਰਾਊਂਡ ਬਾਕੀ ਹੈ। ਅੱਜ ਖੇਡੋ ਤੇ ਸਰਟੀਫ਼ਿਕੇਟ ਪਾਓ।',
+    );
+    return '$_temp0';
+  }
 }

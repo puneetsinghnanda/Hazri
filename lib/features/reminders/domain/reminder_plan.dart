@@ -134,6 +134,8 @@ class PlannerCompReminder {
     required this.roundTitle,
     required this.lastCall,
     this.text,
+    this.missed,
+    this.left = 0,
   });
 
   final int n;
@@ -146,6 +148,13 @@ class PlannerCompReminder {
 
   /// The admin's own words for the morning, if any.
   final String? text;
+
+  /// QC18a: the round the reader missed after playing an earlier one. Its
+  /// words take the place of the admin's.
+  final int? missed;
+
+  /// Rounds left from this one on, this one included.
+  final int left;
 }
 
 /// Everything the planner reads (§6.2). Built by the scheduler from the
@@ -314,7 +323,9 @@ abstract final class ReminderPlanner {
         title: l.compReminderTitle(r.name, r.n),
         body: r.lastCall
             ? l.compLastCallBody(r.n, r.roundTitle)
-            : (r.text != null && r.text!.isNotEmpty ? r.text! : l.compReminderBody(r.roundTitle)),
+            : r.missed != null
+                ? l.compMissedBody(r.missed!, r.n, r.left)
+                : (r.text != null && r.text!.isNotEmpty ? r.text! : l.compReminderBody(r.roundTitle)),
         route: '/competition',
       );
 

@@ -381,11 +381,18 @@ String formatCompTime(int ms) {
 /// What the morning reminder of a round day should say, and when (QC18).
 @immutable
 class CompReminder {
-  const CompReminder({required this.round, required this.at, required this.lastCall});
+  const CompReminder({required this.round, required this.at, required this.lastCall, this.missed, this.left = 0});
 
   final CompRound round;
   final DateTime at;
   final bool lastCall;
+
+  /// QC18a: the round before this one, when the reader played an earlier
+  /// round but not that one; the morning then says so.
+  final int? missed;
+
+  /// Rounds still to play from this one on, this one included.
+  final int left;
 }
 
 /// The reminders from [now] on: each round day at the morning time, and
@@ -400,7 +407,11 @@ List<CompReminder> compRemindersFrom(Competition c, DateTime now, Set<int> playe
   final out = <CompReminder>[];
   for (final r in c.rounds) {
     final morning = at(r.day, c.reminderMorning);
-    if (morning.isAfter(now)) out.add(CompReminder(round: r, at: morning, lastCall: false));
+    final missed = r.n > 1 && !played.contains(r.n - 1) && played.any((k) => k < r.n - 1) ? r.n - 1 : null;
+    final left = c.rounds.where((o) => o.n >= r.n).length;
+    if (morning.isAfter(now)) {
+      out.add(CompReminder(round: r, at: morning, lastCall: false, missed: missed, left: left));
+    }
     final lc = c.reminderLastCall;
     if (lc != null && lc.isNotEmpty && !played.contains(r.n)) {
       final last = at(r.day, lc);

@@ -9524,6 +9524,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'You didn\'t play a round of this competition, so there\'s no certificate this time.'**
   String get compCertNonePlayed;
+
+  /// 24-quiz-competition QC18a/QC18b
+  ///
+  /// In en, this message translates to:
+  /// **'You missed round {missed}. Round {n} is open till midnight, {left, plural, =1{the last round} other{with {left} rounds left}}.'**
+  String compMissedBody(int missed, int n, int left);
+
+  /// 24-quiz-competition QC18a/QC18b
+  ///
+  /// In en, this message translates to:
+  /// **'{left, plural, =1{One round left. Play it today to earn your certificate.} other{{left} rounds left. Play one to earn your certificate.}}'**
+  String compLateJoin(int left);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

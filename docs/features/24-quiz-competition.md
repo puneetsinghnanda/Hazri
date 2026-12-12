@@ -185,6 +185,17 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   morning time the admin set (07:00 by default) and, if the admin set one, a
   last call at its time when the round is not yet played. They have their own
   switch, "Quiz competition", and channel.
+- **QC18a. A missed round is named** (owner, 2026-12-12). A round's morning
+  reminder, for somebody who played an earlier round but not the one before
+  it, says "You missed round {m}. Round {n} is open till midnight, with {k}
+  rounds left." in place of the admin's words. It is planned from the plays
+  the phone last heard of, so playing a round re-plans it. The last call is
+  unchanged.
+- **QC18b. A late joiner is told it is not too late** (owner, 2026-12-12).
+  While the rounds run, once round 1 has gone and the reader has played none,
+  the competition page's certificate row says "{k} rounds left. Play one to
+  earn your certificate." in place of "Everyone who plays gets a
+  certificate".
 
 ### Admin
 

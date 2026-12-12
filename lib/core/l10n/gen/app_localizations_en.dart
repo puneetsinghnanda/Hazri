@@ -5515,4 +5515,26 @@ class LEn extends L {
   @override
   String get compCertNonePlayed =>
       'You didn\'t play a round of this competition, so there\'s no certificate this time.';
+
+  @override
+  String compMissedBody(int missed, int n, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'with $left rounds left',
+      one: 'the last round',
+    );
+    return 'You missed round $missed. Round $n is open till midnight, $_temp0.';
+  }
+
+  @override
+  String compLateJoin(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left rounds left. Play one to earn your certificate.',
+      one: 'One round left. Play it today to earn your certificate.',
+    );
+    return '$_temp0';
+  }
 }

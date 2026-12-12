@@ -86,6 +86,13 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
       ),
     );
 
+    // QC18b: a round already gone and none played yet: say how many are left.
+    final todays = view.todaysRound;
+    final playedAny = (me?.rounds.values ?? const <CompMyRound>[]).any((r) => r.done);
+    final lateLeft = phase == CompPhase.live && todays != null && todays.n > 1 && !playedAny
+        ? comp.rounds.where((r) => r.n >= todays.n).length
+        : null;
+
     final startsIn = istDayStart(comp.firstDay).difference(now.toUtc());
     final daysLeft = startsIn.isNegative ? 0 : (startsIn.inHours / 24).ceil();
 
@@ -221,7 +228,11 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                                 Icon(Icons.workspace_premium, size: 18, color: c.sage),
                                 const SizedBox(width: 6),
                                 Expanded(
-                                  child: Text(l.compCertForAll, style: HazriText.captionStrong.copyWith(color: c.sage, fontSize: 13)),
+                                  child: Text(
+                                    lateLeft != null ? l.compLateJoin(lateLeft) : l.compCertForAll,
+                                    key: lateLeft != null ? const ValueKey('comp-late-join') : null,
+                                    style: HazriText.captionStrong.copyWith(color: c.sage, fontSize: 13),
+                                  ),
                                 ),
                                 Text('${l.compSee} ›', style: HazriText.captionStrong.copyWith(color: c.sage, fontSize: 13)),
                               ],

@@ -140,6 +140,8 @@ class ReminderScheduler {
             roundTitle: r.round.title.of(lang),
             lastCall: r.lastCall,
             text: r.round.reminder?.of(lang),
+            missed: r.missed,
+            left: r.left,
           ),
       ];
     } on Object catch (e) {

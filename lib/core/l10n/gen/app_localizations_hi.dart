@@ -5490,4 +5490,26 @@ class LHi extends L {
   @override
   String get compCertNonePlayed =>
       'आपने इस प्रतियोगिता का कोई राउंड नहीं खेला, इसलिए इस बार प्रमाणपत्र नहीं है।';
+
+  @override
+  String compMissedBody(int missed, int n, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'अभी $left राउंड बाकी हैं',
+      one: 'यह आख़िरी राउंड है',
+    );
+    return 'आपका राउंड $missed छूट गया। राउंड $n आधी रात तक खुला है, $_temp0।';
+  }
+
+  @override
+  String compLateJoin(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left राउंड बाकी हैं। एक भी खेलें और प्रमाणपत्र पाएँ।',
+      one: 'एक राउंड बाकी है। आज खेलें और प्रमाणपत्र पाएँ।',
+    );
+    return '$_temp0';
+  }
 }

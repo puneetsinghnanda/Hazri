@@ -226,6 +226,13 @@ void main() {
     expect(find.text('Start'), findsOneWidget);
   });
 
+  testWidgets('QC18b: a late joiner with no round played is told how many rounds are left', (tester) async {
+    await pumpAt(tester, '/competition', now: DateTime(2026, 12, 23, 9));
+    expect(find.byKey(const ValueKey('comp-late-join')), findsOneWidget);
+    expect(find.text('6 rounds left. Play one to earn your certificate.'), findsOneWidget);
+    expect(find.text('Everyone who plays gets a certificate'), findsNothing);
+  });
+
   testWidgets('QC14: three prize lines go one on each place of the podium', (tester) async {
     final json = _schedule();
     (json['competition']! as Map)['prizes'] = {'en': 'Books and langar seva\nSikh history books\nA book'};

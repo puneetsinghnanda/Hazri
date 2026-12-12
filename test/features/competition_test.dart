@@ -108,4 +108,54 @@ void main() {
     // Switched off, nothing.
     expect(ReminderPlanner.plan(l, input(const {})), isEmpty);
   });
+
+  test('QC18a: a morning after a missed round names it, once an earlier round was played', () async {
+    final c = comp();
+    final now = DateTime(2026, 12, 22, 8);
+    // Played round 1, not round 2 (today): round 3's morning names round 2.
+    final r = compRemindersFrom(c, now, {1}).where((x) => !x.lastCall).toList();
+    expect(r.first.round.n, 3);
+    expect(r.first.missed, 2);
+    expect(r.first.left, c.rounds.length - 2);
+    // Never played: no "missed" words, the admin's stand.
+    expect(compRemindersFrom(c, now, const {}).every((x) => x.missed == null), isTrue);
+    // Played round 2 too: nothing missed before round 3.
+    expect(compRemindersFrom(c, now, {1, 2}).firstWhere((x) => x.round.n == 3).missed, isNull);
+
+    final l = await L.delegate.load(const Locale('en'));
+    final planned = ReminderPlanner.plan(
+      l,
+      PlannerInput(
+        now: now,
+        enabled: {NotificationKind.competition},
+        items: const [],
+        todayCompletions: const [],
+        todaySittings: const [],
+        banis: const {},
+        competition: [
+          PlannerCompReminder(
+            n: 3,
+            at: DateTime(2026, 12, 23, 7),
+            name: 'Sahibzade Shaheedi Quiz',
+            roundTitle: 'Chamkaur',
+            lastCall: false,
+            text: 'Admin words',
+            missed: 2,
+            left: 6,
+          ),
+          PlannerCompReminder(
+            n: 8,
+            at: DateTime(2026, 12, 28, 7),
+            name: 'Sahibzade Shaheedi Quiz',
+            roundTitle: 'Sirhind',
+            lastCall: false,
+            missed: 7,
+            left: 1,
+          ),
+        ],
+      ),
+    );
+    expect(planned[0].body, 'You missed round 2. Round 3 is open till midnight, with 6 rounds left.');
+    expect(planned[1].body, 'You missed round 7. Round 8 is open till midnight, the last round.');
+  });
 }
