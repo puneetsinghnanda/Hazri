@@ -19,6 +19,7 @@ import 'package:hazri/features/competition/ui/competition_screen.dart';
 import 'package:hazri/features/profile/data/profile_controller.dart';
 import 'package:hazri/features/profile/domain/profile.dart';
 import 'package:hazri/features/quiz/data/quiz_repository.dart';
+import 'package:hazri/features/quiz/ui/quiz_board_screen.dart';
 import 'package:hazri/features/today/ui/today_screen.dart';
 
 import 'app_harness.dart';
@@ -61,6 +62,18 @@ class _Api implements CompetitionApi {
   @override
   Future<Map<String, Object?>> fetch() async => json;
   @override
+  Future<CompBoard> board(String id, String round) async {
+    Map<String, Object?> r(int place, String name, String city, int points, int ms, {bool you = false}) =>
+        {'place': place, 'name': name, 'cityId': city, 'points': points, 'timeMs': ms, 'you': you};
+    final rows = [
+      r(1, 'Simran K.', 'ludhiana', 150, 212000), r(2, 'Gurpreet S.', 'amritsar', 150, 231000), r(3, 'Harjot K.', 'amritsar', 140, 198000),
+      r(4, 'Manveer S.', 'patiala', 140, 220000), r(5, 'Jasleen K.', 'mohali', 130, 244000), r(6, 'Harleen K.', 'ludhiana', 130, 297000, you: true),
+      r(7, 'Arjun S.', 'patiala', 120, 301000),
+    ];
+    return CompBoard.fromJson({'played': 1284, 'rows': rows, 'above': rows[4], 'me': rows[5], 'below': rows[6]});
+  }
+
+  @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
@@ -101,6 +114,15 @@ void main() {
         competitionApiProvider.overrideWithValue(_Api(jsonDecode(jsonEncode(_schedule(today, me: me))) as Map<String, Object?>)),
         quizOnlineProvider.overrideWithValue(false),
         profileProvider.overrideWithValue(_profile),
+        quizBoardProvider.overrideWith((ref, key) async => const QuizBoardView(QuizBoard(played: 412, rows: [
+              QuizBoardRow(place: 1, name: 'Puneet S.', cityId: 'delhi', score: 330, you: true),
+              QuizBoardRow(place: 2, name: 'Melvinder K.', cityId: 'amritsar', score: 270),
+              QuizBoardRow(place: 3, name: 'Gagandeep S.', cityId: 'patiala', score: 90),
+              QuizBoardRow(place: 4, name: 'Kanwaljit S.', cityId: 'ludhiana', score: 70),
+              QuizBoardRow(place: 4, name: 'Shamsher S.', cityId: 'amritsar', score: 70),
+              QuizBoardRow(place: 6, name: 'Jagjeet S.', cityId: 'patiala', score: 50),
+              QuizBoardRow(place: 6, name: 'Sandeep K.', cityId: 'moga', score: 50),
+            ]))),
       ],
     );
     addTearDown(app.dispose);
@@ -112,6 +134,7 @@ void main() {
       GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
       GoRoute(path: '/competition', builder: (_, _) => const CompetitionScreen()),
       GoRoute(path: '/competition/board', builder: (_, _) => const CompBoardScreen()),
+      GoRoute(path: '/quiz/board', builder: (_, _) => const QuizBoardScreen()),
       GoRoute(path: '/competition/certificate', builder: (_, _) => const CompCertificateScreen()),
     ]);
     await tester.pumpWidget(RepaintBoundary(
@@ -138,6 +161,7 @@ void main() {
     testWidgets('certificate $lang', (t) => screen(t, 'cert-$lang', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), locale: Locale(lang), me: _me));
   }
   testWidgets('board', (t) => screen(t, 'board', '/competition/board', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
+  testWidgets('quiz board', (t) => screen(t, 'quiz-board', '/quiz/board', '2026-12-23', DateTime(2026, 12, 23, 8)));
   testWidgets('page live', (t) => screen(t, 'page-live', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1900, me: _me));
   testWidgets('certificate merit', (t) => screen(t, 'cert-merit', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));
 

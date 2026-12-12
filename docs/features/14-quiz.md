@@ -258,7 +258,13 @@ and the surname's initial ("Manpreet S."), the city, and the points. The
 player's own row is highlighted as **You**, and shown below the twenty with
 its place when it is not among them. Under the list: "Top 20 · {n} played
 today · resets at midnight IST". Equal points share a place; within it, who
-reached the score first is listed first.
+reached the score first is listed first. **Since 2026-12-12 it is drawn
+as G1** (owner, round 8, `quiz-competition/v8/r8-2.png` in project files;
+it was white rows on the page, which looked faded): the chips in a navy
+band (the period kesri when chosen, the scope white), the top three on a
+podium in a navy card with gold, silver and bronze medals, then every
+other row as a card of its own, yours kesri-edged. It is the
+competition's board (24-quiz-competition QC10, C1) in Hazri's own colours.
 
 **QZ28a. An empty board points to the next one** (owner, 2026-10-28: a quiz
 taken yesterday was nowhere on the board). Today's board starts empty at

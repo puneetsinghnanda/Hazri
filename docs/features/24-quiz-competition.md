@@ -95,6 +95,13 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   one above has the same points, how many seconds faster would have put you
   in their place. "See the top 20" opens the list. Names are first name and
   initial, with the city (as QZ28). A board is rebuilt at most once a minute.
+  **Since 2026-12-12 it is drawn as C1** (owner, round 8,
+  `quiz-competition/v8/r8-1.png` in project files): the header and the
+  podium card in the competition's maroon and gold, the round chips gold
+  when chosen, gold, silver and bronze medals, a warm cream page (the
+  theme's own in dark mode), every row a card of its own, yours edged in
+  gold. The everyday quiz's board shares the podium and rows in navy and
+  kesri (QZ28, G1); `lib/core/widgets/leaderboard.dart` holds both.
 
 ### Answers, results and certificates
 

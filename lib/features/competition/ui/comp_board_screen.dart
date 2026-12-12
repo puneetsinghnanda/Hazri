@@ -9,6 +9,7 @@ import '../../../core/theme/hazri_colors.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../../../core/theme/icon_data.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/leaderboard.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../profile/data/profile_controller.dart';
 import '../../quiz/ui/quiz_widgets.dart' show cityName;
@@ -16,8 +17,8 @@ import '../data/competition_repository.dart';
 import '../domain/competition.dart';
 import 'comp_style.dart';
 
-/// The competition's leaderboard (QC9, QC10; design B2 with the podium on
-/// navy, T1): Overall and each round so far, the top three on a podium,
+/// The competition's leaderboard (QC9, QC10; design B2, in maroon and gold
+/// since round 8, C1): Overall and each round so far, the top three on a podium,
 /// the people either side of me, how many seconds would pass the one above,
 /// and the top 20.
 class CompBoardScreen extends ConsumerStatefulWidget {
@@ -50,34 +51,21 @@ class _CompBoardScreenState extends ConsumerState<CompBoardScreen> {
     final top = MediaQuery.paddingOf(context).top;
     final selected = comp.rounds.where((r) => '${r.n}' == _round).firstOrNull;
 
-    Widget chip(String key, String label) {
-      final on = key == _round;
-      return Padding(
-        padding: const EdgeInsets.only(right: 8),
-        // A plain pill: Material 3's ChoiceChip painted the unselected
-        // state near-white under white text whatever colour it was given
-        // (2026-12-12).
-        child: Material(
-          color: on ? c.kesri : Colors.white.withValues(alpha: 0.14),
-          shape: const StadiumBorder(),
-          child: InkWell(
-            customBorder: const StadiumBorder(),
-            onTap: () => setState(() {
-              _round = key;
-              _all = false;
-            }),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-              child: Text(label, style: HazriText.captionStrong.copyWith(color: Colors.white)),
-            ),
-          ),
-        ),
-      );
-    }
+    Widget chip(String key, String label) => LeaderBandChip(
+      label: label,
+      on: key == _round,
+      onColour: CompColors.gold,
+      onInk: CompColors.goldInk,
+      offBorder: CompColors.gold.withValues(alpha: 0.35),
+      onTap: () => setState(() {
+        _round = key;
+        _all = false;
+      }),
+    );
 
     final header = Container(
       decoration: const BoxDecoration(
-        gradient: CompColors.navyGradient,
+        gradient: CompColors.maroonGradient,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(26)),
       ),
       padding: EdgeInsets.fromLTRB(HazriSize.gutter, top + 8, 0, 14),
@@ -136,7 +124,7 @@ class _CompBoardScreenState extends ConsumerState<CompBoardScreen> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: c.bg,
+        backgroundColor: compPage(context),
         body: PhoneWidth(
           child: RefreshIndicator(
             onRefresh: () => ref.refresh(compBoardProvider((comp.id, _round)).future),
@@ -220,12 +208,9 @@ class _BoardBody extends ConsumerWidget {
         else if (board.me == null)
           HazriCard(child: Text(l.compPlayToSee, style: HazriText.bodySmall.copyWith(color: c.ink2)))
         else ...[
-          Text(l.compAroundYou.toUpperCase(), style: HazriText.eyebrow.copyWith(color: c.muted)),
-          const SizedBox(height: 8),
-          HazriCard(
-            padding: EdgeInsets.zero,
-            child: Column(children: [for (final r in around) _Row(row: r, city: city(r))]),
-          ),
+          Text(l.compAroundYou.toUpperCase(), style: HazriText.eyebrow.copyWith(color: compRowStyle(context).rank)),
+          const SizedBox(height: 4),
+          for (final r in around) _Row(row: r, city: city(r)),
           if (faster != null) ...[
             const SizedBox(height: 10),
             Container(
@@ -240,15 +225,12 @@ class _BoardBody extends ConsumerWidget {
         ],
         const SizedBox(height: 14),
         if (showAll)
-          HazriCard(
-            padding: EdgeInsets.zero,
-            child: Column(children: [for (final r in board.rows) _Row(row: r, city: city(r))]),
-          )
+          Column(children: [for (final r in board.rows) _Row(row: r, city: city(r))])
         else if (board.rows.length > 3)
           Center(
             child: TextButton(
               onPressed: onShowAll,
-              child: Text('${l.compSeeTop} ›', style: HazriText.captionStrong.copyWith(color: c.kesriInk)),
+              child: Text('${l.compSeeTop} ›', style: HazriText.captionStrong.copyWith(color: compRowStyle(context).rank)),
             ),
           ),
         const SizedBox(height: 8),
@@ -262,7 +244,8 @@ class _BoardBody extends ConsumerWidget {
   }
 }
 
-/// T1: a real podium, 2 · 1 · 3, on navy, with a crown over the first.
+/// C1 (owner, 2026-12-12): the top three on a maroon card, gold, silver
+/// and bronze.
 class _Podium extends StatelessWidget {
   const _Podium({required this.rows, required this.city});
 
@@ -271,92 +254,45 @@ class _Podium extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CompBoardRow? at(int i) => i < rows.length ? rows[i] : null;
-    Widget column(CompBoardRow? r, int place, double height, Color step, Color ink) {
-      if (r == null) return const Expanded(child: SizedBox());
-      return Expanded(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            if (place == 1) const Icon(Icons.workspace_premium, color: CompColors.gold, size: 22),
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                CircleAvatar(
-                  radius: place == 1 ? 24 : 20,
-                  backgroundColor: Colors.white,
-                  child: CircleAvatar(
-                    radius: place == 1 ? 22 : 18,
-                    backgroundColor: step.withValues(alpha: 0.25),
-                    child: Text(
-                      compInitials(r.name),
-                      style: HazriText.captionStrong.copyWith(color: Colors.white, fontSize: place == 1 ? 14 : 12),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  right: -2,
-                  bottom: -2,
-                  child: CircleAvatar(
-                    radius: 8,
-                    backgroundColor: step,
-                    child: Text('$place', style: HazriText.captionStrong.copyWith(color: ink, fontSize: 10)),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              r.you ? L.of(context).compYou : r.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: HazriText.captionStrong.copyWith(color: Colors.white),
-            ),
-            Text(
-              city(r),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.7), fontSize: 11),
-            ),
-            const SizedBox(height: 6),
-            Container(
-              height: height,
-              margin: const EdgeInsets.symmetric(horizontal: 4),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [step, Color.lerp(step, Colors.black, 0.18)!],
-                ),
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-              ),
-              alignment: Alignment.topCenter,
-              padding: const EdgeInsets.only(top: 8),
-              child: Column(
-                children: [
-                  Text('${r.points}', style: HazriText.bodyStrong.copyWith(color: ink, fontSize: 16)),
-                  Text(formatCompTime(r.timeMs), style: HazriText.caption.copyWith(color: ink.withValues(alpha: 0.75), fontSize: 10.5)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 14, 12, 0),
-      decoration: BoxDecoration(gradient: CompColors.navyGradient, borderRadius: BorderRadius.circular(HazriRadius.card)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          column(at(1), 2, 62, CompColors.silver, const Color(0xFF2A2E3A)),
-          column(at(0), 1, 84, CompColors.gold, CompColors.goldInk),
-          column(at(2), 3, 48, CompColors.bronze, const Color(0xFF3A1E08)),
-        ],
+    final l = L.of(context);
+    return LeaderPodium(
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFF5A1220), Color(0xFF7A1A24), Color(0xFF8E3A12)],
+        stops: [0, 0.6, 1],
       ),
+      shadow: const Color(0x404A0E17),
+      crown: const Icon(Icons.workspace_premium, color: CompColors.gold, size: 22),
+      entries: [
+        for (final r in rows)
+          PodiumEntry(
+            initials: compInitials(r.name),
+            name: r.you ? l.compYou : r.name,
+            city: city(r),
+            points: '${r.points}',
+            sub: formatCompTime(r.timeMs),
+          ),
+      ],
     );
   }
+}
+
+/// C1's warm cream page; the theme's own in dark mode.
+Color compPage(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.light ? const Color(0xFFFBF6EF) : context.colors.bg;
+
+LeaderRowStyle compRowStyle(BuildContext context) {
+  final light = Theme.of(context).brightness == Brightness.light;
+  return LeaderRowStyle(
+    rank: light ? CompColors.maroon[1] : CompColors.gold,
+    avatar: light ? const Color(0xFFF6E9DA) : Colors.white.withValues(alpha: 0.1),
+    avatarInk: light ? CompColors.maroon[1] : Colors.white,
+    points: light ? CompColors.maroon[0] : CompColors.gold,
+    you: light ? const Color(0xFFFBEFD9) : CompColors.gold.withValues(alpha: 0.16),
+    youBorder: CompColors.goldDeep,
+    youAvatar: CompColors.maroon[1],
+  );
 }
 
 class _Row extends StatelessWidget {
@@ -366,48 +302,14 @@ class _Row extends StatelessWidget {
   final String city;
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final l = L.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: row.you ? c.kesriSoft : null,
-        borderRadius: row.you ? BorderRadius.circular(14) : null,
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 34,
-            child: Text('${row.place}', style: HazriText.bodyStrong.copyWith(color: row.you ? c.kesriInk : c.muted)),
-          ),
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: row.you ? c.kesri : c.card2,
-            child: Text(
-              compInitials(row.name),
-              style: HazriText.captionStrong.copyWith(color: row.you ? Colors.white : c.ink2, fontSize: 11),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(row.you ? l.compYou : row.name, style: HazriText.bodyStrong.copyWith(color: c.ink, fontSize: 14)),
-                if (city.isNotEmpty) Text(city, style: HazriText.caption.copyWith(color: c.muted)),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text('${row.points}', style: HazriText.bodyStrong.copyWith(color: c.ink)),
-              Text(formatCompTime(row.timeMs), style: HazriText.caption.copyWith(color: c.muted, fontSize: 11)),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => LeaderRow(
+    place: row.place,
+    initials: compInitials(row.name),
+    name: row.you ? L.of(context).compYou : row.name,
+    city: city,
+    points: '${row.points}',
+    sub: formatCompTime(row.timeMs),
+    you: row.you,
+    style: compRowStyle(context),
+  );
 }
