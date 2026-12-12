@@ -186,10 +186,17 @@ async function topOf(db: Firestore, board: string, nowMs: number): Promise<Board
   const was = snap.exists ? (snap.data() as BoardCache) : null;
   if (was && nowMs - was.builtAtMs < COMP_BOARD_SECONDS * 1000 && nowMs >= was.builtAtMs) return was;
   const scores = db.collection('compScores').where('board', '==', board);
-  const [top, played] = await Promise.all([
-    scores.orderBy('points', 'desc').orderBy('timeMs', 'asc').orderBy('at', 'asc').limit(COMP_BOARD_SIZE).get(),
-    scores.count().get(),
-  ]);
+  let top, played;
+  try {
+    [top, played] = await Promise.all([
+      scores.orderBy('points', 'desc').orderBy('timeMs', 'asc').orderBy('at', 'asc').limit(COMP_BOARD_SIZE).get(),
+      scores.count().get(),
+    ]);
+  } catch (e) {
+    // Most often a compScores index still building, or never deployed.
+    console.error('competition: board not read', { board, error: String(e) });
+    throw e;
+  }
   const built: BoardCache = { rows: top.docs.map((d) => d.data() as ScoreDoc), played: played.data().count, builtAtMs: nowMs };
   await ref.set(built);
   return built;
@@ -416,20 +423,27 @@ export function competitionRouter(deps: Deps): Router {
         const mine = await db.doc(`compScores/${board}_${caller.key}`).get();
         if (mine.exists) {
           const m = mine.data() as ScoreDoc;
-          const place = await placeIn(db, board, m.points, m.timeMs);
-          me = rowOut(m, place, caller.key);
-          const ordered = db
-            .collection('compScores')
-            .where('board', '==', board)
-            .orderBy('points', 'desc')
-            .orderBy('timeMs', 'asc')
-            .orderBy('at', 'asc');
-          const [a, b] = await Promise.all([
-            ordered.endBefore(m.points, m.timeMs, m.at).limitToLast(1).get(),
-            ordered.startAfter(m.points, m.timeMs, m.at).limit(1).get(),
-          ]);
-          if (!a.empty) above = rowOut(a.docs[0].data() as ScoreDoc, Math.max(1, place - 1), caller.key);
-          if (!b.empty) below = rowOut(b.docs[0].data() as ScoreDoc, place + 1, caller.key);
+          const place = await placeOrNull(db, board, m.points, m.timeMs);
+          if (place !== null) {
+            me = rowOut(m, place, caller.key);
+            // The neighbours are a nicety: a refused query leaves them out, never the board.
+            try {
+              const ordered = db
+                .collection('compScores')
+                .where('board', '==', board)
+                .orderBy('points', 'desc')
+                .orderBy('timeMs', 'asc')
+                .orderBy('at', 'asc');
+              const [a, b] = await Promise.all([
+                ordered.endBefore(m.points, m.timeMs, m.at).limitToLast(1).get(),
+                ordered.startAfter(m.points, m.timeMs, m.at).limit(1).get(),
+              ]);
+              if (!a.empty) above = rowOut(a.docs[0].data() as ScoreDoc, Math.max(1, place - 1), caller.key);
+              if (!b.empty) below = rowOut(b.docs[0].data() as ScoreDoc, place + 1, caller.key);
+            } catch (e) {
+              console.error('competition: neighbours not read', { board, error: String(e) });
+            }
+          }
         }
       }
       let place = 0;

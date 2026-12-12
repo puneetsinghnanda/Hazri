@@ -62,8 +62,9 @@ class _CompBoardScreenState extends ConsumerState<CompBoardScreen> {
             _round = key;
             _all = false;
           }),
-          backgroundColor: Colors.white.withValues(alpha: 0.12),
-          selectedColor: c.kesri,
+          // Both states set through `color`: the theme's chip colour otherwise
+          // paints the unselected chip white under white text (2026-12-12).
+          color: WidgetStatePropertyAll(on ? c.kesri : Colors.white.withValues(alpha: 0.14)),
           side: BorderSide.none,
           shape: const StadiumBorder(),
           labelStyle: HazriText.captionStrong.copyWith(color: Colors.white),

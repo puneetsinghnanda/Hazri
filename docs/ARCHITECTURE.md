@@ -634,7 +634,7 @@ added. The *Phase 2* column is the target.
 | `reader_font_size` | double, 16–40 | 22 | Kept; never below 30 in elder mode |
 | `keep_screen_on` | bool | true | Kept |
 | `follow_audio` | bool | true | Kept |
-| `theme` | system / light / dark | system | Kept |
+| `theme` | system / light / dark | light (owner, 2026-12-12; was system) | Kept |
 | `elder_mode` | bool | false | Kept |
 | `speed` | double | 1.0 | Kept |
 | `onboarding_done` | bool | false | Kept |
