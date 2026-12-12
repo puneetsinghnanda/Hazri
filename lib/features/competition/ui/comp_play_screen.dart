@@ -56,6 +56,36 @@ class _CompPlayScreenState extends ConsumerState<CompPlayScreen> {
 
   Competition? get _comp => ref.read(competitionProvider).competition;
 
+  /// COMP_ALREADY_PLAYED: the round is done, so it is shown as done ("Round
+  /// N done", the points and the time from GET /competition), not as a
+  /// problem (owner, 2026-12-12).
+  Future<void> _showPlayed() async {
+    await ref.read(competitionProvider.notifier).refresh();
+    if (!mounted) return;
+    final me = ref.read(competitionProvider).me;
+    final mine = me?.rounds[widget.n];
+    if (me == null || mine == null || !mine.done) {
+      setState(() {
+        _stage = _Stage.problem;
+        _problem = L.of(context).compAlreadyPlayed;
+        _retryable = false;
+      });
+      return;
+    }
+    setState(() {
+      _result = CompRoundResult(
+        points: mine.points,
+        timeMs: mine.timeMs,
+        answered: 0,
+        place: null,
+        overallPoints: me.points,
+        overallPlace: me.place,
+        ranked: me.ranked,
+      );
+      _stage = _Stage.result;
+    });
+  }
+
   void _fail(Object e) {
     final l = L.of(context);
     var retry = true;
@@ -63,8 +93,8 @@ class _CompPlayScreenState extends ConsumerState<CompPlayScreen> {
     if (e is ApiException) {
       switch (e.code) {
         case 'COMP_ALREADY_PLAYED':
-          text = l.compAlreadyPlayed;
-          retry = false;
+          unawaited(_showPlayed());
+          return;
         case 'COMP_ROUND_CLOSED' || 'COMP_NOT_FOUND':
           text = l.compRoundClosed;
           retry = false;
@@ -624,9 +654,9 @@ class _Result extends ConsumerWidget {
           const SizedBox(height: 14),
           Row(
             children: [
-              tile(l.compThisRound, '#${result.place}', l.compPoints(result.points)),
+              tile(l.compThisRound, result.place == null ? '–' : '#${result.place}', l.compPoints(result.points)),
               const SizedBox(width: 10),
-              tile(l.compOverall, '#${result.overallPlace}', l.compPoints(result.overallPoints)),
+              tile(l.compOverall, result.overallPlace == null ? '–' : '#${result.overallPlace}', l.compPoints(result.overallPoints)),
             ],
           ),
           if (!result.ranked) ...[
@@ -637,8 +667,10 @@ class _Result extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.compWouldPlace(result.overallPlace), style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
-                  const SizedBox(height: 2),
+                  if (result.overallPlace != null) ...[
+                    Text(l.compWouldPlace(result.overallPlace!), style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
+                    const SizedBox(height: 2),
+                  ],
                   Text(l.compNoCardNote, style: HazriText.caption.copyWith(color: c.ink2)),
                   const SizedBox(height: 8),
                   Text('${l.compMakeCard} ›', style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),

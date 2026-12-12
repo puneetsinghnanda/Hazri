@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hazri/core/backend/api_exception.dart';
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/core/theme/hazri_theme.dart';
 import 'package:hazri/features/competition/data/competition_repository.dart';
@@ -53,6 +54,7 @@ class _FakeApi implements CompetitionApi {
 
   final Map<String, Object?> json;
   final bool ranked;
+  Object? startError;
   final sent = <String?>[];
 
   @override
@@ -62,7 +64,7 @@ class _FakeApi implements CompetitionApi {
   Future<Map<String, Object?>> fetch() async => json;
 
   @override
-  Future<CompStep> start(String id, int n) async => const CompStep(
+  Future<CompStep> start(String id, int n) async => startError != null ? throw startError! : const CompStep(
     question: CompQuestion(index: 0, total: 5, q: 'At Chamkaur, how many Singhs?', options: ['Two', 'Five', 'Eleven', 'Forty'], secondsLeft: 30),
   );
 
@@ -292,6 +294,23 @@ void main() {
     expect(find.text('Round 3 done'), findsOneWidget);
     expect(find.text('Your points would put you at #26'), findsOneWidget);
     expect(find.textContaining('Make your Hazri card'), findsOneWidget);
+  });
+
+  testWidgets('QC5: a round already played opens as done, with its points, not as a problem', (tester) async {
+    await pumpAt(tester, '/competition/play/3', now: DateTime(2026, 12, 23, 9), me: {'points': 130, 'timeMs': 300000, 'place': 26, 'rounds': {'3': {'points': 40, 'timeMs': 112000, 'done': true}}});
+    api.startError = const ApiException(statusCode: 409, code: 'COMP_ALREADY_PLAYED');
+    await tester.tap(find.text('Start'));
+    await settle(tester);
+    expect(find.text('Round 3 done'), findsOneWidget);
+    expect(find.textContaining('1m 52s'), findsOneWidget);
+    expect(find.text('#26'), findsOneWidget);
+    expect(find.text('You have played this round.'), findsNothing);
+  });
+
+  testWidgets('QC8: a result whose place the server could not count still shows the points', (tester) async {
+    final r = CompRoundResult.fromJson({'points': 40, 'timeMs': 112000, 'place': null, 'overallPoints': 40, 'overallPlace': null});
+    expect(r.place, isNull);
+    expect(r.points, 40);
   });
 
   testWidgets('QC4a: without a profile no place is claimed on Today', (tester) async {

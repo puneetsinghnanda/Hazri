@@ -207,17 +207,19 @@ class CompRoundResult {
   final int points;
   final int timeMs;
   final int answered;
-  final int place;
+
+  /// Null when the server could not count it (2026-12-12): the points stand.
+  final int? place;
   final int overallPoints;
-  final int overallPlace;
+  final int? overallPlace;
 
   factory CompRoundResult.fromJson(Map<String, Object?> j) => CompRoundResult(
     points: (j['points'] as num).toInt(),
     timeMs: (j['timeMs'] as num).toInt(),
     answered: (j['answered'] as num?)?.toInt() ?? 5,
-    place: (j['place'] as num).toInt(),
+    place: (j['place'] as num?)?.toInt(),
     overallPoints: (j['overallPoints'] as num?)?.toInt() ?? 0,
-    overallPlace: (j['overallPlace'] as num?)?.toInt() ?? 0,
+    overallPlace: (j['overallPlace'] as num?)?.toInt(),
     ranked: j['ranked'] != false,
   );
 }

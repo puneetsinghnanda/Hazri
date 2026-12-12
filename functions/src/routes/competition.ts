@@ -155,6 +155,21 @@ export async function placeIn(db: Firestore, board: string, points: number, time
   return more.data().count + faster.data().count + 1;
 }
 
+/**
+ * [placeIn], or null when it cannot be counted: a place is never worth losing
+ * the points or the round's answer for. The count needs the compScores
+ * indexes (firestore.indexes.json); without them Firestore refuses the query
+ * with FAILED_PRECONDITION, which is logged here for the developer.
+ */
+export async function placeOrNull(db: Firestore, board: string, points: number, timeMs: number): Promise<number | null> {
+  try {
+    return await placeIn(db, board, points, timeMs);
+  } catch (e) {
+    console.error('competition: place not counted', { board, error: String(e) });
+    return null;
+  }
+}
+
 function rowOut(d: ScoreDoc, place: number, key: string | null) {
   return { place, name: d.displayName, cityId: d.cityId, cityName: d.cityName ?? null, points: d.points, timeMs: d.timeMs, you: key !== null && d.memberKey === key };
 }
@@ -223,7 +238,7 @@ export function competitionRouter(deps: Deps): Router {
         }
         if (overall?.exists) {
           const o = overall.data() as ScoreDoc;
-          me = { ranked: true, points: o.points, timeMs: o.timeMs, place: await placeIn(db, overallBoard(id), o.points, o.timeMs), rounds };
+          me = { ranked: true, points: o.points, timeMs: o.timeMs, place: await placeOrNull(db, overallBoard(id), o.points, o.timeMs), rounds };
         } else if (caller.key) {
           me = { ranked: true, points: 0, timeMs: 0, place: null, rounds };
         } else {
@@ -231,7 +246,7 @@ export function competitionRouter(deps: Deps): Router {
           const done = Object.values(rounds).filter((x) => x.done);
           const points = done.reduce((a, b) => a + b.points, 0);
           const timeMs = done.reduce((a, b) => a + b.timeMs, 0);
-          me = { ranked: false, points, timeMs, place: done.length ? await placeIn(db, overallBoard(id), points, timeMs) : null, rounds };
+          me = { ranked: false, points, timeMs, place: done.length ? await placeOrNull(db, overallBoard(id), points, timeMs) : null, rounds };
         }
       }
       const players = (await db.collection('compScores').where('board', '==', overallBoard(id)).count().get()).data().count;
@@ -349,7 +364,7 @@ export function competitionRouter(deps: Deps): Router {
         res.json({ question: questionOut(qs, p, nowMs) });
         return;
       }
-      const place = await placeIn(db, roundBoard(compId, n), p.points, p.timeMs);
+      const place = await placeOrNull(db, roundBoard(compId, n), p.points, p.timeMs);
       let overallPoints: number;
       let overallTimeMs: number;
       if (caller.key) {
@@ -371,7 +386,7 @@ export function competitionRouter(deps: Deps): Router {
           answered: p.choices.filter((c) => c !== null).length,
           place,
           overallPoints,
-          overallPlace: await placeIn(db, overallBoard(compId), overallPoints, overallTimeMs),
+          overallPlace: await placeOrNull(db, overallBoard(compId), overallPoints, overallTimeMs),
         },
       });
     }),

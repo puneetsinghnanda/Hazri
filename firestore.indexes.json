@@ -161,6 +161,14 @@
       ]
     },
     {
+      "collectionGroup": "compScores",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "board", "order": "ASCENDING" },
+        { "fieldPath": "points", "order": "ASCENDING" }
+      ]
+    },
+    {
       "collectionGroup": "compPlays",
       "queryScope": "COLLECTION",
       "fields": [

@@ -61,8 +61,17 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
 - **QC5. One try.** Starting round *n* creates the caller's play for it. A
   second start returns the play where it stands: the question that is still
   open, with the seconds it has left, or the next one; a finished play is
-  refused with `COMP_ALREADY_PLAYED`. A round can be started only on its day
-  (`COMP_ROUND_CLOSED` otherwise).
+  refused with `COMP_ALREADY_PLAYED`, which the app shows as the round done
+  ("Round n done", its points and time), never as a problem (owner,
+  2026-12-12). A round can be started only on its day (`COMP_ROUND_CLOSED`
+  otherwise).
+- **QC5a. A place never costs the points** (2026-12-12). When the server
+  cannot count a place (a missing or building `compScores` index answers
+  FAILED_PRECONDITION), the place is null and logged as `competition: place
+  not counted`; the answer, the result's points and GET /competition still
+  answer. Found when the live project ran without `firestore:indexes`
+  deployed: the fifth answer, the points and the board all failed and the app
+  said "No connection".
 - **QC6. One question at a time.** The server sends a question only when the
   one before it is answered or its time is up, and marks when it sent it. An
   answer counts if it arrives within 30 seconds of that, plus a 5 second

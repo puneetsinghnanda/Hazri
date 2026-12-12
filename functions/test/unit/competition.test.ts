@@ -13,7 +13,7 @@ import {
   phaseOf,
   secondsLeft,
 } from '../../src/competition/model';
-import { pickCompetition } from '../../src/routes/competition';
+import { pickCompetition, placeOrNull } from '../../src/routes/competition';
 
 const days = ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28'];
 const comp = (over: Partial<CompetitionDoc> = {}): CompetitionDoc => ({
@@ -153,5 +153,21 @@ describe('composite indexes the competition needs', () => {
     expect(has('compScores', ['board', 'points', 'timeMs', 'at'])).toBe(true);
     expect(has('compScores', ['board', 'points', 'timeMs'])).toBe(true);
     expect(has('compPlays', ['compId', 'timeMs'])).toBe(true);
+    // The place count: board ==, points > (2026-12-12, after the live board refused).
+    expect(has('compScores', ['board', 'points'])).toBe(true);
+  });
+});
+
+describe('a place that cannot be counted', () => {
+  it('is null, never a failed answer (2026-12-12: a missing index broke the last question)', async () => {
+    const refused = Object.assign(new Error('9 FAILED_PRECONDITION: The query requires an index.'), { code: 9 });
+    const query: Record<string, unknown> = {};
+    query.where = () => query;
+    query.count = () => ({ get: () => Promise.reject(refused) });
+    const db = { collection: () => query } as unknown as Parameters<typeof placeOrNull>[0];
+    const err = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    await expect(placeOrNull(db, 'c_all', 40, 1000)).resolves.toBeNull();
+    expect(err).toHaveBeenCalled();
+    err.mockRestore();
   });
 });
