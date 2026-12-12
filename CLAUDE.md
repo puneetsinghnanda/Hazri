@@ -90,10 +90,13 @@ git history and is not a reference.
    hard-coded user-facing strings; `test/core/l10n_test.dart` fails on a
    missing or untranslated key.
 6. **Keep platform-specific code behind interfaces** so a second platform
-   would need new adapters, not rewrites (`HukamnamaSource`,
-   `ReminderService`). **iOS is off the roadmap** (PRD §2.4, 2026-09-22);
-   the discipline stays because it is also what makes these parts testable,
-   and the 60-pending reminder cap inherited from iOS stays with it.
+   needs new adapters, not rewrites (`HukamnamaSource`, `ReminderService`,
+   `HostPlatform`). **The iPhone app is back** (owner, 2026-12-12, PRD
+   §2.4a): one code base and one branch for both; iOS-only files are under
+   `ios/`, the AAC copies of the recordings under `ios/audio/` (made by
+   `tools/ios/build_apple_audio.py`, checked by `test/ios/`), and Codemagic
+   (`codemagic.yaml`) builds it for TestFlight. A change to a recording
+   needs its `.m4a` rebuilt. `docs/ios-release.md` is the guide.
 7. Every change ends with `flutter analyze` clean and `flutter test` passing.
 8. **The app never tells the reader about its own shortcomings** (owner,
    2026-12-02, standing). No message, banner, sheet or notification may say

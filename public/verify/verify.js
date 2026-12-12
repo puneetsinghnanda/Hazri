@@ -11,7 +11,13 @@
  * host is the one the App Link filter declares, whichever host served this
  * page. It never calls the API.
  *
- * The two pure functions are also loaded by
+ * On an iPhone (iOS, 2026-12-12) there is no intent://, and a Universal
+ * Link tapped on the page of its own host stays in Safari, so Open in Hazri
+ * is the same link on the app's other host (hazri-dfcc1.web.app and
+ * hazri-dfcc1.firebaseapp.com are both in apple-app-site-association and the
+ * app's Associated Domains), which iOS hands to the app.
+ *
+ * The pure functions are also loaded by
  * functions/test/unit/verify-page.test.ts, which holds them to the link the
  * server mails (functions/src/tokens.ts linkFor).
  */
@@ -35,13 +41,28 @@
       '#Intent;scheme=https;package=' + PACKAGE + ';end';
   }
 
+  var OTHER = { 'hazri-dfcc1.web.app': 'hazri-dfcc1.firebaseapp.com' };
+
+  function appleLinkFor(token, servedFrom) {
+    var host = OTHER[servedFrom] || HOST;
+    return 'https://' + host + '/verify?token=' + token;
+  }
+
+  function isApple(userAgent) {
+    return /iPhone|iPad|iPod/.test(userAgent || '');
+  }
+
   if (typeof module === 'object' && module.exports) {
-    module.exports = { tokenOf: tokenOf, intentFor: intentFor };
+    module.exports = { tokenOf: tokenOf, intentFor: intentFor, appleLinkFor: appleLinkFor, isApple: isApple };
     return;
   }
 
   var token = tokenOf(location.href);
   document.getElementById('has-code').hidden = !token;
   document.getElementById('no-code').hidden = !!token;
-  if (token) document.getElementById('open').href = intentFor(token);
+  if (token) {
+    document.getElementById('open').href = isApple(navigator.userAgent)
+      ? appleLinkFor(token, location.hostname)
+      : intentFor(token);
+  }
 })();

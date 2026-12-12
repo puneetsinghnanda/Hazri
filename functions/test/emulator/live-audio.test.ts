@@ -61,6 +61,11 @@ describeEmu('live audio uploads', () => {
     expect(audio.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(Math.abs((audio.seconds as number) - 27)).toBeLessThan(0.1);
     expect(audio.size).toBe(h.audio.files.get('live/mool-mantar/1.ogg')!.length);
+    // LA17: the iPhone's AAC copy beside it, its own file, size and sum.
+    const m4a = h.audio.files.get('live/mool-mantar/1.m4a')!;
+    expect(m4a.toString('latin1', 4, 8)).toBe('ftyp');
+    expect(audio.apple).toEqual({ url: 'https://storage.test/live/mool-mantar/1.m4a', size: m4a.length, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
+    expect((audio.apple as { sha256: string }).sha256).not.toBe(audio.sha256);
     expect(await audioOf('anon', 'naam-simran')).toBeNull();
 
     // No profile: refused, and nothing counted (LA11).
@@ -101,6 +106,9 @@ describeEmu('live audio uploads', () => {
     await h.admin().post('/api/v1/admin/live-audio/naam-simran/remove');
     expect(h.audio.files.has('live/naam-simran/1.ogg')).toBe(false);
     expect(h.audio.files.has('live/naam-simran/2.ogg')).toBe(false);
+    // LA17: the iPhone's copies go with them.
+    expect(h.audio.files.has('live/naam-simran/1.m4a')).toBe(false);
+    expect(h.audio.files.has('live/naam-simran/2.m4a')).toBe(false);
     expect((await h.admin().post('/api/v1/admin/live-audio/naam-simran/versions/1/publish')).status).toBe(409);
   });
 

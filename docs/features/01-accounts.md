@@ -23,7 +23,7 @@ This document is the single source of truth. The implementing AI (Claude Code) m
 
 1.  **No inference.** Every behaviour, field, endpoint, status code, UI string, validation rule, timeout and file path must come from this document. Do not add, rename, merge or "improve" anything.
 
-2.  **No extra features.** Do not add login, profile editing (other than Edit profile, §13 D11), profile deletion, analytics, iOS support, theming, or any feature not listed. Section 12 lists what is out of scope. *(Amended: localisation is required, §13 D1.)*
+2.  **No extra features.** Do not add login, profile editing (other than Edit profile, §13 D11), profile deletion (amended 2026-12-12: §13.11), analytics, iOS support (amended 2026-12-12: PRD §2.4a), theming, or any feature not listed. Section 12 lists what is out of scope. *(Amended: localisation is required, §13 D1.)*
 
 3.  **Exact strings.** UI copy, email text, error codes and JSON keys must be used character-for-character as written.
 
@@ -828,6 +828,24 @@ A-1 it has no task to match against, and the affinity is the missing line.
 
 1. **The `pa` and `hi` strings** are written by the implementer alongside the English, and the owner verifies them before release. `l10n_test.dart` is not relaxed: every key lands in all three languages at once.
 2. **The sangat PRD lands before this is built.** No implementation starts until the owner has written the technical specification of every feature (`README.md`, "The order to build in").
+
+### 13.11 Delete my profile in the app (2026-12-12)
+
+Apple (guideline 5.1.1(v)) and Play both want deletion inside the app.
+
+1. **Where.** Privacy, with a profile: the row Delete my profile
+   (`privacyDelete`, `privacyDeleteSub`). Without a profile the row stays the
+   website's `/delete-account` link.
+2. **Confirm.** A dialog (`privacyDeleteConfirm`, Cancel, `privacyDeleteDo`).
+   Cancel changes nothing.
+3. **Request.** `DELETE /api/v1/profile` removes everything the admin's
+   Delete removes (`deleteProfile`), keeps the counts, writes the audit
+   `DELETE_OWN_PROFILE` by `self:<uid>` with no name in it, and answers
+   `{result: PROFILE_DELETED}`. No profile: `404 NO_PROFILE`.
+4. **On the phone.** Success or `404 NO_PROFILE`: the profile, its recovery
+   state and the Sangat member flag are cleared and `privacyDeleted` shows.
+   No connection or any other error: nothing changes and `sangatOffline`
+   shows. The diary and goals stay on the phone.
 
 ### 13.10 Still open
 

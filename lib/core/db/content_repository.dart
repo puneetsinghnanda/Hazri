@@ -7,10 +7,20 @@ import '../../features/audio/domain/timings.dart';
 import '../../features/nitnem/domain/bani.dart';
 import '../../features/simran/domain/simran_track.dart';
 import '../../features/vichar/domain/vichar.dart';
+import '../platform/host_platform.dart';
 import '../settings/app_settings.dart';
 import '../time/clock.dart';
 import '../time/nanakshahi.dart';
 import 'content_db.dart';
+
+/// The recording this phone can play (ARCHITECTURE §1.4).
+extension AudioTrackForHost on AudioTrackRow {
+  /// On an iPhone: the `.m4a` copy, with its own size and checksum for a
+  /// downloaded one. Everywhere else: this row as it is.
+  AudioTrackRow forHost(HostPlatform host) => host.isApple
+      ? copyWith(file: playablePath(file, host), bytes: Value(appleBytes), sha256: Value(appleSha256))
+      : this;
+}
 
 /// Set during bootstrap in `main.dart`.
 final contentDbProvider = Provider<ContentDb>(
@@ -18,12 +28,16 @@ final contentDbProvider = Provider<ContentDb>(
 );
 
 final contentRepositoryProvider = Provider<ContentRepository>(
-  (ref) => ContentRepository(ref.watch(contentDbProvider)),
+  (ref) => ContentRepository(ref.watch(contentDbProvider), host: ref.watch(hostPlatformProvider)),
 );
 
 /// Every read of the bundled content database.
 class ContentRepository {
-  ContentRepository(this._db);
+  ContentRepository(this._db, {this.host = HostPlatform.other});
+
+  /// Which phone this is: an iPhone is given the AAC copy of every
+  /// recitation (`AudioTrackForHost`).
+  final HostPlatform host;
 
   final ContentDb _db;
 
@@ -181,7 +195,8 @@ class ContentRepository {
   /// The recitation for a bani version, or null when none has shipped.
   Future<AudioTrackRow?> audioTrack(String baniVersionId) =>
       (_db.select(_db.audioTracks)..where((t) => t.baniVersionId.equals(baniVersionId)))
-          .getSingleOrNull();
+          .getSingleOrNull()
+          .then((t) => t?.forHost(host));
 
   /// Every bani that has a recording, keyed by bani id.
   Future<Map<String, AudioTrackRow>> audioTracksByBani() async {
@@ -190,7 +205,7 @@ class ContentRepository {
     final baniOf = {for (final v in versions) v.id: v.baniId};
     return {
       for (final t in tracks)
-        if (baniOf[t.baniVersionId] != null) baniOf[t.baniVersionId]!: t,
+        if (baniOf[t.baniVersionId] != null) baniOf[t.baniVersionId]!: t.forHost(host),
     };
   }
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The Sangat's pushes and announcements through FCM (02-notifications).
+	     TestFlight and the App Store are production. -->
+	<key>aps-environment</key>
+	<string>production</string>
+	<!-- Universal Links: a verification, restore or invite link opens Hazri,
+	     the iPhone's App Links (ARCHITECTURE §8.3). The same two hosts as
+	     AndroidManifest.xml; hazri.me stays a browser's. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:hazri-dfcc1.web.app</string>
+		<string>applinks:hazri-dfcc1.firebaseapp.com</string>
+	</array>
+</dict>
+</plist>

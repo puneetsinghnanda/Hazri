@@ -9,6 +9,7 @@ import '../../../core/backend/api_exception.dart';
 import '../../../core/backend/auth_service.dart';
 import '../../../core/backend/crash_reporter.dart';
 import '../../../core/settings/settings_controller.dart';
+import '../../sangat/data/sangat_controller.dart' show SangatListsController;
 import '../domain/profile.dart';
 import 'profile_api.dart';
 import 'profile_cache.dart';
@@ -253,6 +254,26 @@ class ProfileController extends Notifier<ProfileState> {
 
   Future<void> markNone() async {
     _version++;
+    await _clear();
+  }
+
+  /// §13.11 (2026-12-12): the person deletes their own profile, from the
+  /// Privacy page. The server deletes it and everything held about it; then
+  /// the phone forgets it, offers nothing back (it was asked to go, R6 does
+  /// not apply), and stops sending paath toward groups it is no longer in.
+  /// The diary, goals and ticks stay: they were never the server's.
+  /// A NO_PROFILE answer means it was already gone, which is what was asked.
+  /// Any other failure is the API's, for the caller, and nothing changes.
+  Future<void> deleteMine() async {
+    try {
+      await _api.delete();
+    } on ApiException catch (e) {
+      if (!(e.statusCode == 404 && e.code == 'NO_PROFILE')) rethrow;
+    }
+    _version++;
+    _trace('profile deleted by its owner');
+    await _recovery.clear();
+    await _prefs.setBool(SangatListsController.kMember, false);
     await _clear();
   }
 

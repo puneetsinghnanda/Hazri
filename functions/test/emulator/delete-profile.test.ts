@@ -93,3 +93,57 @@ describeEmu('admin: delete a person', () => {
     expect((await h.db.doc(`profiles/${p.profileId}`).get()).exists).toBe(true);
   });
 });
+
+// 01-accounts §13.11 (2026-12-12): the person deletes their own profile from
+// the app, as App Store guideline 5.1.1(v) and Play's policy require.
+describeEmu('profile: delete my own profile', () => {
+  let h: Harness;
+  beforeEach(async () => {
+    await clearFirestore();
+    h = harness();
+    h.clock.set('2026-12-12T10:00:00Z');
+  });
+
+  it('removes everything held about me and leaves the next install free to start again', async () => {
+    const me = await createProfile(h, 'u1', { name: 'Leaving Person', email: 'leave@example.com' });
+    const other = await createProfile(h, 'u2', { name: 'Staying Person', email: 'stay@example.com' });
+    await h.db.doc(`memberships/p_${me.profileId}`).set({ groupIds: ['g1'] });
+    await h.db.doc('groups/g1').set({ name: 'G', memberCount: 2, total: 9 });
+    await h.db.doc(`groups/g1/members/p_${me.profileId}`).set({ status: 'ACTIVE', name: 'L', role: 'MEMBER' });
+    await h.db.doc(`profiles/${me.profileId}/backupWeeks/2026-W49`).set({ rows: [] });
+
+    const res = await h.as('u1').del('/api/v1/profile');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ result: 'PROFILE_DELETED' });
+
+    for (const p of [
+      `profiles/${me.profileId}`, `profiles/${me.profileId}/backupWeeks/2026-W49`, 'owners/u1',
+      `emailIndex/${emailHashOf('leave@example.com')}`, `memberships/p_${me.profileId}`, `groups/g1/members/p_${me.profileId}`,
+    ]) expect([p, (await h.db.doc(p).get()).exists]).toEqual([p, false]);
+    expect((await h.db.doc('groups/g1').get()).data()).toMatchObject({ memberCount: 1, total: 9 });
+    expect((await h.as('u1').get('/api/v1/profile')).status).toBe(404);
+    expect((await h.as('u2').get('/api/v1/profile')).status).toBe(200);
+    expect((await h.db.doc(`profiles/${other.profileId}`).get()).exists).toBe(true);
+    // The same email may make a new profile afterwards.
+    expect((await h.as('u1').post('/api/v1/profile', { name: 'Back Again', email: 'leave@example.com', cityId: 'amritsar' })).status).toBe(201);
+    const audit = (await h.db.collection('adminAudit').where('action', '==', 'DELETE_OWN_PROFILE').get()).docs;
+    expect(audit).toHaveLength(1);
+    expect(audit[0].data().target).toBe(`profiles/${me.profileId}`);
+    // No name in the audit: the person asked for it to go.
+    expect(JSON.stringify(audit[0].data())).not.toContain('Leaving');
+  });
+
+  it('an install with no profile is told so, and nobody else is touched', async () => {
+    const other = await createProfile(h, 'u2');
+    const res = await h.as('u9').del('/api/v1/profile');
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('NO_PROFILE');
+    expect((await h.db.doc(`profiles/${other.profileId}`).get()).exists).toBe(true);
+  });
+
+  it('a second delete answers NO_PROFILE', async () => {
+    await createProfile(h, 'u3');
+    expect((await h.as('u3').del('/api/v1/profile')).status).toBe(200);
+    expect((await h.as('u3').del('/api/v1/profile')).status).toBe(404);
+  });
+});

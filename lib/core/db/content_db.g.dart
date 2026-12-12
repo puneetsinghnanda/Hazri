@@ -3592,6 +3592,28 @@ class $AudioTracksTable extends AudioTracks
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _appleBytesMeta = const VerificationMeta(
+    'appleBytes',
+  );
+  @override
+  late final GeneratedColumn<int> appleBytes = GeneratedColumn<int>(
+    'apple_bytes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _appleSha256Meta = const VerificationMeta(
+    'appleSha256',
+  );
+  @override
+  late final GeneratedColumn<String> appleSha256 = GeneratedColumn<String>(
+    'apple_sha256',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3602,6 +3624,8 @@ class $AudioTracksTable extends AudioTracks
     durationMs,
     bytes,
     sha256,
+    appleBytes,
+    appleSha256,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3671,6 +3695,21 @@ class $AudioTracksTable extends AudioTracks
         sha256.isAcceptableOrUnknown(data['sha256']!, _sha256Meta),
       );
     }
+    if (data.containsKey('apple_bytes')) {
+      context.handle(
+        _appleBytesMeta,
+        appleBytes.isAcceptableOrUnknown(data['apple_bytes']!, _appleBytesMeta),
+      );
+    }
+    if (data.containsKey('apple_sha256')) {
+      context.handle(
+        _appleSha256Meta,
+        appleSha256.isAcceptableOrUnknown(
+          data['apple_sha256']!,
+          _appleSha256Meta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3712,6 +3751,14 @@ class $AudioTracksTable extends AudioTracks
         DriftSqlType.string,
         data['${effectivePrefix}sha256'],
       ),
+      appleBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}apple_bytes'],
+      ),
+      appleSha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}apple_sha256'],
+      ),
     );
   }
 
@@ -3733,6 +3780,13 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
   /// For a recitation the app downloads once (`pack` = `download`), the
   /// file's SHA-256, checked before it is kept (PRD §8, 2026-11-19).
   final String? sha256;
+
+  /// The iPhone's copy of a downloaded recitation (AAC in `.m4a`, the same
+  /// name with that extension): its size and SHA-256, as [bytes] and
+  /// [sha256] are the Ogg's (content version 16, iOS 2026-12-12). Null for
+  /// a bundled one, whose AAC copy ships inside the iPhone build.
+  final int? appleBytes;
+  final String? appleSha256;
   const AudioTrackRow({
     required this.id,
     required this.baniVersionId,
@@ -3742,6 +3796,8 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
     this.durationMs,
     this.bytes,
     this.sha256,
+    this.appleBytes,
+    this.appleSha256,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3761,6 +3817,12 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
     }
     if (!nullToAbsent || sha256 != null) {
       map['sha256'] = Variable<String>(sha256);
+    }
+    if (!nullToAbsent || appleBytes != null) {
+      map['apple_bytes'] = Variable<int>(appleBytes);
+    }
+    if (!nullToAbsent || appleSha256 != null) {
+      map['apple_sha256'] = Variable<String>(appleSha256);
     }
     return map;
   }
@@ -3783,6 +3845,12 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
       sha256: sha256 == null && nullToAbsent
           ? const Value.absent()
           : Value(sha256),
+      appleBytes: appleBytes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(appleBytes),
+      appleSha256: appleSha256 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(appleSha256),
     );
   }
 
@@ -3800,6 +3868,8 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
       durationMs: serializer.fromJson<int?>(json['durationMs']),
       bytes: serializer.fromJson<int?>(json['bytes']),
       sha256: serializer.fromJson<String?>(json['sha256']),
+      appleBytes: serializer.fromJson<int?>(json['appleBytes']),
+      appleSha256: serializer.fromJson<String?>(json['appleSha256']),
     );
   }
   @override
@@ -3814,6 +3884,8 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
       'durationMs': serializer.toJson<int?>(durationMs),
       'bytes': serializer.toJson<int?>(bytes),
       'sha256': serializer.toJson<String?>(sha256),
+      'appleBytes': serializer.toJson<int?>(appleBytes),
+      'appleSha256': serializer.toJson<String?>(appleSha256),
     };
   }
 
@@ -3826,6 +3898,8 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
     Value<int?> durationMs = const Value.absent(),
     Value<int?> bytes = const Value.absent(),
     Value<String?> sha256 = const Value.absent(),
+    Value<int?> appleBytes = const Value.absent(),
+    Value<String?> appleSha256 = const Value.absent(),
   }) => AudioTrackRow(
     id: id ?? this.id,
     baniVersionId: baniVersionId ?? this.baniVersionId,
@@ -3835,6 +3909,8 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
     durationMs: durationMs.present ? durationMs.value : this.durationMs,
     bytes: bytes.present ? bytes.value : this.bytes,
     sha256: sha256.present ? sha256.value : this.sha256,
+    appleBytes: appleBytes.present ? appleBytes.value : this.appleBytes,
+    appleSha256: appleSha256.present ? appleSha256.value : this.appleSha256,
   );
   AudioTrackRow copyWithCompanion(AudioTracksCompanion data) {
     return AudioTrackRow(
@@ -3850,6 +3926,12 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
           : this.durationMs,
       bytes: data.bytes.present ? data.bytes.value : this.bytes,
       sha256: data.sha256.present ? data.sha256.value : this.sha256,
+      appleBytes: data.appleBytes.present
+          ? data.appleBytes.value
+          : this.appleBytes,
+      appleSha256: data.appleSha256.present
+          ? data.appleSha256.value
+          : this.appleSha256,
     );
   }
 
@@ -3863,7 +3945,9 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
           ..write('file: $file, ')
           ..write('durationMs: $durationMs, ')
           ..write('bytes: $bytes, ')
-          ..write('sha256: $sha256')
+          ..write('sha256: $sha256, ')
+          ..write('appleBytes: $appleBytes, ')
+          ..write('appleSha256: $appleSha256')
           ..write(')'))
         .toString();
   }
@@ -3878,6 +3962,8 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
     durationMs,
     bytes,
     sha256,
+    appleBytes,
+    appleSha256,
   );
   @override
   bool operator ==(Object other) =>
@@ -3890,7 +3976,9 @@ class AudioTrackRow extends DataClass implements Insertable<AudioTrackRow> {
           other.file == this.file &&
           other.durationMs == this.durationMs &&
           other.bytes == this.bytes &&
-          other.sha256 == this.sha256);
+          other.sha256 == this.sha256 &&
+          other.appleBytes == this.appleBytes &&
+          other.appleSha256 == this.appleSha256);
 }
 
 class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
@@ -3902,6 +3990,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
   final Value<int?> durationMs;
   final Value<int?> bytes;
   final Value<String?> sha256;
+  final Value<int?> appleBytes;
+  final Value<String?> appleSha256;
   final Value<int> rowid;
   const AudioTracksCompanion({
     this.id = const Value.absent(),
@@ -3912,6 +4002,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
     this.durationMs = const Value.absent(),
     this.bytes = const Value.absent(),
     this.sha256 = const Value.absent(),
+    this.appleBytes = const Value.absent(),
+    this.appleSha256 = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AudioTracksCompanion.insert({
@@ -3923,6 +4015,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
     this.durationMs = const Value.absent(),
     this.bytes = const Value.absent(),
     this.sha256 = const Value.absent(),
+    this.appleBytes = const Value.absent(),
+    this.appleSha256 = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        baniVersionId = Value(baniVersionId),
@@ -3937,6 +4031,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
     Expression<int>? durationMs,
     Expression<int>? bytes,
     Expression<String>? sha256,
+    Expression<int>? appleBytes,
+    Expression<String>? appleSha256,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3948,6 +4044,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
       if (durationMs != null) 'duration_ms': durationMs,
       if (bytes != null) 'bytes': bytes,
       if (sha256 != null) 'sha256': sha256,
+      if (appleBytes != null) 'apple_bytes': appleBytes,
+      if (appleSha256 != null) 'apple_sha256': appleSha256,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3961,6 +4059,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
     Value<int?>? durationMs,
     Value<int?>? bytes,
     Value<String?>? sha256,
+    Value<int?>? appleBytes,
+    Value<String?>? appleSha256,
     Value<int>? rowid,
   }) {
     return AudioTracksCompanion(
@@ -3972,6 +4072,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
       durationMs: durationMs ?? this.durationMs,
       bytes: bytes ?? this.bytes,
       sha256: sha256 ?? this.sha256,
+      appleBytes: appleBytes ?? this.appleBytes,
+      appleSha256: appleSha256 ?? this.appleSha256,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4003,6 +4105,12 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
     if (sha256.present) {
       map['sha256'] = Variable<String>(sha256.value);
     }
+    if (appleBytes.present) {
+      map['apple_bytes'] = Variable<int>(appleBytes.value);
+    }
+    if (appleSha256.present) {
+      map['apple_sha256'] = Variable<String>(appleSha256.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -4020,6 +4128,8 @@ class AudioTracksCompanion extends UpdateCompanion<AudioTrackRow> {
           ..write('durationMs: $durationMs, ')
           ..write('bytes: $bytes, ')
           ..write('sha256: $sha256, ')
+          ..write('appleBytes: $appleBytes, ')
+          ..write('appleSha256: $appleSha256, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -9207,6 +9317,8 @@ typedef $$AudioTracksTableCreateCompanionBuilder =
       Value<int?> durationMs,
       Value<int?> bytes,
       Value<String?> sha256,
+      Value<int?> appleBytes,
+      Value<String?> appleSha256,
       Value<int> rowid,
     });
 typedef $$AudioTracksTableUpdateCompanionBuilder =
@@ -9219,6 +9331,8 @@ typedef $$AudioTracksTableUpdateCompanionBuilder =
       Value<int?> durationMs,
       Value<int?> bytes,
       Value<String?> sha256,
+      Value<int?> appleBytes,
+      Value<String?> appleSha256,
       Value<int> rowid,
     });
 
@@ -9268,6 +9382,16 @@ class $$AudioTracksTableFilterComposer
 
   ColumnFilters<String> get sha256 => $composableBuilder(
     column: $table.sha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get appleBytes => $composableBuilder(
+    column: $table.appleBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get appleSha256 => $composableBuilder(
+    column: $table.appleSha256,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9320,6 +9444,16 @@ class $$AudioTracksTableOrderingComposer
     column: $table.sha256,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get appleBytes => $composableBuilder(
+    column: $table.appleBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get appleSha256 => $composableBuilder(
+    column: $table.appleSha256,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AudioTracksTableAnnotationComposer
@@ -9358,6 +9492,16 @@ class $$AudioTracksTableAnnotationComposer
 
   GeneratedColumn<String> get sha256 =>
       $composableBuilder(column: $table.sha256, builder: (column) => column);
+
+  GeneratedColumn<int> get appleBytes => $composableBuilder(
+    column: $table.appleBytes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get appleSha256 => $composableBuilder(
+    column: $table.appleSha256,
+    builder: (column) => column,
+  );
 }
 
 class $$AudioTracksTableTableManager
@@ -9399,6 +9543,8 @@ class $$AudioTracksTableTableManager
                 Value<int?> durationMs = const Value.absent(),
                 Value<int?> bytes = const Value.absent(),
                 Value<String?> sha256 = const Value.absent(),
+                Value<int?> appleBytes = const Value.absent(),
+                Value<String?> appleSha256 = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AudioTracksCompanion(
                 id: id,
@@ -9409,6 +9555,8 @@ class $$AudioTracksTableTableManager
                 durationMs: durationMs,
                 bytes: bytes,
                 sha256: sha256,
+                appleBytes: appleBytes,
+                appleSha256: appleSha256,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -9421,6 +9569,8 @@ class $$AudioTracksTableTableManager
                 Value<int?> durationMs = const Value.absent(),
                 Value<int?> bytes = const Value.absent(),
                 Value<String?> sha256 = const Value.absent(),
+                Value<int?> appleBytes = const Value.absent(),
+                Value<String?> appleSha256 = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AudioTracksCompanion.insert(
                 id: id,
@@ -9431,6 +9581,8 @@ class $$AudioTracksTableTableManager
                 durationMs: durationMs,
                 bytes: bytes,
                 sha256: sha256,
+                appleBytes: appleBytes,
+                appleSha256: appleSha256,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

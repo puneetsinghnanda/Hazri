@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/platform/host_platform.dart';
 import 'live_captions.dart';
 
 /// What kind of sitting a live group is (15-live-sangat LS1).
@@ -144,6 +145,7 @@ class LiveAudioInfo {
     required this.sha256,
     required this.length,
     this.captions,
+    this.apple,
   });
 
   final int version;
@@ -154,6 +156,20 @@ class LiveAudioInfo {
 
   /// Its caption file, or null when it has none (23-live-captions LC11).
   final LiveCaptionsInfo? captions;
+
+  /// The same recording as AAC for the iPhone, which cannot play Ogg
+  /// (21-live-audio LA17), or null when the server made none.
+  final ({String url, int size, String sha256})? apple;
+
+  /// What this phone downloads (LA17): on an iPhone the AAC copy, or
+  /// nothing when there is none, so the bundled loop plays on; elsewhere
+  /// this as it is.
+  LiveAudioInfo? forHost(HostPlatform host) {
+    if (!host.isApple) return this;
+    final a = apple;
+    if (a == null) return null;
+    return LiveAudioInfo(version: version, url: a.url, size: a.size, sha256: a.sha256, length: length, captions: captions);
+  }
 
   static LiveAudioInfo? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -172,7 +188,18 @@ class LiveAudioInfo {
       sha256: sha.toLowerCase(),
       length: Duration(microseconds: (secs * 1000000).round()),
       captions: LiveCaptionsInfo.fromJson(j['captions']),
+      apple: _appleFile(j['apple']),
     );
+  }
+
+  static ({String url, int size, String sha256})? _appleFile(Object? j) {
+    if (j is! Map) return null;
+    final url = j['url'];
+    final size = j['size'];
+    final sha = j['sha256'];
+    if (url is! String || size is! int || size <= 0 || sha is! String) return null;
+    if (Uri.tryParse(url)?.scheme != 'https') return null;
+    return (url: url, size: size, sha256: sha.toLowerCase());
   }
 }
 

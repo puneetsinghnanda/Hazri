@@ -11,6 +11,8 @@ import { linkFor, newToken } from '../../src/tokens';
 interface VerifyPage {
   tokenOf(href: string): string | null;
   intentFor(token: string): string;
+  appleLinkFor(token: string, servedFrom: string): string;
+  isApple(userAgent: string): boolean;
 }
 
 // Plain JavaScript served as-is by Hosting, so it is loaded rather than imported.
@@ -43,5 +45,24 @@ describe('ARCHITECTURE §8.3 the /verify fallback page', () => {
       `intent://${FIREBASE_PROJECT_ID}.web.app/verify?token=${raw}` +
         `#Intent;scheme=https;package=${ANDROID_PACKAGE_NAME};end`,
     );
+  });
+
+  // iOS 2026-12-12: no intent:// on an iPhone, and a Universal Link tapped on
+  // its own host's page stays in Safari, so the button names the other host.
+  it('on an iPhone, Open in Hazri is the same link on the app\'s other associated host', () => {
+    const raw = newToken().raw;
+    expect(page.appleLinkFor(raw, `${FIREBASE_PROJECT_ID}.web.app`)).toBe(
+      `https://${FIREBASE_PROJECT_ID}.firebaseapp.com/verify?token=${raw}`,
+    );
+    expect(page.appleLinkFor(raw, `${FIREBASE_PROJECT_ID}.firebaseapp.com`)).toBe(
+      `https://${FIREBASE_PROJECT_ID}.web.app/verify?token=${raw}`,
+    );
+    expect(page.appleLinkFor(raw, 'hazri.me')).toBe(`https://${FIREBASE_PROJECT_ID}.web.app/verify?token=${raw}`);
+    expect(page.tokenOf(page.appleLinkFor(raw, 'hazri.me'))).toBe(raw);
+  });
+
+  it('knows an iPhone by its browser, and an Android phone is not one', () => {
+    expect(page.isApple('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1')).toBe(true);
+    expect(page.isApple('Mozilla/5.0 (Linux; Android 15; Pixel 7) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36')).toBe(false);
   });
 });

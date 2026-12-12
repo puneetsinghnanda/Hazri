@@ -5,7 +5,7 @@
 | Product | **Hazri** (ਹਾਜ਼ਰੀ · हाज़िरी). From Amrit Vela to bedtime, mark your hazri to Waheguru |
 | Owner | Puneet Singh Nanda |
 | Version | **2.0, 2026-10-08.** Replaces PRD v1.0 (Phase 1, 11 September 2026) entirely; v1.0 is in git history and is not a reference for anything |
-| Platform | Android only, Flutter. iOS is off the roadmap (2026-09-22) |
+| Platform | Android and iPhone from one Flutter code base. Android since Phase 1; the iPhone app came back on 2026-12-12 (§2.4a) |
 | Backend | Firebase project `hazri-dfcc1`, Blaze plan, Cloud Functions and Firestore in `asia-south1` |
 | Audience | The product owner, and Claude Code as the implementer |
 
@@ -209,13 +209,27 @@ goes to the background. Never an immediate update, never a notification.
 Removed on 2026-09-22, not deferred: the recitation check, kids' kantth mode
 and Gurmukhi letters, Gurdwara Connect, the Wear OS Simran counter,
 home-screen widgets, Ask a question, pronunciation practice, more voices,
-Cast to TV, Live Kirtan, daily quotes, the iPhone app, and the
+Cast to TV, Live Kirtan, daily quotes, and the
 earning ideas (Dasvandh, a Plus plan, sponsorships, a Paath marketplace).
 Saakhis were on this list and came back on 2026-10-19 as a Phase 2
 feature (§4.20); the old Phase 3 saakhi screens stay superseded.
 The 23-screen Phase 3 design set drawn for that list (`design/html/62-*` to
 `84-*` on `claude/eloquent-edison-qsjll0`) is superseded and must not be
 merged.
+
+### 2.4a The iPhone app (owner, 2026-12-12)
+
+The iPhone app was on the list above and came back on 2026-12-12. It is the
+same Flutter code base and the same branch as Android, never a fork: every
+feature is built once, and only what a platform owns sits behind an
+interface (`HostPlatform`, `ReminderService`, the `app.hazri/system`
+channel). Built in the cloud on Codemagic and sent to TestFlight, then the
+App Store; Android's GitHub Actions and Play releases are unchanged. What
+differs on an iPhone: the recordings play as AAC (`.m4a`) copies of the Ogg
+files, reminders are scheduled through the notification plugin (the nearest
+60), the weekly backup runs at app open only, there is no Play update sheet
+or rating card, and Delete my profile sits in Privacy (Apple 5.1.1(v)).
+`docs/ios-release.md` is the release guide.
 
 ---
 
