@@ -1588,5 +1588,9 @@
   "compCertDateOfIssue": "ਜਾਰੀ ਕਰਨ ਦੀ ਤਾਰੀਖ਼",
   "compCertSignedFor": "ਹਜ਼ਰੀ ਵੱਲੋਂ",
   "compCertNumber": "ਨੰ. {number}",
-  "compStartsInLabel": "ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ"
+  "compStartsInLabel": "ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ",
+  "quizBoardAllTimeEyebrow": "ਲੀਡਰਬੋਰਡ · ਹੁਣ ਤੱਕ",
+  "quizYouAreAt": "ਤੁਸੀਂ #{place} ਹੋ",
+  "quizNotOnBoardYet": "ਬੋਰਡ ਉੱਤੇ ਆਉਣ ਲਈ ਇੱਕ ਕੁਇਜ਼ ਖੇਡੋ",
+  "quizYourPoints": "ਤੁਹਾਡੇ ਅੰਕ"
 }

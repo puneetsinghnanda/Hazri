@@ -1588,5 +1588,9 @@
   "compCertDateOfIssue": "जारी करने की तारीख़",
   "compCertSignedFor": "हाज़री की ओर से",
   "compCertNumber": "सं. {number}",
-  "compStartsInLabel": "शुरू होने में"
+  "compStartsInLabel": "शुरू होने में",
+  "quizBoardAllTimeEyebrow": "लीडरबोर्ड · अब तक",
+  "quizYouAreAt": "आप #{place} हैं",
+  "quizNotOnBoardYet": "बोर्ड पर आने के लिए एक क्विज़ खेलें",
+  "quizYourPoints": "आपके अंक"
 }

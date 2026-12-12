@@ -20,6 +20,7 @@ import 'package:hazri/features/profile/data/profile_controller.dart';
 import 'package:hazri/features/profile/domain/profile.dart';
 import 'package:hazri/features/quiz/data/quiz_repository.dart';
 import 'package:hazri/features/quiz/ui/quiz_board_screen.dart';
+import 'package:hazri/features/quiz/ui/quiz_home_screen.dart';
 import 'package:hazri/features/today/ui/today_screen.dart';
 
 import 'app_harness.dart';
@@ -80,6 +81,11 @@ class _Api implements CompetitionApi {
 const _profile = Profile(profileId: 'p1', name: 'Harleen Kaur', email: null, cityId: 'ludhiana', emailVerified: false);
 const _me = {'points': 340, 'timeMs': 900000, 'place': 26, 'rounds': {'1': {'points': 50, 'timeMs': 94000, 'done': true}, '2': {'points': 40, 'timeMs': 112000, 'done': true}}};
 
+class _Me extends QuizMeController {
+  @override
+  QuizMe? build() => const QuizMe(points: 330, places: {'all': 1, 'day': 3});
+}
+
 void main() {
   setUpAll(() async {
     Future<void> font(String family, List<String> files) async {
@@ -106,13 +112,14 @@ void main() {
     });
   }
 
-  Future<void> screen(WidgetTester tester, String name, String location, String today, DateTime now, {Locale locale = const Locale('en'), double height = 844, Map<String, Object?>? me}) async {
+  Future<void> screen(WidgetTester tester, String name, String location, String today, DateTime now, {Locale locale = const Locale('en'), double height = 844, Map<String, Object?>? me, bool online = false}) async {
     final app = await TestApp.create(
       prefs: {'onboarding_done': true},
       now: now,
       extra: [
         competitionApiProvider.overrideWithValue(_Api(jsonDecode(jsonEncode(_schedule(today, me: me))) as Map<String, Object?>)),
-        quizOnlineProvider.overrideWithValue(false),
+        quizOnlineProvider.overrideWithValue(online),
+        if (online) quizMeProvider.overrideWith(_Me.new),
         profileProvider.overrideWithValue(_profile),
         quizBoardProvider.overrideWith((ref, key) async => const QuizBoardView(QuizBoard(played: 412, rows: [
               QuizBoardRow(place: 1, name: 'Puneet S.', cityId: 'delhi', score: 330, you: true),
@@ -134,6 +141,7 @@ void main() {
       GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
       GoRoute(path: '/competition', builder: (_, _) => const CompetitionScreen()),
       GoRoute(path: '/competition/board', builder: (_, _) => const CompBoardScreen()),
+      GoRoute(path: '/quiz', builder: (_, _) => const QuizHomeScreen()),
       GoRoute(path: '/quiz/board', builder: (_, _) => const QuizBoardScreen()),
       GoRoute(path: '/competition/certificate', builder: (_, _) => const CompCertificateScreen()),
     ]);
@@ -163,6 +171,8 @@ void main() {
   testWidgets('board', (t) => screen(t, 'board', '/competition/board', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
   testWidgets('today live', (t) => screen(t, 'today-live', '/today', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
   testWidgets('today results', (t) => screen(t, 'today-results', '/today', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));
+  testWidgets('quiz home', (t) => screen(t, 'quiz-home', '/quiz', '2026-12-23', DateTime(2026, 12, 23, 8), online: true, height: 1100));
+  testWidgets('quiz home no profile', (t) => screen(t, 'quiz-home-np', '/quiz', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1100));
   testWidgets('quiz board', (t) => screen(t, 'quiz-board', '/quiz/board', '2026-12-23', DateTime(2026, 12, 23, 8)));
   testWidgets('page live', (t) => screen(t, 'page-live', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1900, me: _me));
   testWidgets('certificate merit', (t) => screen(t, 'cert-merit', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));

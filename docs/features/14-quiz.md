@@ -245,6 +245,18 @@ shown.
 users will be in by default"). There is no opt-in and no switch. A player
 without a profile has no points and is never listed (QZ31).
 
+**QZ27a. The quiz page shows the leaderboard on a card** (owner,
+2026-12-12, Q1, `quiz-competition/v8/r8-4.png` in project files): under the
+competition card, a navy card with "Leaderboard · All time", "You're #{place}"
+(or "Play a quiz to get on the board"), the top three's faces ringed gold,
+silver and bronze, Your points and today's place, and a gold **See the
+leaderboard ›**; the whole card opens the board. It shows **no count of
+players** (owner). It replaced the chart icon at the top right, which few
+found, and the "Your quiz" row (7A stays behind the points chip). Without a
+profile it says "Make a profile to be on the leaderboard" with Make a
+profile ›, shows no faces and fetches nothing (QZ14), and the separate
+"Make a profile to earn points" card is gone.
+
 **QZ28. A board is the top twenty** (owner, 2026-10-26), design 5A: chips for
 **Today**, **Month** and **All time**, then chips for **Everyone** and each
 topic (today's topic first). It opens on **All time** and **Everyone** (owner,

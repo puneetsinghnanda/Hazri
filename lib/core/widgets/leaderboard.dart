@@ -16,6 +16,9 @@ const _medals = <int, (Color, Color, Color)>{
   3: (Color(0xFFF1C7A0), Color(0xFFB8763F), Color(0xFF3A1A06)),
 };
 
+/// The dark end of a place's medal: gold, silver or bronze.
+Color leaderMedalColour(int place) => _medals[place]!.$2;
+
 /// A medal with its place in it.
 class LeaderMedal extends StatelessWidget {
   const LeaderMedal(this.place, {super.key, this.size = 22});

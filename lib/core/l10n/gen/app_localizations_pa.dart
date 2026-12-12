@@ -5452,4 +5452,18 @@ class LPa extends L {
 
   @override
   String get compStartsInLabel => 'ਸ਼ੁਰੂ ਹੋਣ ਵਿੱਚ';
+
+  @override
+  String get quizBoardAllTimeEyebrow => 'ਲੀਡਰਬੋਰਡ · ਹੁਣ ਤੱਕ';
+
+  @override
+  String quizYouAreAt(int place) {
+    return 'ਤੁਸੀਂ #$place ਹੋ';
+  }
+
+  @override
+  String get quizNotOnBoardYet => 'ਬੋਰਡ ਉੱਤੇ ਆਉਣ ਲਈ ਇੱਕ ਕੁਇਜ਼ ਖੇਡੋ';
+
+  @override
+  String get quizYourPoints => 'ਤੁਹਾਡੇ ਅੰਕ';
 }

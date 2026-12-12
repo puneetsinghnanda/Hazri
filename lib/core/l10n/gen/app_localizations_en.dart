@@ -5471,4 +5471,18 @@ class LEn extends L {
 
   @override
   String get compStartsInLabel => 'Starts in';
+
+  @override
+  String get quizBoardAllTimeEyebrow => 'Leaderboard · All time';
+
+  @override
+  String quizYouAreAt(int place) {
+    return 'You\'re #$place';
+  }
+
+  @override
+  String get quizNotOnBoardYet => 'Play a quiz to get on the board';
+
+  @override
+  String get quizYourPoints => 'Your points';
 }

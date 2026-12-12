@@ -9458,6 +9458,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Starts in'**
   String get compStartsInLabel;
+
+  /// No description provided for @quizBoardAllTimeEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard · All time'**
+  String get quizBoardAllTimeEyebrow;
+
+  /// No description provided for @quizYouAreAt.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re #{place}'**
+  String quizYouAreAt(int place);
+
+  /// No description provided for @quizNotOnBoardYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a quiz to get on the board'**
+  String get quizNotOnBoardYet;
+
+  /// No description provided for @quizYourPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Your points'**
+  String get quizYourPoints;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

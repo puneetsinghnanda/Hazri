@@ -5446,4 +5446,18 @@ class LHi extends L {
 
   @override
   String get compStartsInLabel => 'शुरू होने में';
+
+  @override
+  String get quizBoardAllTimeEyebrow => 'लीडरबोर्ड · अब तक';
+
+  @override
+  String quizYouAreAt(int place) {
+    return 'आप #$place हैं';
+  }
+
+  @override
+  String get quizNotOnBoardYet => 'बोर्ड पर आने के लिए एक क्विज़ खेलें';
+
+  @override
+  String get quizYourPoints => 'आपके अंक';
 }

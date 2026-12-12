@@ -2995,5 +2995,10 @@
   "compCertNumber": "No. {number}",
   "@compCertNumber": {"description": "24-quiz-competition", "placeholders": {"number": {"type": "String"}}},
   "compStartsInLabel": "Starts in",
-  "@compStartsInLabel": {"description": "24-quiz-competition"}
+  "@compStartsInLabel": {"description": "24-quiz-competition"},
+  "quizBoardAllTimeEyebrow": "Leaderboard · All time",
+  "quizYouAreAt": "You're #{place}",
+  "@quizYouAreAt": {"placeholders": {"place": {"type": "int"}}},
+  "quizNotOnBoardYet": "Play a quiz to get on the board",
+  "quizYourPoints": "Your points"
 }
