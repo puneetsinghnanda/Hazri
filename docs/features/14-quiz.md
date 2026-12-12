@@ -245,10 +245,23 @@ shown.
 users will be in by default"). There is no opt-in and no switch. A player
 without a profile has no points and is never listed (QZ31).
 
+**QZ27a. The quiz page shows the leaderboard on a card** (owner,
+2026-12-12, Q1, `quiz-competition/v8/r8-4.png` in project files): under the
+competition card, a navy card with "Leaderboard · All time", "You're #{place}"
+(or "Play a quiz to get on the board"), the top three's faces ringed gold,
+silver and bronze, Your points and today's place, and a gold **See the
+leaderboard ›**; the whole card opens the board. It shows **no count of
+players** (owner). It replaced the chart icon at the top right, which few
+found, and the "Your quiz" row (7A stays behind the points chip). Without a
+profile it says "Make a profile to be on the leaderboard" with Make a
+profile ›, shows no faces and fetches nothing (QZ14), and the separate
+"Make a profile to earn points" card is gone.
+
 **QZ28. A board is the top twenty** (owner, 2026-10-26), design 5A: chips for
 **Today**, **Month** and **All time**, then chips for **Everyone** and each
-topic (today's topic first). It opens on **Month** and **Everyone** (owner,
-2026-11-19), or on Month and that quiz when opened from a quiz's result.
+topic (today's topic first). It opens on **All time** and **Everyone** (owner,
+2026-12-12; Month and Everyone from 2026-11-19), or on All time and that quiz
+when opened from a quiz's result.
 **All time** never resets; it counts what every other board counts, the
 best per quiz per day, added up, from the quiz's first day (2026-11-19
 replaced Week with it; the server still keeps the week's board for apps
@@ -257,7 +270,13 @@ and the surname's initial ("Manpreet S."), the city, and the points. The
 player's own row is highlighted as **You**, and shown below the twenty with
 its place when it is not among them. Under the list: "Top 20 · {n} played
 today · resets at midnight IST". Equal points share a place; within it, who
-reached the score first is listed first.
+reached the score first is listed first. **Since 2026-12-12 it is drawn
+as G1** (owner, round 8, `quiz-competition/v8/r8-2.png` in project files;
+it was white rows on the page, which looked faded): the chips in a navy
+band (the period kesri when chosen, the scope white), the top three on a
+podium in a navy card with gold, silver and bronze medals, then every
+other row as a card of its own, yours kesri-edged. It is the
+competition's board (24-quiz-competition QC10, C1) in Hazri's own colours.
 
 **QZ28a. An empty board points to the next one** (owner, 2026-10-28: a quiz
 taken yesterday was nowhere on the board). Today's board starts empty at

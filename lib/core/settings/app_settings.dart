@@ -20,7 +20,7 @@ class AppSettings {
     this.readerFontSize = 22,
     this.keepScreenOn = true,
     this.followAudio = true,
-    this.themeMode = ThemeMode.system,
+    this.themeMode = ThemeMode.light,
     this.elderMode = false,
     this.speed = 1.0,
     this.onboardingDone = false,

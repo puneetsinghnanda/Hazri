@@ -57,7 +57,12 @@ git history and is not a reference.
    Quiz** started online (its topic and the five answers), and their first
    name, initial, city and quiz points on the leaderboards. Without a profile
    the quiz sends nothing and earns no points (`docs/features/14-quiz.md`,
-   2026-10-27). From 1.0.2, **a message the reader sends** from Send feedback
+   2026-10-27). From 2026-12-09, **a quiz competition**
+   (`docs/features/24-quiz-competition.md`): every install fetches its
+   schedule with the anonymous sign-in, and a round sends each answer, timed
+   on the server (without a profile with the anonymous sign-in and on no
+   board, 2026-12-11), and with a profile the first name, initial, city,
+   points and time on its boards. From 1.0.2, **a message the reader sends** from Send feedback
    (`docs/features/20-feedback.md`, owner 2026-12-02): the message, its kind, the
    email or phone if given, and with a profile the name and city, read only on
    the admin website. From 2026-12-03, **a live group's new recording** is
@@ -139,7 +144,7 @@ CI compiles the Play libraries.
 owner's 340-question bank in `content.db`, five questions drawn by the server,
 ten points a right answer **with a profile only** (without one the quiz plays
 on the phone, sends nothing and earns nothing), and top-20 leaderboards for each quiz and for
-everyone, by day and month in IST and of all time (All time replaced Week on 2026-11-19; the leaderboard opens on Month and Everyone). It is **the first points and the one
+everyone, by day and month in IST and of all time (All time replaced Week on 2026-11-19; the leaderboard opens on All time and Everyone since 2026-12-12). It is **the first points and the one
 ranking in the app**, for quiz answers only: PRD §1.3 was amended for it and
 for nothing else, and no question quotes Gurbani. **Built 2026-10-27**
 (content version 10, `lib/features/quiz/`, `functions/src/quiz/`) and
