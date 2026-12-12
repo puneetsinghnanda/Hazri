@@ -141,6 +141,11 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   gold) under the header, with the eight rounds as steps, your place, the
   time left and Play; after playing it shows today's points, your place and
   when the next round opens. While `results`: the card shows the results.
+  **Since 2026-12-12 (owner, round 8, H3) it is not a card of its own**:
+  Today's header turns maroon for `live` and `results` as it does for
+  `promo` (QC17), and the card's contents sit inside it under a thin gold
+  rule, so the competition's days are one colour from the first promotion
+  day to the end of the results (`quiz-competition/v8/r8-3.png`).
 - **QC16. The Gurmat Quiz page.** While `live` and `results`, the
   competition card (maroon and gold, LIVE NOW and Prizes for top 3 chips, a
   footer "Everyone who plays gets a certificate · See ›") is the page's hero,

@@ -16,7 +16,11 @@ import 'comp_style.dart';
 /// card while the rounds run and while the results stand. Nothing before the
 /// first round (the notice in the header says it, QC17) and nothing after.
 class CompTodayCard extends ConsumerWidget {
-  const CompTodayCard({super.key});
+  const CompTodayCard({super.key, this.inHeader = false});
+
+  /// H3 (owner, 2026-12-12): drawn inside Today's maroon header, under a
+  /// thin gold rule, rather than as a card of its own.
+  final bool inHeader;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,19 +89,21 @@ class CompTodayCard extends ConsumerWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: inHeader ? const EdgeInsets.only(top: 16) : const EdgeInsets.only(bottom: 12),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(HazriRadius.card),
           onTap: () => context.push(Routes.competition),
           child: Ink(
-            decoration: BoxDecoration(
-              gradient: CompColors.maroonGradient,
-              borderRadius: BorderRadius.circular(HazriRadius.card),
-              boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6))],
-            ),
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            decoration: inHeader
+                ? BoxDecoration(border: Border(top: BorderSide(color: CompColors.gold.withValues(alpha: 0.3))))
+                : BoxDecoration(
+                    gradient: CompColors.maroonGradient,
+                    borderRadius: BorderRadius.circular(HazriRadius.card),
+                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6))],
+                  ),
+            padding: inHeader ? const EdgeInsets.only(top: 14) : const EdgeInsets.fromLTRB(16, 14, 16, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -131,6 +137,11 @@ class CompTodayCard extends ConsumerWidget {
 /// "Welcome, {name}": the dates, the title, a countdown, How it works and
 /// Invite. It replaced the daily bottom sheet and the boxed notice.
 bool compPromoShowing(CompView view) => view.competition != null && view.phase == CompPhase.promo;
+
+/// H3 (owner, 2026-12-12): while the rounds run and the results are out,
+/// Today's header is maroon too and carries the hero card's contents.
+bool compRoundsShowing(CompView view) =>
+    view.competition != null && (view.phase == CompPhase.live || view.phase == CompPhase.results);
 
 class CompHeaderBanner extends ConsumerWidget {
   const CompHeaderBanner({super.key});

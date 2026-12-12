@@ -76,8 +76,6 @@ class TodayScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // QC15: the competition's hero card while its rounds run.
-                    const CompTodayCard(),
                     if (hasBanner) ...[const ProfileBanner(), const SizedBox(height: 12)],
                     // T1, T12, design 2B (owner, 2026-12-11): the week card,
                     // with today's hazri in one line under its dots.
@@ -134,7 +132,11 @@ class _TodayAppBar extends ConsumerWidget {
     final band = dark ? c.card2 : c.primary;
     // QC17, design 1A: the band turns Shaheedi maroon while the competition
     // is announced.
-    final promo = compPromoShowing(ref.watch(competitionProvider));
+    // H3 (owner, 2026-12-12): and while its rounds run and its results are
+    // out, with the hero card inside it.
+    final compView = ref.watch(competitionProvider);
+    final rounds = compRoundsShowing(compView);
+    final promo = compPromoShowing(compView) || rounds;
     const white = Colors.white;
     final calendar = ref.watch(nanakshahiCalendarProvider).value;
     final ns = calendar?.dateFor(DateTime(now.year, now.month, now.day));
@@ -160,7 +162,7 @@ class _TodayAppBar extends ConsumerWidget {
         gradient: promo ? CompColors.maroonGradient : null,
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
-      padding: EdgeInsets.fromLTRB(HazriSize.gutter, MediaQuery.paddingOf(context).top + 10, HazriSize.gutter, promo ? 40 : 52),
+      padding: EdgeInsets.fromLTRB(HazriSize.gutter, MediaQuery.paddingOf(context).top + 10, HazriSize.gutter, rounds ? 48 : (promo ? 40 : 52)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -191,6 +193,7 @@ class _TodayAppBar extends ConsumerWidget {
           // QC17, design 1A: before the first round the header itself
           // carries the competition.
           const CompHeaderBanner(),
+          if (rounds) const CompTodayCard(inHeader: true),
         ],
       ),
     );

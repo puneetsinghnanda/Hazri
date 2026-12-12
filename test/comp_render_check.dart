@@ -161,6 +161,8 @@ void main() {
     testWidgets('certificate $lang', (t) => screen(t, 'cert-$lang', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), locale: Locale(lang), me: _me));
   }
   testWidgets('board', (t) => screen(t, 'board', '/competition/board', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
+  testWidgets('today live', (t) => screen(t, 'today-live', '/today', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
+  testWidgets('today results', (t) => screen(t, 'today-results', '/today', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));
   testWidgets('quiz board', (t) => screen(t, 'quiz-board', '/quiz/board', '2026-12-23', DateTime(2026, 12, 23, 8)));
   testWidgets('page live', (t) => screen(t, 'page-live', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1900, me: _me));
   testWidgets('certificate merit', (t) => screen(t, 'cert-merit', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));

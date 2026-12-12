@@ -61,9 +61,10 @@ menu (`08-sangat.md` §8.1).
 
 ## 5.4 The behaviour
 
-**T1. Hazri is the first card, always.** Only the app bar, the competition's
-hero card while its rounds run (`24-quiz-competition.md` QC15) and, when there
-is no profile, the profile banner sit above it. Since 2026-12-11 (owner,
+**T1. Hazri is the first card, always.** Only the app bar (which, while the
+competition's rounds run, carries its hero card inside it, `24-quiz-competition.md`
+QC15, H3 since 2026-12-12) and, when there is no profile, the profile banner
+sit above it. Since 2026-12-11 (owner,
 design 2B) it is not a card of its own but one line under the week card's
 dots (T12): "Marked at {time}, with {bani}" in green with a tick once marked,
 "Today's hazri is not marked yet" before that, and "One paath, or one sitting
