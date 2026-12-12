@@ -54,20 +54,23 @@ class _CompBoardScreenState extends ConsumerState<CompBoardScreen> {
       final on = key == _round;
       return Padding(
         padding: const EdgeInsets.only(right: 8),
-        child: ChoiceChip(
-          label: Text(label),
-          selected: on,
-          showCheckmark: false,
-          onSelected: (_) => setState(() {
-            _round = key;
-            _all = false;
-          }),
-          // Both states set through `color`: the theme's chip colour otherwise
-          // paints the unselected chip white under white text (2026-12-12).
-          color: WidgetStatePropertyAll(on ? c.kesri : Colors.white.withValues(alpha: 0.14)),
-          side: BorderSide.none,
+        // A plain pill: Material 3's ChoiceChip painted the unselected
+        // state near-white under white text whatever colour it was given
+        // (2026-12-12).
+        child: Material(
+          color: on ? c.kesri : Colors.white.withValues(alpha: 0.14),
           shape: const StadiumBorder(),
-          labelStyle: HazriText.captionStrong.copyWith(color: Colors.white),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: () => setState(() {
+              _round = key;
+              _all = false;
+            }),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+              child: Text(label, style: HazriText.captionStrong.copyWith(color: Colors.white)),
+            ),
+          ),
         ),
       );
     }

@@ -12,6 +12,7 @@ import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/core/theme/hazri_theme.dart';
 import 'package:hazri/features/competition/data/competition_repository.dart';
 import 'package:hazri/features/competition/domain/competition.dart';
+import 'package:hazri/features/competition/ui/comp_board_screen.dart';
 import 'package:hazri/features/competition/ui/comp_certificate_screen.dart';
 import 'package:hazri/features/competition/ui/comp_invite.dart';
 import 'package:hazri/features/competition/ui/competition_screen.dart';
@@ -110,6 +111,7 @@ void main() {
     final router = GoRouter(initialLocation: location, routes: [
       GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
       GoRoute(path: '/competition', builder: (_, _) => const CompetitionScreen()),
+      GoRoute(path: '/competition/board', builder: (_, _) => const CompBoardScreen()),
       GoRoute(path: '/competition/certificate', builder: (_, _) => const CompCertificateScreen()),
     ]);
     await tester.pumpWidget(RepaintBoundary(
@@ -135,6 +137,7 @@ void main() {
     testWidgets('page promo $lang', (t) => screen(t, 'page-promo-$lang', '/competition', '2026-12-11', DateTime(2026, 12, 11, 7, 42), locale: Locale(lang), height: 1900));
     testWidgets('certificate $lang', (t) => screen(t, 'cert-$lang', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), locale: Locale(lang), me: _me));
   }
+  testWidgets('board', (t) => screen(t, 'board', '/competition/board', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
   testWidgets('page live', (t) => screen(t, 'page-live', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1900, me: _me));
   testWidgets('certificate merit', (t) => screen(t, 'cert-merit', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));
 
