@@ -124,6 +124,17 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   a drawn flourish, and a number `HZ-SSQ26-nnnnn` made from the competition
   and the profile (`compCertificateNumber`). The signature line and the site
   are `compCertSignedFor` and `kCompetitionSite`, to change in one place.
+- **QC13a. Locked until it is over** (owner, 2026-12-12, design L2,
+  `quiz-competition/v8/r8-5.png` in project files). One round played of
+  the eight earns the certificate, which then says "1 of 8" with that
+  person's place; no round played, no certificate ("You didn't play a round
+  of this competition, so there's no certificate this time"). Until the
+  phase is `results` (the answers day) the certificate is drawn blurred
+  behind a maroon padlock card, "Locked until {answers day}", "Opens after
+  the last round" and the eight rounds with the played ones green; under it
+  "Your certificate is on its way" and a greyed "Share opens on {date}". So
+  every certificate shared carries the final points and place, and a merit
+  certificate exists only once the top three are known.
 - **QC14. Prizes are in kind** (books, langar seva), never cash, never a lucky
   draw. The competition's page (design P1, owner 2026-12-11) is a maroon
   hero with three figures (before the rounds: starts in, rounds, Top 3; from

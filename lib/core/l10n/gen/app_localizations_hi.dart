@@ -5460,4 +5460,34 @@ class LHi extends L {
 
   @override
   String get quizYourPoints => 'आपके अंक';
+
+  @override
+  String compCertLocked(String date) {
+    return '$date तक बंद';
+  }
+
+  @override
+  String get compCertLockedSub => 'आख़िरी राउंड के बाद खुलेगा';
+
+  @override
+  String compCertRoundsPlayed(int played, int total) {
+    return '$total में से $played राउंड खेले';
+  }
+
+  @override
+  String get compCertOnItsWay => 'आपका प्रमाणपत्र तैयार हो रहा है';
+
+  @override
+  String compCertOnItsWayBody(int played, int total) {
+    return 'यह आख़िरी राउंड के बाद आपके अंतिम अंकों और स्थान के साथ खुलेगा। अब तक $total में से $played राउंड खेले।';
+  }
+
+  @override
+  String compCertShareOpens(String date) {
+    return '$date को साझा कर सकेंगे';
+  }
+
+  @override
+  String get compCertNonePlayed =>
+      'आपने इस प्रतियोगिता का कोई राउंड नहीं खेला, इसलिए इस बार प्रमाणपत्र नहीं है।';
 }

@@ -5485,4 +5485,34 @@ class LEn extends L {
 
   @override
   String get quizYourPoints => 'Your points';
+
+  @override
+  String compCertLocked(String date) {
+    return 'Locked until $date';
+  }
+
+  @override
+  String get compCertLockedSub => 'Opens after the last round';
+
+  @override
+  String compCertRoundsPlayed(int played, int total) {
+    return '$played of $total rounds played';
+  }
+
+  @override
+  String get compCertOnItsWay => 'Your certificate is on its way';
+
+  @override
+  String compCertOnItsWayBody(int played, int total) {
+    return 'It opens after the last round, with your final points and place. $played of $total rounds played so far.';
+  }
+
+  @override
+  String compCertShareOpens(String date) {
+    return 'Share opens on $date';
+  }
+
+  @override
+  String get compCertNonePlayed =>
+      'You didn\'t play a round of this competition, so there\'s no certificate this time.';
 }

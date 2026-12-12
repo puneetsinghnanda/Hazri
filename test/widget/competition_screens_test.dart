@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hazri/core/widgets/surfaces.dart';
 import 'package:hazri/core/backend/api_exception.dart';
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/core/theme/hazri_theme.dart';
@@ -333,6 +334,30 @@ void main() {
     await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 400, 'timeMs': 900000, 'place': 2, 'rounds': {'1': {'points': 50, 'timeMs': 100000, 'done': true}}});
     expect(find.text('OF MERIT'), findsOneWidget);
     expect(find.textContaining('for securing 2nd place'), findsOneWidget);
+  });
+
+  testWidgets('QC13a, design L2: while the rounds run the certificate is locked and Share waits', (tester) async {
+    await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 23, 9), me: {'points': 90, 'timeMs': 200000, 'place': 26, 'rounds': {'1': {'points': 50, 'timeMs': 100000, 'done': true}, '2': {'points': 40, 'timeMs': 100000, 'done': true}}});
+    expect(find.byKey(const ValueKey('cert-locked')), findsOneWidget);
+    expect(find.text('Locked until 29 Dec'), findsOneWidget);
+    expect(find.text('2 of 8 rounds played'), findsOneWidget);
+    final share = tester.widget<PrimaryButton>(find.widgetWithText(PrimaryButton, 'Share opens on 29 Dec'));
+    expect(share.onPressed, isNull);
+    expect(find.text('Share'), findsNothing);
+  });
+
+  testWidgets('QC13a: one round of eight still earns the certificate once it is over, saying 1 of 8', (tester) async {
+    await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 50, 'timeMs': 100000, 'place': 300, 'rounds': {'4': {'points': 50, 'timeMs': 100000, 'done': true}}});
+    expect(find.byKey(const ValueKey('cert-locked')), findsNothing);
+    expect(find.text('1 of 8'), findsOneWidget);
+    expect(find.text('#300'), findsOneWidget);
+    expect(find.text('Share'), findsOneWidget);
+  });
+
+  testWidgets('QC13a: no round played, no certificate', (tester) async {
+    await pumpAt(tester, '/competition/certificate', now: DateTime(2026, 12, 29, 9), me: {'points': 0, 'timeMs': 0, 'rounds': {}});
+    expect(find.text('CERTIFICATE'), findsNothing);
+    expect(find.textContaining("so there's no certificate"), findsOneWidget);
   });
 
   test('QC13: a certificate number is the same each time for the same person', () {

@@ -9482,6 +9482,48 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Your points'**
   String get quizYourPoints;
+
+  /// No description provided for @compCertLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked until {date}'**
+  String compCertLocked(String date);
+
+  /// No description provided for @compCertLockedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens after the last round'**
+  String get compCertLockedSub;
+
+  /// No description provided for @compCertRoundsPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'{played} of {total} rounds played'**
+  String compCertRoundsPlayed(int played, int total);
+
+  /// No description provided for @compCertOnItsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your certificate is on its way'**
+  String get compCertOnItsWay;
+
+  /// No description provided for @compCertOnItsWayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It opens after the last round, with your final points and place. {played} of {total} rounds played so far.'**
+  String compCertOnItsWayBody(int played, int total);
+
+  /// No description provided for @compCertShareOpens.
+  ///
+  /// In en, this message translates to:
+  /// **'Share opens on {date}'**
+  String compCertShareOpens(String date);
+
+  /// No description provided for @compCertNonePlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'You didn\'t play a round of this competition, so there\'s no certificate this time.'**
+  String get compCertNonePlayed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

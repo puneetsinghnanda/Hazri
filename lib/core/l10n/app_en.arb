@@ -3000,5 +3000,16 @@
   "quizYouAreAt": "You're #{place}",
   "@quizYouAreAt": {"placeholders": {"place": {"type": "int"}}},
   "quizNotOnBoardYet": "Play a quiz to get on the board",
-  "quizYourPoints": "Your points"
+  "quizYourPoints": "Your points",
+  "compCertLocked": "Locked until {date}",
+  "@compCertLocked": {"placeholders": {"date": {"type": "String"}}},
+  "compCertLockedSub": "Opens after the last round",
+  "compCertRoundsPlayed": "{played} of {total} rounds played",
+  "@compCertRoundsPlayed": {"placeholders": {"played": {"type": "int"}, "total": {"type": "int"}}},
+  "compCertOnItsWay": "Your certificate is on its way",
+  "compCertOnItsWayBody": "It opens after the last round, with your final points and place. {played} of {total} rounds played so far.",
+  "@compCertOnItsWayBody": {"placeholders": {"played": {"type": "int"}, "total": {"type": "int"}}},
+  "compCertShareOpens": "Share opens on {date}",
+  "@compCertShareOpens": {"placeholders": {"date": {"type": "String"}}},
+  "compCertNonePlayed": "You didn't play a round of this competition, so there's no certificate this time."
 }

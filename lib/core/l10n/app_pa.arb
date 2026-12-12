@@ -1592,5 +1592,12 @@
   "quizBoardAllTimeEyebrow": "ਲੀਡਰਬੋਰਡ · ਹੁਣ ਤੱਕ",
   "quizYouAreAt": "ਤੁਸੀਂ #{place} ਹੋ",
   "quizNotOnBoardYet": "ਬੋਰਡ ਉੱਤੇ ਆਉਣ ਲਈ ਇੱਕ ਕੁਇਜ਼ ਖੇਡੋ",
-  "quizYourPoints": "ਤੁਹਾਡੇ ਅੰਕ"
+  "quizYourPoints": "ਤੁਹਾਡੇ ਅੰਕ",
+  "compCertLocked": "{date} ਤੱਕ ਬੰਦ",
+  "compCertLockedSub": "ਆਖ਼ਰੀ ਗੇੜ ਤੋਂ ਬਾਅਦ ਖੁੱਲ੍ਹੇਗਾ",
+  "compCertRoundsPlayed": "{total} ਵਿੱਚੋਂ {played} ਗੇੜ ਖੇਡੇ",
+  "compCertOnItsWay": "ਤੁਹਾਡਾ ਸਰਟੀਫ਼ਿਕੇਟ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ",
+  "compCertOnItsWayBody": "ਇਹ ਆਖ਼ਰੀ ਗੇੜ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਅੰਤਿਮ ਅੰਕਾਂ ਅਤੇ ਥਾਂ ਨਾਲ ਖੁੱਲ੍ਹੇਗਾ। ਹੁਣ ਤੱਕ {total} ਵਿੱਚੋਂ {played} ਗੇੜ ਖੇਡੇ।",
+  "compCertShareOpens": "{date} ਨੂੰ ਸਾਂਝਾ ਕਰ ਸਕੋਗੇ",
+  "compCertNonePlayed": "ਤੁਸੀਂ ਇਸ ਮੁਕਾਬਲੇ ਦਾ ਕੋਈ ਗੇੜ ਨਹੀਂ ਖੇਡਿਆ, ਇਸ ਲਈ ਇਸ ਵਾਰ ਸਰਟੀਫ਼ਿਕੇਟ ਨਹੀਂ ਹੈ।"
 }

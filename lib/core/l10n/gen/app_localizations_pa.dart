@@ -5466,4 +5466,34 @@ class LPa extends L {
 
   @override
   String get quizYourPoints => 'ਤੁਹਾਡੇ ਅੰਕ';
+
+  @override
+  String compCertLocked(String date) {
+    return '$date ਤੱਕ ਬੰਦ';
+  }
+
+  @override
+  String get compCertLockedSub => 'ਆਖ਼ਰੀ ਗੇੜ ਤੋਂ ਬਾਅਦ ਖੁੱਲ੍ਹੇਗਾ';
+
+  @override
+  String compCertRoundsPlayed(int played, int total) {
+    return '$total ਵਿੱਚੋਂ $played ਗੇੜ ਖੇਡੇ';
+  }
+
+  @override
+  String get compCertOnItsWay => 'ਤੁਹਾਡਾ ਸਰਟੀਫ਼ਿਕੇਟ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ';
+
+  @override
+  String compCertOnItsWayBody(int played, int total) {
+    return 'ਇਹ ਆਖ਼ਰੀ ਗੇੜ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਅੰਤਿਮ ਅੰਕਾਂ ਅਤੇ ਥਾਂ ਨਾਲ ਖੁੱਲ੍ਹੇਗਾ। ਹੁਣ ਤੱਕ $total ਵਿੱਚੋਂ $played ਗੇੜ ਖੇਡੇ।';
+  }
+
+  @override
+  String compCertShareOpens(String date) {
+    return '$date ਨੂੰ ਸਾਂਝਾ ਕਰ ਸਕੋਗੇ';
+  }
+
+  @override
+  String get compCertNonePlayed =>
+      'ਤੁਸੀਂ ਇਸ ਮੁਕਾਬਲੇ ਦਾ ਕੋਈ ਗੇੜ ਨਹੀਂ ਖੇਡਿਆ, ਇਸ ਲਈ ਇਸ ਵਾਰ ਸਰਟੀਫ਼ਿਕੇਟ ਨਹੀਂ ਹੈ।';
 }

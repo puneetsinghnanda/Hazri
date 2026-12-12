@@ -22,6 +22,7 @@ import '../../settings/ui/screen_scaffold.dart';
 import '../data/competition_repository.dart';
 import '../domain/competition.dart';
 import 'comp_invite.dart' show kCompetitionLink, kCompetitionSite;
+import 'comp_style.dart';
 
 /// QC13: a certificate for everyone who plays a round, of merit for the top
 /// three once the rounds are over; 1080 x 1350, shared as a picture.
@@ -67,6 +68,17 @@ class _CompCertificateScreenState extends ConsumerState<CompCertificateScreen> {
     final me = view.me;
 
     if (comp == null) return HazriScreen(title: l.compCertificate, children: const []);
+    final over = view.phase == CompPhase.results || view.phase == CompPhase.past;
+    // QC13a (owner, 2026-12-12): no round played, no certificate.
+    if (profile != null && over && (me == null || me.played == 0)) {
+      return HazriScreen(
+        title: l.compCertificate,
+        children: [
+          const SizedBox(height: 40),
+          Text(l.compCertNonePlayed, textAlign: TextAlign.center, style: HazriText.body.copyWith(color: c.ink2)),
+        ],
+      );
+    }
     if (profile == null || me == null || me.played == 0) {
       return HazriScreen(
         title: l.compCertificate,
@@ -95,7 +107,6 @@ class _CompCertificateScreenState extends ConsumerState<CompCertificateScreen> {
       );
     }
 
-    final over = view.phase == CompPhase.results || view.phase == CompPhase.past;
     final merit = over && me.place != null && me.place! <= 3;
     final city = cityName(ref, profile.cityId, language, typed: profile.cityName);
     final issued = over ? dateOfDay(comp.answersDay) : ref.watch(clockProvider).today();
@@ -109,6 +120,67 @@ class _CompCertificateScreenState extends ConsumerState<CompCertificateScreen> {
       number: compCertificateNumber(comp, profile.profileId),
       issued: issued,
     );
+    final opens = HazriDates.of(context).dayMonth(dateOfDay(comp.answersDay));
+
+    // QC13a, design L2 (owner, 2026-12-12): until the competition is over
+    // the certificate is blurred behind a padlock, and Share waits, so every
+    // certificate shared carries the final points and place.
+    if (!over) {
+      return HazriScreen(
+        title: l.compCertificate,
+        children: [
+          const SizedBox(height: 8),
+          AspectRatio(
+            aspectRatio: 4 / 5,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRect(
+                  child: ImageFiltered(
+                    imageFilter: ui.ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                    child: FittedBox(fit: BoxFit.contain, child: cert),
+                  ),
+                ),
+                Center(
+                  child: _LockCard(
+                    key: const ValueKey('cert-locked'),
+                    title: l.compCertLocked(opens),
+                    sub: l.compCertLockedSub,
+                    played: {for (final e in me.rounds.entries) if (e.value.done) e.key},
+                    total: comp.rounds.length,
+                    rounds: l.compCertRoundsPlayed(me.played, comp.rounds.length),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          HazriCard(
+            child: Row(
+              children: [
+                Icon(Icons.lock, color: CompColors.maroon[1], size: 24),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.compCertOnItsWay, style: HazriText.bodyStrong.copyWith(color: c.ink)),
+                      const SizedBox(height: 2),
+                      Text(
+                        l.compCertOnItsWayBody(me.played, comp.rounds.length),
+                        style: HazriText.bodySmall.copyWith(color: c.ink2),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          PrimaryButton(label: l.compCertShareOpens(opens), onPressed: null),
+        ],
+      );
+    }
 
     return HazriScreen(
       title: l.compCertificate,
@@ -129,6 +201,63 @@ class _CompCertificateScreenState extends ConsumerState<CompCertificateScreen> {
       ],
     );
   }
+}
+
+/// L2's padlock card: the date it opens and the eight rounds, the played
+/// ones green.
+class _LockCard extends StatelessWidget {
+  const _LockCard({super.key, required this.title, required this.sub, required this.played, required this.total, required this.rounds});
+
+  final String title;
+  final String sub;
+  final Set<int> played;
+  final int total;
+  final String rounds;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.symmetric(horizontal: 40),
+    padding: const EdgeInsets.fromLTRB(22, 18, 22, 16),
+    decoration: BoxDecoration(
+      color: const Color(0xEB4A0E17),
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: CompColors.gold, width: 1.5),
+      boxShadow: const [BoxShadow(color: Color(0x4D000000), blurRadius: 30, offset: Offset(0, 10))],
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 52,
+          height: 52,
+          decoration: const BoxDecoration(color: CompColors.gold, shape: BoxShape.circle),
+          child: const Icon(Icons.lock, color: CompColors.goldInk, size: 26),
+        ),
+        const SizedBox(height: 8),
+        Text(title, textAlign: TextAlign.center, style: HazriText.display22.copyWith(color: Colors.white, fontSize: 19)),
+        const SizedBox(height: 2),
+        Text(sub, textAlign: TextAlign.center, style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.85))),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var n = 1; n <= total; n++)
+              Container(
+                width: 18,
+                height: 6,
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                decoration: BoxDecoration(
+                  color: played.contains(n) ? CompColors.done : Colors.white.withValues(alpha: 0.25),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(rounds, style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.75), fontSize: 11.5)),
+      ],
+    ),
+  );
 }
 
 /// 1st, 2nd, 3rd in the reader's language; #n below that.

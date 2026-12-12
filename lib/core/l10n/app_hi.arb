@@ -1592,5 +1592,12 @@
   "quizBoardAllTimeEyebrow": "लीडरबोर्ड · अब तक",
   "quizYouAreAt": "आप #{place} हैं",
   "quizNotOnBoardYet": "बोर्ड पर आने के लिए एक क्विज़ खेलें",
-  "quizYourPoints": "आपके अंक"
+  "quizYourPoints": "आपके अंक",
+  "compCertLocked": "{date} तक बंद",
+  "compCertLockedSub": "आख़िरी राउंड के बाद खुलेगा",
+  "compCertRoundsPlayed": "{total} में से {played} राउंड खेले",
+  "compCertOnItsWay": "आपका प्रमाणपत्र तैयार हो रहा है",
+  "compCertOnItsWayBody": "यह आख़िरी राउंड के बाद आपके अंतिम अंकों और स्थान के साथ खुलेगा। अब तक {total} में से {played} राउंड खेले।",
+  "compCertShareOpens": "{date} को साझा कर सकेंगे",
+  "compCertNonePlayed": "आपने इस प्रतियोगिता का कोई राउंड नहीं खेला, इसलिए इस बार प्रमाणपत्र नहीं है।"
 }
