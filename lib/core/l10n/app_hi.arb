@@ -1431,5 +1431,18 @@
   "noorTopic4": "संगत के अपने समूह",
   "noorTopic5": "आपका अपना समूह",
   "noorTopic6": "परिवार को आमंत्रित करें",
-  "noorTopic7": "समूह का ग्लोब"
+  "noorTopic7": "समूह का ग्लोब",
+  "naamCountBar": "वाहिगुरू गिनें",
+  "naamCountToday": "आज {count}",
+  "naamCountMalas": "{count, plural, =1{1 माला} other{{count} मालाएँ}}",
+  "naamCountHint": "हर वाहिगुरू के लिए यहाँ छुएँ",
+  "naamCountHoldHint": "एक घटाने के लिए दबाकर रखें",
+  "naamCountMala": "माला {mala}",
+  "naamCountBead": "108 में से {bead}",
+  "naamCountTakeBack": "एक घटाएँ",
+  "naamCountReset": "फिर से शुरू करें",
+  "naamCountResetTitle": "आज की गिनती फिर से शुरू करें?",
+  "naamCountResetBody": "आज के {count} फिर 0 हो जाएँगे।",
+  "naamCountVibrate": "हर छुअन पर कंपन",
+  "naamCountSpoken": "आज {count} बार वाहिगुरू गिना"
 }

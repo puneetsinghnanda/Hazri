@@ -4873,4 +4873,61 @@ class LEn extends L {
 
   @override
   String get noorTopic7 => 'The group\'s globe';
+
+  @override
+  String get naamCountBar => 'Count Waheguru';
+
+  @override
+  String naamCountToday(int count) {
+    return '$count today';
+  }
+
+  @override
+  String naamCountMalas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malas',
+      one: '1 mala',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get naamCountHint => 'Tap here for each Waheguru';
+
+  @override
+  String get naamCountHoldHint => 'Hold to take one back';
+
+  @override
+  String naamCountMala(int mala) {
+    return 'Mala $mala';
+  }
+
+  @override
+  String naamCountBead(int bead) {
+    return '$bead of 108';
+  }
+
+  @override
+  String get naamCountTakeBack => 'Take one back';
+
+  @override
+  String get naamCountReset => 'Start again';
+
+  @override
+  String get naamCountResetTitle => 'Start today\'s count again?';
+
+  @override
+  String naamCountResetBody(int count) {
+    return 'Today\'s $count goes back to 0.';
+  }
+
+  @override
+  String get naamCountVibrate => 'Vibrate on each tap';
+
+  @override
+  String naamCountSpoken(int count) {
+    return '$count Waheguru counted today';
+  }
 }

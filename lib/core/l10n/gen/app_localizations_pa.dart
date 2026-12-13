@@ -4855,4 +4855,61 @@ class LPa extends L {
 
   @override
   String get noorTopic7 => 'ਗਰੁੱਪ ਦਾ ਗਲੋਬ';
+
+  @override
+  String get naamCountBar => 'ਵਾਹਿਗੁਰੂ ਗਿਣੋ';
+
+  @override
+  String naamCountToday(int count) {
+    return 'ਅੱਜ $count';
+  }
+
+  @override
+  String naamCountMalas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ਮਾਲਾਵਾਂ',
+      one: '1 ਮਾਲਾ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get naamCountHint => 'ਹਰ ਵਾਹਿਗੁਰੂ ਲਈ ਇੱਥੇ ਛੂਹੋ';
+
+  @override
+  String get naamCountHoldHint => 'ਇੱਕ ਘਟਾਉਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ';
+
+  @override
+  String naamCountMala(int mala) {
+    return 'ਮਾਲਾ $mala';
+  }
+
+  @override
+  String naamCountBead(int bead) {
+    return '108 ਵਿੱਚੋਂ $bead';
+  }
+
+  @override
+  String get naamCountTakeBack => 'ਇੱਕ ਘਟਾਓ';
+
+  @override
+  String get naamCountReset => 'ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ';
+
+  @override
+  String get naamCountResetTitle => 'ਅੱਜ ਦੀ ਗਿਣਤੀ ਮੁੜ ਸ਼ੁਰੂ ਕਰੀਏ?';
+
+  @override
+  String naamCountResetBody(int count) {
+    return 'ਅੱਜ ਦੇ $count ਮੁੜ 0 ਹੋ ਜਾਣਗੇ।';
+  }
+
+  @override
+  String get naamCountVibrate => 'ਹਰ ਛੋਹ \'ਤੇ ਕੰਬਣੀ';
+
+  @override
+  String naamCountSpoken(int count) {
+    return 'ਅੱਜ $count ਵਾਰ ਵਾਹਿਗੁਰੂ ਗਿਣਿਆ';
+  }
 }

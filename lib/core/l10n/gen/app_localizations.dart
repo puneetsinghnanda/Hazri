@@ -8511,6 +8511,84 @@ abstract class L {
   /// In en, this message translates to:
   /// **'The group\'s globe'**
   String get noorTopic7;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Count Waheguru'**
+  String get naamCountBar;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count} today'**
+  String naamCountToday(int count);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mala} other{{count} malas}}'**
+  String naamCountMalas(int count);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Tap here for each Waheguru'**
+  String get naamCountHint;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to take one back'**
+  String get naamCountHoldHint;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Mala {mala}'**
+  String naamCountMala(int mala);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{bead} of 108'**
+  String naamCountBead(int bead);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Take one back'**
+  String get naamCountTakeBack;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get naamCountReset;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Start today\'s count again?'**
+  String get naamCountResetTitle;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s {count} goes back to 0.'**
+  String naamCountResetBody(int count);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate on each tap'**
+  String get naamCountVibrate;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Waheguru counted today'**
+  String naamCountSpoken(int count);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

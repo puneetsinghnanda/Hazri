@@ -1431,5 +1431,18 @@
   "noorTopic4": "ਸੰਗਤ ਦੇ ਆਪਣੇ ਗਰੁੱਪ",
   "noorTopic5": "ਤੁਹਾਡਾ ਆਪਣਾ ਗਰੁੱਪ",
   "noorTopic6": "ਪਰਿਵਾਰ ਨੂੰ ਸੱਦਾ ਦਿਓ",
-  "noorTopic7": "ਗਰੁੱਪ ਦਾ ਗਲੋਬ"
+  "noorTopic7": "ਗਰੁੱਪ ਦਾ ਗਲੋਬ",
+  "naamCountBar": "ਵਾਹਿਗੁਰੂ ਗਿਣੋ",
+  "naamCountToday": "ਅੱਜ {count}",
+  "naamCountMalas": "{count, plural, =1{1 ਮਾਲਾ} other{{count} ਮਾਲਾਵਾਂ}}",
+  "naamCountHint": "ਹਰ ਵਾਹਿਗੁਰੂ ਲਈ ਇੱਥੇ ਛੂਹੋ",
+  "naamCountHoldHint": "ਇੱਕ ਘਟਾਉਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ",
+  "naamCountMala": "ਮਾਲਾ {mala}",
+  "naamCountBead": "108 ਵਿੱਚੋਂ {bead}",
+  "naamCountTakeBack": "ਇੱਕ ਘਟਾਓ",
+  "naamCountReset": "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
+  "naamCountResetTitle": "ਅੱਜ ਦੀ ਗਿਣਤੀ ਮੁੜ ਸ਼ੁਰੂ ਕਰੀਏ?",
+  "naamCountResetBody": "ਅੱਜ ਦੇ {count} ਮੁੜ 0 ਹੋ ਜਾਣਗੇ।",
+  "naamCountVibrate": "ਹਰ ਛੋਹ 'ਤੇ ਕੰਬਣੀ",
+  "naamCountSpoken": "ਅੱਜ {count} ਵਾਰ ਵਾਹਿਗੁਰੂ ਗਿਣਿਆ"
 }

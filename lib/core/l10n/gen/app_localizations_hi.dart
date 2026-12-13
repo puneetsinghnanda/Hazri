@@ -4849,4 +4849,61 @@ class LHi extends L {
 
   @override
   String get noorTopic7 => 'समूह का ग्लोब';
+
+  @override
+  String get naamCountBar => 'वाहिगुरू गिनें';
+
+  @override
+  String naamCountToday(int count) {
+    return 'आज $count';
+  }
+
+  @override
+  String naamCountMalas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मालाएँ',
+      one: '1 माला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get naamCountHint => 'हर वाहिगुरू के लिए यहाँ छुएँ';
+
+  @override
+  String get naamCountHoldHint => 'एक घटाने के लिए दबाकर रखें';
+
+  @override
+  String naamCountMala(int mala) {
+    return 'माला $mala';
+  }
+
+  @override
+  String naamCountBead(int bead) {
+    return '108 में से $bead';
+  }
+
+  @override
+  String get naamCountTakeBack => 'एक घटाएँ';
+
+  @override
+  String get naamCountReset => 'फिर से शुरू करें';
+
+  @override
+  String get naamCountResetTitle => 'आज की गिनती फिर से शुरू करें?';
+
+  @override
+  String naamCountResetBody(int count) {
+    return 'आज के $count फिर 0 हो जाएँगे।';
+  }
+
+  @override
+  String get naamCountVibrate => 'हर छुअन पर कंपन';
+
+  @override
+  String naamCountSpoken(int count) {
+    return 'आज $count बार वाहिगुरू गिना';
+  }
 }
