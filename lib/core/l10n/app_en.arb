@@ -3077,5 +3077,7 @@
   "compCheckDetails": "Check my details",
   "@compCheckDetails": {"description": "24-quiz-competition QC20"},
   "compAddContact": "Add contact",
-  "@compAddContact": {"description": "24-quiz-competition QC20"}
+  "@compAddContact": {"description": "24-quiz-competition QC20"},
+  "naamCountVibrateShort": "Vibrate",
+  "@naamCountVibrateShort": {"description": "07-simran NC6: the word under the vibration switch on the Waheguru counter, one short word"}
 }

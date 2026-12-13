@@ -5633,4 +5633,7 @@ class LPa extends L {
 
   @override
   String get compAddContact => 'ਸੰਪਰਕ ਜੋੜੋ';
+
+  @override
+  String get naamCountVibrateShort => 'ਕੰਬਣੀ';
 }

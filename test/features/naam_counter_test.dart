@@ -221,7 +221,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
     }
 
-    testWidgets('NC1, NC9: the bar opens the sheet, the pad counts, Done keeps it', (tester) async {
+    testWidgets('NC1, NC9: the bar opens the sheet, the pad counts, the down arrow closes it (NC1a)', (tester) async {
       final f = await pumpBar(tester);
       expect(find.text('0 today'), findsOneWidget);
       await open(tester);
@@ -234,11 +234,22 @@ void main() {
       expect(f.count, 2);
       expect(find.text('today · 2 of 108'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('naam-done')));
+      expect(find.byKey(const ValueKey('naam-done')), findsNothing, reason: 'owner, 2026-12-13: no Done button');
+      await tester.tap(find.byKey(const ValueKey('naam-close')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('naam-pad')), findsNothing);
       expect(ScreenAwake.instance.holders, isNot(contains(NaamCountSheet.awakeHolder)));
       expect(find.text('2 today'), findsOneWidget);
+    });
+
+    testWidgets('NC6: the vibration switch is named and turns off and on', (tester) async {
+      final f = await pumpBar(tester);
+      await open(tester);
+      expect(find.text('Vibrate'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('naam-haptics')));
+      await tester.pump();
+      expect(f.c.read(naamHapticsProvider), isFalse);
+      expect(f.count, 0, reason: 'the switch is not a tap on the pad');
     });
 
     testWidgets('NC5: a touch with two fingers counts nothing', (tester) async {

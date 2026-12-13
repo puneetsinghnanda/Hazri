@@ -9722,6 +9722,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Add contact'**
   String get compAddContact;
+
+  /// 07-simran NC6: the word under the vibration switch on the Waheguru counter, one short word
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate'**
+  String get naamCountVibrateShort;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

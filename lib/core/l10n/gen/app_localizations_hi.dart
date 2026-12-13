@@ -5628,4 +5628,7 @@ class LHi extends L {
 
   @override
   String get compAddContact => 'संपर्क जोड़ें';
+
+  @override
+  String get naamCountVibrateShort => 'कंपन';
 }

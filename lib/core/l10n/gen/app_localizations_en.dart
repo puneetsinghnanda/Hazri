@@ -5652,4 +5652,7 @@ class LEn extends L {
 
   @override
   String get compAddContact => 'Add contact';
+
+  @override
+  String get naamCountVibrateShort => 'Vibrate';
 }
