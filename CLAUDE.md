@@ -609,7 +609,8 @@ is true of the code now, then what is live, then what is still open.
   it ended and the creator had to start a new, empty group), and the admin
   website adds and removes people in any group (`11-admin.md` 4.3a).
   Totals are **maintained by the server** from shards
-  (`sangatTotals`, every minute) -- never written by a client. **Each group
+  (`sangatTotals`, every minute, skipping a minute in which no shard moved)
+  -- never written by a client. **Each group
   has its own globe** (GG1-GG10, designs 104/105): members as counts per
   city, every dot tied to the ring by a dashed line (GG4a), the last hour's
   paath arriving as light along it, rebuilt by the server at most every 2
@@ -778,6 +779,18 @@ answers `500 INTERNAL` from the endpoint that needs it.
   The notifications screen says so when reminders cannot arrive.
 
 ### Still open
+
+- **The cost fix of 2026-11-09 is live** (deployed by the owner the same
+  day with `firebase deploy --only functions,firestore:indexes`;
+  `buildGlobeSnapshot` deleted). On Windows that deploy timed out loading the
+  code until `set FUNCTIONS_DISCOVERY_TIMEOUT=60` was given first. The first bill (₹112 for 26 Oct - 9 Nov, with
+  about fifteen users) was two scheduled Functions running whether anybody
+  looked or not -- `buildGlobeSnapshot` (132,000 reads a day) and
+  `sangatTotals` -- and every background Function holding a whole vCPU
+  (ARCHITECTURE §5.2, FN7). Until the `shards.at` index finished building,
+  `sangatTotals` recounted every minute as before. Check the cost chart two
+  or three days on: Firestore reads should sit inside the free 50,000 a day. A built-in group's own globe (7.15) still runs two counts per city
+  of the list on a rebuild, but only while somebody has the group open.
 
 - **The website's `/privacy` changed on 2026-11-09** (it now says the
   globe and the Vichar stories are fetched with the anonymous sign-in, as the
