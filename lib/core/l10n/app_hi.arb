@@ -1633,5 +1633,7 @@
   "compYourCertificate": "आपका प्रमाणपत्र",
   "compCheckDetails": "मेरी जानकारी देखें",
   "compAddContact": "संपर्क जोड़ें",
-  "naamCountVibrateShort": "कंपन"
+  "naamCountVibrateShort": "कंपन",
+  "simranDoneChip": "आज हो गया",
+  "simranSitAgain": "फिर बैठें · {count} मिनट"
 }

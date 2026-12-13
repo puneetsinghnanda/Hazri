@@ -5655,4 +5655,12 @@ class LEn extends L {
 
   @override
   String get naamCountVibrateShort => 'Vibrate';
+
+  @override
+  String get simranDoneChip => 'Done today';
+
+  @override
+  String simranSitAgain(int count) {
+    return 'Sit again · $count min';
+  }
 }

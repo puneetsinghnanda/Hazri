@@ -425,11 +425,56 @@ class _SimranSky extends ConsumerWidget {
                           ),
                         ],
                       )
+                    else if (doneToday)
+                      // S1a (owner, 2026-12-13, option A): done is a chip, not
+                      // the button, so the way to sit again stays in sight.
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 9,
+                            child: Container(
+                              key: const ValueKey('simran-done-chip'),
+                              constraints: const BoxConstraints(minHeight: HazriSize.buttonMinHeight),
+                              alignment: Alignment.center,
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
+                              decoration: BoxDecoration(
+                                color: _live.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(HazriRadius.button),
+                                border: Border.all(color: _live.withValues(alpha: 0.45)),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  AppIcon(HazriIconData.check, size: 18, color: _live),
+                                  const SizedBox(width: 6),
+                                  Flexible(
+                                    child: Text(
+                                      l.simranDoneChip,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: HazriText.bodyStrong.copyWith(color: _live),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            flex: 11,
+                            child: PrimaryButton(
+                              key: const ValueKey('simran-sit-again'),
+                              label: l.simranSitAgain(minutes),
+                              background: _you,
+                              foreground: const Color(0xFF1C1206),
+                              onPressed: onBegin,
+                            ),
+                          ),
+                        ],
+                      )
                     else
                       PrimaryButton(
-                        label: doneToday
-                            ? l.simranTileDone
-                            : l.simranBeginMinutes(minutes),
+                        label: l.simranBeginMinutes(minutes),
                         // Kesri, not the theme's primary. On a night sky the
                         // light theme's indigo read as a different app.
                         background: _you,

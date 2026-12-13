@@ -74,6 +74,7 @@ Each counted user is drawn exactly once:
 ### 4.1 The sitting
 
 - **SM1.** The sitting's length is `simranMinutes` of the simran goal item in scope today (`04-goals.md` §4.2), else `SIMRAN_DEFAULT_MINUTES`. The begin button shows it before the sitting starts. The Settings length (`settings.simranMinutes`) is removed. **(S-7)**
+- **SM1a. Done today (owner, 2026-12-13, option A).** Once a sitting today marked Simran done, the begin button becomes two: a green **Done today** chip (a statement, not tappable) and a kesri **Sit again · {n} min**, which starts another sitting as Begin did. Before, the whole button read Done today ✓ and still started a sitting, so the way to sit again was hidden. **(SM-1)**
 - **SM2.** Pause, Resume, End, survival across backgrounding and process death, and what a sitting stopped early records are unchanged and are specified by `04-goals.md` HZ1–HZ4: a sitting of 5 minutes or more marks hazri; it meets a simran goal only at the goal's minutes.
 - **SM3.** Attendance and the globe never delay, block or change a sitting.
 
@@ -188,6 +189,7 @@ Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the thr
 | `globeStale` | Last updated {time} |
 | `globeOffline` | Can't reach the sangat right now |
 | `globeProfileBanner` | Create your profile to see yourself on the globe |
+| `simranDoneChip`, `simranSitAgain` | Done today / Sit again · {count} min (SM1a) |
 | `naamCountBar` | Count Waheguru (NC1) |
 | `naamCountToday` | {count} today |
 | `naamCountMalas` | {count, plural, one{1 mala} other{{count} malas}} |
@@ -243,6 +245,7 @@ The Punjabi and Hindi `naamCount*` and `naamWeek*` strings are Claude's draft an
 | NC-12 | A first-time user | Week | `naamWeekEmptyTitle`, no bars |
 | NC-13 | 108 on Monday, 216 today (Wednesday) | Week | 324, 3 malas, best day Wed |
 | NC-14 | 54 on 10 Dec | That day in the Diary | A Waheguru card with 54 |
+| SM-1 | A sitting today marked Simran done | The tab is open | A Done today chip and Sit again · 5 min; only Sit again starts a sitting (SM1a) |
 
 ## 10. Acceptance checklist
 

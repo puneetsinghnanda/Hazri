@@ -116,6 +116,9 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   The top three of the overall board are the winners.
 - **QC12. Answers open** the day after the last round: every question, its
   answer, its explanation, and with a profile your own choice.
+- **QC12a. A review, twice at most** (owner, 2026-12-13): Play's rating
+  card after the reader's second round and on results day, never tied to
+  points, prizes or the certificate (`18-rate-app.md` RA8).
 - **QC13. Certificates** are drawn on the phone from the competition's
   result, 1080 x 1350, and shared as a picture: a certificate of
   participation for everyone who played a round, a certificate of merit for
