@@ -195,13 +195,17 @@ testable with a fake one.
 Platform-shaped code sits behind an interface so it can be faked in tests and
 a second platform would need adapters, not rewrites (CLAUDE.md rule 6).
 
-| Interface | Android adapter |
-|---|---|
-| `ReminderService` | `flutter_local_notifications`, exact alarms when allowed, 60 pending at most |
-| `NotificationPermission` | `POST_NOTIFICATIONS` (13+) |
-| Background work | WorkManager |
-| Push | `firebase_messaging` |
-| Store links | Play Store |
+| Interface | Android adapter | iOS adapter (2026-12-12) |
+|---|---|---|
+| `HostPlatform` | `android` | `ios`: `.ogg` paths become `.m4a` (`playablePath`), no Play, no scheduled background work |
+| `ReminderService` | `Reminders.kt` alarms, 60 pending at most | `flutter_local_notifications` `zonedSchedule`, the nearest 60 (iOS holds 64) |
+| `NotificationPermission` | `POST_NOTIFICATIONS` (13+) | alert and sound, asked at app start |
+| Background work | WorkManager | none: the backup's catch-up at app open |
+| Push | `firebase_messaging` | `firebase_messaging` through APNs |
+| `app.hazri/system` | `MainActivity.kt` | `AppDelegate.swift` (settings, URLs, device model; the rest answers nil or false) |
+| `PlayStore` | Play Core | none: no update sheet, no rating card |
+| Recordings | `.ogg` (Opus) | `.m4a` (AAC 64k) from `ios/audio/`, copied over `assets/` by `codemagic.yaml` |
+| Links | App Links, `assetlinks.json` | Universal Links, `apple-app-site-association`, same two hosts |
 
 ### 2.4 Profile client: files and routes
 
@@ -327,7 +331,7 @@ Built by `tools/content_pipeline/build_content_db.py` from `content/source/`
 and bundled at `assets/content/content.db`. On first run, and whenever
 `meta.content_version` differs from the stamp file `content.version`, it is
 copied to `getApplicationSupportDirectory()/content.db` and opened read-only
-(`PRAGMA query_only`). Drift `schemaVersion` 1; content version 14 at the time
+(`PRAGMA query_only`). Drift `schemaVersion` 1; content version 16 at the time
 of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`, 2026-10-27; 11 the saakhis' Punjabi narration; 12 `calendar_event.vichar_slug`, 2026-11-18; 13 was used by two branches for different content, the story links here and the fifth and sixth saakhis there, 2026-11-30; 14 both together, 2026-12-01). **Nothing in it is ever written by the app** (rule 3).
 
 | Table | Columns | Holds |
@@ -338,7 +342,7 @@ of writing (9 added `saakhi`, 2026-10-25; 10 added the quiz tables, `14-quiz.md`
 | `line` | id, bani_version_id, idx, section_label_en/pa/hi?, kind, gurmukhi, devanagari, roman, visraam_json?, word_count, word_align, source_id?, source_ref?, pauri?, ends_pauri? | Every line in three scripts, with pause marks |
 | `meaning` | (line_id, lang, is_alt) PK, text, source_id?, kind, note? | Reviewed meanings; Hindi only for the four banis in Sri Guru Granth Sahib Ji; `kind` `commentary` for the Faridkot teeka |
 | `voice` | id, name?, credit_en/pa/hi? | Empty: the paathi is uncredited until a credit is agreed |
-| `audio_track` | id, bani_version_id, voice_id?, pack, file, duration_ms?, bytes?, sha256? | One recitation per bani: `pack` `bundled`, a file under `assets/audio/`, or `download`, fetched once from `<kSiteBase>/audio/<file>` and checked against `sha256` (content version 13, 2026-11-19) |
+| `audio_track` | id, bani_version_id, voice_id?, pack, file, duration_ms?, bytes?, sha256?, apple_bytes?, apple_sha256? | One recitation per bani: `pack` `bundled`, a file under `assets/audio/`, or `download`, fetched once from `<kSiteBase>/audio/<file>` and checked against `sha256` (content version 13, 2026-11-19). On an iPhone the `.m4a` copy is used, checked against `apple_bytes` and `apple_sha256` (content version 16, 2026-12-12) |
 | `timing` | audio_track_id PK, json | Line and word timings, verified by ear and locked |
 | `simran_track` | id, file, duration_ms?, bytes?, json | The 5-minute Naam Simran recitation, with its envelope and onsets |
 | `vichar` | idx, gurmukhi, meaning_pa, meaning_en | The 200 lines of ਅੱਜ ਦਾ ਵਿਚਾਰ |
@@ -1685,6 +1689,10 @@ Logic: read owners/{callerUid}. If missing → 404. Else read profiles/{profileI
 | 404    | error NO_PROFILE, message No profile found |
 | 401    | error UNAUTHENTICATED                      |
 
+#### 01-accounts §13.11 DELETE /api/v1/profile — delete my own profile (2026-12-12)
+
+Auth: the caller's ID token. Removes everything `deleteProfile` removes (the admin's Delete, `11-admin.md` 4.4), keeps the counts, and writes the audit `DELETE_OWN_PROFILE` by `self:<uid>`. `200 { result: "PROFILE_DELETED" }`; `404 NO_PROFILE` when the install has none.
+
 #### 01-accounts §6.2 POST /api/v1/profile — create profile (Req 2, 3, 8)
 
 Request: { "name": "...", "email": "...", "phone": "9876543210" \| "" \| null, "cityId": "..." }
@@ -2077,7 +2085,7 @@ profile** and answer `404 NO_PROFILE` without one; the app sends nothing then
 
 | Method and path | Body | Does |
 |---|---|---|
-| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted, audio } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile); `audio` is `{ version, url, size, sha256, seconds, captions }` or null for the bundled recording (§5.14a), `captions` being `{ rev, url, size, sha256 }` or null (`23-live-captions.md` LC11). Called at app start, once a session, as well as by a live page (`21-live-audio.md` LA6) |
+| `GET /live` | — | `{ builtAt, groups: [ { id, listening, cities, cityIds, members, minutesToday, minutesMonth, joins, memberRows, joined, myMinutesMonth, youCounted, audio } ] }`, the three groups in order from the snapshot (§5.14); `joined` and `myMinutesMonth` are the caller's (false and null without a profile); `audio` is `{ version, url, size, sha256, seconds, captions, apple }` or null for the bundled recording (§5.14a), `captions` being `{ rev, url, size, sha256 }` or null (`23-live-captions.md` LC11). `apple` is the AAC copy for iPhones, `{ url, size, sha256 }` or null (`21-live-audio.md` LA17). Called at app start, once a session, as well as by a live page (`21-live-audio.md` LA6) |
 | `POST /live/{id}/join` | — | Idempotent. Creates the member and puts the join at the head of the feed. `{ result: "JOINED" }` |
 | `POST /live/{id}/leave` | — | Deletes the member. `{ result: "LEFT" }` |
 | `POST /live/{id}/listen` | — | The listening mark, every five minutes while the page plays. `{ result: "COUNTED" \| "TOO_SOON", nextInSeconds: 300 }` |

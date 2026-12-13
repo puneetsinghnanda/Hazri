@@ -32,6 +32,11 @@ class ProfileApi {
   Future<Profile> update({String? name, String? cityId, String? cityName}) async =>
       _profile(await _api.patch('/profile', {'name': ?name, 'cityId': ?cityId, 'cityName': ?cityName}));
 
+  /// §13.11: deletes this install's profile and everything held about it.
+  Future<void> delete() async {
+    await _api.delete('/profile');
+  }
+
   /// §6.3. Returns the cooldown in seconds.
   Future<int> sendVerification() async =>
       _cooldown(await _api.post('/profile/verification-email'));

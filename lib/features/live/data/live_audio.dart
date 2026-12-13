@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../core/backend/api_client.dart';
 import '../../../core/backend/api_exception.dart';
+import '../../../core/platform/host_platform.dart';
 import '../../../core/settings/settings_controller.dart';
 import '../../audio/data/recitation_downloads.dart' show AccumulatorSink;
 import '../../profile/data/profile_controller.dart';
@@ -209,7 +210,8 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
       final g = groups[def.id];
       if (g == null || !g.audioKnown) continue;
       try {
-        final want = g.audio;
+        // LA17: an iPhone takes the AAC copy, or keeps the bundled loop.
+        final want = g.audio?.forHost(ref.read(hostPlatformProvider));
         final have = state[def.id];
         if (want == null) {
           if (have != null) await _save({...state}..remove(def.id));
@@ -268,7 +270,8 @@ class LiveAudioStore extends Notifier<Map<String, KeptLiveAudio>> {
   /// Fetches [a] to a `.part`, checks its size and SHA-256 (LA9), and only
   /// then gives it its name. Null when it could not be had.
   Future<KeptLiveAudio?> _download(String groupId, LiveAudioInfo a) async {
-    final path = await _fetch(a.url, a.size, a.sha256, '$groupId-${a.version}.ogg', what: '$groupId v${a.version}');
+    final name = playablePath('$groupId-${a.version}.ogg', ref.read(hostPlatformProvider));
+    final path = await _fetch(a.url, a.size, a.sha256, name, what: '$groupId v${a.version}');
     return path == null ? null : KeptLiveAudio(version: a.version, path: path, length: a.length);
   }
 

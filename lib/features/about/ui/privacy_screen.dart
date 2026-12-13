@@ -10,6 +10,7 @@ import '../../../core/theme/icon_data.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../audio/data/notification_access.dart';
+import '../../profile/data/profile_controller.dart';
 import '../../settings/ui/screen_scaffold.dart';
 
 /// Design 35, as PRD §8.3 words it: what stays on the phone, what a profile
@@ -23,6 +24,7 @@ class PrivacyScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final l = L.of(context);
+    final hasProfile = ref.watch(profileProvider) != null;
 
     return HazriScreen(
       title: l.privacyDataTitle,
@@ -82,23 +84,33 @@ class PrivacyScreen extends ConsumerWidget {
           colour: c.card2,
           child: Text(l.privacyGlobe, style: HazriText.bodySmall.copyWith(color: c.ink2)),
         ),
-        // 01-accounts §12 (2026-10-30): Google Play wants a way to ask for the
-        // account's deletion from inside the app. Until the app can delete it
-        // itself, the row opens the website's request page.
+        // 01-accounts §13.11 (2026-12-12): with a profile, it is deleted here,
+        // in the app, as App Store guideline 5.1.1(v) and Google Play ask.
+        // Without one there is nothing on the server to delete, and the row
+        // still opens the website's request page (§12, 2026-10-30).
         SettingsSection(title: l.privacyAccountTitle, children: [
-          SettingsRow(
-            title: l.privacyDelete,
-            subtitle: l.privacyDeleteHow,
-            danger: true,
-            trailing: AppIcon(HazriIconData.chevronRight, size: 18, color: c.muted),
-            onTap: () async {
-              final messenger = ScaffoldMessenger.of(context);
-              final opened = await ref.read(systemSettingsProvider).openUrl(kDeleteAccountUrl);
-              if (!opened) {
-                messenger.showSnackBar(SnackBar(content: Text(l.privacyDeleteNoBrowser)));
-              }
-            },
-          ),
+          if (hasProfile)
+            SettingsRow(
+              title: l.privacyDelete,
+              subtitle: l.privacyDeleteSub,
+              danger: true,
+              trailing: AppIcon(HazriIconData.chevronRight, size: 18, color: c.muted),
+              onTap: () => deleteMyProfile(context, ref),
+            )
+          else
+            SettingsRow(
+              title: l.privacyDelete,
+              subtitle: l.privacyDeleteHow,
+              danger: true,
+              trailing: AppIcon(HazriIconData.chevronRight, size: 18, color: c.muted),
+              onTap: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                final opened = await ref.read(systemSettingsProvider).openUrl(kDeleteAccountUrl);
+                if (!opened) {
+                  messenger.showSnackBar(SnackBar(content: Text(l.privacyDeleteNoBrowser)));
+                }
+              },
+            ),
         ]),
       ],
     );
@@ -159,5 +171,36 @@ class _Section extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// §13.11: asks once, then deletes the profile on the server and on the
+/// phone. With no connection it says so and changes nothing (CLAUDE.md
+/// rule 8 allows that: it is not the app's fault and Retry is the person's).
+Future<void> deleteMyProfile(BuildContext context, WidgetRef ref) async {
+  final l = L.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.privacyDelete),
+      content: Text(l.privacyDeleteConfirm),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(l.actionCancel)),
+        TextButton(
+          key: const Key('privacy-delete-confirm'),
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(l.privacyDeleteDo),
+        ),
+      ],
+    ),
+  );
+  if (yes != true) return;
+  try {
+    await ref.read(profileControllerProvider.notifier).deleteMine();
+    messenger.showSnackBar(SnackBar(content: Text(l.privacyDeleted)));
+  } on Object catch (e) {
+    debugPrint('Hazri: profile not deleted ($e)');
+    messenger.showSnackBar(SnackBar(content: Text(l.sangatOffline)));
   }
 }

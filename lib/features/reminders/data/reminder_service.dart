@@ -8,12 +8,50 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/platform/host_platform.dart';
 import '../domain/reminder_plan.dart';
 
 /// Set during bootstrap in `main.dart`.
 final reminderServiceProvider = Provider<ReminderService>(
   (ref) => throw UnimplementedError('ReminderService must be overridden at startup'),
 );
+
+/// Android's small icon, and on an iPhone no permission asked at start-up:
+/// Hazri asks for it itself, at app start, as on Android (02-notifications).
+const _initSettings = InitializationSettings(
+  // A plain white drawable: the launcher icon is adaptive, which is not a
+  // valid status-bar icon on every Android version.
+  android: AndroidInitializationSettings('@drawable/ic_notification'),
+  iOS: DarwinInitializationSettings(
+    requestAlertPermission: false,
+    requestBadgePermission: false,
+    requestSoundPermission: false,
+  ),
+);
+
+/// How an iPhone shows a Hazri notification: as a banner with its sound,
+/// also while Hazri is open, grouped by kind as Android's channels are.
+DarwinNotificationDetails _darwin(String? group) => DarwinNotificationDetails(
+      presentAlert: true,
+      presentBanner: true,
+      presentList: true,
+      presentSound: true,
+      threadIdentifier: group,
+    );
+
+/// The reminders an iPhone is given out of a plan (02-notifications, iOS
+/// 2026-12-12): iOS keeps at most 64 pending and has no way to arm the next
+/// as one fires, so it is handed the nearest [ReminderPlanner.maxPending]
+/// still to come, which leaves room for a snooze and the diagnostics test.
+/// Every write and every app start plans again, so the window moves on.
+List<Map<String, Object?>> appleWindow(List<Map<String, Object?>> reminders, DateTime now,
+    {int max = ReminderPlanner.maxPending}) {
+  final due = [
+    for (final r in reminders)
+      if ((r['at']! as int) > now.millisecondsSinceEpoch) r,
+  ]..sort((a, b) => (a['at']! as int).compareTo(b['at']! as int));
+  return due.length > max ? due.sublist(0, max) : due;
+}
 
 /// What a notification asks the app to open when tapped.
 typedef ReminderTapHandler = void Function(String route);
@@ -110,9 +148,7 @@ Future<void> onNotificationActionInBackground(NotificationResponse response) asy
   if (response.actionId != 'snooze' || response.payload == null) return;
   final p = NotificationPayload.decode(response.payload!);
   final plugin = FlutterLocalNotificationsPlugin();
-  await plugin.initialize(
-    const InitializationSettings(android: AndroidInitializationSettings('@drawable/ic_notification')),
-  );
+  await plugin.initialize(_initSettings);
   tzdata.initializeTimeZones();
   try {
     tz.setLocalLocation(tz.getLocation(await FlutterTimezone.getLocalTimezone()));
@@ -155,10 +191,17 @@ Future<void> onNotificationActionInBackground(NotificationResponse response) asy
 /// Wraps the local-notification plugin: permissions, channels and the rolling
 /// schedule.
 class ReminderService {
-  ReminderService([FlutterLocalNotificationsPlugin? plugin])
-      : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
+  ReminderService([FlutterLocalNotificationsPlugin? plugin, HostPlatform? host])
+      : _plugin = plugin ?? FlutterLocalNotificationsPlugin(),
+        _host = host ?? HostPlatform.current;
 
   final FlutterLocalNotificationsPlugin _plugin;
+
+  /// On an iPhone there is no `Reminders.kt`: reminders are scheduled with
+  /// the plugin, which on iOS is Apple's own UNUserNotificationCenter and
+  /// arrives as reliably as an alarm does on Android (iOS 2026-12-12).
+  final HostPlatform _host;
+  bool get _apple => _host.isApple;
   bool _ready = false;
 
   /// Set by the router so a notification tap can navigate.
@@ -182,26 +225,25 @@ class ReminderService {
     }
 
     await _plugin.initialize(
-      const InitializationSettings(
-        // A plain white drawable: the launcher icon is adaptive, which is not
-        // a valid status-bar icon on every Android version.
-        android: AndroidInitializationSettings('@drawable/ic_notification'),
-      ),
+      _initSettings,
       onDidReceiveNotificationResponse: _handleResponse,
       onDidReceiveBackgroundNotificationResponse: onNotificationActionInBackground,
     );
 
-    // DP7: Hazri's own reminders answer taps through its own channel.
-    _native.setMethodCallHandler((call) async {
-      if (call.method == 'tap') _handleNativeTap(call.arguments);
-      return null;
-    });
-    try {
-      _handleNativeTap(await _native.invokeMethod<Object?>('takeLaunchTap'));
-    } on PlatformException catch (e) {
-      debugPrint('Hazri: no launch tap ($e)');
-    } on MissingPluginException {
-      // Tests and non-Android.
+    // DP7: Hazri's own reminders answer taps through its own channel. On an
+    // iPhone the plugin's own launch details and responses carry them.
+    if (!_apple) {
+      _native.setMethodCallHandler((call) async {
+        if (call.method == 'tap') _handleNativeTap(call.arguments);
+        return null;
+      });
+      try {
+        _handleNativeTap(await _native.invokeMethod<Object?>('takeLaunchTap'));
+      } on PlatformException catch (e) {
+        debugPrint('Hazri: no launch tap ($e)');
+      } on MissingPluginException {
+        // Tests and non-Android.
+      }
     }
 
     final launch = await _plugin.getNotificationAppLaunchDetails();
@@ -253,12 +295,19 @@ class ReminderService {
   AndroidFlutterLocalNotificationsPlugin? get _android =>
       _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
-  /// POST_NOTIFICATIONS on Android 13+.
-  Future<bool> requestNotificationPermission() async =>
-      await _android?.requestNotificationsPermission() ?? true;
+  IOSFlutterLocalNotificationsPlugin? get _ios =>
+      _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
 
-  Future<bool> notificationsAllowed() async =>
-      await _android?.areNotificationsEnabled() ?? true;
+  /// POST_NOTIFICATIONS on Android 13+; on an iPhone, Apple's own prompt.
+  Future<bool> requestNotificationPermission() async {
+    if (_apple) return await _ios?.requestPermissions(alert: true, badge: false, sound: true) ?? false;
+    return await _android?.requestNotificationsPermission() ?? true;
+  }
+
+  Future<bool> notificationsAllowed() async {
+    if (_apple) return (await _ios?.checkPermissions())?.isEnabled ?? false;
+    return await _android?.areNotificationsEnabled() ?? true;
+  }
 
   /// SCHEDULE_EXACT_ALARM, which Android 12+ denies by default. Never asked
   /// for (DP2); read for the note and the diagnostics.
@@ -292,9 +341,12 @@ class ReminderService {
           AndroidNotificationChannel(e.key.androidChannelId, e.value, importance: _importance));
     }
     // DP7: whatever the plugin still holds from earlier builds is cancelled;
-    // its scheduled path never showed a reminder on the owner's phone.
-    for (final p in await _plugin.pendingNotificationRequests()) {
-      await _plugin.cancel(p.id);
+    // its scheduled path never showed a reminder on the owner's phone. On an
+    // iPhone the plugin is the scheduler, so it keeps what it holds.
+    if (!_apple) {
+      for (final p in await _plugin.pendingNotificationRequests()) {
+        await _plugin.cancel(p.id);
+      }
     }
     // A pending planned id that is not planned again is cancelled; one that
     // is planned again is replaced under the same id. Only pending ones:
@@ -342,6 +394,7 @@ class ReminderService {
             ),
         ],
       ),
+      iOS: _darwin(n.kind.androidChannelId),
     );
   }
 
@@ -358,6 +411,7 @@ class ReminderService {
   static const _native = MethodChannel('app.hazri/reminders');
 
   Future<void> _nativeCall(String method, Map<String, Object?> args) async {
+    if (_apple) return _appleCall(method, args);
     try {
       await _native.invokeMethod<void>(method, args);
     } on PlatformException catch (e) {
@@ -368,6 +422,17 @@ class ReminderService {
   }
 
   Future<List<({int id, DateTime at})>> _nativePending() async {
+    if (_apple) {
+      try {
+        return [
+          for (final p in await _plugin.pendingNotificationRequests())
+            (id: p.id, at: DateTime.fromMillisecondsSinceEpoch(0)),
+        ];
+      } on Object catch (e) {
+        debugPrint('Hazri: no pending reminders on iOS ($e)');
+        return const [];
+      }
+    }
     try {
       final list = await _native.invokeListMethod<Map<Object?, Object?>>('pending') ?? const [];
       return [
@@ -379,6 +444,41 @@ class ReminderService {
     } on MissingPluginException {
       return const [];
     }
+  }
+
+  /// The iPhone's side of Hazri's scheduler: the same calls `Reminders.kt`
+  /// answers on Android, done with the plugin.
+  Future<void> _appleCall(String method, Map<String, Object?> args) async {
+    try {
+      switch (method) {
+        case 'cancel' || 'dismiss':
+          await _plugin.cancel(args['id']! as int);
+        case 'schedule':
+          await _appleSchedule(args);
+        case 'scheduleAll':
+          final all = [for (final r in args['reminders']! as List<Object?>) (r! as Map).cast<String, Object?>()];
+          for (final r in appleWindow(all, DateTime.now())) {
+            await _appleSchedule(r);
+          }
+      }
+    } on Object catch (e) {
+      debugPrint('Hazri: reminders.$method failed on iOS ($e)');
+    }
+  }
+
+  Future<void> _appleSchedule(Map<String, Object?> r) async {
+    final at = tz.TZDateTime.fromMillisecondsSinceEpoch(tz.local, r['at']! as int);
+    if (!at.isAfter(tz.TZDateTime.now(tz.local))) return;
+    await _plugin.zonedSchedule(
+      r['id']! as int,
+      r['title'] as String?,
+      r['body'] as String?,
+      at,
+      NotificationDetails(iOS: _darwin(r['channelId'] as String?)),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      payload: r['payload'] as String?,
+    );
   }
 
   /// What Hazri's scheduler stores for one reminder: everything the native
@@ -429,6 +529,7 @@ class ReminderService {
       NotificationDetails(
         android: AndroidNotificationDetails(channelId ?? NotificationKind.sangat.androidChannelId, channelName,
             importance: _importance, priority: _priority, category: AndroidNotificationCategory.social),
+        iOS: _darwin(channelId ?? NotificationKind.sangat.androidChannelId),
       ),
       payload: NotificationPayload(route: route ?? '/sangat').encode(),
     );

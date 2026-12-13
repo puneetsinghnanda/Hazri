@@ -48,7 +48,7 @@ CITIES_OUT = os.path.join(ROOT, "functions", "src", "cities.json")
 # The order Today's row and the library show them in (owner, 2026-10-25).
 SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier", "the-shield-of-ardaas", "the-two-pots-of-sweets"]
 
-CONTENT_VERSION = 15
+CONTENT_VERSION = 16
 
 # Must match ContentDb.schemaVersion in lib/core/db/content_db.dart.
 DRIFT_SCHEMA_VERSION = 1
@@ -98,9 +98,11 @@ CREATE TABLE voice(id TEXT PRIMARY KEY, name TEXT, credit_en TEXT, credit_pa TEX
 CREATE TABLE audio_track(
   id TEXT PRIMARY KEY, bani_version_id TEXT NOT NULL, voice_id TEXT,
   pack TEXT NOT NULL, file TEXT NOT NULL, duration_ms INTEGER, bytes INTEGER,
-  sha256 TEXT);
+  sha256 TEXT, apple_bytes INTEGER, apple_sha256 TEXT);
 -- pack: 'bundled' (in the APK under assets/audio/) or 'download' (fetched
 -- once from <kSiteBase>/audio/<file> and checked against sha256, PRD §8).
+-- apple_*: a downloaded recitation's AAC copy for the iPhone, the same name
+-- with .m4a (tools/ios/build_apple_audio.py; content version 16).
 
 CREATE TABLE timing(audio_track_id TEXT PRIMARY KEY, json TEXT NOT NULL);
 
@@ -581,11 +583,16 @@ def build_audio(con: sqlite3.Connection, report: dict) -> None:
             timing_json = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
         track_id = f"{slug}_sgpc"
+        # The iPhone's copy of a downloaded one (tools/ios/build_apple_audio.py).
+        apple = audio[:-4] + ".m4a"
+        has_apple = downloaded and os.path.exists(apple)
         con.execute(
-            "INSERT INTO audio_track(id,bani_version_id,voice_id,pack,file,duration_ms,bytes,sha256) "
-            "VALUES(?,?,?,?,?,?,?,?)",
+            "INSERT INTO audio_track(id,bani_version_id,voice_id,pack,file,duration_ms,bytes,sha256,"
+            "apple_bytes,apple_sha256) VALUES(?,?,?,?,?,?,?,?,?,?)",
             (track_id, version_id, None, "download" if downloaded else "bundled", f"{slug}.ogg",
-             duration_ms, os.path.getsize(audio), sha256_of(audio) if downloaded else None),
+             duration_ms, os.path.getsize(audio), sha256_of(audio) if downloaded else None,
+             os.path.getsize(apple) if has_apple else None,
+             sha256_of(apple) if has_apple else None),
         )
         if timing_json:
             con.execute("INSERT INTO timing(audio_track_id,json) VALUES(?,?)",

@@ -150,6 +150,13 @@ class AudioTracks extends Table {
   /// file's SHA-256, checked before it is kept (PRD §8, 2026-11-19).
   TextColumn get sha256 => text().nullable()();
 
+  /// The iPhone's copy of a downloaded recitation (AAC in `.m4a`, the same
+  /// name with that extension): its size and SHA-256, as [bytes] and
+  /// [sha256] are the Ogg's (content version 16, iOS 2026-12-12). Null for
+  /// a bundled one, whose AAC copy ships inside the iPhone build.
+  IntColumn get appleBytes => integer().named('apple_bytes').nullable()();
+  TextColumn get appleSha256 => text().named('apple_sha256').nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -355,7 +362,7 @@ class ContentDb extends _$ContentDb {
   /// CONTENT_VERSION in tools/content_pipeline/build_content_db.py, or a phone
   /// that already has the app keeps its old copy and never sees new content
   /// (content_db_test holds the two together).
-  static const int expectedVersion = 15;
+  static const int expectedVersion = 16;
 
   /// Copies `assets/content/content.db` into app storage if it is missing or
   /// out of date, and returns the opened database.

@@ -130,6 +130,13 @@ Since 2026-12-08 an uploaded recording can carry captions: `23-live-captions.md`
   (`firebasestorage.googleapis.com`), sending nothing but the request; and
   **with a profile**, which recording it downloaded (the group and the version).
 
+- **LA17. An AAC copy for iPhones** (2026-12-12). iOS cannot play Ogg, so
+  `liveAudioConvert` also writes `live/<group>/<version>.m4a` (AAC 64k, mono,
+  48 kHz, the same length as the loop) and the DTO carries `apple: {url,
+  size, sha256}`. An iPhone downloads only that copy, checked the same way;
+  with none it plays its bundled `.m4a` loop. A failed AAC encode only logs;
+  the Ogg version still publishes. Old versions' copies go with them.
+
 ## 3. Scenarios
 
 - **New upload reaches a phone.** Given version 2 of Mool Mantar is published,

@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["APPLE_TEAM_ID.app.hazri"],
+        "components": [{ "/": "/*", "comment": "Every path, as AndroidManifest.xml's App Link filter claims every path on these hosts" }]
+      }
+    ]
+  }
+}

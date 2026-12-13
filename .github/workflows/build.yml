@@ -52,6 +52,11 @@ on:
       - 'public/.well-known/**'
       # Read by test/android/manifest_test.dart.
       - 'functions/src/notifications/messenger.ts'
+      # Read by test/ios/ (the iPhone project, its AAC recordings and
+      # Sukhmani Sahib's iPhone download, iOS 2026-12-12).
+      - 'ios/**'
+      - 'codemagic.yaml'
+      - 'public/audio/**'
   pull_request:
     paths:
       - 'lib/**'
@@ -75,6 +80,11 @@ on:
       - 'public/.well-known/**'
       # Read by test/android/manifest_test.dart.
       - 'functions/src/notifications/messenger.ts'
+      # Read by test/ios/ (the iPhone project, its AAC recordings and
+      # Sukhmani Sahib's iPhone download, iOS 2026-12-12).
+      - 'ios/**'
+      - 'codemagic.yaml'
+      - 'public/audio/**'
   workflow_dispatch:
 
 # Only the newest push to a branch needs building. Without this every push

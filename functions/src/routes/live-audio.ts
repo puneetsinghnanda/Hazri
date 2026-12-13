@@ -254,6 +254,7 @@ export function liveAudioRouter(deps: Deps): Router {
         throw new ApiError(409, 'NOT_A_DRAFT', 'Only a version that was never published can be deleted');
       }
       if (doc.path) await store.remove(doc.path);
+      if (doc.applePath) await store.remove(doc.applePath);
       await store.remove(uploadPath(groupId, n));
       await ref.delete();
       await audit(db, by(res), 'liveAudio.delete', `${groupId}/${n}`, { fileName: doc.fileName }, null);

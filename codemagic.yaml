@@ -1,0 +1,87 @@
+# The iPhone build (iOS, 2026-12-12; docs/ios-release.md).
+#
+# One code base: this builds the same Flutter app as .github/workflows/build.yml
+# builds for Android, on Codemagic's macOS machines, signs it through an App
+# Store Connect API key (no Mac and no Keychain needed) and uploads it to
+# TestFlight. Android's build never reads this file, and this build changes
+# nothing Android ships.
+#
+# Started by hand in Codemagic (Start new build -> ios-testflight), so the
+# free 500 macOS minutes a month are spent only on a build somebody asked for.
+#
+# Needs, once, in Codemagic (docs/ios-release.md has the steps):
+#   - Team settings -> Integrations -> Developer Portal: an App Store Connect
+#     API key named "Hazri App Store Connect".
+#   - Environment variable group "hazri_ios" with
+#       GOOGLE_SERVICE_INFO_PLIST  the iOS app's GoogleService-Info.plist,
+#                                  base64 (only if it is not committed)
+#       APP_STORE_APPLE_ID         the app's numeric Apple ID, from App Store
+#                                  Connect -> App Information (optional: with it
+#                                  the build number follows TestFlight's)
+workflows:
+  ios-testflight:
+    name: iOS to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Hazri App Store Connect
+    environment:
+      groups:
+        - hazri_ios
+      flutter: 3.47.4 # .github/workflows/build.yml FLUTTER_VERSION
+      xcode: latest # Apple requires Xcode 26 or later since 28 April 2026
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.hazri
+    scripts:
+      - name: Firebase config for iOS
+        script: |
+          PLIST=ios/Runner/GoogleService-Info.plist
+          if [ ! -f "$PLIST" ] && [ -n "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > "$PLIST"
+          fi
+          if [ ! -f "$PLIST" ]; then
+            echo "ios/Runner/GoogleService-Info.plist is missing: download it from the Firebase console (Project settings -> Your apps -> the iOS app app.hazri) and commit it, or set GOOGLE_SERVICE_INFO_PLIST."
+            exit 1
+          fi
+          /usr/libexec/PlistBuddy -c "Print :BUNDLE_ID" "$PLIST" | grep -qx "app.hazri" \
+            || { echo "GoogleService-Info.plist is not for app.hazri"; exit 1; }
+      - name: The iPhone's recordings (AAC in place of Ogg)
+        script: |
+          # iOS cannot play Ogg. tools/ios/build_apple_audio.py made an AAC copy
+          # of every bundled recording under ios/audio/assets/; it replaces
+          # the Ogg in this build only, under the same name with .m4a, which
+          # is the path lib/core/platform/host_platform.dart playablePath asks for.
+          for d in audio live; do
+            for ogg in assets/$d/*.ogg; do
+              m4a="ios/audio/assets/$d/$(basename "${ogg%.ogg}").m4a"
+              [ -f "$m4a" ] || { echo "No iPhone copy of $ogg: run python3 tools/ios/build_apple_audio.py"; exit 1; }
+            done
+          done
+          cp -R ios/audio/assets/. assets/
+          rm -f assets/audio/*.ogg assets/live/*.ogg
+          ls -la assets/audio assets/live
+      - name: Packages
+        script: flutter pub get --enforce-lockfile
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build the IPA
+        script: |
+          if [ -n "$APP_STORE_APPLE_ID" ]; then
+            LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+            NEXT=$((LATEST + 1))
+          else
+            NEXT=$BUILD_NUMBER
+          fi
+          echo "Build number $NEXT"
+          flutter build ipa --release --build-number="$NEXT" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

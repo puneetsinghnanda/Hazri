@@ -26,6 +26,8 @@ import {
   validateProfileInput,
 } from '../validation';
 import { noteCityUse } from '../presence/city-use';
+import { deleteProfile } from '../profile/delete';
+import { audit } from './admin';
 
 export const COOLDOWN = EMAIL_COOLDOWN_SECONDS;
 
@@ -103,6 +105,25 @@ export function profileRouter(deps: Deps): Router {
         throw Errors.noProfile();
       }
       res.status(200).json({ profile: profileDto(snap.data() as ProfileDoc) });
+    }),
+  );
+
+  // §13.11 DELETE /profile (iOS, 2026-12-12; App Store guideline 5.1.1(v),
+  // Google Play's account deletion policy): the person deletes their own
+  // profile from inside the app. The same deletion the admin's Delete runs
+  // (11-admin 4.4): everything held about the profile goes, what was counted
+  // into a total stays, because it holds no name. Only the install that owns
+  // the profile can delete it; a second call answers NO_PROFILE.
+  r.delete(
+    '/api/v1/profile',
+    h(async (_req, res) => {
+      const uid = callerUid(res);
+      const owned = await requireProfile(db, uid);
+      const report = await deleteProfile(db, owned.ref.id);
+      if (!report) throw Errors.noProfile();
+      await audit(db, `self:${uid}`, 'DELETE_OWN_PROFILE', `profiles/${owned.ref.id}`, null, { removed: report.removed });
+      logger.info('profile: deleted by its owner', { profileId: owned.ref.id });
+      res.status(200).json({ result: 'PROFILE_DELETED' });
     }),
   );
 

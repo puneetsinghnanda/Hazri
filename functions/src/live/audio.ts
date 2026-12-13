@@ -73,6 +73,8 @@ export function bucketStore(bucket: {
 
 export const uploadPath = (groupId: string, version: number) => `live-uploads/${groupId}/${version}`;
 export const loopPath = (groupId: string, version: number) => `live/${groupId}/${version}.ogg`;
+/** LA17: the same loop as AAC, for the iPhone, which cannot play Ogg. */
+export const appleLoopPath = (groupId: string, version: number) => `live/${groupId}/${version}.m4a`;
 
 /** An MP3 (an ID3 tag or a frame sync) or a WAV (RIFF ... WAVE), by its first bytes. */
 export function looksLikeAudio(b: Buffer): boolean {
@@ -147,7 +149,25 @@ export interface Converted {
   bytes: Buffer;
   seconds: number;
   sha256: string;
+  /** LA17: the loop as AAC for the iPhone, or null when that encode failed
+   * (Android phones are not held back for it; iPhones keep the bundled loop). */
+  apple: { bytes: Buffer; sha256: string } | null;
 }
+
+/**
+ * LA17: the finished Ogg loop to mono AAC-LC, 64 kbps, 48 kHz, in MP4, as
+ * `tools/ios/build_apple_audio.py` makes the bundled ones. The MP4 muxer
+ * writes an edit list over the encoder's priming, so the iPhone's copy is as
+ * long as the Ogg to the sample and loops at the same seam.
+ */
+export async function makeAppleCopy(ffmpeg: string, ogg: string, output: string): Promise<void> {
+  await run(ffmpeg, [
+    '-v', 'error', '-y', '-i', ogg, '-map', '0:a:0', '-ac', '1', '-ar', String(RATE),
+    '-c:a', 'aac', '-b:a', '64k', '-map_metadata', '-1', '-movflags', '+faststart', '-f', 'mp4', output,
+  ]);
+}
+
+const sha256Of = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 
 /** The upload to its loop, or why not (LA13). */
 export async function convertUpload(ffmpeg: string, upload: Buffer): Promise<Converted | Failure> {
@@ -175,7 +195,16 @@ export async function convertUpload(ffmpeg: string, upload: Buffer): Promise<Con
     const bytes = await fs.readFile(output);
     const seconds = oggOpusSeconds(bytes);
     if (!Number.isFinite(seconds) || seconds < MIN_SECONDS - FADE_SECONDS) return 'UNREADABLE';
-    return { bytes, seconds: Math.round(seconds * 1000) / 1000, sha256: createHash('sha256').update(bytes).digest('hex') };
+    let apple: Converted['apple'] = null;
+    try {
+      const m4a = join(dir, 'out.m4a');
+      await makeAppleCopy(ffmpeg, output, m4a);
+      const a = await fs.readFile(m4a);
+      if (a.length > 0) apple = { bytes: a, sha256: sha256Of(a) };
+    } catch (e) {
+      logger.warn('live audio: no AAC copy for iPhones', { error: String(e).slice(0, 500) });
+    }
+    return { bytes, seconds: Math.round(seconds * 1000) / 1000, sha256: sha256Of(bytes), apple };
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
@@ -197,6 +226,11 @@ export interface VersionDoc {
   publishedAt?: Timestamp | null;
   retiredAt?: Timestamp | null;
   fileDeleted?: boolean;
+  /** LA17: the iPhone's AAC copy, when one was made. */
+  applePath?: string | null;
+  appleUrl?: string | null;
+  appleSize?: number | null;
+  appleSha256?: string | null;
   /** 23-live-captions LC9: the captions as last saved, not yet on phones
    * while `captionsDirty`. */
   captions?: CaptionsDraft | null;
@@ -232,6 +266,14 @@ export async function runLiveAudioConvert(db: Firestore, store: AudioStore, ffmp
   } else {
     const path = loopPath(groupId, version);
     await store.put(path, out.bytes, 'audio/ogg');
+    let apple: Pick<VersionDoc, 'applePath' | 'appleUrl' | 'appleSize' | 'appleSha256'> = {
+      applePath: null, appleUrl: null, appleSize: null, appleSha256: null,
+    };
+    if (out.apple) {
+      const ap = appleLoopPath(groupId, version);
+      await store.put(ap, out.apple.bytes, 'audio/mp4');
+      apple = { applePath: ap, appleUrl: store.url(ap), appleSize: out.apple.bytes.length, appleSha256: out.apple.sha256 };
+    }
     await ref.update({
       state: 'draft',
       failure: null,
@@ -240,6 +282,7 @@ export async function runLiveAudioConvert(db: Firestore, store: AudioStore, ffmp
       size: out.bytes.length,
       sha256: out.sha256,
       seconds: out.seconds,
+      ...apple,
     });
   }
   await store.remove(uploadPath(groupId, version));
@@ -254,6 +297,9 @@ export interface LiveAudioDto {
   seconds: number;
   /** 23-live-captions LC11: the caption file, or null for none. */
   captions: CaptionsDto | null;
+  /** LA17: the iPhone's AAC copy, or null for none (an iPhone then keeps
+   * the bundled loop). */
+  apple: { url: string; size: number; sha256: string } | null;
 }
 
 export function audioDtoOf(v: VersionDoc): LiveAudioDto | null {
@@ -265,6 +311,7 @@ export function audioDtoOf(v: VersionDoc): LiveAudioDto | null {
     sha256: v.sha256,
     seconds: v.seconds,
     captions: captionsDtoOf(v.captionsFile),
+    apple: v.appleUrl && v.appleSize && v.appleSha256 ? { url: v.appleUrl, size: v.appleSize, sha256: v.appleSha256 } : null,
   };
 }
 
@@ -277,7 +324,8 @@ export async function deleteOldFiles(db: Firestore, store: AudioStore, groupId: 
     const v = d.data() as VersionDoc;
     if (v.fileDeleted || !v.retiredAt || v.retiredAt.toMillis() > cutoff.toMillis()) continue;
     if (v.path) await store.remove(v.path);
+    if (v.applePath) await store.remove(v.applePath);
     if (v.captionsFile?.path) await store.remove(v.captionsFile.path);
-    await d.ref.update({ fileDeleted: true, url: null });
+    await d.ref.update({ fileDeleted: true, url: null, appleUrl: null });
   }
 }

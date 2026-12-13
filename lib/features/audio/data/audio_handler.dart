@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../core/platform/host_platform.dart';
 import '../domain/paath_player.dart';
 
 export '../domain/paath_player.dart' show PaathTrack;
@@ -326,9 +327,12 @@ class HazriAudioHandler extends BaseAudioHandler
   }
 
   /// A bundled asset, or a downloaded recitation kept on the phone (an
-  /// absolute path, `recitation_downloads.dart`).
-  static AudioSource _source(String path) =>
-      path.startsWith('/') ? AudioSource.file(path) : AudioSource.asset(path);
+  /// absolute path, `recitation_downloads.dart`). On an iPhone a bundled
+  /// Ogg is played from its AAC copy (`playablePath`); a downloaded file is
+  /// already the iPhone's, because its row was (`AudioTrackForHost`).
+  static AudioSource _source(String path) => path.startsWith('/')
+      ? AudioSource.file(path)
+      : AudioSource.asset(playablePath(path, HostPlatform.current));
 
   /// Starts playback and returns once it has started. just_audio's own
   /// `play()` completes only when playback stops, so awaiting it held every

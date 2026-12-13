@@ -12,6 +12,7 @@ import 'core/db/content_db.dart';
 import 'core/db/content_repository.dart';
 import 'core/db/user_db.dart';
 import 'core/db/user_repository.dart';
+import 'core/platform/host_platform.dart';
 import 'core/settings/settings_controller.dart';
 import 'features/audio/data/audio_controller.dart';
 import 'features/audio/data/audio_handler.dart';
@@ -47,9 +48,11 @@ Future<void> main() async {
   await crashReporter.setEnabled(prefs.getBool(SettingsController.kCrashReports) ?? true);
   installCrashHandlers(crashReporter);
 
-  // The weekly backup's background entry point (10-backup §8.1).
+  // The weekly backup's background entry point (10-backup §8.1). An iPhone
+  // runs background work only when iOS chooses, so there the backup is the
+  // catch-up at app open alone (BK5; HostPlatform.hasScheduledBackgroundWork).
   var backupScheduler = const NoBackupScheduler() as BackupScheduler;
-  if (backend.isUp) {
+  if (backend.isUp && HostPlatform.current.hasScheduledBackgroundWork) {
     try {
       await Workmanager().initialize(backupCallbackDispatcher);
       backupScheduler = WorkmanagerBackupScheduler();

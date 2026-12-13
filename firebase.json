@@ -65,7 +65,7 @@
       ],
       "headers": [
         {
-          "source": "/audio/**",
+          "source": "/audio/*.ogg",
           "headers": [
             {
               "key": "Cache-Control",
@@ -74,6 +74,19 @@
             {
               "key": "Content-Type",
               "value": "audio/ogg"
+            }
+          ]
+        },
+        {
+          "source": "/audio/*.m4a",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=86400"
+            },
+            {
+              "key": "Content-Type",
+              "value": "audio/mp4"
             }
           ]
         },
@@ -106,6 +119,15 @@
         },
         {
           "source": "/.well-known/assetlinks.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        {
+          "source": "/.well-known/apple-app-site-association",
           "headers": [
             {
               "key": "Content-Type",
