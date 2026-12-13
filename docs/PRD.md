@@ -486,7 +486,9 @@ of paath, 2026-10-19), 19 (Goals), 61. Data: ARCHITECTURE §3.3.*
 
 **Purpose.** A sitting of Naam Simran, and a sense of the sangat sitting
 with you. *Rules: `07-simran.md`. Screens: 88 (at rest), 89 (a sitting
-running), 90 (no profile). Data: ARCHITECTURE §5.5, §6.2.*
+running), 90 (no profile), 123 and 124 (the two counts), 152 (done today,
+with the counter's bar), 150, 151 and 153 (counting Waheguru), 154 (the
+count in the Diary). Data: ARCHITECTURE §5.5, §6.2, §3.6c.*
 
 - **The screen as it ships stays** (owner, 2026-10-07): the serif wordmark,
   the ੴ rule, the verse, the globe, the legend and the controls. Only the
@@ -512,6 +514,15 @@ running), 90 (no profile). Data: ARCHITECTURE §5.5, §6.2.*
   threads join every dot into one web, and a non-dismissible banner under the
   legend offers a profile (NP1–NP3, DR7).
 - **Privacy:** nobody is named; nothing finer than a city is shown or stored.
+- **Done today** (owner, 2026-12-13, option A): once a sitting today marks
+  Simran done, a green Done today chip sits beside a kesri **Sit again**, so
+  another sitting stays in sight (SM1a).
+- **Counting Waheguru** (owner, 2026-12-13): a Count Waheguru bar under the
+  controls pulls up into a sheet: tap anywhere on the pad for each Waheguru,
+  the 108 beads as an arch over today's count, today with all time, Count |
+  Week, Take one back, Vibrate. Kept in `user.db` (`naam_counts`), shown on
+  the Diary's day, and in the weekly backup with a profile; nothing else is
+  sent and there is no sangat total (`07-simran.md` §4.7, NC1-NC14).
 - **Removed:** the Settings simran length, "sitting now" heartbeats and "sat
   today" counts (S-7, S-8).
 
@@ -959,6 +970,27 @@ Designed 2026-12-03 with the owner; **built 2026-12-04**.
   PRD §8 does not change.
 - Captions name each part until the owner gives the words Noor says.
 
+### 4.24 The quiz competition
+
+Designed with the owner 2026-12-08 and 2026-12-09, **built 2026-12-09**,
+merged 2026-12-13 (PR 8). *Rules: `24-quiz-competition.md`. Data:
+ARCHITECTURE §5.13a, §6.7a. Its screens are in the project's files
+(`quiz-competition/v2` to `v8`), not in `design/html/`.*
+
+- **A competition inside the Gurmat Quiz** for a fixed run of IST days, one
+  round a day, the same five questions for everybody, 30 seconds a question,
+  one try, ten points a right answer, ties broken by the time the server
+  measured. The first is the **Sahibzade Shaheedi Quiz**, 21 to 28 December
+  2026, results until 31 December.
+- **Anyone can play; the boards need a profile** (QC4a). Answers open the day
+  after the last round; everybody who plays gets a certificate; the top three
+  get a merit certificate and a prize in kind. No cash.
+- **The owner runs it** from the admin's Competitions page: questions,
+  schedule, reminders, prizes, test mode and the results.
+- **A Play review, twice at most** (owner, 2026-12-13): Play's rating card
+  after the reader's second round and on results day, never tied to points,
+  prizes or the certificate (QC12a, `18-rate-app.md` RA8).
+
 ## 5. Content and audio
 
 Rule 2 of §0.3 governs all of it: nothing Gurbani-related is written,
@@ -1025,6 +1057,8 @@ by `tools/design/check_structure.py`. Appendix A is the full index.
 | 2026-10-08 | Badges | 1C sheet, 2A page, 3B one badge, 4B profile section, 5C menu header | 95–99 |
 | 2026-12-03 | Badges | A badge earned arrives as option F: the medal on a ribbon, "New badge earned!" and falling petals over the sheet of 95 | 148 |
 | 2026-12-03 | Sangat | Noor, a video guide to the Sangat tab, as option B6: once on the first open, then from the "?" | 149 |
+| 2026-12-13 | Simran | Counting Waheguru as option C, a bar that pulls up into a sheet: R2, the arch of 108 over today's count; W2, Count \| Week; L2, today with all time; a down arrow closes it | 150, 151, 153, 154 |
+| 2026-12-13 | Simran | Done today as option A: a Done today chip beside Sit again | 152 |
 | 2026-10-10 | Profile and Sangat | Profile D, identity card and badge shelf (replaces 98); Edit profile C, Today in your city then one card of fields; Sangat C, dashboard tiles with the built-ins as rows; group H, the ring in a navy band, the current goal as a timeline, Sit for the paath | 100–103 |
 
 Screens drawn before their feature file — Goals (19, 47, 42), the Sangat
@@ -1487,6 +1521,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 |---|---|---|---|
 | `87-DiaryStreak` | Diary, the month, with the streak | **new** | Streak option 2, chosen 7 Oct. 09-diary.md D12 |
 | `56-DiaryToday` | Diary, one day | current | The day screen of 04-goals.md 7.5 |
+| `154-DiaryNaam` | Diary, one day, with the Waheguru counted | **new** | The day's count from the Simran tab as one card with its malas (13 Dec). 07-simran NC14 |
 | `57-Diary` | Diary, the month, Phase 2 | superseded | Replaced by 87; grace days are never shown (09-diary.md D8) |
 | `26-Diary` | Nitnem Diary, Phase 1 | superseded | Replaced by 87 |
 
@@ -1537,6 +1572,10 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 |---|---|---|---|
 | `123-SimranCounts` | Simran, at rest, with both counts | **new** | Option C, chosen 9 Nov: live today and here today as two figures. 07-simran.md CT3 |
 | `124-SimranCountsSitting` | Simran, a sitting, with both counts | **new** | Both counts either side of the countdown. 07-simran.md CT3 |
+| `152-SimranDoneToday` | Simran, done today, with the counter | **new** | Option A (13 Dec): a Done today chip beside Sit again; the Count Waheguru bar under them. 07-simran SM1a, NC1 |
+| `150-NaamCount` | Count Waheguru, the sheet | **new** | R2 + L2 (13 Dec): the arch of 108 over today's count, all time as a second figure, Take one back, Count \| Week, a down arrow, Vibrate. 07-simran NC1-NC13 |
+| `151-NaamWeek` | Count Waheguru, the week | **new** | W2: Monday to Sunday, today in kesri, the total, its malas, the best day. NC12 |
+| `153-NaamWeekEmpty` | Count Waheguru, an empty week | **new** | What to do instead when nothing is counted this week. NC12 |
 | `88-Simran` | Simran, at rest | superseded | Replaced by 123 |
 | `89-SimranSitting` | Simran, a sitting running | superseded | Replaced by 124 |
 | `90-SimranNoProfile` | Simran, no profile | **new** | No orange dot, so the threads join every dot into one web; the profile banner under the legend. 07-simran.md NP1-NP3, DR7 |
@@ -1642,7 +1681,7 @@ Generated from `design/canvas.html`. **Only *new* and *current* screens are the 
 | `144-UpdateSheet` | In-app update, Google Play's sheet | **new** | Option B, chosen 29 Nov: Play's sheet at a calm app start, Update or No thanks. AU3, AU6 |
 | `145-UpdateDownloading` | In-app update, downloading | **new** | A quiet dark bar above the tabs with the progress. AU4 |
 | `146-UpdateReady` | In-app update, Restart | **new** | Update downloaded · Restart; installs on leaving if not tapped. AU5 |
-| `147-RateCard` | Rate the app, Google Play's card | **new** | On hazri days 7, 14, 21, 28, four times at most. RA1-RA5 |
+| `147-RateCard` | Rate the app, Google Play's card | **new** | On hazri days 7, 14, 21, 28, four times at most; since 13 Dec also after the quiz competition's second round and on results day. RA1-RA5, RA8 |
 
 **Reference**
 

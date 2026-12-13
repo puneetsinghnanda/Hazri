@@ -1914,7 +1914,7 @@ def goal_complete(t: dict = EN) -> str:
 """
 
 
-def diary_today() -> str:
+def diary_today(naam: bool = False) -> str:
     """One day in the diary, opened.
 
     The hazri at the top and what earned it underneath, still tickable --
@@ -1935,6 +1935,15 @@ def diary_today() -> str:
         f'color:{"var(--ink)" if on else "var(--muted)"}">{n}</div>'
         f'<div style="font-size:12.5px;color:var(--muted);font-weight:600">{w}</div>'
         f'</div>' for n, w, on in items)
+    # Design 154 (07-simran NC14): the Waheguru counted that day, under what
+    # was recited; nothing on a day with no count.
+    naam_card = (f'''<div class="card row" style="padding:14px 16px;gap:12px">
+    <div style="width:40px;height:40px;border-radius:20px;flex:none;background:var(--kesriSoft);
+      color:var(--kesri);display:flex;align-items:center;justify-content:center">{icon("simran", 20)}</div>
+    <div class="col" style="flex:1"><div style="font-size:14.5px;font-weight:600">Waheguru</div>
+      <div style="font-size:12.5px;color:var(--muted)">2 malas · on the Simran tab</div></div>
+    <div class="disp" style="font-size:22px;font-weight:700;color:var(--kesriInk)">216</div>
+  </div>''' if naam else "")
     return f"""
 <div class="pad col" style="gap:14px">
   {header("Friday, 20 November", "5 ਮੱਘਰ 558")}
@@ -1955,7 +1964,7 @@ def diary_today() -> str:
       Tick anything you completed on this day</div>
   </div>
   <div class="card col" style="padding:4px 16px">{rows}</div>
-  <div class="card row" style="padding:14px 16px">
+  {naam_card}<div class="card row" style="padding:14px 16px">
     <div class="col" style="flex:1;align-items:center;gap:1px">
       <div class="disp" style="font-size:21px;font-weight:700">2</div>
       <div style="font-size:11.5px;color:var(--muted);font-weight:600">paath</div>
@@ -2425,7 +2434,8 @@ def _sky_count(n: int, colour: str, label: str, size: int = 28) -> str:
             f'<div style="font-size:11.5px;color:rgba(255,255,255,.7);font-weight:600;margin-top:4px">{label}</div></div>')
 
 
-def simran_sky(state: str = "rest", counts: bool = False) -> str:
+def simran_sky(state: str = "rest", counts: bool = False, done: bool = False,
+               counter: bool = False, sheet_html: str = "") -> str:
     """The Simran tab to the reader's mock-up of 2026-09-20, with 07-simran.md.
 
     `rest` with a profile, `sitting` while a sitting runs, `noprofile` for
@@ -2482,6 +2492,16 @@ def simran_sky(state: str = "rest", counts: bool = False) -> str:
         buttons = f"""
     <div class="btn" style="background:#F2A24E;color:#1C1206">
       {icon("simran", 20)}<div>Begin Simran · {minutes} min</div></div>"""
+        if done:
+            # Design 152 (owner, 2026-12-13, option A): done is a chip, not
+            # the button, so Sit again stays in sight (07-simran SM1a).
+            buttons = f"""
+    <div class="row" style="gap:10px">
+      <div class="row" style="flex:9;justify-content:center;gap:6px;min-height:52px;border-radius:16px;
+        background:rgba(61,190,123,.14);border:1px solid rgba(61,190,123,.45);color:#3DBE7B;
+        font-size:15px;font-weight:700">{icon("check", 18)}Done today</div>
+      <div class="btn" style="flex:11;background:#F2A24E;color:#1C1206">Sit again · {minutes} min</div>
+    </div>"""
     banner = ""
     if state == "noprofile":
         banner = f"""
@@ -2523,11 +2543,11 @@ def simran_sky(state: str = "rest", counts: bool = False) -> str:
     {middle}
     <div class="row" style="gap:13px;justify-content:center;flex-wrap:wrap">{legend}</div>
     {banner}
-    {buttons}
+    {buttons}{_naam_bar() if counter else ""}
   </div>
 </div>
 {nav("simran")}
-"""
+""" + sheet_html
 
 
 def simran_rest() -> str:
@@ -2548,6 +2568,147 @@ def simran_counts_sitting() -> str:
 
 def simran_no_profile() -> str:
     return simran_sky("noprofile")
+
+
+# ------------------------------------- counting Waheguru (07-simran 4.7, NC1-NC14)
+# Owner, 2026-12-13: option C, a bar under the controls that pulls up into a
+# sheet; R2, the 108 beads as an arch over today's count; W2, Count | Week;
+# L2, today with all time; a down arrow closes it (NC1a), Vibrate under the
+# switch (NC6). The sheet's palette is the night sky's, whatever the theme.
+
+KESRI, KESRI_INK = "#F2A24E", "#FFC98A"
+
+
+def _naam_bar() -> str:
+    """The closed bar under Simran's controls (NC1)."""
+    return f"""
+    <div class="row" style="gap:10px;height:44px;padding:0 14px;border-radius:14px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff">
+      <div style="color:{KESRI}">{icon("simran", 18)}</div>
+      <div style="flex:1;font-size:14px;font-weight:700">Count Waheguru</div>
+      <div style="font-size:12.5px;color:rgba(255,255,255,.6)">112 today · 1 mala</div>
+      <svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
+    </div>"""
+
+
+def _naam_sheet(body: str, tab: str = "count", take_back: bool = True) -> str:
+    """The sheet pulled up over Simran: Take one back, Count | Week, the down
+    arrow (NC1a), then the pad or the week."""
+    seg = "".join(
+        f'<div style="padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700;'
+        f'{"background:" + KESRI + ";color:#1C1206" if t.lower() == tab else "color:rgba(255,255,255,.7)"}">{t}</div>'
+        for t in ("Count", "Week"))
+    back = (f'<div class="row" style="gap:5px;font-size:12.5px;font-weight:700;'
+            f'color:rgba(255,255,255,{.85 if take_back else .3})">'
+            f'<svg class="i" width="16" height="16" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/>'
+            f'<path d="M4 12h10a6 6 0 0 1 0 12"/></svg>Take one back</div>')
+    return f"""
+<div style="position:absolute;inset:0;background:rgba(0,0,0,.45)"></div>
+<div class="col" style="position:absolute;left:0;right:0;bottom:0;padding:10px 16px 22px;gap:10px;
+  background:#0B1430;border-radius:26px 26px 0 0;border-top:1px solid rgba(255,255,255,.1);color:#fff">
+  <div style="width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);align-self:center"></div>
+  <div class="row" style="height:40px;gap:8px">
+    <div style="flex:1">{back}</div>
+    <div class="row" style="padding:3px;border-radius:999px;background:rgba(255,255,255,.08)">{seg}</div>
+    <div style="flex:1;display:flex;justify-content:flex-end">
+      <svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+  </div>
+  {body}
+</div>"""
+
+
+def _arch(lit: int) -> str:
+    """The 108 beads as an arch; the first `lit` of this mala in kesri."""
+    import math
+    beads = []
+    for i in range(108):
+        a = math.pi * (1 - i / 107)
+        x, y = 179 + 150 * math.cos(a), 182 - 150 * math.sin(a)
+        on = i < lit
+        beads.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{2.6 if on else 2.1}" '
+                     f'fill="{KESRI if on else "rgba(255,255,255,.22)"}"/>')
+    return f'<svg style="position:absolute;left:0;top:0" width="358" height="206">{"".join(beads)}</svg>'
+
+
+def naam_sheet_count() -> str:
+    """150: the sheet on Count, 112 today: the arch, today's count, the bead
+    of the mala under it, all time as a second figure (NC1, NC12, NC13)."""
+    pad = f"""
+  <div style="position:relative;height:206px;border-radius:22px;overflow:hidden;
+    background:radial-gradient(90% 90% at 50% 70%,rgba(242,162,78,.10),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.08)">
+    {_arch(4)}
+    <div class="row" style="position:absolute;left:12px;top:10px;gap:6px;padding:5px 10px;border-radius:999px;
+      background:rgba(242,162,78,.18);color:{KESRI_INK};font-size:12px;font-weight:700">
+      {icon("simran", 13)}1 mala</div>
+    <div class="col" style="position:absolute;right:10px;top:6px;align-items:center;gap:2px;color:{KESRI}">
+      <div style="width:36px;height:36px;border-radius:18px;background:rgba(242,162,78,.16);
+        display:flex;align-items:center;justify-content:center">
+        <svg class="i" width="19" height="19" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2.2"/>
+        <path d="M4.5 9v6M2 10.5v3M19.5 9v6M22 10.5v3"/></svg></div>
+      <div style="font-size:10px;font-weight:600">Vibrate</div></div>
+    <div class="col" style="position:absolute;left:0;right:0;top:66px;align-items:center">
+      <div class="gur" style="font-size:17px;font-weight:600;color:{KESRI_INK}">ਵਾਹਿਗੁਰੂ</div>
+      <div style="font-family:'Playfair Display',serif;font-size:56px;font-weight:600;line-height:1">112</div>
+      <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.55)">today · 4 of 108</div>
+    </div>
+    <div class="row" style="position:absolute;left:14px;right:14px;bottom:10px;gap:10px">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,.12)"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:{KESRI_INK}">2,916</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.55)">all time · 27 malas</div>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,.12)"></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11.5px;color:rgba(255,255,255,.45)">
+    Tap anywhere on the pad for each Waheguru</div>"""
+    return simran_sky("rest", counts=True, counter=True, sheet_html=_naam_sheet(pad))
+
+
+def naam_sheet_week(empty: bool = False) -> str:
+    """151: Week, Monday to Sunday, today in kesri, the number on each bar
+    (NC12); 153: the same with nothing counted this week."""
+    if empty:
+        body = f"""
+  <div class="col" style="height:206px;align-items:center;justify-content:center;gap:4px;text-align:center;
+    border-radius:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);padding:0 30px">
+    <div style="width:52px;height:52px;border-radius:26px;border:1.5px solid rgba(242,162,78,.55);
+      display:flex;align-items:center;justify-content:center;color:{KESRI}">{icon("simran", 24)}</div>
+    <div style="margin-top:6px;font-family:'Playfair Display',serif;font-size:17px">No counts yet this week</div>
+    <div style="font-size:12px;line-height:1.45;color:rgba(255,255,255,.55)">
+      Count a few Waheguru and each day of the week appears here.</div>
+  </div>"""
+        return simran_sky("rest", counts=True, counter=True,
+                          sheet_html=_naam_sheet(body, "week", take_back=False))
+    days = [("Mon", 108), ("Tue", 0), ("Wed", 216), ("Thu", 54), ("Fri", 324), ("Sat", 162), ("Sun", 112)]
+    top = max(c for _, c in days)
+    bars = "".join(
+        f'<div class="col" style="flex:1;align-items:center;justify-content:flex-end;gap:3px;height:100%">'
+        f'<div style="font-size:10px;color:{KESRI_INK if i == 6 else "rgba(255,255,255,.6)"}">{c or ""}</div>'
+        f'<div style="width:22px;border-radius:6px;height:{max(3, round(88 * c / top))}px;'
+        f'background:{KESRI if i == 6 else ("rgba(255,255,255,.28)" if c else "rgba(255,255,255,.1)")}"></div>'
+        f'<div style="font-size:10px;color:{KESRI_INK if i == 6 else "rgba(255,255,255,.5)"}">{d}</div></div>'
+        for i, (d, c) in enumerate(days))
+    body = f"""
+  <div class="col" style="height:206px;border-radius:22px;padding:14px 16px 10px;gap:8px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)">
+    <div class="row" style="align-items:flex-end;gap:10px">
+      <div class="col" style="flex:1">
+        <div style="font-size:12px;color:rgba(255,255,255,.55)">This week</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:600;line-height:1.1">976</div></div>
+      <div class="col" style="align-items:flex-end">
+        <div style="font-size:12px;font-weight:700;color:{KESRI_INK}">9 malas</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5)">best day Fri, 324</div></div>
+    </div>
+    <div class="row" style="flex:1;align-items:stretch;gap:4px">{bars}</div>
+  </div>"""
+    return simran_sky("rest", counts=True, counter=True,
+                      sheet_html=_naam_sheet(body, "week", take_back=False))
+
+
+def simran_done_today() -> str:
+    """152: Simran done today, a Done today chip beside Sit again, and the
+    counter's bar under them (SM1a, NC1)."""
+    return simran_sky("rest", counts=True, done=True, counter=True)
 
 
 # ------------------------------------------------ first run (03-first-run.md)
@@ -5542,6 +5703,11 @@ SCREENS = [
     ("147-RateCard", "Rate the app — Google Play's card", rate_card),
     ("148-BadgeAward", "Badges — a new badge earned, the medal", badge_award),
     ("149-NoorGuide", "Noor explains Sangat — the guide over Discover", noor_guide),
+    ("150-NaamCount", "Count Waheguru — the sheet, Count", naam_sheet_count),
+    ("151-NaamWeek", "Count Waheguru — the sheet, Week", naam_sheet_week),
+    ("152-SimranDoneToday", "Simran — done today, Sit again, and the counter's bar", simran_done_today),
+    ("153-NaamWeekEmpty", "Count Waheguru — Week, nothing counted yet", lambda: naam_sheet_week(True)),
+    ("154-DiaryNaam", "Diary — one day, with the Waheguru counted", lambda: diary_today(True)),
 ]
 
 

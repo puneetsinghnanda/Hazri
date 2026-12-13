@@ -176,7 +176,7 @@ A tap-to-count for ਵਾਹਿਗੁਰੂ on the Simran tab. The owner chose i
 
 ### 8.1 Screen
 
-Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the three entries of DR4; the presence line shows DR5; the globe draws DR1–DR3 with the sizes of 4.5, and the threads of DR6.
+Unchanged layout (0.2), drawn as designs 88, 89 and 90 (123 and 124 for the two counts). Counting Waheguru is drawn as designs 150 (the sheet on Count), 151 (Week), 153 (an empty week) and 154 (the Diary's day); done today with the counter's bar is design 152 (SM1a). The legend shows the three entries of DR4; the presence line shows DR5; the globe draws DR1–DR3 with the sizes of 4.5, and the threads of DR6.
 
 ### 8.2 Strings
 
