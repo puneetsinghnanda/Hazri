@@ -132,6 +132,25 @@ Each counted user is drawn exactly once:
 - **TT2.** In your own city you are counted where you are: live once your attendance is marked, here today until then, so the card adds up to the city's people.
 - **TT3.** The card goes after 5 seconds, on a tap elsewhere, or when the globe is turned or zoomed.
 
+### 4.7 Counting Waheguru (owner, 2026-12-13)
+
+A tap-to-count for ਵਾਹਿਗੁਰੂ on the Simran tab. The owner chose it from four rounds of designs (project files `simran-tap/`): the pull-up sheet (C), its arch of 108 beads (R2), Count | Week as two tabs in the same space (W2), and today with all time beside it (L2), with "today · N of 108" under the count, not on it. There is no sangat total: the count is the reader's own.
+
+- **NC1.** Under Begin (or Pause and End), a 44 px bar, `naamCountBar` with "N today · M malas" once there is a count. A tap or an upward swipe opens the sheet; the globe and the sitting above it do not move. The sheet opens whether or not a sitting is running.
+- **NC2.** Every tap is written to `user.db` (`naam_counts`, ARCHITECTURE §3.6c) as it is made, under the phone's date. There is no Save: the button is **Done** and only closes the sheet. A tap made before today's row has been read is added to it, not lost.
+- **NC3.** A day is the phone's local day. Midnight passing with the sheet open starts the count at 0; yesterday's stays yesterday's.
+- **NC4.** A mala is 108. The arch fills one bead a tap; the 108th completes it, the chip at the top left says how many malas today, and the arch starts again. The count itself never resets at 108.
+- **NC5.** A second tap within 120 ms is a bounce and is not counted. A touch with two fingers counts nothing.
+- **NC6.** Each tap gives a light haptic, and each completed mala a double strong one. The bell at the top right turns vibration off and on (`naam_haptics_v1`, default on); there is no sound.
+- **NC7.** **Take one back** removes the last tap; holding the pad for 600 ms does the same instead of counting. Never below 0.
+- **NC8.** Holding Take one back asks `naamCountResetTitle` / `naamCountResetBody` and, on Start again, clears today only. No other day can be changed from the sheet.
+- **NC9.** The screen stays on while the sheet is open (`ScreenAwake`, `naamCount`).
+- **NC10.** With a profile, every day's count goes in the weekly backup as a `naamCounts` row and comes back with a restore, the later `updatedAt` winning (`10-backup.md`, ARCHITECTURE §6.4). Without a profile it never leaves the phone. Nothing else is sent: no live or sangat total, no count with attendance.
+- **NC11.** A count does not plan reminders, verdicts or badges: `setNaamCount` does not call `onChanged`. It is not a sitting and is not a goal item.
+- **NC12.** **Week** shows Monday to Sunday of this week: the week's total, its malas, the best day and a bar for each day, today's in kesri. With no count this week it says `naamWeekEmptyTitle` and `naamWeekEmptyBody`.
+- **NC13.** **All time** is every day's count added together, beside today's in kesri. On the first day, before any tap, the pad shows the two hints instead.
+- **NC14.** The Diary's day page shows a Waheguru card with that day's count and its malas when it is more than 0, and nothing when it is 0.
+
 ### 4.6 Privacy
 
 - **PV1.** Attendance stores one more field on the profile, the last day it was marked (`lastSeenDay`, 5.2). No device data and no position finer than the profile's city.
@@ -167,6 +186,21 @@ Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the thr
 | `globeStale` | Last updated {time} |
 | `globeOffline` | Can't reach the sangat right now |
 | `globeProfileBanner` | Create your profile to see yourself on the globe |
+| `naamCountBar` | Count Waheguru (NC1) |
+| `naamCountToday` | {count} today |
+| `naamCountMalas` | {count, plural, one{1 mala} other{{count} malas}} |
+| `naamCountTodayOf` | today · {bead} of 108 |
+| `naamCountAllTime` | all time |
+| `naamCountHint`, `naamCountHoldHint` | Tap here for each Waheguru / Hold to take one back |
+| `naamCountTakeBack`, `naamCountUndoTip` | Take one back / Take one back. Hold to start today again |
+| `naamCountReset`, `naamCountResetTitle`, `naamCountResetBody` | Start again / Start today again? / Today's {count} goes back to 0. |
+| `naamCountVibrate` | Vibrate on each tap |
+| `naamCountTabCount`, `naamCountTabWeek` | Count / Week |
+| `naamWeekTitle`, `naamWeekBest` | This week / best day {day}, {count} |
+| `naamWeekEmptyTitle`, `naamWeekEmptyBody` | No counts yet this week / Count a few Waheguru and each day of the week appears here. |
+| `naamDiaryTitle`, `naamDiaryWhere` | Waheguru / on the Simran tab |
+
+The Punjabi and Hindi `naamCount*` and `naamWeek*` strings are Claude's draft and want the owner's ear.
 
 ## 9. Scenarios
 
@@ -192,6 +226,20 @@ Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the thr
 | G-17 | Profile in Amritsar; dots in Delhi, Southall and Toronto, Toronto on the far side | Simran open | Two threads from Amritsar, to Delhi and Southall; none to Toronto |
 | G-18 | No profile; dots in Europe, the Gulf and India | Simran open | One web of threads joining every visible dot; Europe is linked to the Gulf, not left on its own |
 | G-19 | The globe is turned by hand | — | The threads turn with it; one whose far end goes over the horizon disappears |
+| NC-1 | No count today | The bar is tapped and the pad tapped 3 times, then Done | `naam_counts` holds 3 for today; the bar says 3 today |
+| NC-2 | 107 today | One tap | 108; the chip says 1 mala; a double haptic; the arch is empty again |
+| NC-3 | 41 today, the sheet open | 00:00 passes and the pad is tapped | Today is 1; yesterday stays 41 |
+| NC-4 | 5 today | Two taps 50 ms apart | 6 |
+| NC-5 | 5 today | Two fingers touch the pad | Still 5 |
+| NC-6 | 5 today | The pad is held, or Take one back tapped | 4 |
+| NC-7 | 0 today | Take one back | Still 0 |
+| NC-8 | 300 today, 200 yesterday | Take one back held, Start again | Today 0, yesterday 200 |
+| NC-9 | A profile, 216 today | The weekly backup runs | The chunk carries `naamCounts` with today's row |
+| NC-10 | A new phone with the same profile | Restore | Every backed-up day's count is back; the Diary and Week show them |
+| NC-11 | No profile | Taps all week | Nothing is sent |
+| NC-12 | A first-time user | Week | `naamWeekEmptyTitle`, no bars |
+| NC-13 | 108 on Monday, 216 today (Wednesday) | Week | 324, 3 malas, best day Wed |
+| NC-14 | 54 on 10 Dec | That day in the Diary | A Waheguru card with 54 |
 
 ## 10. Acceptance checklist
 
@@ -206,6 +254,8 @@ Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the thr
 - [ ] Rules test: clients cannot read or write `profiles` or `presenceSnapshot`.
 - [ ] Pipeline: fails when a city has no `state`.
 - [ ] Device: two phones in two cities show each other as green within 4 minutes of opening the app.
+- [x] Unit and widget: NC2-NC8, NC12, NC13 (`test/features/naam_counter_test.dart`); NC10 (`test/features/backup/backup_test.dart`, `functions/test/unit/time-presence-backup.test.ts`); schema 9 (`test/core/user_db_migration_test.dart`).
+- [ ] Device: haptics on each tap and each mala on a real phone.
 
 ## 11. Decisions
 
@@ -226,6 +276,7 @@ Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the thr
 | S-13 | Zoom | **Decided 2026-10-17:** pinch and double tap; every city keeps its own dot at every zoom (ZM1–ZM3, SZ1a) |
 | S-14 | A tap on a dot | **Decided 2026-10-17:** a card with the city and its counts (TT1–TT3) |
 | S-15 | Blue dot | **Confirmed 2026-10-17:** still everybody ever counted (S-4), not only recent users |
+| S-16 | Tap to count Waheguru | **Decided 2026-12-13:** a pull-up sheet under the controls (C), the arch of 108 (R2), Count \| Week (W2), today with all time (L2); Done, not Save; kept in the Diary and the weekly backup; no sangat total (4.7) |
 
 ## 12. Out of scope
 

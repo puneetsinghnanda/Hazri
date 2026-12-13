@@ -298,6 +298,17 @@ void main() {
       expect(find.text('2 malas'), findsOneWidget);
     });
 
+    testWidgets('L2 (owner, 2026-12-13): "today · N of 108" sits below the count, not on it', (tester) async {
+      await pumpBar(tester, rows: {'2026-12-13': 257});
+      await open(tester);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+      final count = tester.getRect(find.byKey(const ValueKey('naam-today')));
+      final of108 = tester.getRect(find.textContaining('of 108'));
+      expect(of108.top, greaterThanOrEqualTo(count.bottom), reason: 'they overlapped in round 4');
+      expect(count.overlaps(of108), isFalse);
+    });
+
     testWidgets('NC12: Week shows the week, or what to do when it is empty', (tester) async {
       final f = await pumpBar(tester);
       await open(tester);

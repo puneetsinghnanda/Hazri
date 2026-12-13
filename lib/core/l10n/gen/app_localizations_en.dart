@@ -3107,7 +3107,7 @@ class LEn extends L {
 
   @override
   String get privacyProfileBackup =>
-      'A weekly backup of your goals, what you recited, your simran and your badges, so a restore can bring them back';
+      'A weekly backup of your goals, what you recited, your simran, your Waheguru counts and your badges, so a restore can bring them back';
 
   @override
   String get privacyWithGroup => 'If you join a group';

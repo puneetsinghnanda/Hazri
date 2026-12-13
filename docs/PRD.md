@@ -624,8 +624,8 @@ the file. Data: ARCHITECTURE §2.4–2.5, §5.4, §6.1.*
 
 - **Only with a profile.** Every Sunday at 00:00 local time, plus up to an
   hour's random delay, and by hand with **Back up now**, the app sends every
-  goal, goal item, completion, sitting and earned badge changed since the last
-  backup. Any network; caught up at the next chance if missed (BK1–BK9).
+  goal, goal item, completion, sitting, earned badge and day's Waheguru count
+  (`07-simran.md` NC10, 2026-12-13) changed since the last backup. Any network; caught up at the next chance if missed (BK1–BK9).
 - **Restore my data** (after a profile restore) merges row by row: it adds
   what the phone lacks, keeps the newer of two versions, never deletes, and
   never touches what it did not receive. With two different active goals the
@@ -1062,7 +1062,7 @@ sends nothing without a profile. The closed list for Phase 2:
 | Anonymous sign-in | At launch | An install id, by Firebase Auth |
 | **A profile** | Only when the reader makes one (offered as the last step of setup, with Not now, since 2026-11-18) | Name and city (from the list); email and phone if given (email optional since 2026-11-18); verification and restore mail to that email |
 | **Attendance** | Once a day, with a profile | That the profile opened the app on that IST day |
-| **Weekly backup** | With a profile | Goals, goal items, completions, sittings, earned badges |
+| **Weekly backup** | With a profile | Goals, goal items, completions, sittings, earned badges, each day's Waheguru count (2026-12-13, `07-simran.md` NC10) |
 | **Sangat contributions** | For a member of a group | Each paath or sitting that could count, from the outbox |
 | **An FCM token** | With a profile (with a group too until 2026-11-19) | The device's push token, its language and time zone, and whether Announcements are on; for the Sangat's pushes and for announcements (`02-notifications.md` AN1) |
 | **An announcement opened** | With a profile, when the reader opens one (added 2026-11-19) | That this profile opened it; the admin sees the name and city with the time (AN5, AN6) |

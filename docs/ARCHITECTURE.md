@@ -520,6 +520,7 @@ The intended Firestore shape follows the Profile PRD's rules: documents under th
 | `goalItems` | Inside its goal's `backupGoals` document |
 | `completions` | `profiles/{profileId}/backupWeeks/{weekId}` |
 | `simranSessions` | `profiles/{profileId}/backupWeeks/{weekId}` |
+| `naamCounts` | `profiles/{profileId}/backupWeeks/{weekId}`, since 2026-12-13 |
 
 The owner has amended Profile PRD §12 so that restore brings these tables back (`01-accounts.md` §13 D8 and 13.2).
 
@@ -590,6 +591,20 @@ listening is not hazri, a goal or a badge and nothing has to be re-planned.
 Migration 7 → 8 creates it empty. Kept on the phone only: never sent and not
 in the weekly backup.
 
+### 3.6c `user.db`: `naam_counts` (schema 9, 2026-12-13)
+
+| Field | Type | Nullable | Rule |
+| --- | --- | --- | --- |
+| `localDate` | TEXT (PK) | no | The phone's local day, `YYYY-MM-DD` |
+| `count` | INTEGER | no | Waheguru counted that day on the Simran tab's counter, 0 or more |
+| `updatedAt` | DATETIME | no | When the count last changed; the backup's watermark and the restore's merge |
+
+The tap-to-count of `07-simran.md` §4.7 (NC2): `UserRepository.setNaamCount`
+writes every tap at once, without `onChanged`, because a count is not hazri,
+a goal or a badge (NC11); `naamChanged` tells the sheet, Week and the Diary.
+Migration 8 → 9 creates it empty. Unlike `live_listening` it **is** in the
+weekly backup, with a profile (NC10, §6.4: `naamCounts`).
+
 ### 3.7 `user.db`: the other tables, and the schema versions
 
 Drift, file `getApplicationDocumentsDirectory()/user.db`. Version 4 on the
@@ -613,6 +628,7 @@ branch today. Besides the tables of §3.3–3.6:
 | 6 | `badges` | `12-badges.md` §4.1 (here §3.6) |
 | 7 | `saakhi_favourites` | `13-saakhi.md` SK12 (here §3.6a) |
 | 8 | `live_listening` | `15-live-sangat.md` LS7a (here §3.6b) |
+| 9 | `naam_counts` | `07-simran.md` NC2 (here §3.6c) |
 
 Every migration runs in one transaction and has a test that opens a database
 of the previous version with real-shaped rows and checks them afterwards.
@@ -647,6 +663,7 @@ added. The *Phase 2* column is the target.
 | `live_heard_v1` | String (JSON) | — | **New** (2026-11-19). Group id to when this phone last played it, so it counts itself for a day (LS7b). Never sent |
 | `live_audio_v1` | String (JSON) | — | **New** (2026-12-03). Group id to the downloaded recording kept: `{ version, path, lengthMs, reported }` (`21-live-audio.md` LA1, LA11). The files are in the app's support directory under `live/`, `<group>-<version>.ogg` |
 | `noor_sangat_seen_v1` | bool | false | **New** (2026-12-04). Noor's Sangat tour has started once, so it does not start by itself again (`22-noor.md` NR1). Never sent |
+| `naam_haptics_v1` | bool | true | **New** (2026-12-13). Vibrate on each Waheguru counted and each mala (`07-simran.md` NC6). Never sent |
 | `keep_awake_asked_v1` | bool | false | **New** (2026-11-19). The Keep reminders coming sheet was shown once (`02-notifications.md` KA2) |
 | `vichar_card_style` | of_day / folio / dawn / night / phulkari / bold / photo | of_day | **New** (2026-11-25). The last style sent (`16-sharing.md` VC3, VC12) |
 | `vichar_card_size` | status / post / square | status | **New** (2026-11-25). VC10 |
@@ -1257,6 +1274,7 @@ One document per week that has any diary row. `weekId` is the Sunday of the row'
 | `weekId` | string | no | Same as the document ID |
 | `completions` | map of `id` → map | no | `completions` rows whose `localDate` falls in the week: `id`, `localDate`, `baniId`, `slot`, `source`, `completedAt`, `updatedAt`, `deletedAt` |
 | `simranSessions` | map of `id` → map | no | `simranSessions` rows in the week: `id`, `localDate`, `startedAt`, `durationS`, `completed`, `count`, `source`, `updatedAt`, `deletedAt` |
+| `naamCounts` | map of `localDate` → map | no (empty when none) | Since 2026-12-13 (`07-simran.md` NC10): `naam_counts` rows in the week: `localDate`, `count` (0 to 10,000,000), `updatedAt`. Merged like the rest, the later `updatedAt` winning. A document written before then has no field and reads as empty |
 | `serverUpdatedAt` | timestamp | no | Server timestamp on every write |
 
 A busy week holds a few hundred rows of about 200 bytes each, far below Firestore's 1 MiB document limit. The function refuses a write that would take a document over 900 KB (`413 BACKUP_TOO_LARGE`, 6.2).
@@ -1886,6 +1904,7 @@ Request:
   "completions": [ { ... } ],
   "simranSessions": [ { ... } ],
   "badges": [ { ... } ],
+  "naamCounts": [ { "localDate": "2026-12-13", "count": 216, "updatedAt": "..." } ],
   "final": true
 }
 ```
@@ -1912,7 +1931,7 @@ Returns every `backupGoals` document: `{ "goals": [ { "goal": {...}, "items": [.
 
 #### 10-backup §6.4 `GET /api/v1/backup/weeks?from={weekId}&limit={n}`
 
-Returns up to `n` week documents (`n` ≤ `RESTORE_PAGE_WEEKS`), oldest first, starting at `from`: `{ "weeks": [ { "weekId": "...", "completions": [...], "simranSessions": [...] } ], "next": "{weekId}" | null }`. The app pages until `next` is null.
+Returns up to `n` week documents (`n` ≤ `RESTORE_PAGE_WEEKS`), oldest first, starting at `from`: `{ "weeks": [ { "weekId": "...", "completions": [...], "simranSessions": [...], "naamCounts": [...] } ], "next": "{weekId}" | null }`. The app pages until `next` is null. `naamCounts` (2026-12-13, `07-simran.md` NC10) is optional in a request, so an older app's body is still valid, and is always present, possibly empty, in the reply.
 
 #### 10-backup §6.4a `GET /api/v1/backup/badges`
 

@@ -5526,7 +5526,7 @@ abstract class L {
   /// No description provided for @privacyProfileBackup.
   ///
   /// In en, this message translates to:
-  /// **'A weekly backup of your goals, what you recited, your simran and your badges, so a restore can bring them back'**
+  /// **'A weekly backup of your goals, what you recited, your simran, your Waheguru counts and your badges, so a restore can bring them back'**
   String get privacyProfileBackup;
 
   /// No description provided for @privacyWithGroup.

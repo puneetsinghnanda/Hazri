@@ -53,6 +53,7 @@ Once a week the app sends the server every row that changed since the last backu
 | `completions` | `04-goals.md` §5.4 | `backupWeeks/{weekId}` (5.5) |
 | `simranSessions` | `04-goals.md` §5.5 | `backupWeeks/{weekId}` (5.5) |
 | `badges` | `12-badges.md` §4.1 | `backupBadges/all` (`12-badges.md` §6.2), added 2026-10-08 |
+| `naam_counts` | `07-simran.md` NC2 (ARCHITECTURE §3.6c) | `backupWeeks/{weekId}`, field `naamCounts`, keyed by `localDate` (5.5), added 2026-12-13 (NC10) |
 
 ### 3.2 Not copied by this feature
 
