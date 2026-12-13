@@ -4525,6 +4525,268 @@ class LiveListeningCompanion extends UpdateCompanion<LiveListeningData> {
   }
 }
 
+class $NaamCountsTable extends NaamCounts
+    with TableInfo<$NaamCountsTable, NaamCountRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NaamCountsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _localDateMeta = const VerificationMeta(
+    'localDate',
+  );
+  @override
+  late final GeneratedColumn<String> localDate = GeneratedColumn<String>(
+    'local_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _countMeta = const VerificationMeta('count');
+  @override
+  late final GeneratedColumn<int> count = GeneratedColumn<int>(
+    'count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [localDate, count, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'naam_counts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NaamCountRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('local_date')) {
+      context.handle(
+        _localDateMeta,
+        localDate.isAcceptableOrUnknown(data['local_date']!, _localDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localDateMeta);
+    }
+    if (data.containsKey('count')) {
+      context.handle(
+        _countMeta,
+        count.isAcceptableOrUnknown(data['count']!, _countMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {localDate};
+  @override
+  NaamCountRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NaamCountRow(
+      localDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_date'],
+      )!,
+      count: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}count'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $NaamCountsTable createAlias(String alias) {
+    return $NaamCountsTable(attachedDatabase, alias);
+  }
+}
+
+class NaamCountRow extends DataClass implements Insertable<NaamCountRow> {
+  final String localDate;
+  final int count;
+  final DateTime updatedAt;
+  const NaamCountRow({
+    required this.localDate,
+    required this.count,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['local_date'] = Variable<String>(localDate);
+    map['count'] = Variable<int>(count);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  NaamCountsCompanion toCompanion(bool nullToAbsent) {
+    return NaamCountsCompanion(
+      localDate: Value(localDate),
+      count: Value(count),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory NaamCountRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NaamCountRow(
+      localDate: serializer.fromJson<String>(json['localDate']),
+      count: serializer.fromJson<int>(json['count']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'localDate': serializer.toJson<String>(localDate),
+      'count': serializer.toJson<int>(count),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  NaamCountRow copyWith({String? localDate, int? count, DateTime? updatedAt}) =>
+      NaamCountRow(
+        localDate: localDate ?? this.localDate,
+        count: count ?? this.count,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  NaamCountRow copyWithCompanion(NaamCountsCompanion data) {
+    return NaamCountRow(
+      localDate: data.localDate.present ? data.localDate.value : this.localDate,
+      count: data.count.present ? data.count.value : this.count,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NaamCountRow(')
+          ..write('localDate: $localDate, ')
+          ..write('count: $count, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(localDate, count, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NaamCountRow &&
+          other.localDate == this.localDate &&
+          other.count == this.count &&
+          other.updatedAt == this.updatedAt);
+}
+
+class NaamCountsCompanion extends UpdateCompanion<NaamCountRow> {
+  final Value<String> localDate;
+  final Value<int> count;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const NaamCountsCompanion({
+    this.localDate = const Value.absent(),
+    this.count = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NaamCountsCompanion.insert({
+    required String localDate,
+    this.count = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : localDate = Value(localDate),
+       updatedAt = Value(updatedAt);
+  static Insertable<NaamCountRow> custom({
+    Expression<String>? localDate,
+    Expression<int>? count,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (localDate != null) 'local_date': localDate,
+      if (count != null) 'count': count,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NaamCountsCompanion copyWith({
+    Value<String>? localDate,
+    Value<int>? count,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return NaamCountsCompanion(
+      localDate: localDate ?? this.localDate,
+      count: count ?? this.count,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (localDate.present) {
+      map['local_date'] = Variable<String>(localDate.value);
+    }
+    if (count.present) {
+      map['count'] = Variable<int>(count.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NaamCountsCompanion(')
+          ..write('localDate: $localDate, ')
+          ..write('count: $count, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$UserDb extends GeneratedDatabase {
   _$UserDb(QueryExecutor e) : super(e);
   $UserDbManager get managers => $UserDbManager(this);
@@ -4544,6 +4806,7 @@ abstract class _$UserDb extends GeneratedDatabase {
     this,
   );
   late final $LiveListeningTable liveListening = $LiveListeningTable(this);
+  late final $NaamCountsTable naamCounts = $NaamCountsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4560,6 +4823,7 @@ abstract class _$UserDb extends GeneratedDatabase {
     badges,
     saakhiFavourites,
     liveListening,
+    naamCounts,
   ];
 }
 
@@ -7041,6 +7305,174 @@ typedef $$LiveListeningTableProcessedTableManager =
       LiveListeningData,
       PrefetchHooks Function()
     >;
+typedef $$NaamCountsTableCreateCompanionBuilder =
+    NaamCountsCompanion Function({
+      required String localDate,
+      Value<int> count,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$NaamCountsTableUpdateCompanionBuilder =
+    NaamCountsCompanion Function({
+      Value<String> localDate,
+      Value<int> count,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$NaamCountsTableFilterComposer
+    extends Composer<_$UserDb, $NaamCountsTable> {
+  $$NaamCountsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get localDate => $composableBuilder(
+    column: $table.localDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$NaamCountsTableOrderingComposer
+    extends Composer<_$UserDb, $NaamCountsTable> {
+  $$NaamCountsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get localDate => $composableBuilder(
+    column: $table.localDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$NaamCountsTableAnnotationComposer
+    extends Composer<_$UserDb, $NaamCountsTable> {
+  $$NaamCountsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get localDate =>
+      $composableBuilder(column: $table.localDate, builder: (column) => column);
+
+  GeneratedColumn<int> get count =>
+      $composableBuilder(column: $table.count, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$NaamCountsTableTableManager
+    extends
+        RootTableManager<
+          _$UserDb,
+          $NaamCountsTable,
+          NaamCountRow,
+          $$NaamCountsTableFilterComposer,
+          $$NaamCountsTableOrderingComposer,
+          $$NaamCountsTableAnnotationComposer,
+          $$NaamCountsTableCreateCompanionBuilder,
+          $$NaamCountsTableUpdateCompanionBuilder,
+          (
+            NaamCountRow,
+            BaseReferences<_$UserDb, $NaamCountsTable, NaamCountRow>,
+          ),
+          NaamCountRow,
+          PrefetchHooks Function()
+        > {
+  $$NaamCountsTableTableManager(_$UserDb db, $NaamCountsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NaamCountsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NaamCountsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NaamCountsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> localDate = const Value.absent(),
+                Value<int> count = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NaamCountsCompanion(
+                localDate: localDate,
+                count: count,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String localDate,
+                Value<int> count = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => NaamCountsCompanion.insert(
+                localDate: localDate,
+                count: count,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NaamCountsTable, NaamCountRow>(table),
+                  BaseReferences<_$UserDb, $NaamCountsTable, NaamCountRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NaamCountsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$UserDb,
+      $NaamCountsTable,
+      NaamCountRow,
+      $$NaamCountsTableFilterComposer,
+      $$NaamCountsTableOrderingComposer,
+      $$NaamCountsTableAnnotationComposer,
+      $$NaamCountsTableCreateCompanionBuilder,
+      $$NaamCountsTableUpdateCompanionBuilder,
+      (NaamCountRow, BaseReferences<_$UserDb, $NaamCountsTable, NaamCountRow>),
+      NaamCountRow,
+      PrefetchHooks Function()
+    >;
 
 class $UserDbManager {
   final _$UserDb _db;
@@ -7070,4 +7502,6 @@ class $UserDbManager {
       $$SaakhiFavouritesTableTableManager(_db, _db.saakhiFavourites);
   $$LiveListeningTableTableManager get liveListening =>
       $$LiveListeningTableTableManager(_db, _db.liveListening);
+  $$NaamCountsTableTableManager get naamCounts =>
+      $$NaamCountsTableTableManager(_db, _db.naamCounts);
 }

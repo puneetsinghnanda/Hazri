@@ -4900,16 +4900,6 @@ class LEn extends L {
   String get naamCountHoldHint => 'Hold to take one back';
 
   @override
-  String naamCountMala(int mala) {
-    return 'Mala $mala';
-  }
-
-  @override
-  String naamCountBead(int bead) {
-    return '$bead of 108';
-  }
-
-  @override
   String get naamCountTakeBack => 'Take one back';
 
   @override
@@ -4930,4 +4920,42 @@ class LEn extends L {
   String naamCountSpoken(int count) {
     return '$count Waheguru counted today';
   }
+
+  @override
+  String naamCountTodayOf(int bead) {
+    return 'today · $bead of 108';
+  }
+
+  @override
+  String get naamCountAllTime => 'all time';
+
+  @override
+  String get naamCountTabCount => 'Count';
+
+  @override
+  String get naamCountTabWeek => 'Week';
+
+  @override
+  String get naamWeekTitle => 'This week';
+
+  @override
+  String naamWeekBest(String day, String count) {
+    return 'best day $day, $count';
+  }
+
+  @override
+  String get naamWeekEmptyTitle => 'No counts yet this week';
+
+  @override
+  String get naamWeekEmptyBody =>
+      'Count a few Waheguru and each day of the week appears here.';
+
+  @override
+  String get naamCountUndoTip => 'Take one back. Hold to start today again';
+
+  @override
+  String get naamDiaryTitle => 'Waheguru counted';
+
+  @override
+  String get naamDiaryWhere => 'on the Simran tab';
 }

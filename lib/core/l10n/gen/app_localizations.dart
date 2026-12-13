@@ -8545,18 +8545,6 @@ abstract class L {
   /// 07-simran NC: the Waheguru counter sheet
   ///
   /// In en, this message translates to:
-  /// **'Mala {mala}'**
-  String naamCountMala(int mala);
-
-  /// 07-simran NC: the Waheguru counter sheet
-  ///
-  /// In en, this message translates to:
-  /// **'{bead} of 108'**
-  String naamCountBead(int bead);
-
-  /// 07-simran NC: the Waheguru counter sheet
-  ///
-  /// In en, this message translates to:
   /// **'Take one back'**
   String get naamCountTakeBack;
 
@@ -8589,6 +8577,72 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{count} Waheguru counted today'**
   String naamCountSpoken(int count);
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'today · {bead} of 108'**
+  String naamCountTodayOf(int bead);
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'all time'**
+  String get naamCountAllTime;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get naamCountTabCount;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get naamCountTabWeek;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get naamWeekTitle;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'best day {day}, {count}'**
+  String naamWeekBest(String day, String count);
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'No counts yet this week'**
+  String get naamWeekEmptyTitle;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Count a few Waheguru and each day of the week appears here.'**
+  String get naamWeekEmptyBody;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Take one back. Hold to start today again'**
+  String get naamCountUndoTip;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Waheguru counted'**
+  String get naamDiaryTitle;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'on the Simran tab'**
+  String get naamDiaryWhere;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

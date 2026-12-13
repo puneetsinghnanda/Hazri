@@ -4876,16 +4876,6 @@ class LHi extends L {
   String get naamCountHoldHint => 'एक घटाने के लिए दबाकर रखें';
 
   @override
-  String naamCountMala(int mala) {
-    return 'माला $mala';
-  }
-
-  @override
-  String naamCountBead(int bead) {
-    return '108 में से $bead';
-  }
-
-  @override
   String get naamCountTakeBack => 'एक घटाएँ';
 
   @override
@@ -4906,4 +4896,43 @@ class LHi extends L {
   String naamCountSpoken(int count) {
     return 'आज $count बार वाहिगुरू गिना';
   }
+
+  @override
+  String naamCountTodayOf(int bead) {
+    return 'आज · 108 में से $bead';
+  }
+
+  @override
+  String get naamCountAllTime => 'कुल';
+
+  @override
+  String get naamCountTabCount => 'गिनती';
+
+  @override
+  String get naamCountTabWeek => 'सप्ताह';
+
+  @override
+  String get naamWeekTitle => 'यह सप्ताह';
+
+  @override
+  String naamWeekBest(String day, String count) {
+    return 'सबसे ज़्यादा $day, $count';
+  }
+
+  @override
+  String get naamWeekEmptyTitle => 'इस सप्ताह अभी कोई गिनती नहीं';
+
+  @override
+  String get naamWeekEmptyBody =>
+      'कुछ वाहिगुरू गिनें, सप्ताह का हर दिन यहाँ दिखेगा।';
+
+  @override
+  String get naamCountUndoTip =>
+      'एक घटाएँ। आज फिर से शुरू करने के लिए दबाकर रखें';
+
+  @override
+  String get naamDiaryTitle => 'वाहिगुरू गिना';
+
+  @override
+  String get naamDiaryWhere => 'सिमरन टैब पर';
 }

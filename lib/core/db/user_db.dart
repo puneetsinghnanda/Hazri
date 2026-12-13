@@ -205,6 +205,18 @@ class LiveListening extends Table {
   Set<Column> get primaryKey => {groupId, localDate};
 }
 
+/// Waheguru counted on the Simran tab's counter, one row per local day
+/// (07-simran NC2). In the weekly backup with a profile (NC10).
+@DataClassName('NaamCountRow')
+class NaamCounts extends Table {
+  TextColumn get localDate => text()();
+  IntColumn get count => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {localDate};
+}
+
 class GraceDays extends Table {
   TextColumn get localDate => text()();
   TextColumn get monthKey => text()();
@@ -237,6 +249,7 @@ class EventReminderOverrides extends Table {
     Badges,
     SaakhiFavourites,
     LiveListening,
+    NaamCounts,
   ],
 )
 class UserDb extends _$UserDb {
@@ -246,7 +259,7 @@ class UserDb extends _$UserDb {
   UserDb.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -265,6 +278,8 @@ class UserDb extends _$UserDb {
           if (from < 7) await m.createTable(saakhiFavourites);
           // 15-live-sangat LS7a: minutes listened, empty.
           if (from < 8) await m.createTable(liveListening);
+          // 07-simran NC2: the Waheguru counts, empty.
+          if (from < 9) await m.createTable(naamCounts);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

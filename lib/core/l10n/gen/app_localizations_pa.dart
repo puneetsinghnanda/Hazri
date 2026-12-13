@@ -4882,16 +4882,6 @@ class LPa extends L {
   String get naamCountHoldHint => 'ਇੱਕ ਘਟਾਉਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ';
 
   @override
-  String naamCountMala(int mala) {
-    return 'ਮਾਲਾ $mala';
-  }
-
-  @override
-  String naamCountBead(int bead) {
-    return '108 ਵਿੱਚੋਂ $bead';
-  }
-
-  @override
   String get naamCountTakeBack => 'ਇੱਕ ਘਟਾਓ';
 
   @override
@@ -4912,4 +4902,42 @@ class LPa extends L {
   String naamCountSpoken(int count) {
     return 'ਅੱਜ $count ਵਾਰ ਵਾਹਿਗੁਰੂ ਗਿਣਿਆ';
   }
+
+  @override
+  String naamCountTodayOf(int bead) {
+    return 'ਅੱਜ · 108 ਵਿੱਚੋਂ $bead';
+  }
+
+  @override
+  String get naamCountAllTime => 'ਕੁੱਲ';
+
+  @override
+  String get naamCountTabCount => 'ਗਿਣਤੀ';
+
+  @override
+  String get naamCountTabWeek => 'ਹਫ਼ਤਾ';
+
+  @override
+  String get naamWeekTitle => 'ਇਹ ਹਫ਼ਤਾ';
+
+  @override
+  String naamWeekBest(String day, String count) {
+    return 'ਸਭ ਤੋਂ ਵੱਧ $day, $count';
+  }
+
+  @override
+  String get naamWeekEmptyTitle => 'ਇਸ ਹਫ਼ਤੇ ਅਜੇ ਕੋਈ ਗਿਣਤੀ ਨਹੀਂ';
+
+  @override
+  String get naamWeekEmptyBody =>
+      'ਕੁਝ ਵਾਹਿਗੁਰੂ ਗਿਣੋ, ਹਫ਼ਤੇ ਦਾ ਹਰ ਦਿਨ ਇੱਥੇ ਦਿਸੇਗਾ।';
+
+  @override
+  String get naamCountUndoTip => 'ਇੱਕ ਘਟਾਓ। ਅੱਜ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ';
+
+  @override
+  String get naamDiaryTitle => 'ਵਾਹਿਗੁਰੂ ਗਿਣਿਆ';
+
+  @override
+  String get naamDiaryWhere => 'ਸਿਮਰਨ ਟੈਬ \'ਤੇ';
 }
