@@ -231,3 +231,4 @@ String compInitials(String name) {
   final last = parts.length > 1 ? parts.last.characters.first : '';
   return (first + last).toUpperCase();
 }
+

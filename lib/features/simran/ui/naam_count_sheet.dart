@@ -12,7 +12,6 @@ import '../../../core/theme/hazri_text.dart';
 import '../../../core/theme/icon_data.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../../../core/widgets/surfaces.dart';
 import '../data/naam_counter.dart';
 import 'simran_globe.dart';
 
@@ -209,11 +208,39 @@ class _NaamCountSheetState extends ConsumerState<NaamCountSheet> {
               ),
             ),
             const SizedBox(height: 10),
-            _Toggle(
-              week: _week,
-              countLabel: l.naamCountTabCount,
-              weekLabel: l.naamCountTabWeek,
-              onChanged: (w) => setState(() => _week = w),
+            // NC1a (owner, 2026-12-13): no Done button. Take one back on the
+            // left of the tabs, a down arrow on the right closes the sheet,
+            // as do a swipe down and Back.
+            Row(
+              children: [
+                _TakeBackButton(
+                  enabled: !none && !_week,
+                  label: l.naamCountTakeBack,
+                  tip: l.naamCountUndoTip,
+                  onTap: _takeBack,
+                  onLongPress: _reset,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _Toggle(
+                    week: _week,
+                    countLabel: l.naamCountTabCount,
+                    weekLabel: l.naamCountTabWeek,
+                    onChanged: (w) => setState(() => _week = w),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: 44,
+                  height: 40,
+                  child: IconButton(
+                    key: const ValueKey('naam-close'),
+                    tooltip: l.actionClose,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: AppIcon(HazriIconData.chevronDown, size: 22, color: white.withValues(alpha: 0.85)),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 10),
             if (_week)
@@ -228,49 +255,6 @@ class _NaamCountSheetState extends ConsumerState<NaamCountSheet> {
                 onCount: _count,
                 onTakeBack: _takeBack,
               ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                // NC7, NC8: a tap takes one back; a hold asks to start today again.
-                Tooltip(
-                  message: l.naamCountUndoTip,
-                  child: Semantics(
-                    button: true,
-                    label: l.naamCountTakeBack,
-                    child: GestureDetector(
-                      key: const ValueKey('naam-take-back'),
-                      onTap: none ? null : _takeBack,
-                      onLongPress: none ? null : _reset,
-                      child: Container(
-                        width: 52,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: white.withValues(alpha: none ? 0.04 : 0.08),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Center(
-                          child: CustomPaint(
-                            size: const Size(20, 20),
-                            painter: _UndoIcon(white.withValues(alpha: none ? 0.35 : 1)),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: PrimaryButton(
-                    key: const ValueKey('naam-done'),
-                    label: l.actionDone,
-                    minHeight: 48,
-                    background: _kesri,
-                    foreground: _onKesri,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ),
-              ],
-            ),
           ],
         ),
       ),
@@ -279,6 +263,55 @@ class _NaamCountSheetState extends ConsumerState<NaamCountSheet> {
 }
 
 /// Count | Week (NC12, design 151).
+class _TakeBackButton extends StatelessWidget {
+  const _TakeBackButton({
+    required this.enabled,
+    required this.label,
+    required this.tip,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final bool enabled;
+  final String label;
+  final String tip;
+  final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    final white = Colors.white;
+    // NC7, NC8: a tap takes one back; a hold asks to start today again.
+    return Tooltip(
+      message: tip,
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        label: label,
+        child: GestureDetector(
+          key: const ValueKey('naam-take-back'),
+          onTap: enabled ? onTap : null,
+          onLongPress: enabled ? onLongPress : null,
+          child: Container(
+            width: 44,
+            height: 40,
+            decoration: BoxDecoration(
+              color: white.withValues(alpha: enabled ? 0.08 : 0.04),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Center(
+              child: CustomPaint(
+                size: const Size(18, 18),
+                painter: _UndoIcon(white.withValues(alpha: enabled ? 1 : 0.35)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Toggle extends StatelessWidget {
   const _Toggle({
     required this.week,
@@ -586,19 +619,46 @@ class _TapPadState extends State<_TapPad> {
           Positioned(
             right: 8,
             top: 6,
-            child: IconButton(
-              key: const ValueKey('naam-haptics'),
-              tooltip: l.naamCountVibrate,
-              isSelected: widget.haptics,
-              onPressed: widget.onHaptics,
-              style: IconButton.styleFrom(
-                backgroundColor: widget.haptics ? _kesri.withValues(alpha: 0.14) : Colors.transparent,
-                minimumSize: const Size(36, 36),
-              ),
-              icon: AppIcon(
-                HazriIconData.mobile,
-                size: 18,
-                color: widget.haptics ? _kesri : white.withValues(alpha: 0.4),
+            // NC6: the vibration switch, with its name under it (owner, 2026-12-13).
+            child: Semantics(
+              toggled: widget.haptics,
+              label: l.naamCountVibrate,
+              child: Tooltip(
+                message: l.naamCountVibrate,
+                child: Material(
+                  color: widget.haptics ? _kesri.withValues(alpha: 0.14) : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  child: InkWell(
+                    key: const ValueKey('naam-haptics'),
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: widget.onHaptics,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 5, 8, 4),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AppIcon(
+                            HazriIconData.vibrate,
+                            size: 18,
+                            color: widget.haptics ? _kesri : white.withValues(alpha: 0.4),
+                          ),
+                          const SizedBox(height: 2),
+                          ExcludeSemantics(
+                            child: Text(
+                              l.naamCountVibrateShort,
+                              style: HazriText.caption.copyWith(
+                                fontSize: 10,
+                                height: 1.1,
+                                color: widget.haptics ? _kesriInk : white.withValues(alpha: 0.45),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

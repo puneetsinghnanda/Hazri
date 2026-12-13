@@ -72,6 +72,12 @@ abstract final class HazriIconData {
       '<rect x="6.5" y="2.5" width="11" height="19" rx="3"/>'
       '<path d="M10.5 18.6h3"/>';
 
+  /// `vibrate` — 24dp outline, stroke 1.8. The phone with a buzz either
+  /// side (07-simran NC6, 2026-12-13).
+  static const String vibrate =
+      '<rect x="8" y="4" width="8" height="16" rx="2.2"/>'
+      '<path d="M4.5 9v6M2 10.5v3M19.5 9v6M22 10.5v3"/>';
+
   /// `globe` — 24dp outline, stroke 1.8 (design/html)
   static const String globe = '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5z"/>';
   /// `eye` — 24dp outline, stroke 1.8 (design/html)
