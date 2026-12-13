@@ -1,7 +1,7 @@
 // POST /sangat/contributions (08-sangat 7.12): one transaction per outbox row,
 // idempotent by `contributions/{memberKey}_{id}` (§6.4).
 import type { DocumentReference, DocumentSnapshot, Firestore, Transaction } from 'firebase-admin/firestore';
-import { FieldPath, FieldValue } from 'firebase-admin/firestore';
+import { FieldPath, FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { BUILT_IN_SHARDS } from '../config';
 import { amountFor, capDocId, contributionDocId, countDecision, groupDayOf, OutboxItem } from './counting';
 import type { GoalDoc, GroupDoc, MemberDoc } from './model';
@@ -26,11 +26,12 @@ interface Target {
  * one for a bani, its minutes for Naam Simran (CT1). Shard for built-in, goal
  * for custom (§6.4).
  */
-function bumpGoal(tx: Transaction, t: Target, day: string, delta: number, rand: Rand): void {
+function bumpGoal(tx: Transaction, t: Target, day: string, delta: number, rand: Rand, now: Date): void {
   const inc = FieldValue.increment(delta);
   if (t.group.kind === 'BUILT_IN') {
     const shard = t.goalRef.collection('shards').doc(String(rand(BUILT_IN_SHARDS)));
-    tx.set(shard, { count: inc, days: { [day]: inc } }, { merge: true });
+    // `at` lets sangatTotals skip a minute in which no shard moved (§7.14).
+    tx.set(shard, { count: inc, days: { [day]: inc }, at: Timestamp.fromDate(now) }, { merge: true });
     return;
   }
   const completes = delta > 0 && t.goal.total + delta >= t.goal.target;
@@ -148,7 +149,7 @@ export async function processItem(
   db: Firestore,
   contributor: Contributor,
   item: OutboxItem,
-  _now: Date,
+  now: Date,
   rand: Rand = defaultRand,
 ): Promise<ProcessOutcome> {
   const { memberKey, cityId } = contributor;
@@ -180,7 +181,7 @@ export async function processItem(
         const d = countDecision({ item, day, group: t.group, goal: t.goal, member: t.member, diaryCount: caps.get(t.groupId) ?? 0 });
         if (!d.counts) continue;
         const amount = amountFor(item, t.goal);
-        bumpGoal(tx, t, day, amount, rand);
+        bumpGoal(tx, t, day, amount, rand, now);
         bumpMember(tx, t, amount, day, cityId);
         if (t.capRef) {
           tx.set(
@@ -253,7 +254,7 @@ export async function processItem(
         t.goal,
       );
       if (amount === 0) continue;
-      bumpGoal(tx, t, cDay, -amount, rand);
+      bumpGoal(tx, t, cDay, -amount, rand, now);
       bumpMember(tx, t, -amount, cDay, cityId);
       if (t.capRef) tx.set(t.capRef, { diaryCount: FieldValue.increment(-1) }, { merge: true });
     }
