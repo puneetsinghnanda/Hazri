@@ -5526,7 +5526,7 @@ abstract class L {
   /// No description provided for @privacyProfileBackup.
   ///
   /// In en, this message translates to:
-  /// **'A weekly backup of your goals, what you recited, your simran and your badges, so a restore can bring them back'**
+  /// **'A weekly backup of your goals, what you recited, your simran, your Waheguru counts and your badges, so a restore can bring them back'**
   String get privacyProfileBackup;
 
   /// No description provided for @privacyWithGroup.
@@ -8511,6 +8511,138 @@ abstract class L {
   /// In en, this message translates to:
   /// **'The group\'s globe'**
   String get noorTopic7;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Count Waheguru'**
+  String get naamCountBar;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count} today'**
+  String naamCountToday(int count);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 mala} other{{count} malas}}'**
+  String naamCountMalas(int count);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Tap here for each Waheguru'**
+  String get naamCountHint;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to take one back'**
+  String get naamCountHoldHint;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Take one back'**
+  String get naamCountTakeBack;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get naamCountReset;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Start today\'s count again?'**
+  String get naamCountResetTitle;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s {count} goes back to 0.'**
+  String naamCountResetBody(int count);
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate on each tap'**
+  String get naamCountVibrate;
+
+  /// 07-simran NC: the Waheguru counter sheet
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Waheguru counted today'**
+  String naamCountSpoken(int count);
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'today · {bead} of 108'**
+  String naamCountTodayOf(int bead);
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'all time'**
+  String get naamCountAllTime;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get naamCountTabCount;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get naamCountTabWeek;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get naamWeekTitle;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'best day {day}, {count}'**
+  String naamWeekBest(String day, String count);
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'No counts yet this week'**
+  String get naamWeekEmptyTitle;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Count a few Waheguru and each day of the week appears here.'**
+  String get naamWeekEmptyBody;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Take one back. Hold to start today again'**
+  String get naamCountUndoTip;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'Waheguru counted'**
+  String get naamDiaryTitle;
+
+  /// 07-simran NC: the Waheguru counter
+  ///
+  /// In en, this message translates to:
+  /// **'on the Simran tab'**
+  String get naamDiaryWhere;
 
   /// 24-quiz-competition
   ///

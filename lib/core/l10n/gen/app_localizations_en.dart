@@ -3107,7 +3107,7 @@ class LEn extends L {
 
   @override
   String get privacyProfileBackup =>
-      'A weekly backup of your goals, what you recited, your simran and your badges, so a restore can bring them back';
+      'A weekly backup of your goals, what you recited, your simran, your Waheguru counts and your badges, so a restore can bring them back';
 
   @override
   String get privacyWithGroup => 'If you join a group';
@@ -4873,6 +4873,91 @@ class LEn extends L {
 
   @override
   String get noorTopic7 => 'The group\'s globe';
+
+  @override
+  String get naamCountBar => 'Count Waheguru';
+
+  @override
+  String naamCountToday(int count) {
+    return '$count today';
+  }
+
+  @override
+  String naamCountMalas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malas',
+      one: '1 mala',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get naamCountHint => 'Tap here for each Waheguru';
+
+  @override
+  String get naamCountHoldHint => 'Hold to take one back';
+
+  @override
+  String get naamCountTakeBack => 'Take one back';
+
+  @override
+  String get naamCountReset => 'Start again';
+
+  @override
+  String get naamCountResetTitle => 'Start today\'s count again?';
+
+  @override
+  String naamCountResetBody(int count) {
+    return 'Today\'s $count goes back to 0.';
+  }
+
+  @override
+  String get naamCountVibrate => 'Vibrate on each tap';
+
+  @override
+  String naamCountSpoken(int count) {
+    return '$count Waheguru counted today';
+  }
+
+  @override
+  String naamCountTodayOf(int bead) {
+    return 'today · $bead of 108';
+  }
+
+  @override
+  String get naamCountAllTime => 'all time';
+
+  @override
+  String get naamCountTabCount => 'Count';
+
+  @override
+  String get naamCountTabWeek => 'Week';
+
+  @override
+  String get naamWeekTitle => 'This week';
+
+  @override
+  String naamWeekBest(String day, String count) {
+    return 'best day $day, $count';
+  }
+
+  @override
+  String get naamWeekEmptyTitle => 'No counts yet this week';
+
+  @override
+  String get naamWeekEmptyBody =>
+      'Count a few Waheguru and each day of the week appears here.';
+
+  @override
+  String get naamCountUndoTip => 'Take one back. Hold to start today again';
+
+  @override
+  String get naamDiaryTitle => 'Waheguru counted';
+
+  @override
+  String get naamDiaryWhere => 'on the Simran tab';
 
   @override
   String get compEyebrow => 'Quiz competition';

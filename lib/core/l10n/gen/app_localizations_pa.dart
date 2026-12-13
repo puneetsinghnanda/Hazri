@@ -3103,7 +3103,7 @@ class LPa extends L {
 
   @override
   String get privacyProfileBackup =>
-      'ਤੁਹਾਡੇ ਟੀਚਿਆਂ, ਪਾਠ, ਸਿਮਰਨ ਅਤੇ ਬੈਜਾਂ ਦਾ ਹਫ਼ਤਾਵਾਰੀ ਬੈਕਅੱਪ, ਤਾਂ ਜੋ ਪ੍ਰੋਫਾਈਲ ਵਾਪਸ ਲਿਆਉਣ ਉੱਤੇ ਇਹ ਵੀ ਵਾਪਸ ਆ ਸਕਣ';
+      'ਤੁਹਾਡੇ ਟੀਚਿਆਂ, ਪਾਠ, ਸਿਮਰਨ, ਵਾਹਿਗੁਰੂ ਦੀ ਗਿਣਤੀ ਅਤੇ ਬੈਜਾਂ ਦਾ ਹਫ਼ਤਾਵਾਰੀ ਬੈਕਅੱਪ, ਤਾਂ ਜੋ ਪ੍ਰੋਫਾਈਲ ਵਾਪਸ ਲਿਆਉਣ ਉੱਤੇ ਇਹ ਵੀ ਵਾਪਸ ਆ ਸਕਣ';
 
   @override
   String get privacyWithGroup => 'ਜੇ ਤੁਸੀਂ ਕਿਸੇ ਗਰੁੱਪ ਵਿੱਚ ਜੁੜਦੇ ਹੋ';
@@ -4855,6 +4855,91 @@ class LPa extends L {
 
   @override
   String get noorTopic7 => 'ਗਰੁੱਪ ਦਾ ਗਲੋਬ';
+
+  @override
+  String get naamCountBar => 'ਵਾਹਿਗੁਰੂ ਗਿਣੋ';
+
+  @override
+  String naamCountToday(int count) {
+    return 'ਅੱਜ $count';
+  }
+
+  @override
+  String naamCountMalas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ਮਾਲਾਵਾਂ',
+      one: '1 ਮਾਲਾ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get naamCountHint => 'ਹਰ ਵਾਹਿਗੁਰੂ ਲਈ ਇੱਥੇ ਛੂਹੋ';
+
+  @override
+  String get naamCountHoldHint => 'ਇੱਕ ਘਟਾਉਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ';
+
+  @override
+  String get naamCountTakeBack => 'ਇੱਕ ਘਟਾਓ';
+
+  @override
+  String get naamCountReset => 'ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ';
+
+  @override
+  String get naamCountResetTitle => 'ਅੱਜ ਦੀ ਗਿਣਤੀ ਮੁੜ ਸ਼ੁਰੂ ਕਰੀਏ?';
+
+  @override
+  String naamCountResetBody(int count) {
+    return 'ਅੱਜ ਦੇ $count ਮੁੜ 0 ਹੋ ਜਾਣਗੇ।';
+  }
+
+  @override
+  String get naamCountVibrate => 'ਹਰ ਛੋਹ \'ਤੇ ਕੰਬਣੀ';
+
+  @override
+  String naamCountSpoken(int count) {
+    return 'ਅੱਜ $count ਵਾਰ ਵਾਹਿਗੁਰੂ ਗਿਣਿਆ';
+  }
+
+  @override
+  String naamCountTodayOf(int bead) {
+    return 'ਅੱਜ · 108 ਵਿੱਚੋਂ $bead';
+  }
+
+  @override
+  String get naamCountAllTime => 'ਕੁੱਲ';
+
+  @override
+  String get naamCountTabCount => 'ਗਿਣਤੀ';
+
+  @override
+  String get naamCountTabWeek => 'ਹਫ਼ਤਾ';
+
+  @override
+  String get naamWeekTitle => 'ਇਹ ਹਫ਼ਤਾ';
+
+  @override
+  String naamWeekBest(String day, String count) {
+    return 'ਸਭ ਤੋਂ ਵੱਧ $day, $count';
+  }
+
+  @override
+  String get naamWeekEmptyTitle => 'ਇਸ ਹਫ਼ਤੇ ਅਜੇ ਕੋਈ ਗਿਣਤੀ ਨਹੀਂ';
+
+  @override
+  String get naamWeekEmptyBody =>
+      'ਕੁਝ ਵਾਹਿਗੁਰੂ ਗਿਣੋ, ਹਫ਼ਤੇ ਦਾ ਹਰ ਦਿਨ ਇੱਥੇ ਦਿਸੇਗਾ।';
+
+  @override
+  String get naamCountUndoTip => 'ਇੱਕ ਘਟਾਓ। ਅੱਜ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ';
+
+  @override
+  String get naamDiaryTitle => 'ਵਾਹਿਗੁਰੂ ਗਿਣਿਆ';
+
+  @override
+  String get naamDiaryWhere => 'ਸਿਮਰਨ ਟੈਬ \'ਤੇ';
 
   @override
   String get compEyebrow => 'ਕੁਇਜ਼ ਮੁਕਾਬਲਾ';

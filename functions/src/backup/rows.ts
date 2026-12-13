@@ -80,6 +80,12 @@ export const TABLES = {
     updatedAt: { t: 'datetime' },
     deletedAt: { t: 'datetime', null: true },
   },
+  // 07-simran NC10: one day's Waheguru count, keyed by its date.
+  naam: {
+    localDate: { t: 'date' },
+    count: { t: 'int', min: 0, max: 10_000_000 },
+    updatedAt: { t: 'datetime' },
+  },
   badge: {
     badgeId: { t: 'enum', values: BADGE_IDS },
     earnedOn: { t: 'date' },
@@ -140,9 +146,11 @@ export function validateRow(table: Table, raw: unknown): { row: Row } | { error:
   return { row };
 }
 
-/** The key a row is merged by: `id`, or `badgeId` for badges. */
+/** The key a row is merged by: `id`, `badgeId` for badges, `localDate` for a day's count. */
 export function keyOf(table: Table, row: Row): string {
-  return table === 'badge' ? (row.badgeId as string) : (row.id as string);
+  if (table === 'badge') return row.badgeId as string;
+  if (table === 'naam') return row.localDate as string;
+  return row.id as string;
 }
 
 const ms = (v: unknown): number => (typeof v === 'string' ? Date.parse(v) : -Infinity);
@@ -195,6 +203,7 @@ const DATETIME_FIELDS: Record<Table, string[]> = {
   item: ['createdAt', 'updatedAt'],
   completion: ['completedAt', 'updatedAt', 'deletedAt'],
   session: ['startedAt', 'updatedAt', 'deletedAt'],
+  naam: ['updatedAt'],
   badge: ['announcedAt', 'createdAt', 'updatedAt'],
 };
 

@@ -306,6 +306,46 @@ class UserRepository {
     return row;
   }
 
+  // ------------------------------------------------------------ naam counter
+
+  /// Today's (or [day]'s) Waheguru count (07-simran NC2), 0 with no row.
+  Future<int> naamCountOn(String day) async {
+    final row = await (_db.select(_db.naamCounts)..where((r) => r.localDate.equals(day))).getSingleOrNull();
+    return row?.count ?? 0;
+  }
+
+  /// Sets [day]'s count. Written straight to the table, without [onChanged]:
+  /// a count is not hazri, a goal or a badge (NC11). `updatedAt` moves, so
+  /// the weekly backup sends the day again (NC10).
+  Future<void> setNaamCount(String day, int count) async {
+    await _db.into(_db.naamCounts).insertOnConflictUpdate(NaamCountsCompanion.insert(
+          localDate: day,
+          count: Value(count),
+          updatedAt: _clock.now(),
+        ));
+    _naamChanged.add(null);
+  }
+
+  final _naamChanged = StreamController<void>.broadcast();
+
+  /// Fires after every [setNaamCount], for the week and the total (NC12, NC13).
+  Stream<void> get naamChanged => _naamChanged.stream;
+
+  /// The counts from [from] to [to], both included, by local date.
+  Future<Map<String, int>> naamCountsBetween(String from, String to) async {
+    final rows = await (_db.select(_db.naamCounts)
+          ..where((r) => r.localDate.isBiggerOrEqualValue(from) & r.localDate.isSmallerOrEqualValue(to)))
+        .get();
+    return {for (final r in rows) r.localDate: r.count};
+  }
+
+  /// Every Waheguru ever counted on this phone (NC13).
+  Future<int> naamTotal() async {
+    final sum = _db.naamCounts.count.sum();
+    final row = await (_db.selectOnly(_db.naamCounts)..addColumns([sum])).getSingle();
+    return row.read(sum) ?? 0;
+  }
+
   // -------------------------------------------------------------- live sangat
 
   /// Adds [seconds] a live group's page played today (15-live-sangat LS7a).

@@ -23,6 +23,7 @@ import '../data/simran_controller.dart';
 import '../domain/simran_track.dart';
 import 'simran_globe.dart';
 import 'simran_naam.dart';
+import 'naam_count_sheet.dart';
 import '../../goals/domain/goal_constants.dart';
 import '../../profile/data/profile_controller.dart';
 
@@ -435,6 +436,10 @@ class _SimranSky extends ConsumerWidget {
                         foreground: const Color(0xFF1C1206),
                         onPressed: onBegin,
                       ),
+                    // NC1 (owner, 2026-12-13, option C): the Waheguru counter,
+                    // a slim bar under the controls that pulls up into a sheet.
+                    const SizedBox(height: 10),
+                    const NaamCountBar(),
                       ],
                     )),
                   ],

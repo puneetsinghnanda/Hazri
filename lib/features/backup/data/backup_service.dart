@@ -153,13 +153,21 @@ class BackupService {
     var completions = <Map<String, Object?>>[];
     var sittings = <Map<String, Object?>>[];
     var badges = <Map<String, Object?>>[];
+    var naam = <Map<String, Object?>>[];
     var n = 0;
     void flush() {
-      out.add({'goals': goals, 'completions': completions, 'simranSessions': sittings, 'badges': badges});
+      out.add({
+        'goals': goals,
+        'completions': completions,
+        'simranSessions': sittings,
+        'badges': badges,
+        'naamCounts': naam,
+      });
       goals = [];
       completions = [];
       sittings = [];
       badges = [];
+      naam = [];
       n = 0;
     }
 
@@ -187,6 +195,11 @@ class BackupService {
     for (final b in rows.badges) {
       if (n + 1 > max) flush();
       badges.add(BackupJson.badge(b));
+      n++;
+    }
+    for (final c in rows.naam) {
+      if (n + 1 > max) flush();
+      naam.add(BackupJson.naam(c));
       n++;
     }
     if (n > 0 || out.isEmpty) flush();
@@ -235,6 +248,10 @@ class BackupService {
               [
                 for (final s in (w['simranSessions'] as List<Object?>? ?? const []).cast<Map<String, Object?>>())
                   BackupJson.sittingFrom(s),
+              ],
+              [
+                for (final c in (w['naamCounts'] as List<Object?>? ?? const []).cast<Map<String, Object?>>())
+                  BackupJson.naamFrom(c),
               ],
             );
           }

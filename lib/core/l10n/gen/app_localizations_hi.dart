@@ -3097,7 +3097,7 @@ class LHi extends L {
 
   @override
   String get privacyProfileBackup =>
-      'आपके लक्ष्यों, पाठ, सिमरन और बैजों का साप्ताहिक बैकअप, ताकि प्रोफ़ाइल वापस लाने पर ये भी वापस आ सकें';
+      'आपके लक्ष्यों, पाठ, सिमरन, वाहेगुरु की गिनती और बैजों का साप्ताहिक बैकअप, ताकि प्रोफ़ाइल वापस लाने पर ये भी वापस आ सकें';
 
   @override
   String get privacyWithGroup => 'अगर आप किसी ग्रुप में जुड़ते हैं';
@@ -4849,6 +4849,92 @@ class LHi extends L {
 
   @override
   String get noorTopic7 => 'समूह का ग्लोब';
+
+  @override
+  String get naamCountBar => 'वाहिगुरू गिनें';
+
+  @override
+  String naamCountToday(int count) {
+    return 'आज $count';
+  }
+
+  @override
+  String naamCountMalas(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मालाएँ',
+      one: '1 माला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get naamCountHint => 'हर वाहिगुरू के लिए यहाँ छुएँ';
+
+  @override
+  String get naamCountHoldHint => 'एक घटाने के लिए दबाकर रखें';
+
+  @override
+  String get naamCountTakeBack => 'एक घटाएँ';
+
+  @override
+  String get naamCountReset => 'फिर से शुरू करें';
+
+  @override
+  String get naamCountResetTitle => 'आज की गिनती फिर से शुरू करें?';
+
+  @override
+  String naamCountResetBody(int count) {
+    return 'आज के $count फिर 0 हो जाएँगे।';
+  }
+
+  @override
+  String get naamCountVibrate => 'हर छुअन पर कंपन';
+
+  @override
+  String naamCountSpoken(int count) {
+    return 'आज $count बार वाहिगुरू गिना';
+  }
+
+  @override
+  String naamCountTodayOf(int bead) {
+    return 'आज · 108 में से $bead';
+  }
+
+  @override
+  String get naamCountAllTime => 'कुल';
+
+  @override
+  String get naamCountTabCount => 'गिनती';
+
+  @override
+  String get naamCountTabWeek => 'सप्ताह';
+
+  @override
+  String get naamWeekTitle => 'यह सप्ताह';
+
+  @override
+  String naamWeekBest(String day, String count) {
+    return 'सबसे ज़्यादा $day, $count';
+  }
+
+  @override
+  String get naamWeekEmptyTitle => 'इस सप्ताह अभी कोई गिनती नहीं';
+
+  @override
+  String get naamWeekEmptyBody =>
+      'कुछ वाहिगुरू गिनें, सप्ताह का हर दिन यहाँ दिखेगा।';
+
+  @override
+  String get naamCountUndoTip =>
+      'एक घटाएँ। आज फिर से शुरू करने के लिए दबाकर रखें';
+
+  @override
+  String get naamDiaryTitle => 'वाहिगुरू गिना';
+
+  @override
+  String get naamDiaryWhere => 'सिमरन टैब पर';
 
   @override
   String get compEyebrow => 'क्विज़ प्रतियोगिता';

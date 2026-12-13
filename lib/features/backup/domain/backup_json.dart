@@ -128,4 +128,17 @@ abstract final class BackupJson {
         createdAt: _dt(j['createdAt']),
         updatedAt: _dt(j['updatedAt']),
       );
+
+  /// 07-simran NC10: one day's Waheguru count, keyed by its date.
+  static Map<String, Object?> naam(NaamCountRow n) => {
+        'localDate': n.localDate,
+        'count': n.count,
+        'updatedAt': _iso(n.updatedAt),
+      };
+
+  static NaamCountRow naamFrom(Map<String, Object?> j) => NaamCountRow(
+        localDate: j['localDate']! as String,
+        count: (j['count']! as num).toInt(),
+        updatedAt: _dt(j['updatedAt']),
+      );
 }
