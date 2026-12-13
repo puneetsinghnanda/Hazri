@@ -4849,4 +4849,697 @@ class LHi extends L {
 
   @override
   String get noorTopic7 => 'समूह का ग्लोब';
+
+  @override
+  String get compEyebrow => 'क्विज़ प्रतियोगिता';
+
+  @override
+  String compRoundOf(int n, int total) {
+    return 'राउंड $n / $total';
+  }
+
+  @override
+  String compRoundTitle(int n, String title) {
+    return 'राउंड $n · $title';
+  }
+
+  @override
+  String compYourPlace(int place) {
+    return 'आपका स्थान #$place';
+  }
+
+  @override
+  String compClosesIn(String time) {
+    return '$time में बंद';
+  }
+
+  @override
+  String compHoursMinutes(int h, int m) {
+    return '$hघं $mमि';
+  }
+
+  @override
+  String get compPlay => 'खेलें';
+
+  @override
+  String compPlayRound(int n) {
+    return 'राउंड $n खेलें';
+  }
+
+  @override
+  String compDoneToday(int n) {
+    return 'आज का राउंड $n हो गया';
+  }
+
+  @override
+  String get compLeaderboard => 'लीडरबोर्ड';
+
+  @override
+  String get compInviteFamily => 'परिवार को बुलाएँ';
+
+  @override
+  String compInviteText(String name, String date, String link) {
+    return 'हाज़री में $name में मेरे साथ खेलें: हर दिन एक राउंड, पाँच सवाल, $date से। $link';
+  }
+
+  @override
+  String get compLiveNow => 'अभी चल रहा';
+
+  @override
+  String get compPrizesTop3 => 'पहले 3 के लिए इनाम';
+
+  @override
+  String get compCertForAll => 'खेलने वाले हर किसी को प्रमाणपत्र मिलता है';
+
+  @override
+  String get compSee => 'देखें';
+
+  @override
+  String compStartsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों में शुरू',
+      one: 'कल शुरू',
+      zero: 'आज शुरू',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compStartsOn(String date) {
+    return '$date से शुरू';
+  }
+
+  @override
+  String get compDays => 'दिन';
+
+  @override
+  String get compHrs => 'घंटे';
+
+  @override
+  String get compMins => 'मिनट';
+
+  @override
+  String get compStatRounds => 'राउंड';
+
+  @override
+  String compStatSeconds(int seconds) {
+    return '$seconds सेकंड';
+  }
+
+  @override
+  String get compStatAQuestion => 'हर सवाल';
+
+  @override
+  String get compStatPrizes => 'पहले 3 इनाम';
+
+  @override
+  String get compHowItWorks => 'यह कैसे चलता है';
+
+  @override
+  String compRuleRounds(int count) {
+    return '$count राउंड, हर दिन एक, आधी रात से आधी रात तक (भारत का समय)';
+  }
+
+  @override
+  String compRuleQuestions(int questions, int seconds) {
+    return 'हर राउंड में $questions सवाल, हर एक के लिए $seconds सेकंड, सही जवाब के 10 अंक';
+  }
+
+  @override
+  String compRuleOneTry(String date) {
+    return 'हर राउंड एक बार। जवाब $date तक नहीं दिखाए जाते';
+  }
+
+  @override
+  String get compRuleTie => 'बराबर अंक? कम कुल समय वाला आगे';
+
+  @override
+  String get compRuleProfile =>
+      'कोई भी खेल सकता है। लीडरबोर्ड पर आपके नाम, प्रमाणपत्र और इनाम के लिए आपका हाज़री कार्ड चाहिए: नाम और शहर';
+
+  @override
+  String get compRounds => 'राउंड';
+
+  @override
+  String compRoundScore(int points, String time) {
+    return '$points अंक · $time';
+  }
+
+  @override
+  String get compRoundOpenToday => 'आज खुला';
+
+  @override
+  String get compRoundMissed => 'नहीं खेला';
+
+  @override
+  String compRoundOpens(String date) {
+    return '$date को खुलेगा';
+  }
+
+  @override
+  String get compPrizes => 'इनाम';
+
+  @override
+  String get compTest => 'टेस्ट';
+
+  @override
+  String compReadyBody(int questions, int seconds, String date) {
+    return '$questions सवाल, हर एक के लिए $seconds सेकंड। सिर्फ़ एक बार। सही और ग़लत $date तक नहीं दिखाए जाते।';
+  }
+
+  @override
+  String get compReadyLeave => 'अगर आप छोड़कर जाते हैं, घड़ी चलती रहती है।';
+
+  @override
+  String get compStart => 'शुरू करें';
+
+  @override
+  String compQuestionOf(int n, int total) {
+    return 'सवाल $n / $total';
+  }
+
+  @override
+  String compResultTitle(int n) {
+    return 'राउंड $n हो गया';
+  }
+
+  @override
+  String compPoints(int points) {
+    return '$points अंक';
+  }
+
+  @override
+  String compInTime(String time) {
+    return '$time में';
+  }
+
+  @override
+  String compAnswersOnDate(String date) {
+    return 'कौन से जवाब सही थे, यह $date को खुलेगा।';
+  }
+
+  @override
+  String get compBackToToday => 'हो गया';
+
+  @override
+  String get compOverall => 'कुल';
+
+  @override
+  String compRoundShort(int n) {
+    return 'राउंड $n';
+  }
+
+  @override
+  String compAfterRounds(int played, int total) {
+    return '$total में से $played के बाद';
+  }
+
+  @override
+  String get compAroundYou => 'आपके आस-पास';
+
+  @override
+  String get compYou => 'आप';
+
+  @override
+  String compFaster(int seconds, int place) {
+    return 'इन्हीं अंकों के साथ $seconds सेकंड तेज़ होते तो आप #$place होते।';
+  }
+
+  @override
+  String get compSeeTop => 'पहले 20 देखें';
+
+  @override
+  String get compBoardEmpty => 'अभी किसी ने नहीं खेला।';
+
+  @override
+  String compPlayed(int count) {
+    return '$count ने खेला';
+  }
+
+  @override
+  String get compPlayToSee => 'अपना स्थान देखने के लिए एक राउंड खेलें।';
+
+  @override
+  String get compAnswers => 'जवाब';
+
+  @override
+  String compYourAnswer(String choice) {
+    return 'आपका जवाब: $choice';
+  }
+
+  @override
+  String get compNotAnswered => 'जवाब नहीं दिया';
+
+  @override
+  String compAnswersClosed(String date) {
+    return 'जवाब $date को खुलेंगे।';
+  }
+
+  @override
+  String get compResultsOut => 'नतीजे आ गए हैं';
+
+  @override
+  String compYourResult(int points, int place, int players) {
+    return '$points अंक · $players में से #$place';
+  }
+
+  @override
+  String get compCertificate => 'आपका प्रमाणपत्र';
+
+  @override
+  String get compCertParticipation => 'सहभागिता प्रमाणपत्र';
+
+  @override
+  String get compCertMerit => 'योग्यता प्रमाणपत्र';
+
+  @override
+  String get compCertPresented => 'यह सम्मान सहित दिया जाता है';
+
+  @override
+  String compCertFor(String name) {
+    return '$name में हिस्सा लेने के लिए';
+  }
+
+  @override
+  String compCertForMerit(int place, String name) {
+    return '$name में #$place स्थान के लिए';
+  }
+
+  @override
+  String get compCertShare => 'साझा करें';
+
+  @override
+  String get compCertNeedPlay => 'अपना प्रमाणपत्र पाने के लिए एक राउंड खेलें।';
+
+  @override
+  String compCertShareText(String name, String link) {
+    return 'हाज़री पर $name का मेरा प्रमाणपत्र। $link';
+  }
+
+  @override
+  String get compPast => 'पिछली प्रतियोगिताएँ';
+
+  @override
+  String get compRoundClosed => 'यह राउंड अभी खुला नहीं है।';
+
+  @override
+  String get compAlreadyPlayed => 'आपने यह राउंड खेल लिया है।';
+
+  @override
+  String get compOffline => 'इंटरनेट नहीं। जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get notifKindCompetition => 'क्विज़ प्रतियोगिता';
+
+  @override
+  String get notifKindCompetitionSub => 'हर राउंड वाले दिन याद';
+
+  @override
+  String get notifChannelCompetition => 'क्विज़ प्रतियोगिता';
+
+  @override
+  String compReminderTitle(String name, int n) {
+    return '$name · राउंड $n';
+  }
+
+  @override
+  String compReminderBody(String title) {
+    return 'आज: $title। पाँच सवाल, हर एक के लिए 30 सेकंड। आधी रात तक खुला।';
+  }
+
+  @override
+  String compLastCallBody(int n, String title) {
+    return 'आख़िरी मौक़ा: राउंड $n आधी रात को बंद। $title।';
+  }
+
+  @override
+  String get privacyProfileCompetition =>
+      'जब आप क्विज़ प्रतियोगिता खेलते हैं: राउंड और हर जवाब, जिसका समय सर्वर पर गिना जाता है; प्रोफ़ाइल के साथ, इसके लीडरबोर्ड पर आपका पहला नाम, अंतिम नाम का पहला अक्षर, शहर, अंक और समय। प्रोफ़ाइल के बिना, जवाब गुमनाम साइन-इन से जाते हैं और किसी लीडरबोर्ड पर नहीं आते';
+
+  @override
+  String get compPointsLabel => 'आपके अंक';
+
+  @override
+  String get compPlaceLabel => 'आपका स्थान';
+
+  @override
+  String get compPlayingLabel => 'खेल रहे';
+
+  @override
+  String get compQuestionsLabel => 'सवाल';
+
+  @override
+  String get compEachLabel => 'हर एक';
+
+  @override
+  String get compTryLabel => 'बार';
+
+  @override
+  String get compLeaveTitle => 'क्या यह राउंड छोड़ना है?';
+
+  @override
+  String compLeaveBody(int n) {
+    return 'अब तक के जवाब गिने जाएँगे। घड़ी चलती रहेगी, और राउंड $n फिर से नहीं खेला जा सकता।';
+  }
+
+  @override
+  String get compLeave => 'छोड़ें';
+
+  @override
+  String get compKeepGoing => 'जारी रखें';
+
+  @override
+  String get compTimeUpNext => 'समय ख़त्म। यह सवाल बिना जवाब गिना जाएगा।';
+
+  @override
+  String get compLockedNext => 'जवाब सहेजा · अगला सवाल…';
+
+  @override
+  String compTapToLock(String date) {
+    return 'जवाब पक्का करने के लिए छुएँ। सही जवाब $date को दिखाए जाएँगे।';
+  }
+
+  @override
+  String get compThisRound => 'यह राउंड';
+
+  @override
+  String compNextOpens(int n) {
+    return 'राउंड $n आधी रात को खुलेगा (भारत का समय)';
+  }
+
+  @override
+  String get compRetry => 'फिर कोशिश करें';
+
+  @override
+  String compYouGot(int right, int total) {
+    return 'आपके $total में से $right सही';
+  }
+
+  @override
+  String get compRight => 'सही';
+
+  @override
+  String get compWrong => 'ग़लत';
+
+  @override
+  String get compMakeCard => 'अपना हाज़री कार्ड बनाएँ';
+
+  @override
+  String get compNoCardNote =>
+      'आप इसके बिना भी खेल सकते हैं। लीडरबोर्ड पर अपना नाम दिखाने, प्रमाणपत्र और इनाम के लिए अपना हाज़री कार्ड बनाएँ: नाम और शहर।';
+
+  @override
+  String compWouldPlace(int place) {
+    return 'आपके अंकों से आप #$place पर होते';
+  }
+
+  @override
+  String compDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get compHours => 'घंटे';
+
+  @override
+  String get compPrizesShort => 'इनाम';
+
+  @override
+  String get compInvite => 'बुलाएँ';
+
+  @override
+  String compInDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compTop3 => 'पहले 3';
+
+  @override
+  String get compPrizeDetails => 'विवरण';
+
+  @override
+  String compPlayNowLeft(int hours) {
+    return 'अभी खेलें · $hours घंटे बाकी';
+  }
+
+  @override
+  String get compHowRoundTitle => 'हर दिन एक राउंड';
+
+  @override
+  String get compHowRoundSub =>
+      'आधी रात को खुलता है, रात 11:59 बजे बंद (भारत का समय)';
+
+  @override
+  String compHowQTitle(int count) {
+    return '$count सवाल';
+  }
+
+  @override
+  String get compHowQSub => 'उस दिन सबके लिए एक जैसे';
+
+  @override
+  String compHowSecTitle(int count) {
+    return 'हर एक के लिए $count सेकंड';
+  }
+
+  @override
+  String get compHowSecSub => 'सही जवाब के 10 अंक; जवाब न दिया तो गलत';
+
+  @override
+  String get compHowTryTitle => 'एक ही मौका';
+
+  @override
+  String compHowTrySub(String date) {
+    return 'जवाब $date को खुलेंगे';
+  }
+
+  @override
+  String get compHowTieTitle => 'बराबर अंक: तेज़ जीते';
+
+  @override
+  String get compHowTieSub => 'समय सर्वर गिनता है';
+
+  @override
+  String get compHowCardTitle => 'आपका हाज़री कार्ड';
+
+  @override
+  String get compHowCardSub => 'लीडरबोर्ड पर आपका नाम लाता है';
+
+  @override
+  String get compInviteToPlay => 'परिवार को खेलने के लिए बुलाएँ';
+
+  @override
+  String get compInviteToPlaySub => 'उन्हें तस्वीर और हाज़री का लिंक मिलेगा';
+
+  @override
+  String get compInviteHook => 'आप साके के बारे में कितना जानते हैं?';
+
+  @override
+  String compInviteJoin(String name, String dates) {
+    return '$dates दुनिया भर के सिख परिवारों के साथ $name में शामिल हों।';
+  }
+
+  @override
+  String get compInviteWhyPrizes => 'सिख इतिहास की किताबें जीतें';
+
+  @override
+  String get compInviteWhyCert => 'आपके नाम का प्रमाणपत्र';
+
+  @override
+  String get compInviteWhyFamily => 'पूरे परिवार के साथ खेलें';
+
+  @override
+  String get compInviteFree => 'मुफ़्त · कोई विज्ञापन नहीं · कोई साइन-अप नहीं';
+
+  @override
+  String get compFreeOn => 'मुफ़्त';
+
+  @override
+  String get compGooglePlay => 'Google Play';
+
+  @override
+  String get compMiniQuestions => 'सवाल';
+
+  @override
+  String get compMiniEach => 'हर एक';
+
+  @override
+  String compInviteMessage(String name, String from, String to, String link) {
+    return 'वाहिगुरु जी का खालसा, वाहिगुरु जी की फ़तह 🙏\n\nहम चार साहिबज़ादों के साके के बारे में कितना जानते हैं? $from से $to तक हाज़री में $name हो रहा है: हर दिन पाँच सवाल, पहले 3 के लिए इनाम, और खेलने वाले हर किसी को प्रमाणपत्र।\n\nआइए परिवार के साथ खेलें। हाज़री मुफ़्त है, बिना विज्ञापन और बिना साइन-अप के 👇\n$link';
+  }
+
+  @override
+  String get todayStreakNone => 'दिन अब तक';
+
+  @override
+  String get todayStreakToday => 'आज';
+
+  @override
+  String get compCertWord => 'प्रमाणपत्र';
+
+  @override
+  String get compCertOfParticipation => 'भागीदारी का';
+
+  @override
+  String get compCertOfMerit => 'योग्यता का';
+
+  @override
+  String get compCertProudly => 'यह गर्व से भेंट किया जाता है';
+
+  @override
+  String compCertForLong(String name, String from, String to) {
+    return 'चार साहिबज़ादों और माता गुजरी जी की याद में $from से $to तक हाज़री पर हुए $name में भाग लेने के लिए।';
+  }
+
+  @override
+  String compCertForMeritLong(
+    String place,
+    String name,
+    String from,
+    String to,
+  ) {
+    return 'चार साहिबज़ादों और माता गुजरी जी की याद में $from से $to तक हाज़री पर हुए $name में $place स्थान पाने के लिए।';
+  }
+
+  @override
+  String get compPlace1st => 'पहला';
+
+  @override
+  String get compPlace2nd => 'दूसरा';
+
+  @override
+  String get compPlace3rd => 'तीसरा';
+
+  @override
+  String compCertRoundsOf(int played, int total) {
+    return '$total में से $played';
+  }
+
+  @override
+  String get compCertRoundsLabel => 'राउंड';
+
+  @override
+  String get compCertPointsLabel => 'अंक';
+
+  @override
+  String get compCertPlaceLabel => 'स्थान';
+
+  @override
+  String get compCertDateOfIssue => 'जारी करने की तारीख़';
+
+  @override
+  String get compCertSignedFor => 'हाज़री की ओर से';
+
+  @override
+  String compCertNumber(String number) {
+    return 'सं. $number';
+  }
+
+  @override
+  String get compStartsInLabel => 'शुरू होने में';
+
+  @override
+  String get quizBoardAllTimeEyebrow => 'लीडरबोर्ड · अब तक';
+
+  @override
+  String quizYouAreAt(int place) {
+    return 'आप #$place हैं';
+  }
+
+  @override
+  String get quizNotOnBoardYet => 'बोर्ड पर आने के लिए एक क्विज़ खेलें';
+
+  @override
+  String get quizYourPoints => 'आपके अंक';
+
+  @override
+  String compCertLocked(String date) {
+    return '$date तक बंद';
+  }
+
+  @override
+  String get compCertLockedSub => 'आख़िरी राउंड के बाद खुलेगा';
+
+  @override
+  String compCertRoundsPlayed(int played, int total) {
+    return '$total में से $played राउंड खेले';
+  }
+
+  @override
+  String get compCertOnItsWay => 'आपका प्रमाणपत्र तैयार हो रहा है';
+
+  @override
+  String compCertOnItsWayBody(int played, int total) {
+    return 'यह आख़िरी राउंड के बाद आपके अंतिम अंकों और स्थान के साथ खुलेगा। अब तक $total में से $played राउंड खेले।';
+  }
+
+  @override
+  String compCertShareOpens(String date) {
+    return '$date को साझा कर सकेंगे';
+  }
+
+  @override
+  String get compCertNonePlayed =>
+      'आपने इस प्रतियोगिता का कोई राउंड नहीं खेला, इसलिए इस बार प्रमाणपत्र नहीं है।';
+
+  @override
+  String compMissedBody(int missed, int n, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'अभी $left राउंड बाकी हैं',
+      one: 'यह आख़िरी राउंड है',
+    );
+    return 'आपका राउंड $missed छूट गया। राउंड $n आधी रात तक खुला है, $_temp0।';
+  }
+
+  @override
+  String compLateJoin(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left राउंड बाकी हैं। एक भी खेलें और प्रमाणपत्र पाएँ।',
+      one: 'एक राउंड बाकी है। आज खेलें और प्रमाणपत्र पाएँ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compWinnersAnnounced => 'विजेताओं की घोषणा';
+
+  @override
+  String get compYouWon1 => 'आपने पहला स्थान जीता';
+
+  @override
+  String get compYouWon2 => 'आपने दूसरा स्थान जीता';
+
+  @override
+  String get compYouWon3 => 'आपने तीसरा स्थान जीता';
+
+  @override
+  String compWinnerContact(String ways) {
+    return 'इनाम भेजने के लिए हम आपसे $ways पर संपर्क करेंगे।';
+  }
+
+  @override
+  String get compWinnerNoContact =>
+      'अपने हाज़री कार्ड में ईमेल या फ़ोन जोड़ें ताकि हम इनाम के बारे में आप तक पहुँच सकें।';
+
+  @override
+  String get compYourCertificate => 'आपका प्रमाणपत्र';
+
+  @override
+  String get compCheckDetails => 'मेरी जानकारी देखें';
+
+  @override
+  String get compAddContact => 'संपर्क जोड़ें';
 }

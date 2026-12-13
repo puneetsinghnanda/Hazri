@@ -363,3 +363,12 @@ A message the admin writes on the admin website and sends to everyone with a pro
 - Any notification not in Section 3.
 - Notifications on any platform but Android.
 - Analytics on notification opens. (An announcement's open is reported by the app itself, AN5.)
+
+## Quiz competition reminders (2026-12-09)
+
+A sixth local kind, `competition` (channel `quiz_competition`), planned from
+the schedule the phone kept from `GET /competition`: each round day at the
+admin's morning time, and at the last-call time if that round is not yet
+played. Its switch shows on the Notifications page only while a competition
+is announced, running or showing results; on by default. Local, so it
+reaches everyone, profile or not (`24-quiz-competition.md` QC18).

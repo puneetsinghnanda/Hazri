@@ -1,3 +1,5 @@
+import '../../competition/data/competition_repository.dart';
+import '../../competition/domain/competition.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,6 +34,8 @@ class NotificationsScreen extends ConsumerWidget {
     final allowed = ref.watch(notificationsAllowedProvider).value ?? true;
     final on = ref.watch(notificationSwitchesProvider);
     final member = ref.watch(sangatMemberProvider);
+    final compView = ref.watch(competitionProvider);
+    final competition = compView.competition != null && compView.phase != CompPhase.past;
 
     Widget row(NotificationKind kind, String title, String subtitle) => SettingsRow(
           title: title,
@@ -60,6 +64,8 @@ class NotificationsScreen extends ConsumerWidget {
             row(NotificationKind.calendar, l.notifKindCalendar, l.notifKindCalendarSub),
             row(NotificationKind.hazriNudge, l.notifKindHazri, l.notifKindHazriSub),
             if (member) row(NotificationKind.sangat, l.notifKindSangat, l.notifKindSangatSub),
+            // QC18: only while a competition is announced, running or out.
+            if (competition) row(NotificationKind.competition, l.notifKindCompetition, l.notifKindCompetitionSub),
             // AN7: announcements reach a profile; the switch is there with one.
             if (ref.watch(profileControllerProvider) is ProfileLoaded)
               SettingsRow(

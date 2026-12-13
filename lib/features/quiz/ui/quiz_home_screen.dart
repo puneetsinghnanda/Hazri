@@ -6,14 +6,15 @@ import '../../../app/router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/hazri_colors.dart';
 import '../../../core/theme/hazri_text.dart';
-import '../../../core/theme/icon_data.dart';
 import '../../../core/time/date_format.dart';
-import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/surfaces.dart';
 import '../../settings/ui/screen_scaffold.dart';
 import '../data/quiz_repository.dart';
 import '../domain/quiz.dart';
 import 'quiz_widgets.dart';
+import '../../competition/ui/comp_quiz_card.dart';
+import '../../competition/ui/comp_style.dart';
+import '../../../core/widgets/leaderboard.dart';
 
 /// Design 6A (14-quiz.md QZ33): the total, Coming up on the calendar, the
 /// featured categories as drawn tiles, and the chosen category's quizzes.
@@ -61,11 +62,6 @@ class _QuizHomeScreenState extends ConsumerState<QuizHomeScreen> {
             minHeight: 40,
             onTap: () => context.push(Routes.quizMe),
           ),
-        IconButton(
-          tooltip: l.quizLeaderboardTitle,
-          onPressed: () => context.push(Routes.quizBoard()),
-          icon: Icon(Icons.leaderboard_outlined, color: c.ink2),
-        ),
       ],
       children: [
         if (topics.isEmpty)
@@ -78,14 +74,12 @@ class _QuizHomeScreenState extends ConsumerState<QuizHomeScreen> {
             ),
           )
         else ...[
-          if (!online)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: HazriCard(
-                onTap: () => context.push(Routes.profileSetup),
-                child: Text(l.quizMakeProfileHeader, style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
-              ),
-            ),
+          // QC16, design D2: the competition as the page's hero.
+          const CompQuizCard(),
+          // Q1 (owner, 2026-12-12): the leaderboard on the page itself,
+          // rather than only behind an icon nobody tried.
+          const _BoardCard(),
+          const SizedBox(height: 12),
           // Coming up on the calendar: today's topic first, with Start.
           HazriCard(
             colour: c.primary,
@@ -115,27 +109,6 @@ class _QuizHomeScreenState extends ConsumerState<QuizHomeScreen> {
               ],
             ),
           ),
-          if (online) ...[
-            const SizedBox(height: 12),
-            // Your numbers (7A), also behind the points in the header.
-            HazriCard(
-              onTap: () => context.push(Routes.quizMe),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(l.quizYourNumbers, style: HazriText.bodyStrong.copyWith(color: c.ink)),
-                  ),
-                  Text(l.quizPointsShort(me?.points ?? 0), style: HazriText.bodyStrong.copyWith(color: c.kesriInk)),
-                  if (me?.places['day'] != null) ...[
-                    const SizedBox(width: 8),
-                    Text('#${me!.places['day']}', style: HazriText.bodySmall.copyWith(color: c.muted)),
-                  ],
-                  const SizedBox(width: 6),
-                  AppIcon(HazriIconData.chevronRight, size: 16, color: c.muted),
-                ],
-              ),
-            ),
-          ],
           const SizedBox(height: 20),
           Text(l.quizFeatured, style: HazriText.display22.copyWith(color: c.ink, fontSize: 18)),
           const SizedBox(height: 10),
@@ -330,6 +303,140 @@ class _CategoryTile extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Q1 (owner, 2026-12-12; 14-quiz.md QZ27a): your place of all time, the
+/// top three's faces, your points and today's place, and See the
+/// leaderboard. No count of players (owner). Without a profile it asks for
+/// one, and fetches nothing (QZ14).
+class _BoardCard extends ConsumerWidget {
+  const _BoardCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = L.of(context);
+    final online = ref.watch(quizOnlineProvider);
+    final me = ref.watch(quizMeProvider);
+    // The top three's faces with a profile only: without one the quiz page
+    // sends nothing (QZ14); the board itself still opens on a tap.
+    final top = online
+        ? ref.watch(quizBoardProvider((QuizPeriod.all, 'all'))).value?.board?.rows.take(3).toList() ?? const <QuizBoardRow>[]
+        : const <QuizBoardRow>[];
+    final place = me?.places['all'];
+    final today = me?.places['day'];
+    const white = Colors.white;
+    final headline = !online
+        ? l.quizProfileCardTitle
+        : place != null
+        ? l.quizYouAreAt(place)
+        : l.quizNotOnBoardYet;
+
+    Widget tile(String label, String value, Color colour) => Expanded(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+        decoration: BoxDecoration(color: white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: HazriText.caption.copyWith(color: white.withValues(alpha: 0.7), fontSize: 11.5)),
+            Text(value, style: HazriText.bodyStrong.copyWith(color: colour, fontSize: 18)),
+          ],
+        ),
+      ),
+    );
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: const ValueKey('quiz-board-card'),
+        borderRadius: BorderRadius.circular(HazriRadius.card),
+        onTap: () => context.push(Routes.quizBoard()),
+        child: Ink(
+          padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF2E3577), Color(0xFF1A1E48)],
+            ),
+            borderRadius: BorderRadius.circular(HazriRadius.card),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.emoji_events, color: CompColors.gold, size: 26),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.quizBoardAllTimeEyebrow.toUpperCase(), style: HazriText.eyebrow.copyWith(color: CompColors.gold, fontSize: 10.5)),
+                        const SizedBox(height: 2),
+                        Text(headline, style: HazriText.bodyStrong.copyWith(color: white, fontSize: place != null && online ? 19 : 15)),
+                        // Without a profile the card asks for one (it took
+                        // the place of the separate "Make a profile" card).
+                        if (!online)
+                          InkWell(
+                            onTap: () => context.push(Routes.profileSetup),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Text('${l.quizMakeProfile} ›', style: HazriText.captionStrong.copyWith(color: CompColors.gold)),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (top.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 34.0 + 24 * (top.length - 1),
+                      height: 34,
+                      child: Stack(
+                        children: [
+                          for (final (i, r) in top.indexed)
+                            Positioned(
+                              left: 24.0 * i,
+                              child: Container(
+                                width: 34,
+                                height: 34,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: const Color(0xFFFFF7E8),
+                                  border: Border.all(color: leaderMedalColour(i + 1), width: 2.5),
+                                ),
+                                child: Text(
+                                  initialsOf(r.name),
+                                  style: HazriText.captionStrong.copyWith(color: leaderMedalColour(i + 1), fontSize: 11),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              if (online) ...[
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    tile(l.quizYourPoints, '${me?.points ?? 0}', CompColors.gold),
+                    const SizedBox(width: 10),
+                    tile(l.quizPeriodToday, today == null ? '–' : '#$today', white),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 12),
+              CompGoldButton(label: '${l.quizSeeLeaderboard} ›', height: 42, onPressed: () => context.push(Routes.quizBoard())),
+            ],
           ),
         ),
       ),

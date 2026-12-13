@@ -32,6 +32,11 @@ import '../features/settings/ui/settings_screen.dart';
 import '../features/simran/ui/simran_screen.dart';
 import '../features/today/ui/today_screen.dart';
 import '../features/profile/data/incoming_link.dart';
+import '../features/competition/ui/comp_answers_screen.dart';
+import '../features/competition/ui/comp_board_screen.dart';
+import '../features/competition/ui/comp_certificate_screen.dart';
+import '../features/competition/ui/comp_play_screen.dart';
+import '../features/competition/ui/competition_screen.dart';
 import '../features/quiz/ui/quiz_board_screen.dart';
 import '../features/quiz/ui/quiz_home_screen.dart';
 import '../features/quiz/ui/quiz_me_screen.dart';
@@ -80,6 +85,12 @@ abstract final class Routes {
   static String quizPlay(String topicId) => '/quiz/play/$topicId';
   static String quizBoard({String? scope}) => '/quiz/board${scope == null ? '' : '?scope=$scope'}';
   static const quizMe = '/quiz/me';
+  // The quiz competition (24-quiz-competition.md).
+  static const competition = '/competition';
+  static String compPlay(int n) => '/competition/play/$n';
+  static String compBoard({String? round}) => '/competition/board${round == null ? '' : '?round=$round'}';
+  static const compAnswers = '/competition/answers';
+  static const compCertificate = '/competition/certificate';
   static const gurpurab = '/gurpurab';
   static const goals = '/goals';
   static const goalPlan = '/goals/plan';
@@ -235,6 +246,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => QuizBoardScreen(scope: state.uri.queryParameters['scope']),
       ),
       GoRoute(path: Routes.quizMe, builder: (_, _) => const QuizMeScreen()),
+      GoRoute(path: Routes.competition, builder: (_, _) => const CompetitionScreen()),
+      GoRoute(
+        path: '/competition/play/:n',
+        parentNavigatorKey: _rootKey,
+        builder: (_, state) => CompPlayScreen(n: int.tryParse(state.pathParameters['n']!) ?? 1),
+      ),
+      GoRoute(
+        path: '/competition/board',
+        builder: (_, state) => CompBoardScreen(round: state.uri.queryParameters['round']),
+      ),
+      GoRoute(path: Routes.compAnswers, builder: (_, _) => const CompAnswersScreen()),
+      GoRoute(path: Routes.compCertificate, builder: (_, _) => const CompCertificateScreen()),
       GoRoute(
         path: Routes.gurpurab,
         builder: (_, s) => GurpurabScreen(shareEventId: s.uri.queryParameters['share']),
