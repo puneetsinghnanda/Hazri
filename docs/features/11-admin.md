@@ -130,6 +130,12 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - Each published or replaced version shows **Downloaded: N** (phones with a profile that downloaded and checked it), and for the one playing now, the figure by day for its last two weeks.
 - Beside Upload: "Upload only a recording you have the right to share. Nothing is generated or changed but its loudness and the fade at the repeat."
 
+### 4.8 Competitions (owner, 2026-12-09, `24-quiz-competition.md` QC19)
+
+- A list of competitions, and **New** pre-filled with the Sahibzade Shaheedi Quiz (eight rounds, 21-28 Dec, promotion from 15 Dec, results to 31 Dec, reminders 07:00 and 21:00).
+- Tabs: **Details** (names in three languages, prizes, days, round titles and reminder words), **Questions** (five a round; paste rows from a sheet: round, question, A, B, C, D, answer, explanation), **Publish** (Draft, Test with the testers' emails, Published), **Live** (players per round, fast plays flagged) and **Results** (top 20 with email and phone for the prizes; Clear results for a test).
+- A round's questions cannot change once it has opened in a published competition.
+
 ## 5. API
 
 > **Moved to [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) §6.6** on 2026-10-08, word for word, as the one home for schema, storage and APIs. It keeps this file's numbering there ("11-admin §5"), so a reference to this section still finds it.

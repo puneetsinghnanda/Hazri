@@ -3,6 +3,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { api, ApiError, apiUpload, Bani, Group, Template } from './api';
 import { canLeave, captionsPage } from './captions';
+import { competitionsPage } from './competitions';
 
 initializeApp({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY as string,
@@ -1183,8 +1184,10 @@ async function route(): Promise<void> {
   nav.querySelectorAll('a').forEach((a) => a.classList.toggle('on', hash.startsWith(a.getAttribute('href')!)));
   const m = hash.match(/^#\/groups\/(.+)$/);
   const cap = hash.match(/^#\/live-audio\/([a-z-]+)\/(\d+)\/captions$/);
+  const comp = hash.match(/^#\/competitions(?:\/([^/]+)(?:\/([a-z]+))?)?$/);
   try {
     if (cap) await captionsPage(app, cap[1], Number(cap[2]), { esc, fail });
+    else if (comp) await competitionsPage(app, comp[1] ? decodeURIComponent(comp[1]) : null, comp[2] ?? 'details', { esc, fail });
     else if (m) await group(decodeURIComponent(m[1]));
     else if (hash.startsWith('#/groups')) await groups();
     else if (hash.startsWith('#/reports')) await reports();

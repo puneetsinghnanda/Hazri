@@ -163,7 +163,9 @@ void main() {
     await tester.tap(find.descendant(of: pick, matching: find.text(l.quizCatGurdwaras)));
     await settle(tester);
     expect(find.byType(QuizHomeScreen), findsOneWidget);
-    await settleUntil(tester, find.text('Five Takhts'));
+    await settle(tester);
+    // Below the leaderboard card (Q1), so scroll to it.
+    await scrollTo(tester, find.text('Five Takhts').first);
     expect(find.text('Five Takhts'), findsWidgets);
     expect(find.text('Guru Nanak Dev Ji'), findsNothing);
   });
@@ -174,7 +176,7 @@ void main() {
     expect(find.byType(QuizPickCard, skipOffstage: false), findsOneWidget);
   });
 
-  testWidgets('the board opens on Month and Everyone (owner, 2026-11-19)', (tester) async {
+  testWidgets('the board opens on All time and Everyone (owner, 2026-12-12)', (tester) async {
     final asked = <(QuizPeriod, String)>[];
     final l = await pumpAt(
       tester,
@@ -186,15 +188,34 @@ void main() {
         }),
       ],
     );
-    expect(asked.first, (QuizPeriod.month, 'all'));
+    expect(asked.first, (QuizPeriod.all, 'all'));
+    expect(find.text(l.quizPlayedAllTime(1)), findsOneWidget);
     // Today, Month and All time; no Week.
     expect(find.text(l.quizPeriodToday), findsOneWidget);
-    expect(find.text(l.quizPeriodAllTime), findsOneWidget);
+    expect(find.text(l.quizPeriodMonth), findsOneWidget);
     expect(find.text('Week'), findsNothing);
-    await tester.tap(find.text(l.quizPeriodAllTime));
+    await tester.tap(find.text(l.quizPeriodMonth));
     await settle(tester);
-    expect(asked.last, (QuizPeriod.all, 'all'));
-    expect(find.text(l.quizPlayedAllTime(1)), findsOneWidget);
+    expect(asked.last, (QuizPeriod.month, 'all'));
+  });
+
+  testWidgets('the quiz page shows the leaderboard on a card, with no count of players (Q1, owner 2026-12-12)', (tester) async {
+    final l = await pumpAt(
+      tester,
+      '/quiz',
+      more: [
+        quizBoardProvider.overrideWith((ref, key) async => const QuizBoardView(
+              QuizBoard(played: 412, rows: [QuizBoardRow(place: 1, name: 'Puneet S.', score: 330)]),
+            )),
+      ],
+    );
+    expect(find.byKey(const ValueKey('quiz-board-card')), findsOneWidget);
+    expect(find.text(l.quizProfileCardTitle), findsOneWidget);
+    expect(find.textContaining('412'), findsNothing);
+    expect(find.byIcon(Icons.leaderboard_outlined), findsNothing);
+    await tester.tap(find.text('${l.quizSeeLeaderboard} ›'));
+    await settle(tester);
+    expect(find.text(l.quizPlayedAllTime(412)), findsOneWidget);
   });
 
   testWidgets('an empty Month board points to All time, where earlier quizzes are (QZ28a)', (tester) async {
@@ -214,6 +235,8 @@ void main() {
         }),
       ],
     );
+    await tester.tap(find.text(l.quizPeriodMonth));
+    await settle(tester);
     expect(find.text(l.quizBoardEmptyMonth), findsOneWidget);
     expect(find.text('Puneet S.'), findsNothing);
     await tester.tap(find.text(l.quizSeeAllTime));
@@ -276,6 +299,7 @@ void main() {
 
   testWidgets('the quiz page: coming up, the six categories, today\'s category open (6A)', (tester) async {
     final l = await pumpAt(tester, '/quiz');
+    await scrollTo(tester, find.text(l.quizComingUp.toUpperCase()));
     expect(find.text(l.quizComingUp.toUpperCase()), findsOneWidget);
     for (final label in [l.quizCatAll, l.quizCatGurus, l.quizCatGurdwaras, l.quizCatBanis]) {
       expect(find.text(label), findsWidgets, reason: label);
