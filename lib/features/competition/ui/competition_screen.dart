@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +18,8 @@ import '../../quiz/ui/quiz_widgets.dart' show cityName;
 import 'comp_board_screen.dart' show CompPodium;
 import '../../../core/widgets/surfaces.dart';
 import '../../profile/data/profile_controller.dart';
+import '../../audio/data/audio_controller.dart';
+import '../../play/data/rate_controller.dart';
 import '../data/competition_repository.dart';
 import '../domain/competition.dart';
 import 'comp_style.dart';
@@ -38,10 +42,47 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
   void initState() {
     super.initState();
     Future.microtask(() => ref.read(competitionProvider.notifier).refresh());
+    _rateSoon();
+  }
+
+  Timer? _rateTimer;
+
+  @override
+  void dispose() {
+    _rateTimer?.cancel();
+    super.dispose();
+  }
+
+  int _roundsPlayed(CompView view) => (view.me?.rounds.values ?? const <CompMyRound>[]).where((r) => r.done).length;
+
+  /// RA8: Play's rating card after the second round and once the answers are
+  /// out, with this page on top (back from the round, nothing over it) and
+  /// nothing playing. Looks again every 2 s while a moment is due.
+  void _rateSoon() {
+    _rateTimer?.cancel();
+    _rateTimer = Timer(const Duration(seconds: 2), () => unawaited(_rateMoment()));
+  }
+
+  Future<void> _rateMoment() async {
+    if (!mounted) return;
+    final view = ref.read(competitionProvider);
+    final comp = view.competition;
+    if (comp == null) return;
+    final rate = ref.read(rateControllerProvider);
+    final played = _roundsPlayed(view);
+    if (rate.compMoment(compId: comp.id, phase: view.phase, roundsPlayed: played) == null) return;
+    final onTop = ModalRoute.of(context)?.isCurrent ?? true;
+    final playing = ref.read(playbackStateProvider).value?.playing ?? false;
+    if (!onTop || playing) {
+      _rateSoon();
+      return;
+    }
+    await rate.maybeAskForCompetition(calm: true, compId: comp.id, phase: view.phase, roundsPlayed: played);
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(competitionProvider, (_, _) => _rateSoon());
     final view = ref.watch(competitionProvider);
     final comp = view.competition;
     final c = context.colors;

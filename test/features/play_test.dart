@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hazri/features/competition/domain/competition.dart' show CompPhase;
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/core/settings/settings_controller.dart';
 import 'package:hazri/core/time/clock.dart';
@@ -218,5 +219,52 @@ void main() {
         expect(play.reviews, 1);
       },
     );
+    group('the competition (RA8)', () {
+    test('RA8: after the second round, once; then on results day, once', () async {
+      final c = await start();
+      final r = c.read(rateControllerProvider);
+      Future<bool> ask(CompPhase p, int n) =>
+          r.maybeAskForCompetition(calm: true, compId: 'shaheedi-2026', phase: p, roundsPlayed: n);
+      expect(await ask(CompPhase.live, 1), isFalse);
+      expect(await ask(CompPhase.live, 2), isTrue);
+      expect(await ask(CompPhase.live, 3), isFalse);
+      expect(await ask(CompPhase.results, 3), isTrue);
+      expect(await ask(CompPhase.results, 3), isFalse);
+      expect(await ask(CompPhase.past, 3), isFalse);
+      expect(play.reviews, 2);
+    });
+
+    test('RA8: results day asks a reader of one round, and covers round 2', () async {
+      final c = await start();
+      final r = c.read(rateControllerProvider);
+      expect(await r.maybeAskForCompetition(calm: true, compId: 'x', phase: CompPhase.results, roundsPlayed: 0), isFalse);
+      expect(await r.maybeAskForCompetition(calm: true, compId: 'x', phase: CompPhase.results, roundsPlayed: 1), isTrue);
+      expect(r.compMoment(compId: 'x', phase: CompPhase.live, roundsPlayed: 2), isNull);
+      // A new competition starts afresh.
+      expect(r.compMoment(compId: 'y', phase: CompPhase.live, roundsPlayed: 2), 'round2');
+      expect(play.reviews, 1);
+    });
+
+    test('RA8, RA5, RA6, RA2: not after the Rate row, not off Play, not at a busy moment', () async {
+      final c = await start();
+      final r = c.read(rateControllerProvider);
+      expect(await r.maybeAskForCompetition(calm: false, compId: 'x', phase: CompPhase.live, roundsPlayed: 2), isFalse);
+      play.fromPlay = false;
+      expect(await r.maybeAskForCompetition(calm: true, compId: 'x', phase: CompPhase.live, roundsPlayed: 2), isFalse);
+      play.fromPlay = true;
+      await r.rated();
+      expect(await r.maybeAskForCompetition(calm: true, compId: 'x', phase: CompPhase.results, roundsPlayed: 2), isFalse);
+      expect(play.reviews, 0);
+    });
+
+    test('RA8 is apart from the four hazri asks (RA4)', () async {
+      final c = await start();
+      final r = c.read(rateControllerProvider);
+      for (final d in [7, 14, 21, 28]) {
+        expect(await r.maybeAsk(calm: true, hazriDays: d), isTrue);
+      }
+      expect(await r.maybeAskForCompetition(calm: true, compId: 'x', phase: CompPhase.live, roundsPlayed: 2), isTrue);
+    });
   });
+});
 }
