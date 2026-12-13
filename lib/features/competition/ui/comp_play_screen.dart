@@ -208,7 +208,7 @@ class _CompPlayScreenState extends ConsumerState<CompPlayScreen> {
               ? const Center(child: CircularProgressIndicator(color: CompColors.gold))
               : switch (_stage) {
                   _Stage.ready || _Stage.starting => _Ready(comp: comp, round: round, starting: _stage == _Stage.starting, onStart: _start, onClose: _close),
-                  _Stage.asking || _Stage.sending => _Asking(
+                  _Stage.asking || _Stage.sending => CompAsking(
                     comp: comp,
                     round: round,
                     question: _q!,
@@ -342,8 +342,11 @@ class _Ready extends ConsumerWidget {
   }
 }
 
-class _Asking extends StatelessWidget {
-  const _Asking({
+/// One question of a round. Public only so a test can tap its answers.
+@visibleForTesting
+class CompAsking extends StatelessWidget {
+  const CompAsking({
+    super.key,
     required this.comp,
     required this.round,
     required this.question,
@@ -373,8 +376,11 @@ class _Asking extends StatelessWidget {
     final top = MediaQuery.paddingOf(context).top;
     final total = question.total;
 
+    // QC4b, option C (owner, 2026-12-13): the navy ends under the question
+    // and the answers start below it; nothing overlaps.
     final stage = Container(
-      padding: EdgeInsets.fromLTRB(HazriSize.gutter, top + 6, HazriSize.gutter, 50),
+      key: const ValueKey('comp-stage'),
+      padding: EdgeInsets.fromLTRB(HazriSize.gutter, top + 6, HazriSize.gutter, 22),
       decoration: const BoxDecoration(
         gradient: CompColors.navyGradient,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
@@ -456,26 +462,25 @@ class _Asking extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                StageOverlap(
-                  overlap: 30,
-                  stage: stage,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: HazriSize.gutter),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var i = 0; i < question.options.length; i++) ...[
-                          _Option(
-                            letter: _letter(i),
-                            text: question.options[i],
-                            selected: chosen == _letter(i),
-                            faded: locked && chosen != _letter(i),
-                            onTap: locked ? null : () => onChoose(_letter(i)),
-                          ),
-                          const SizedBox(height: 10),
-                        ],
+                stage,
+                const SizedBox(height: 18),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: HazriSize.gutter),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < question.options.length; i++) ...[
+                        _Option(
+                          key: ValueKey('comp-option-${_letter(i)}'),
+                          letter: _letter(i),
+                          text: question.options[i],
+                          selected: chosen == _letter(i),
+                          faded: locked && chosen != _letter(i),
+                          onTap: locked ? null : () => onChoose(_letter(i)),
+                        ),
+                        const SizedBox(height: 10),
                       ],
-                    ),
+                    ],
                   ),
                 ),
               ],
@@ -550,7 +555,7 @@ class _Ring extends StatelessWidget {
 }
 
 class _Option extends StatelessWidget {
-  const _Option({required this.letter, required this.text, required this.selected, required this.faded, required this.onTap});
+  const _Option({super.key, required this.letter, required this.text, required this.selected, required this.faded, required this.onTap});
 
   final String letter;
   final String text;

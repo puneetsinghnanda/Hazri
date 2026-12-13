@@ -1,61 +1,72 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hazri/features/competition/ui/comp_style.dart';
+import 'package:hazri/core/l10n/gen/app_localizations.dart';
+import 'package:hazri/core/theme/hazri_theme.dart';
+import 'package:hazri/features/competition/domain/competition.dart';
+import 'package:hazri/features/competition/ui/comp_play_screen.dart';
 
-/// Owner, 2026-12-13: on a competition question the first answer sits half
-/// on the navy stage, and a tap on that half did nothing. A ListView decides
-/// which child a tap belongs to by layout position, so the half drawn over
-/// the stage went to the stage. [StageOverlap] keeps both in one child.
+/// `24-quiz-competition.md` QC4b (owner, 2026-12-13). The first answer used
+/// to sit half on the navy stage, and a tap on that half did nothing. Option
+/// C: the stage ends under the question and every answer is below it, whole.
 void main() {
-  Future<int> tapsOnFirstAnswerTop(WidgetTester tester, Widget Function(Widget stage, Widget answers) build) async {
-    var taps = 0;
-    final stage = Container(key: const ValueKey('stage'), height: 200, color: Colors.indigo);
-    final answers = Column(children: [
-      SizedBox(
-        height: 60,
-        child: InkWell(key: const ValueKey('a'), onTap: () => taps++, child: const Text('A')),
-      ),
-    ]);
-    await tester.pumpWidget(MaterialApp(home: Scaffold(body: build(stage, answers))));
-    final a = tester.getRect(find.byKey(const ValueKey('a')));
-    await tester.tapAt(Offset(a.center.dx, a.top + 8)); // the half over the stage
-    await tester.pump();
-    return taps;
-  }
+  const round = CompRound(n: 3, day: '2026-12-23', title: CompTexts(en: 'Saka Chamkaur Sahib'));
+  const comp = Competition(
+    id: 'c',
+    title: CompTexts(en: 'Sahibzade Shaheedi Quiz'),
+    subtitle: CompTexts(),
+    prizes: CompTexts(),
+    promoFromDay: '2026-12-14',
+    resultsUntilDay: '2026-12-31',
+    rounds: [round],
+    reminderMorning: '07:00',
+  );
+  const question = CompQuestion(
+    index: 2,
+    total: 5,
+    q: 'The two elder Sahibzadas attained martyrdom in battle at which place?',
+    options: ['Muktsar Sahib', 'Machhiwara', 'Chamkaur Sahib', 'Paonta Sahib'],
+    secondsLeft: 11,
+  );
 
-  testWidgets('the old layout: a tap on the half over the stage is lost', (tester) async {
-    final taps = await tapsOnFirstAnswerTop(
-      tester,
-      (stage, answers) => ListView(children: [
-        stage,
-        Transform.translate(offset: const Offset(0, -30), child: answers),
-      ]),
-    );
-    expect(taps, 0, reason: 'this is the bug the owner saw');
-  });
-
-  testWidgets('StageOverlap: the whole first answer takes the tap', (tester) async {
-    final taps = await tapsOnFirstAnswerTop(
-      tester,
-      (stage, answers) => ListView(children: [StageOverlap(overlap: 30, stage: stage, child: answers)]),
-    );
-    expect(taps, 1);
-  });
-
-  testWidgets('StageOverlap: the answers are drawn 30 px up over the stage', (tester) async {
+  Future<List<String?>> pump(WidgetTester tester) async {
+    final chosen = <String?>[];
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
+      theme: HazriTheme.light(),
       home: Scaffold(
-        body: ListView(children: [
-          StageOverlap(
-            overlap: 30,
-            stage: Container(key: const ValueKey('stage'), height: 200),
-            child: const SizedBox(key: ValueKey('a'), height: 60),
-          ),
-        ]),
+        body: CompAsking(
+          comp: comp,
+          round: round,
+          question: question,
+          left: 11,
+          chosen: null,
+          timeUp: false,
+          locked: false,
+          onChoose: chosen.add,
+          onClose: () {},
+        ),
       ),
     ));
-    final stage = tester.getRect(find.byKey(const ValueKey('stage')));
-    final a = tester.getRect(find.byKey(const ValueKey('a')));
-    expect(a.top, stage.bottom - 30);
+    await tester.pump();
+    return chosen;
+  }
+
+  testWidgets('QC4b: no answer is drawn over the stage', (tester) async {
+    await pump(tester);
+    final stage = tester.getRect(find.byKey(const ValueKey('comp-stage')));
+    final a = tester.getRect(find.byKey(const ValueKey('comp-option-A')));
+    expect(a.top, greaterThanOrEqualTo(stage.bottom));
+  });
+
+  testWidgets('QC4b: a tap at the very top of the first answer chooses it', (tester) async {
+    final chosen = await pump(tester);
+    final a = tester.getRect(find.byKey(const ValueKey('comp-option-A')));
+    await tester.tapAt(Offset(a.center.dx, a.top + 4));
+    await tester.pump();
+    expect(chosen, ['A']);
   });
 }
