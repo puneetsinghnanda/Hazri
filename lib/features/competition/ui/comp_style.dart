@@ -231,3 +231,29 @@ String compInitials(String name) {
   final last = parts.length > 1 ? parts.last.characters.first : '';
   return (first + last).toUpperCase();
 }
+
+/// The navy stage with the answers drawn [overlap] px up over its foot
+/// (`24-quiz-competition.md`, owner's fix of 2026-12-13). Stage and answers
+/// are one child of the list on purpose: a ListView gives a tap to the child
+/// whose *layout* holds it, so answers moved up with a Transform as a child
+/// of their own lost every tap on the part drawn over the stage. Inside one
+/// Column the answers are tested first, at the place they are drawn.
+class StageOverlap extends StatelessWidget {
+  const StageOverlap({super.key, required this.stage, required this.child, this.overlap = 30});
+
+  final Widget stage;
+  final Widget child;
+  final double overlap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        stage,
+        Transform.translate(offset: Offset(0, -overlap), child: child),
+      ],
+    );
+  }
+}

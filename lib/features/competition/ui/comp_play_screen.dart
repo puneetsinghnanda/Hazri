@@ -456,9 +456,9 @@ class _Asking extends StatelessWidget {
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                stage,
-                Transform.translate(
-                  offset: const Offset(0, -30),
+                StageOverlap(
+                  overlap: 30,
+                  stage: stage,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: HazriSize.gutter),
                     child: Column(

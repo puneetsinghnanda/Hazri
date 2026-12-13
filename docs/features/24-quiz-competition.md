@@ -58,6 +58,13 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   page claim no place for it. The certificate and any prize still need a
   profile. A test competition is still seen only by a profile whose email is
   among its testers (QC1); a tester typed with a comma still matches.
+- **QC4b. Every answer is tapped where it is drawn** (owner, 2026-12-13).
+  The first answer sits 30 px up over the navy stage, and a tap on that
+  half used to do nothing, because the answers were their own child of the
+  list and a list gives a tap to the child laid out under it. Stage and
+  answers are one child (`StageOverlap`), so the whole of every answer takes
+  the tap (`test/features/comp_overlap_test.dart`, which also shows the old
+  layout losing it).
 - **QC5. One try.** Starting round *n* creates the caller's play for it. A
   second start returns the play where it stands: the question that is still
   open, with the seconds it has left, or the next one; a finished play is
