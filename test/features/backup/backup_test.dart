@@ -102,6 +102,21 @@ void main() {
       expect(service.lastBackupAt, isNull);
     });
 
+    test('07-simran NC10: the day\'s Waheguru count goes with the backup, then what changed since', () async {
+      await repo.setNaamCount('2026-10-08', 216);
+      await service.backup();
+      final sent = (posted.single['naamCounts']! as List).cast<Map>();
+      expect(sent, hasLength(1));
+      expect(sent.single['localDate'], '2026-10-08');
+      expect(sent.single['count'], 216);
+      expect(sent.single['updatedAt'], isA<String>());
+      clock.instant = DateTime(2026, 10, 9, 9);
+      await repo.setNaamCount('2026-10-09', 27);
+      await service.backup();
+      final second = (posted.last['naamCounts']! as List).cast<Map>();
+      expect(second.firstWhere((r) => r['localDate'] == '2026-10-09')['count'], 27);
+    });
+
     test('K-8: NO_PROFILE stops (ST2)', () async {
       server.on('POST', '/backup', 404, errorJson('NO_PROFILE'));
       expect(await service.backup(), isA<BackupNoProfile>());
@@ -137,7 +152,10 @@ void main() {
           'deletedAt': deleted,
         };
 
-    void serve({List<Map<String, Object?>> completions = const [], List<Map<String, Object?>> goals = const []}) {
+    void serve(
+        {List<Map<String, Object?>> completions = const [],
+        List<Map<String, Object?>> goals = const [],
+        List<Map<String, Object?>> naam = const []}) {
       server.on('GET', '/backup/manifest', 200, {
         'lastBackupAt': '2026-10-04T00:31:12.000Z',
         'goalIds': [for (final g in goals) (g['goal']! as Map)['id']],
@@ -147,7 +165,7 @@ void main() {
       server.on('GET', '/backup/goals', 200, {'goals': goals});
       server.on('GET', '/backup/weeks', 200, {
         'weeks': [
-          {'weekId': '2026-08-30', 'completions': completions, 'simranSessions': []},
+          {'weekId': '2026-08-30', 'completions': completions, 'simranSessions': [], 'naamCounts': naam},
         ],
         'next': null,
       });
@@ -155,6 +173,17 @@ void main() {
 
     const a = '11111111-1111-4111-8111-111111111111';
     const b = '22222222-2222-4222-8222-222222222222';
+
+    test('07-simran NC10: a restore brings back the Waheguru counts, the later one winning', () async {
+      await repo.setNaamCount('2026-09-02', 500); // written now, 2026-10-08: newer
+      serve(naam: [
+        {'localDate': '2026-09-01', 'count': 108, 'updatedAt': '2026-09-01T02:00:00.000Z'},
+        {'localDate': '2026-09-02', 'count': 54, 'updatedAt': '2026-09-02T02:00:00.000Z'},
+      ]);
+      await service.restore();
+      expect(await repo.naamCountOn('2026-09-01'), 108);
+      expect(await repo.naamCountOn('2026-09-02'), 500, reason: 'the phone row is newer');
+    });
 
     test('R-7: no backup → nothing, and nothing changes', () async {
       server.on('GET', '/backup/manifest', 200, {'lastBackupAt': null, 'goalIds': [], 'weeks': {}, 'rowCount': 0});

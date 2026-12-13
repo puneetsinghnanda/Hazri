@@ -92,6 +92,8 @@ void main() {
     expect(tables, isNot(contains('reminders')));
     expect(tables, isNot(contains('goals_v4')));
     expect(tables, contains('sangat_outbox'));
+    expect(tables, contains('naam_counts'), reason: 'schema 9, 07-simran NC2');
+    expect(await db.select(db.naamCounts).get(), isEmpty);
     expect(await db.select(db.graceDays).get(), hasLength(1));
   });
 

@@ -27,6 +27,7 @@ class BackupStore {
       items: items,
       completions: await (_db.select(_db.completions)..where((c) => after(c.updatedAt))).get(),
       sittings: await (_db.select(_db.simranSessions)..where((s) => after(s.updatedAt))).get(),
+      naam: await (_db.select(_db.naamCounts)..where((n) => after(n.updatedAt))).get(),
     );
   }
 
@@ -58,9 +59,21 @@ class BackupStore {
       });
 
   /// RS3 for one page of weeks, in one transaction (RS7). Returns inserts.
-  Future<int> mergeWeek(List<Completion> completions, List<SimranSession> sittings) =>
+  Future<int> mergeWeek(List<Completion> completions, List<SimranSession> sittings,
+          [List<NaamCountRow> naam = const []]) =>
       _db.transaction(() async {
         var added = 0;
+        // 07-simran NC10: a day's count, keyed by its date; the later wins.
+        for (final n in naam) {
+          final local = await (_db.select(_db.naamCounts)..where((r) => r.localDate.equals(n.localDate)))
+              .getSingleOrNull();
+          if (local == null) {
+            await _db.into(_db.naamCounts).insert(n);
+            added++;
+          } else if (n.updatedAt.isAfter(local.updatedAt)) {
+            await _db.into(_db.naamCounts).insertOnConflictUpdate(n);
+          }
+        }
         for (final c in completions) {
           added += await _mergeRow(_db.completions, c, c.id, c.updatedAt);
         }
@@ -100,6 +113,7 @@ class BackupStore {
 class ChangedRows {
   const ChangedRows({
     this.badges = const [],
+    this.naam = const [],
     required this.goals,
     required this.items,
     required this.completions,
@@ -114,6 +128,10 @@ class ChangedRows {
   /// 12-badges BB1.
   final List<BadgeRow> badges;
 
-  int get count => goals.length + items.length + completions.length + sittings.length + badges.length;
+  /// 07-simran NC10.
+  final List<NaamCountRow> naam;
+
+  int get count =>
+      goals.length + items.length + completions.length + sittings.length + badges.length + naam.length;
   bool get isEmpty => count == 0;
 }

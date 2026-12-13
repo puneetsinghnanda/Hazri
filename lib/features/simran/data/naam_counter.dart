@@ -198,3 +198,12 @@ final naamTotalProvider = StreamProvider<int>((ref) async* {
     yield await repo.naamTotal();
   }
 });
+
+/// NC14: one day's count for the Diary's day screen, by `localDateKey`.
+final naamOnDayProvider = StreamProvider.family<int, String>((ref, day) async* {
+  final repo = ref.watch(userRepositoryProvider);
+  yield await repo.naamCountOn(day);
+  await for (final _ in repo.naamChanged) {
+    yield await repo.naamCountOn(day);
+  }
+});

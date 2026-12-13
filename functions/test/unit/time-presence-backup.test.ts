@@ -183,4 +183,19 @@ describe('backup rows (10-backup BK9, 12-badges §5.9)', () => {
     expect(ok.rows).toBe(1);
     expect(ok.final).toBe(true);
   });
+  it('naamCounts rows (07-simran NC10): validated, keyed by date, merged by updatedAt', () => {
+    const n = { localDate: '2026-12-13', count: 216, updatedAt: '2026-12-13T06:00:00Z' };
+    expect(validateRow('naam', n)).toEqual({ row: n });
+    expect(validateRow('naam', { ...n, count: -1 })).toHaveProperty('error');
+    expect(validateRow('naam', { ...n, localDate: '13-12-2026' })).toHaveProperty('error');
+    const ok = parseBackup({ naamCounts: [n] });
+    expect(ok.rows).toBe(1);
+    expect(parseBackup({}).rows).toBe(0);
+    try {
+      parseBackup({ naamCounts: [{ ...n, count: 'x' }] });
+      throw new Error('accepted a bad naam row');
+    } catch (e) {
+      expect(Object.keys((e as ApiError).extras.fields as object)).toEqual(['naamCounts[0]']);
+    }
+  });
 });

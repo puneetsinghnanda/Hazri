@@ -22,6 +22,7 @@ interface ParsedBackup {
   completions: Row[];
   simranSessions: Row[];
   badges: Row[];
+  naamCounts: Row[];
   final: boolean;
   rows: number;
 }
@@ -37,10 +38,11 @@ export function parseBackup(body: Record<string, unknown>): ParsedBackup {
   const completionsRaw = arr(body.completions);
   const sessionsRaw = arr(body.simranSessions);
   const badgesRaw = arr(body.badges);
-  if (!goalsRaw || !completionsRaw || !sessionsRaw || !badgesRaw) {
-    throw Errors.validation({ body: 'goals, completions, simranSessions and badges must be lists' });
+  const naamRaw = arr(body.naamCounts);
+  if (!goalsRaw || !completionsRaw || !sessionsRaw || !badgesRaw || !naamRaw) {
+    throw Errors.validation({ body: 'goals, completions, simranSessions, badges and naamCounts must be lists' });
   }
-  let rows = completionsRaw.length + sessionsRaw.length + badgesRaw.length;
+  let rows = completionsRaw.length + sessionsRaw.length + badgesRaw.length + naamRaw.length;
   for (const g of goalsRaw) {
     const items = g && typeof g === 'object' ? (g as { items?: unknown }).items : undefined;
     rows += 1 + (Array.isArray(items) ? items.length : 0);
@@ -71,6 +73,7 @@ export function parseBackup(body: Record<string, unknown>): ParsedBackup {
     completions: completionsRaw.map((r, i) => one('completion', r, `completions[${i}]`)),
     simranSessions: sessionsRaw.map((r, i) => one('session', r, `simranSessions[${i}]`)),
     badges: badgesRaw.map((r, i) => one('badge', r, `badges[${i}]`)),
+    naamCounts: naamRaw.map((r, i) => one('naam', r, `naamCounts[${i}]`)),
     final: body.final === true,
     rows,
   };
@@ -149,14 +152,15 @@ export function backupRouter(deps: Deps): Router {
           prev.items.push(...g.items);
         } else goalsById.set(id, { goal: g.goal, items: [...g.items] });
       }
-      const weeks = new Map<string, { completions: Row[]; simranSessions: Row[] }>();
+      const weeks = new Map<string, { completions: Row[]; simranSessions: Row[]; naamCounts: Row[] }>();
       const weekOf = (id: string) => {
         let w = weeks.get(id);
-        if (!w) weeks.set(id, (w = { completions: [], simranSessions: [] }));
+        if (!w) weeks.set(id, (w = { completions: [], simranSessions: [], naamCounts: [] }));
         return w;
       };
       for (const c of parsed.completions) weekOf(weekIdOf(c.localDate as string)).completions.push(c);
       for (const s of parsed.simranSessions) weekOf(weekIdOf(s.localDate as string)).simranSessions.push(s);
+      for (const n of parsed.naamCounts) weekOf(weekIdOf(n.localDate as string)).naamCounts.push(n);
 
       // Step 4–5: one transaction: read, merge, size check, write; then the manifest.
       const manifestRef = p.ref.collection('backupMeta').doc('manifest');
@@ -197,12 +201,14 @@ export function backupRouter(deps: Deps): Router {
           const cur = snapOf.get(ref.path)?.data();
           const cM = mergeInto('completion', storedMap('completion', cur?.completions), incoming.completions);
           const sM = mergeInto('session', storedMap('session', cur?.simranSessions), incoming.simranSessions);
-          weekCounts[ref.id] = Object.keys(cM.rows).length + Object.keys(sM.rows).length;
-          if (!cM.changed && !sM.changed && cur) continue;
+          const nM = mergeInto('naam', storedMap('naam', cur?.naamCounts), incoming.naamCounts);
+          weekCounts[ref.id] = Object.keys(cM.rows).length + Object.keys(sM.rows).length + Object.keys(nM.rows).length;
+          if (!cM.changed && !sM.changed && !nM.changed && cur) continue;
           const data = {
             weekId: ref.id,
             completions: toStoredMap('completion', cM.rows),
             simranSessions: toStoredMap('session', sM.rows),
+            naamCounts: toStoredMap('naam', nM.rows),
             serverUpdatedAt: FieldValue.serverTimestamp(),
           };
           if (approxSize(data) > BACKUP_DOC_MAX_BYTES) throw tooLarge();
@@ -288,6 +294,7 @@ export function backupRouter(deps: Deps): Router {
           weekId: d.id,
           completions: Object.values(storedMap('completion', data.completions)).sort(byUpdated),
           simranSessions: Object.values(storedMap('session', data.simranSessions)).sort(byUpdated),
+          naamCounts: Object.values(storedMap('naam', data.naamCounts)).sort(byUpdated),
         };
       });
       res.json({ weeks, next: snap.docs.length > limit ? snap.docs[limit].id : null });

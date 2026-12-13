@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../core/db/content_db.dart' show BaniSlot;
@@ -21,6 +22,7 @@ import '../../../core/widgets/surfaces.dart';
 import '../../goals/domain/day_verdict.dart';
 import '../../goals/domain/goal_constants.dart';
 import '../../nitnem/domain/bani.dart';
+import '../../simran/data/naam_counter.dart';
 
 /// One day's live rows; the verdict is recomputed on every change, so both
 /// dots and this screen update together (04-goals §7.5).
@@ -106,6 +108,8 @@ class DiaryDayScreen extends ConsumerWidget {
                 ],
                 const SizedBox(height: 14),
                 _Recited(rows: rows),
+                // 07-simran NC14: Waheguru counted that day, only when any was.
+                _NaamDay(day: localDateKey(date)),
                 const SizedBox(height: 14),
                 Eyebrow(l.diaryAddRemove),
                 const SizedBox(height: 8),
@@ -538,6 +542,58 @@ class _CountRow extends StatelessWidget {
               icon: Text('+', style: HazriText.display22.copyWith(fontSize: 20, color: c.kesri)),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// 07-simran NC14 (design 154): the Waheguru counted on the Simran tab that
+/// day, under what was recited. Nothing on a day with no count.
+class _NaamDay extends ConsumerWidget {
+  const _NaamDay({required this.day});
+
+  final String day;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(naamOnDayProvider(day)).value ?? 0;
+    if (count == 0) return const SizedBox.shrink();
+    final c = context.colors;
+    final l = L.of(context);
+    final malas = count ~/ NaamCount.malaSize;
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: HazriCard(
+        key: const ValueKey('diary-naam'),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: c.kesriSoft, shape: BoxShape.circle),
+              alignment: Alignment.center,
+              child: AppIcon(HazriIconData.simranDots, size: 20, color: c.kesri),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.naamDiaryTitle, style: HazriText.bodyStrong.copyWith(color: c.ink)),
+                  Text(
+                    malas > 0 ? '${l.naamCountMalas(malas)} · ${l.naamDiaryWhere}' : l.naamDiaryWhere,
+                    style: HazriText.caption.copyWith(color: c.muted),
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              NumberFormat.decimalPattern(l.localeName).format(count),
+              style: HazriText.display22.copyWith(color: c.kesriInk),
+            ),
+          ],
+        ),
       ),
     );
   }
