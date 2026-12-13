@@ -3079,5 +3079,14 @@
   "compAddContact": "Add contact",
   "@compAddContact": {"description": "24-quiz-competition QC20"},
   "naamCountVibrateShort": "Vibrate",
-  "@naamCountVibrateShort": {"description": "07-simran NC6: the word under the vibration switch on the Waheguru counter, one short word"}
+  "@naamCountVibrateShort": {"description": "07-simran NC6: the word under the vibration switch on the Waheguru counter, one short word"},
+  "simranDoneChip": "Done today",
+  "simranSitAgain": "Sit again · {count} min",
+  "@simranSitAgain": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

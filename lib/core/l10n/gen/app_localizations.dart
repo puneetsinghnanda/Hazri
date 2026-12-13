@@ -9728,6 +9728,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Vibrate'**
   String get naamCountVibrateShort;
+
+  /// No description provided for @simranDoneChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get simranDoneChip;
+
+  /// No description provided for @simranSitAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sit again · {count} min'**
+  String simranSitAgain(int count);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

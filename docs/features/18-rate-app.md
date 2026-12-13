@@ -54,6 +54,15 @@ the person goes to Play from Hazri's own Rate row.
   `rate_done_v1` (RA4).
 - **RA6. Only from Google Play.** On an install from GitHub's APK neither the
   card nor the row shows.
+- **RA8. The quiz competition (owner, 2026-12-13).** Two more moments, once
+  each per competition: after the reader's **second round** (back on the
+  competition page with nothing over it and nothing playing), and on the
+  first look at the competition page **once the answers are out** (results
+  day; with at least one round played). A results ask also covers a round-2
+  ask not yet made. They are apart from the four hazri asks (RA4), stop for
+  good after the Rate row (RA5), and only on a Play install (RA6). Never
+  tied to points, prizes or the certificate, and nothing before Play's card
+  (RA3): Google's rule.
 - **RA7. Never a notification**, never a badge, never points (PRD §1.3).
 
 ## 3. Strings
@@ -67,7 +76,8 @@ The card's own words are Play's, in the phone's language.
 ## 4. Storage
 
 `rate_asked_at_v1` (the hazri count last asked at), `rate_asks_v1` (how many
-asks, up to 4) and `rate_done_v1` (true after the Rate row). On the phone
+asks, up to 4) and `rate_done_v1` (true after the Rate row) and `rate_comp_asked_v1` (the
+competition moments asked, `<compId>:round2` and `<compId>:results`, RA8). On the phone
 only; ARCHITECTURE §3.9.4.
 
 ## 5. Scenarios
@@ -82,6 +92,10 @@ only; ARCHITECTURE §3.9.4.
 | RA-6 | A badge sheet shows on the 7th day | — | The card is asked for after the sheet closes |
 | RA-7 | Installed from the APK | 7th hazri day | Nothing; no Rate row |
 | RA-8 | Asked at 7 and Play's quota hides the card | — | Nothing shows; it counts as an ask |
+| RA-9 | A competition is live | The reader finishes round 2 and is back on its page | Play's card is asked for, once (RA8) |
+| RA-10 | Asked after round 2 | Results day, the page opened | Asked once more; never again for that competition |
+| RA-11 | Played one round only | Results day, the page opened | Asked once |
+| RA-12 | Tapped Rate Hazri on Play Store | Round 2 finished | Not asked (RA5) |
 
 ## 6. Decided
 

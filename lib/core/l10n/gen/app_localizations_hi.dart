@@ -5631,4 +5631,12 @@ class LHi extends L {
 
   @override
   String get naamCountVibrateShort => 'कंपन';
+
+  @override
+  String get simranDoneChip => 'आज हो गया';
+
+  @override
+  String simranSitAgain(int count) {
+    return 'फिर बैठें · $count मिनट';
+  }
 }

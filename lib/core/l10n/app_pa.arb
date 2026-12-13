@@ -1633,5 +1633,7 @@
   "compYourCertificate": "ਤੁਹਾਡਾ ਸਰਟੀਫ਼ਿਕੇਟ",
   "compCheckDetails": "ਮੇਰੇ ਵੇਰਵੇ ਵੇਖੋ",
   "compAddContact": "ਸੰਪਰਕ ਜੋੜੋ",
-  "naamCountVibrateShort": "ਕੰਬਣੀ"
+  "naamCountVibrateShort": "ਕੰਬਣੀ",
+  "simranDoneChip": "ਅੱਜ ਹੋ ਗਿਆ",
+  "simranSitAgain": "ਫਿਰ ਬੈਠੋ · {count} ਮਿੰਟ"
 }

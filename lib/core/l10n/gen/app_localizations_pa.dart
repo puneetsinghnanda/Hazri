@@ -5636,4 +5636,12 @@ class LPa extends L {
 
   @override
   String get naamCountVibrateShort => 'ਕੰਬਣੀ';
+
+  @override
+  String get simranDoneChip => 'ਅੱਜ ਹੋ ਗਿਆ';
+
+  @override
+  String simranSitAgain(int count) {
+    return 'ਫਿਰ ਬੈਠੋ · $count ਮਿੰਟ';
+  }
 }

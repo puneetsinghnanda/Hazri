@@ -734,6 +734,7 @@ No `user.db` table is added. Every backed-up row already has `id`, `updatedAt` a
 | `rate_asked_at_v1` | The hazri count the rating card was last asked for at (7, 14, 21, 28) | `18-rate-app.md` RA1 |
 | `rate_asks_v1` | How many times the rating card was asked for, up to 4 | `18-rate-app.md` RA4 |
 | `rate_done_v1` | True once Rate Hazri on Play Store was tapped in the menu; never asked again | `18-rate-app.md` RA5 |
+| `rate_comp_asked_v1` | The competition moments the rating card was asked at, `<compId>:round2` and `<compId>:results` | `18-rate-app.md` RA8 |
 
 The method channel `app.hazri/play` (`android/.../PlayCore.kt`, 2026-11-29)
 carries `isFromPlay`, `checkUpdate`, `startUpdate`, `completeUpdate` and

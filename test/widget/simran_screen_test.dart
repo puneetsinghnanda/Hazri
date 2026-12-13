@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hazri/core/db/content_repository.dart';
+import 'package:hazri/core/db/user_db.dart';
+import 'package:hazri/core/db/user_repository.dart';
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/features/simran/ui/simran_screen.dart';
 
@@ -48,6 +50,21 @@ void main() {
       (tester) async {
     final l = await pump(tester);
     expect(find.text(l.simranBeginMinutes(5)), findsOneWidget);
+  });
+
+  testWidgets('S1a: once done today, a Done chip and Sit again, not a done button', (tester) async {
+    await app.container.read(userRepositoryProvider).logSitting(
+          duration: const Duration(minutes: 5),
+          completed: true,
+          source: SittingSource.timer,
+        );
+    final l = await pump(tester);
+    expect(find.byKey(const ValueKey('simran-done-chip')), findsOneWidget);
+    expect(find.text(l.simranDoneChip), findsOneWidget);
+    expect(find.text(l.simranSitAgain(5)), findsOneWidget);
+    expect(find.text(l.simranBeginMinutes(5)), findsNothing);
+    // The chip is a statement, not a button: only Sit again starts a sitting.
+    expect(find.ancestor(of: find.text(l.simranDoneChip), matching: find.byType(InkWell)), findsNothing);
   });
 
   testWidgets('the sound picker is gone', (tester) async {
