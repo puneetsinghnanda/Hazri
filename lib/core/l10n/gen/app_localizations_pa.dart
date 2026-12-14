@@ -5429,7 +5429,8 @@ class LPa extends L {
   String get compInviteToPlay => 'ਪਰਿਵਾਰ ਨੂੰ ਖੇਡਣ ਲਈ ਸੱਦੋ';
 
   @override
-  String get compInviteToPlaySub => 'ਉਨ੍ਹਾਂ ਨੂੰ ਤਸਵੀਰ ਅਤੇ ਹਾਜ਼ਰੀ ਦਾ ਲਿੰਕ ਮਿਲੇਗਾ';
+  String get compInviteToPlaySub =>
+      'ਉਨ੍ਹਾਂ ਨੂੰ ਤਸਵੀਰ ਅਤੇ ਹਾਜ਼ਰੀ ਦਾ ਲਿੰਕ ਮਿਲੇਗਾ';
 
   @override
   String get compInviteHook => 'ਤੁਸੀਂ ਸਾਕੇ ਬਾਰੇ ਕਿੰਨਾ ਜਾਣਦੇ ਹੋ?';
