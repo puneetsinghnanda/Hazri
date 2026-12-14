@@ -25,7 +25,7 @@ describeEmu('count base', () => {
     await createProfile(h, 'u1', { name: 'Harpreet Kaur', cityId: 'ludhiana' });
     await h.as('u1').post('/api/v1/live/naam-simran/listen');
     const put = await h.admin().put('/api/v1/admin/count-base').send({ base: 250 });
-    expect(put.body).toEqual({ result: 'COUNT_BASE_SET', base: 250 });
+    expect(put.body).toEqual({ result: 'COUNT_BASE_SET', base: 250, liveBase: 0 });
     expect(await listening()).toEqual([251, 250, 250]);
     expect((await h.admin().get('/api/v1/admin/count-base')).body).toMatchObject({ base: 250, stored: true });
     // The stored snapshot keeps the real count.
@@ -57,5 +57,24 @@ describeEmu('count base', () => {
     const body = (await h.as('x').get('/api/v1/presence/globe')).body;
     expect(body).toMatchObject({ live: 1, counted: 41 });
     expect(body.countries.IN.s['IN-XX'].k).toEqual({ new_delhi: [1, 1] });
+  });
+
+  it('the live base (CT4a) raises live today and leaves here today as it was', async () => {
+    await createProfile(h, 'a', { email: 'a@example.com', cityId: 'new_delhi' });
+    await h.as('a').post('/api/v1/presence/attendance');
+    await runBuildGlobeSnapshot(h.db, h.clock.now());
+    expect((await h.admin().get('/api/v1/admin/count-base')).body).toMatchObject({ liveBase: 0 });
+    const put = await h.admin().put('/api/v1/admin/count-base').send({ base: 40, liveBase: 7 });
+    expect(put.body).toEqual({ result: 'COUNT_BASE_SET', base: 40, liveBase: 7 });
+    const body = (await h.as('x').get('/api/v1/presence/globe')).body;
+    // live 1 + 7; here today = counted - live = (1 + 40 + 7) - 8 = 40, as before.
+    expect(body).toMatchObject({ live: 8, counted: 48 });
+    expect(body.countries.IN.s['IN-XX'].k).toEqual({ new_delhi: [1, 1] });
+    // The live groups take the base only.
+    expect(await listening()).toEqual([40, 40, 40]);
+    // A save without liveBase (an older admin page) keeps it.
+    await h.admin().put('/api/v1/admin/count-base').send({ base: 50 });
+    expect((await h.admin().get('/api/v1/admin/count-base')).body).toMatchObject({ base: 50, liveBase: 7 });
+    expect((await h.admin().put('/api/v1/admin/count-base').send({ base: 50, liveBase: -1 })).status).toBe(400);
   });
 });

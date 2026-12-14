@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { Router } from 'express';
 import { logger } from 'firebase-functions';
 import { callerUid } from '../auth';
-import { countBase } from '../count-base';
+import { countBases } from '../count-base';
 import { GLOBE_CACHE_SECONDS, GLOBE_SNAPSHOT_SECONDS } from '../config';
 import type { Deps } from '../deps';
 import { Errors } from '../errors';
@@ -62,10 +62,18 @@ export function presenceRouter(deps: Deps): Router {
         }
         const { countedAt: _c, profiles: _p, ...body } = data ?? {};
         // CT4: the admin's base joins the counted total, so "here today"
-        // (counted less live) carries it; the cities and dots stay real.
-        const base = await countBase(db, nowMs);
+        // (counted less live) carries it. CT4a: the live base joins live and
+        // counted alike, so it raises "live today" and leaves "here today"
+        // as it was. The cities and dots stay real.
+        const { base, liveBase } = await countBases(db, nowMs);
         const counted = typeof body.counted === 'number' ? body.counted : 0;
-        const json = JSON.stringify({ ...body, counted: counted + base, builtAt: toIso(body.builtAt) });
+        const live = typeof body.live === 'number' ? body.live : 0;
+        const json = JSON.stringify({
+          ...body,
+          live: live + liveBase,
+          counted: counted + base + liveBase,
+          builtAt: toIso(body.builtAt),
+        });
         cache = { at: nowMs, json, gzip: gzipSync(json) };
       }
       res.setHeader('Content-Type', 'application/json; charset=utf-8');

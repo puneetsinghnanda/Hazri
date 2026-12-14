@@ -86,6 +86,7 @@ async function dashboard(): Promise<void> {
 // 4.1a The count base (owner, 2026-12-08): added to every live group's
 // "listening" and to the Simran tab's "here today" on the phones.
 interface CountBase {
+  liveBase: number;
   base: number;
   stored: boolean;
   updatedAt: string | null;
@@ -98,20 +99,23 @@ async function countBaseCard(): Promise<void> {
   const c = await api<CountBase>('GET', '/count-base');
   box.innerHTML = `
     <h3>Count base</h3>
-    <p class="muted">Added to the real count of every live group's “listening” and to the Simran tab's “here today”.
-      Phones show the new number within about two minutes.</p>
+    <p class="muted">Added to the real counts the phones show. Phones show the new numbers within about two minutes.</p>
     <div class="row">
-      <input id="cb-value" type="number" min="0" max="100000" step="1" value="${c.base}" style="width:8em">
+      <label><span>Live groups' “listening” and Simran's “here today”</span>
+        <input id="cb-value" type="number" min="0" max="100000" step="1" value="${c.base}" style="width:8em"></label>
+      <label><span>Simran's “live today”</span>
+        <input id="cb-live" type="number" min="0" max="100000" step="1" value="${c.liveBase ?? 0}" style="width:8em"></label>
       <button id="cb-save">Save</button>
-      <span id="cb-note" class="muted">${c.stored ? `Set${c.updatedAt ? ` ${esc(new Date(c.updatedAt).toLocaleString('en-IN'))}` : ''}${c.updatedBy ? ` by ${esc(c.updatedBy)}` : ''}` : 'Not set yet: the default is used'}</span>
+      <span id="cb-note" class="muted">${c.stored ? `Set${c.updatedAt ? ` ${esc(new Date(c.updatedAt).toLocaleString('en-IN'))}` : ''}${c.updatedBy ? ` by ${esc(c.updatedBy)}` : ''}` : 'Not set yet: the defaults are used'}</span>
     </div>`;
   document.getElementById('cb-save')!.onclick = async () => {
     const input = document.getElementById('cb-value') as HTMLInputElement;
     const base = Number(input.value);
+    const liveBase = Number((document.getElementById('cb-live') as HTMLInputElement).value);
     const note = document.getElementById('cb-note')!;
     try {
-      await api('PUT', '/count-base', { base });
-      note.textContent = `Saved: ${base.toLocaleString('en-IN')}`;
+      await api('PUT', '/count-base', { base, liveBase });
+      note.textContent = `Saved: ${base.toLocaleString('en-IN')} and ${liveBase.toLocaleString('en-IN')}`;
     } catch (e) {
       fail(e);
     }
