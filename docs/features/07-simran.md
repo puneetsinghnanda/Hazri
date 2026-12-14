@@ -121,6 +121,7 @@ Each counted user is drawn exactly once:
 - **CT2.** The presence line is the people live today as the dots show them: the snapshot's `live`, plus 1 for you while CT1 says the snapshot has not caught up. Green dots plus your dot always add up to it.
 - **CT3 (owner, 2026-11-09, designs 123 and 124).** Beside it, the people **here today** as the blue dots show them: `counted` − `live`, less 1 for you while you have a profile and CT1 says the snapshot still has you in the blue. The blue dots always add up to it. Here today keeps its meaning (S-1): everyone counted who has not opened the app today. At rest the two are figures side by side, live in green and here today in blue, with a rule between (`globeLiveLabel`, `globeHereLabel`; read out as `globeLiveCount` and `globeHereCount`). During a sitting both stay, smaller, either side of the countdown. With no snapshot (GB3) neither is shown. `globeHereTotal` in `lib/features/simran/domain/simran_presence.dart` is the rule.
 - **CT4. The count base (owner, 2026-12-08).** Here today carries the base the owner sets on the admin website (`11-admin.md` 4.1a), 100 until it is changed: the server adds it to the snapshot's `counted` as `GET /presence/globe` answers, so here today (`counted` − `live`) is the real figure plus the base. The dots, the cities and the stored snapshot stay real, so the blue dots no longer add up to here today. The same base is added to a live group's listening count (`15-live-sangat.md` LS7c).
+- **CT4a. The live base (owner, 2026-12-14).** Live today carries a second number the owner sets on the same card (`11-admin.md` 4.1a), 0 until it is changed: the server adds it to the snapshot's `live` and to its `counted` alike, so live today rises by it and here today (`counted` − `live`) is unchanged. Live groups do not take it. As with CT4, the dots and cities stay real.
 
 ### 4.5b Zoom (owner, 2026-10-17)
 
@@ -176,7 +177,7 @@ A tap-to-count for ਵਾਹਿਗੁਰੂ on the Simran tab. The owner chose i
 
 ### 8.1 Screen
 
-Unchanged layout (0.2), drawn as designs 88, 89 and 90. The legend shows the three entries of DR4; the presence line shows DR5; the globe draws DR1–DR3 with the sizes of 4.5, and the threads of DR6.
+Unchanged layout (0.2), drawn as designs 88, 89 and 90 (123 and 124 for the two counts). Counting Waheguru is drawn as designs 150 (the sheet on Count), 151 (Week), 153 (an empty week) and 154 (the Diary's day); done today with the counter's bar is design 152 (SM1a). The legend shows the three entries of DR4; the presence line shows DR5; the globe draws DR1–DR3 with the sizes of 4.5, and the threads of DR6.
 
 ### 8.2 Strings
 

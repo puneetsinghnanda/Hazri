@@ -847,7 +847,7 @@ collection: camelCase fields, server timestamps, rules deny all
 | `announcements/{id}`, `.../opens/{profileId}` | Announcements and who opened each | §5.15 |
 | `sangatNotices/{groupId}_{goalId}_{milestone}` | A milestone notice, sent once | §7.2 |
 | `adminAudit/{autoId}` | Every admin change | `11-admin.md` AC5 |
-| `appConfig/counts` | The count base added to the counts phones are shown | §5.17 |
+| `appConfig/counts` | The count base and Simran's live base added to the counts phones are shown | §5.17 |
 | `quizSessions/{sessionId}` | One quiz: its five questions, then its choices and points | §5.13 |
 | `quizPlayers/{memberKey}` | A player's own totals, recent questions and daily count | §5.13 |
 | `quizScores/{boardId}_{memberKey}` | A player's score on one board (a period and a topic, or everyone) | §5.13 |
@@ -1594,13 +1594,18 @@ alone, so no composite index.
 
 ### 5.17 The count base (`11-admin.md` 4.1a, 2026-12-08)
 
-`appConfig/counts`: `{ base, updatedBy, updatedAt }`, written only by
+`appConfig/counts`: `{ base, liveBase, updatedBy, updatedAt }`, written only by
 `PUT /admin/count-base`. `base` is a whole number from 0 to 100,000; while
 the document is missing or holds anything else the server uses 100
 (`COUNT_BASE_DEFAULT`, `functions/src/count-base.ts`). Each instance keeps
 the value a minute. `GET /live` adds it to every group's `listening`
 (`15-live-sangat.md` LS7c) and `GET /presence/globe` to the top-level
-`counted` (`07-simran.md` CT4); nothing stored is changed.
+`counted` (`07-simran.md` CT4); nothing stored is changed. `liveBase`
+(2026-12-14, same range, 0 while missing, `LIVE_BASE_DEFAULT`) is added by
+`GET /presence/globe` to both the top-level `live` and `counted`, so it
+raises live today and leaves here today alone (CT4a); `GET /live` ignores
+it. `PUT /admin/count-base` takes `{ base, liveBase? }` and keeps the stored
+`liveBase` when it is left out.
 
 ### 5.18 The quiz competition (`24-quiz-competition.md`, 2026-12-09)
 

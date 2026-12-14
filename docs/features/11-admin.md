@@ -59,6 +59,11 @@ time without a release. Until it is saved the server uses 100. Kept in
 `appConfig/counts` (ARCHITECTURE §5.17), written to `adminAudit` like every
 change; each server instance reads it at most once a minute, so phones see a
 new value within about two minutes. The dashboard's own figures stay real.
+
+Since 2026-12-14 (owner) the card has a second number, **Simran's live
+today**, 0 to 100,000, 0 until it is saved: the live base of
+`07-simran.md` CT4a. Both are saved together; a save that leaves the live
+base out keeps the stored one.
 | Open reports | `groupReports` with `status` `OPEN` |
 
 Figures are counted with `count()` aggregations when the page opens and when the admin presses Refresh. Nothing polls.

@@ -4,7 +4,7 @@ import { deleteProfile } from '../profile/delete';
 import { Router } from 'express';
 import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { AggregateField, FieldPath, FieldValue, Timestamp } from 'firebase-admin/firestore';
-import { COUNT_BASE_DEFAULT, COUNT_BASE_DOC, COUNT_BASE_MAX, forgetCountBase, validCountBase } from '../count-base';
+import { COUNT_BASE_DEFAULT, COUNT_BASE_DOC, COUNT_BASE_MAX, LIVE_BASE_DEFAULT, forgetCountBase, validCountBase } from '../count-base';
 import { CUSTOM_GROUP_MAX_MEMBERS, CUSTOM_GROUPS_ACTIVE_DEFAULT, GROUP_LIMIT_MAX, GROUP_LIMIT_MIN } from '../config';
 import type { Deps, VerifiedToken } from '../deps';
 import { ApiError, Errors } from '../errors';
@@ -129,8 +129,10 @@ export function adminRouter(deps: Deps): Router {
     h(async (_req, res) => {
       const snap = await db.doc(COUNT_BASE_DOC).get();
       const v = snap.get('base');
+      const l = snap.get('liveBase');
       res.json({
         base: validCountBase(v) ? v : COUNT_BASE_DEFAULT,
+        liveBase: validCountBase(l) ? l : LIVE_BASE_DEFAULT,
         stored: snap.exists,
         updatedAt: toIso(snap.get('updatedAt')),
         updatedBy: (snap.get('updatedBy') as string | undefined) ?? null,
@@ -141,14 +143,29 @@ export function adminRouter(deps: Deps): Router {
   r.put(
     `${P}/count-base`,
     h(async (req, res) => {
-      const base = bodyOf(req).base;
+      // `base` is required; `liveBase` (CT4a) is optional and kept as it was
+      // when an older admin page leaves it out.
+      const body = bodyOf(req);
+      const base = body.base;
       if (!validCountBase(base)) throw Errors.validation({ base: `base must be a whole number from 0 to ${COUNT_BASE_MAX}` });
+      if (body.liveBase !== undefined && !validCountBase(body.liveBase)) {
+        throw Errors.validation({ liveBase: `liveBase must be a whole number from 0 to ${COUNT_BASE_MAX}` });
+      }
       const ref = db.doc(COUNT_BASE_DOC);
       const before = await ref.get();
-      await ref.set({ base, updatedBy: by(res), updatedAt: FieldValue.serverTimestamp() });
-      await audit(db, by(res), 'SET_COUNT_BASE', COUNT_BASE_DOC, before.exists ? { base: before.get('base') } : null, { base });
+      const kept = before.get('liveBase');
+      const liveBase = body.liveBase !== undefined ? (body.liveBase as number) : validCountBase(kept) ? kept : LIVE_BASE_DEFAULT;
+      await ref.set({ base, liveBase, updatedBy: by(res), updatedAt: FieldValue.serverTimestamp() });
+      await audit(
+        db,
+        by(res),
+        'SET_COUNT_BASE',
+        COUNT_BASE_DOC,
+        before.exists ? { base: before.get('base'), liveBase: before.get('liveBase') ?? null } : null,
+        { base, liveBase },
+      );
       forgetCountBase();
-      res.json({ result: 'COUNT_BASE_SET', base });
+      res.json({ result: 'COUNT_BASE_SET', base, liveBase });
     }),
   );
 

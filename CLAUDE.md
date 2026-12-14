@@ -297,6 +297,9 @@ each:
 | Sharing (2026-11-25) | 132-137 | **Built 2026-11-29** in the app, after it was found unbuilt that day (the website's four link previews, `16-sharing.md` §5, are still to do). From the review page `design/review/sharing-designs.html`: **V-C**, Make a card with Style, Words and Size tabs (132-134), the card dressing itself for the day; **G-A**, the invite sheet showing the message as sent, in a language of the sender's choosing (135); **P-A**, Share with family on the calendar notices, landing on the event card (136, 137); and the four link-preview pictures on the website (`16-sharing.md`) |
 | Noor (2026-12-03, 2026-12-04) | 149 | **Built 2026-12-04.** A video guide to the Sangat tab in the owner's seven Punjabi clips (`assets/noor/`, about 5.6 MB), as option B6 of six: Noor's face in a circle at the foot with the tour's ring, Noor · N of 7, Pause, Skip and ×. Once on the first open at a calm moment, then from the "?" beside the Sangat title; look only, the live page silent, an example group marked Example without one of your own, back where you were at the end (`22-noor.md` NR1-NR12). The clips play through `video_player` behind `NoorPlayer`; captions name each part until the owner gives Noor's words |
 | Gurmat Quiz (2026-10-27) | 113-119 | Today: the calendar leaf 1A, with Know more and Quiz since 2026-11-18 (option B), and the quiz card D (2026-10-28, from four options; today's tile as option B since 2026-11-19, a small mark and Start full width under the name), above the Saakhis card (113, with the saakhis' option C), a question (114), result 4B (115), leaderboard 5A and 5B (116, 117), quiz page 6A (118), Your quiz 7A (119); the category drawings are read from `lib/features/quiz/ui/quiz_drawings.dart` (`14-quiz.md`) |
+| Counting Waheguru (2026-12-13) | 150, 151, 153, 154 | **Built 2026-12-13** (PR 10, 11). Option C of four, a Count Waheguru bar under Simran's controls that pulls up into a sheet; R2, the 108 beads as an arch over today's count with today · N of 108 under it; W2, Count \| Week; L2, today with all time; a down arrow closes it (no Done), Take one back beside the tabs, Vibrate under its switch. Kept in `user.db` schema 9 (`naam_counts`), on the Diary's day (154) and in the weekly backup with a profile; no sangat total (`07-simran.md` §4.7, NC1-NC14) |
+| Simran done today (2026-12-13) | 152 | **Built 2026-12-13** (PR 13). Option A of four: once Simran is done, a green Done today chip beside a kesri Sit again · N min, instead of a Done today button that still started a sitting (`07-simran.md` SM1a) |
+| Quiz competition (2026-12-09 to 2026-12-13) | project files `quiz-competition/v2`-`v8` | **Built 2026-12-09, merged 2026-12-13** (PR 8). The Today header in Shaheedi maroon and gold, the competition page, the round, the boards, the certificate and the winners, chosen over eight rounds (`24-quiz-competition.md`); not drawn in `design/html/`. The question screen's header is shorter so the first answer never sits on it (option C, QC4b, 2026-12-13); Play's rating card after the second round and on results day (QC12a, RA8, 147) |
 
 Screens drawn before their feature file (goals, sangat, account) are marked
 current with a note that the file wins where they differ.
@@ -530,7 +533,7 @@ repeat).
 The paathi is deliberately uncredited: there is no name placeholder anywhere in
 the app. Add the credit to `voice` in the content pipeline when one is agreed.
 
-## State of the build (2026-11-09)
+## State of the build (2026-11-09, with 2026-12-13 below)
 
 **Phase 2 is built**: all ten steps of PRD §11, in that order, on this
 branch, and since then Saakhis (2026-10-25), the Gurmat Quiz
@@ -703,12 +706,25 @@ is true of the code now, then what is live, then what is still open.
   quizzes, and the other categories as tiles opening the quiz page on that
   category (`/quiz?category=`). Neither fetches anything. A shared link is
   `<kSiteBase>/q/<topic>` and opens that quiz (`IncomingLink`).
+- **The quiz competition** (`24-quiz-competition.md`, built 2026-12-09,
+  merged to `main` 2026-12-13): one round a day of five server-held
+  questions, 30 s each, one try, timed on the server; anyone plays, the
+  boards need a profile (QC4a); answers, certificates and winners after the
+  last round; run from the admin's Competitions page. The first is the
+  Sahibzade Shaheedi Quiz, 21-28 December 2026. Play's rating card after a
+  reader's second round and on results day (RA8, `rate_comp_asked_v1`).
+- **Counting Waheguru and Done today** (`07-simran.md` §4.7, SM1a, built
+  2026-12-13): the Count Waheguru bar and sheet on Simran (designs 150-153),
+  `naam_counts` in `user.db` schema 9, the day's count in the Diary (154) and
+  `naamCounts` in the weekly backup (`functions/src/backup/rows.ts`, so it
+  needs the Functions deploy); once Simran is done, a Done today chip beside
+  Sit again (152).
 
 ### What is live, and what is deployed by hand
 
 | Thing | Where | How it changes |
 |---|---|---|
-| Test APK and Play bundle | rolling pre-release `apk-claude/modest-ptolemy-6vwl5y` (`app-arm64-v8a-release.apk` and `app-release.aab`; build 293 on 2026-11-09) | Actions -> Build -> Run workflow on the branch |
+| Test APK and Play bundle | rolling pre-release `apk-main` (`app-arm64-v8a-release.apk` and `hazri-<build>.aab`; 1.0.4 is build 454, 2026-12-13); a branch's own is `apk-<branch>` | Actions -> Build -> Run workflow on `main` (or the branch) |
 | Website, `/verify`, `/j/`, `assetlinks.json` | `https://hazri.me` (and `www.hazri.me`, redirecting) and `https://hazri-dfcc1.web.app` | `firebase deploy --only hosting:public` |
 | Admin website | `https://hazri-admin-d4b72.web.app` | `npm --prefix admin run build && firebase deploy --only hosting:admin` |
 | `api` and the scheduled / triggered Functions | `asia-south1` | `firebase deploy --only functions` |
@@ -780,9 +796,16 @@ answers `500 INTERNAL` from the endpoint that needs it.
 
 ### Still open
 
-- **The cost fix of 2026-11-09 is live** (deployed by the owner the same
-  day with `firebase deploy --only functions,firestore:indexes`;
-  `buildGlobeSnapshot` deleted). On Windows that deploy timed out loading the
+- **The cost fix of 2026-11-09 reached `main` only on 2026-12-13** (PR 12,
+  from `claude/zealous-euler-v6od7f`, merged with the count base, `cityUse`
+  and the Sangat restart). The owner deployed it from its own branch on
+  2026-11-09, but a Functions deploy from `main` after that sent the old
+  scheduled `buildGlobeSnapshot` back up, so the next deploy from `main`
+  (`firebase deploy --only functions,firestore:indexes`; the `shards.at`
+  field override is in `firestore.indexes.json` now, so the deploy no longer
+  offers to delete it) is what puts it live again. It was first deployed by
+  the owner on 2026-11-09 with the same command, which deleted
+  `buildGlobeSnapshot`. On Windows that deploy timed out loading the
   code until `set FUNCTIONS_DISCOVERY_TIMEOUT=60` was given first. The first bill (₹112 for 26 Oct - 9 Nov, with
   about fifteen users) was two scheduled Functions running whether anybody
   looked or not -- `buildGlobeSnapshot` (132,000 reads a day) and
@@ -827,7 +850,12 @@ answers `500 INTERNAL` from the endpoint that needs it.
   the same day. The update sheet first shows when the release after 1.0.0
   reaches a phone that has 1.0.0 from Play. **1.0.1** (2026-11-30) carries Make a card,
   the invite sheet and Share with family, a picture for every Vichar story,
-  and the day's event on Today (T13). What follows is how it got there.
+  and the day's event on Today (T13). **1.0.2** (build 367) brought crash
+  reports and Send feedback, **1.0.3** (build 383, 2026-12-08) live captions
+  and the Sangat restart, and **1.0.4** (build 454 from `main`, 2026-12-13)
+  the quiz competition, counting Waheguru, Done today with Sit again, the
+  competition's review card and the shorter question header; the iPhone
+  work (PR 9) was held back from it by the owner. What follows is how it got there.
 - **Google Play: the first closed test is published** (submitted and approved 2026-11-01,
   build 281 / 0.1.0; build 293 uploaded to internal testing on 2026-11-09, and
   internal testing has its own tester list and opt-in link, separate from the
