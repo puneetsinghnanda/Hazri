@@ -3076,7 +3076,7 @@ class LPa extends L {
 
   @override
   String get privacyNothingUnless =>
-      'ਜਦ ਤੱਕ ਤੁਸੀਂ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਬਣਾਉਂਦੇ ਜਾਂ ਕਿਸੇ ਗਰੁੱਪ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦੇ, ਤੁਹਾਡੀ ਡਾਇਰੀ, ਟੀਚੇ ਅਤੇ ਪਾਠ ਕਦੇ ਇਸ ਫ਼ੋਨ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ। ਹਜ਼ਰੀ ਸਿਮਰਨ ਟੈਬ ਦਾ ਗਲੋਬ ਅਤੇ ਵਿਚਾਰ ਦੀਆਂ ਕਹਾਣੀਆਂ ਆਪਣੇ ਸਰਵਰ ਤੋਂ ਲਿਆਉਂਦੀ ਹੈ, ਅਤੇ ਇਨ੍ਹਾਂ ਬੇਨਤੀਆਂ ਨਾਲ ਸਿਰਫ਼ ਬੇਨਾਮ ਸਾਈਨ-ਇਨ ਜਾਂਦਾ ਹੈ। ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ ਇਕੱਠੇ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ, ਅਤੇ ਨਾ ਕੋਈ ਇਸ਼ਤਿਹਾਰੀ ID ਹੈ ਨਾ ਇਸ਼ਤਿਹਾਰ।';
+      'ਜਦ ਤੱਕ ਤੁਸੀਂ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਬਣਾਉਂਦੇ ਜਾਂ ਕਿਸੇ ਗਰੁੱਪ ਵਿੱਚ ਨਹੀਂ ਜੁੜਦੇ, ਤੁਹਾਡੀ ਡਾਇਰੀ, ਟੀਚੇ ਅਤੇ ਪਾਠ ਕਦੇ ਇਸ ਫ਼ੋਨ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ। ਹਾਜ਼ਰੀ ਸਿਮਰਨ ਟੈਬ ਦਾ ਗਲੋਬ ਅਤੇ ਵਿਚਾਰ ਦੀਆਂ ਕਹਾਣੀਆਂ ਆਪਣੇ ਸਰਵਰ ਤੋਂ ਲਿਆਉਂਦੀ ਹੈ, ਅਤੇ ਇਨ੍ਹਾਂ ਬੇਨਤੀਆਂ ਨਾਲ ਸਿਰਫ਼ ਬੇਨਾਮ ਸਾਈਨ-ਇਨ ਜਾਂਦਾ ਹੈ। ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ ਇਕੱਠੇ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ, ਅਤੇ ਨਾ ਕੋਈ ਇਸ਼ਤਿਹਾਰੀ ID ਹੈ ਨਾ ਇਸ਼ਤਿਹਾਰ।';
 
   @override
   String get privacyPhoneSignIn =>
@@ -4225,7 +4225,7 @@ class LPa extends L {
 
   @override
   String get privacyDeleteHow =>
-      'hazri.me ਖੁੱਲ੍ਹੇਗਾ, ਜਿੱਥੇ ਤੁਸੀਂ ਈਮੇਲ ਰਾਹੀਂ ਮੰਗ ਸਕਦੇ ਹੋ। ਇਹ 30 ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਹੋ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੀ ਡਾਇਰੀ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਉਦੋਂ ਤੱਕ ਰਹਿੰਦੀ ਹੈ ਜਦ ਤੱਕ ਤੁਸੀਂ ਹਜ਼ਰੀ ਅਣਇੰਸਟਾਲ ਨਹੀਂ ਕਰਦੇ।';
+      'hazri.me ਖੁੱਲ੍ਹੇਗਾ, ਜਿੱਥੇ ਤੁਸੀਂ ਈਮੇਲ ਰਾਹੀਂ ਮੰਗ ਸਕਦੇ ਹੋ। ਇਹ 30 ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਹੋ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੀ ਡਾਇਰੀ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਉਦੋਂ ਤੱਕ ਰਹਿੰਦੀ ਹੈ ਜਦ ਤੱਕ ਤੁਸੀਂ ਹਾਜ਼ਰੀ ਅਣਇੰਸਟਾਲ ਨਹੀਂ ਕਰਦੇ।';
 
   @override
   String get privacyDeleteNoBrowser =>
@@ -4990,7 +4990,7 @@ class LPa extends L {
 
   @override
   String compInviteText(String name, String date, String link) {
-    return 'ਹਜ਼ਰੀ ਵਿੱਚ $name ਵਿੱਚ ਮੇਰੇ ਨਾਲ ਖੇਡੋ: ਹਰ ਦਿਨ ਇੱਕ ਗੇੜ, ਪੰਜ ਸਵਾਲ, $date ਤੋਂ। $link';
+    return 'ਹਾਜ਼ਰੀ ਵਿੱਚ $name ਵਿੱਚ ਮੇਰੇ ਨਾਲ ਖੇਡੋ: ਹਰ ਦਿਨ ਇੱਕ ਗੇੜ, ਪੰਜ ਸਵਾਲ, $date ਤੋਂ। $link';
   }
 
   @override
@@ -5068,7 +5068,7 @@ class LPa extends L {
 
   @override
   String get compRuleProfile =>
-      'ਕੋਈ ਵੀ ਖੇਡ ਸਕਦਾ ਹੈ। ਲੀਡਰਬੋਰਡ ਉੱਤੇ ਤੁਹਾਡੇ ਨਾਮ, ਸਰਟੀਫ਼ਿਕੇਟ ਅਤੇ ਇਨਾਮ ਲਈ ਤੁਹਾਡਾ ਹਜ਼ਰੀ ਕਾਰਡ ਚਾਹੀਦਾ ਹੈ: ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ';
+      'ਕੋਈ ਵੀ ਖੇਡ ਸਕਦਾ ਹੈ। ਲੀਡਰਬੋਰਡ ਉੱਤੇ ਤੁਹਾਡੇ ਨਾਮ, ਸਰਟੀਫ਼ਿਕੇਟ ਅਤੇ ਇਨਾਮ ਲਈ ਤੁਹਾਡਾ ਹਾਜ਼ਰੀ ਕਾਰਡ ਚਾਹੀਦਾ ਹੈ: ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ';
 
   @override
   String get compRounds => 'ਗੇੜ';
@@ -5226,7 +5226,7 @@ class LPa extends L {
 
   @override
   String compCertShareText(String name, String link) {
-    return 'ਹਜ਼ਰੀ ਉੱਤੇ $name ਦਾ ਮੇਰਾ ਸਰਟੀਫ਼ਿਕੇਟ। $link';
+    return 'ਹਾਜ਼ਰੀ ਉੱਤੇ $name ਦਾ ਮੇਰਾ ਸਰਟੀਫ਼ਿਕੇਟ। $link';
   }
 
   @override
@@ -5335,11 +5335,11 @@ class LPa extends L {
   String get compWrong => 'ਗ਼ਲਤ';
 
   @override
-  String get compMakeCard => 'ਆਪਣਾ ਹਜ਼ਰੀ ਕਾਰਡ ਬਣਾਓ';
+  String get compMakeCard => 'ਆਪਣਾ ਹਾਜ਼ਰੀ ਕਾਰਡ ਬਣਾਓ';
 
   @override
   String get compNoCardNote =>
-      'ਤੁਸੀਂ ਇਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਖੇਡ ਸਕਦੇ ਹੋ। ਲੀਡਰਬੋਰਡ ਉੱਤੇ ਆਪਣਾ ਨਾਮ ਦਿਖਾਉਣ, ਸਰਟੀਫ਼ਿਕੇਟ ਅਤੇ ਇਨਾਮ ਲਈ ਆਪਣਾ ਹਜ਼ਰੀ ਕਾਰਡ ਬਣਾਓ: ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ।';
+      'ਤੁਸੀਂ ਇਸ ਤੋਂ ਬਿਨਾਂ ਵੀ ਖੇਡ ਸਕਦੇ ਹੋ। ਲੀਡਰਬੋਰਡ ਉੱਤੇ ਆਪਣਾ ਨਾਮ ਦਿਖਾਉਣ, ਸਰਟੀਫ਼ਿਕੇਟ ਅਤੇ ਇਨਾਮ ਲਈ ਆਪਣਾ ਹਾਜ਼ਰੀ ਕਾਰਡ ਬਣਾਓ: ਨਾਮ ਅਤੇ ਸ਼ਹਿਰ।';
 
   @override
   String compWouldPlace(int place) {
@@ -5420,7 +5420,7 @@ class LPa extends L {
   String get compHowTieSub => 'ਸਮਾਂ ਸਰਵਰ ਗਿਣਦਾ ਹੈ';
 
   @override
-  String get compHowCardTitle => 'ਤੁਹਾਡਾ ਹਜ਼ਰੀ ਕਾਰਡ';
+  String get compHowCardTitle => 'ਤੁਹਾਡਾ ਹਾਜ਼ਰੀ ਕਾਰਡ';
 
   @override
   String get compHowCardSub => 'ਲੀਡਰਬੋਰਡ ਉੱਤੇ ਤੁਹਾਡਾ ਨਾਮ ਲਿਆਉਂਦਾ ਹੈ';
@@ -5429,7 +5429,7 @@ class LPa extends L {
   String get compInviteToPlay => 'ਪਰਿਵਾਰ ਨੂੰ ਖੇਡਣ ਲਈ ਸੱਦੋ';
 
   @override
-  String get compInviteToPlaySub => 'ਉਨ੍ਹਾਂ ਨੂੰ ਤਸਵੀਰ ਅਤੇ ਹਜ਼ਰੀ ਦਾ ਲਿੰਕ ਮਿਲੇਗਾ';
+  String get compInviteToPlaySub => 'ਉਨ੍ਹਾਂ ਨੂੰ ਤਸਵੀਰ ਅਤੇ ਹਾਜ਼ਰੀ ਦਾ ਲਿੰਕ ਮਿਲੇਗਾ';
 
   @override
   String get compInviteHook => 'ਤੁਸੀਂ ਸਾਕੇ ਬਾਰੇ ਕਿੰਨਾ ਜਾਣਦੇ ਹੋ?';
@@ -5465,7 +5465,7 @@ class LPa extends L {
 
   @override
   String compInviteMessage(String name, String from, String to, String link) {
-    return 'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ 🙏\n\nਅਸੀਂ ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੇ ਸਾਕੇ ਬਾਰੇ ਕਿੰਨਾ ਜਾਣਦੇ ਹਾਂ? $from ਤੋਂ $to ਤੱਕ ਹਜ਼ਰੀ ਵਿੱਚ $name ਹੋ ਰਿਹਾ ਹੈ: ਹਰ ਦਿਨ ਪੰਜ ਸਵਾਲ, ਪਹਿਲੇ 3 ਲਈ ਇਨਾਮ, ਅਤੇ ਖੇਡਣ ਵਾਲੇ ਹਰ ਕਿਸੇ ਨੂੰ ਸਰਟੀਫ਼ਿਕੇਟ।\n\nਆਓ ਪਰਿਵਾਰ ਨਾਲ ਖੇਡੀਏ। ਹਜ਼ਰੀ ਮੁਫ਼ਤ ਹੈ, ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰਾਂ ਅਤੇ ਬਿਨਾਂ ਸਾਈਨ-ਅੱਪ ਦੇ 👇\n$link';
+    return 'ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ 🙏\n\nਅਸੀਂ ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੇ ਸਾਕੇ ਬਾਰੇ ਕਿੰਨਾ ਜਾਣਦੇ ਹਾਂ? $from ਤੋਂ $to ਤੱਕ ਹਾਜ਼ਰੀ ਵਿੱਚ $name ਹੋ ਰਿਹਾ ਹੈ: ਹਰ ਦਿਨ ਪੰਜ ਸਵਾਲ, ਪਹਿਲੇ 3 ਲਈ ਇਨਾਮ, ਅਤੇ ਖੇਡਣ ਵਾਲੇ ਹਰ ਕਿਸੇ ਨੂੰ ਸਰਟੀਫ਼ਿਕੇਟ।\n\nਆਓ ਪਰਿਵਾਰ ਨਾਲ ਖੇਡੀਏ। ਹਾਜ਼ਰੀ ਮੁਫ਼ਤ ਹੈ, ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰਾਂ ਅਤੇ ਬਿਨਾਂ ਸਾਈਨ-ਅੱਪ ਦੇ 👇\n$link';
   }
 
   @override
@@ -5488,7 +5488,7 @@ class LPa extends L {
 
   @override
   String compCertForLong(String name, String from, String to) {
-    return 'ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਯਾਦ ਵਿੱਚ $from ਤੋਂ $to ਤੱਕ ਹਜ਼ਰੀ ਉੱਤੇ ਹੋਏ $name ਵਿੱਚ ਭਾਗ ਲੈਣ ਲਈ।';
+    return 'ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਯਾਦ ਵਿੱਚ $from ਤੋਂ $to ਤੱਕ ਹਾਜ਼ਰੀ ਉੱਤੇ ਹੋਏ $name ਵਿੱਚ ਭਾਗ ਲੈਣ ਲਈ।';
   }
 
   @override
@@ -5498,7 +5498,7 @@ class LPa extends L {
     String from,
     String to,
   ) {
-    return 'ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਯਾਦ ਵਿੱਚ $from ਤੋਂ $to ਤੱਕ ਹਜ਼ਰੀ ਉੱਤੇ ਹੋਏ $name ਵਿੱਚ $place ਸਥਾਨ ਹਾਸਲ ਕਰਨ ਲਈ।';
+    return 'ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਯਾਦ ਵਿੱਚ $from ਤੋਂ $to ਤੱਕ ਹਾਜ਼ਰੀ ਉੱਤੇ ਹੋਏ $name ਵਿੱਚ $place ਸਥਾਨ ਹਾਸਲ ਕਰਨ ਲਈ।';
   }
 
   @override
@@ -5528,7 +5528,7 @@ class LPa extends L {
   String get compCertDateOfIssue => 'ਜਾਰੀ ਕਰਨ ਦੀ ਤਾਰੀਖ਼';
 
   @override
-  String get compCertSignedFor => 'ਹਜ਼ਰੀ ਵੱਲੋਂ';
+  String get compCertSignedFor => 'ਹਾਜ਼ਰੀ ਵੱਲੋਂ';
 
   @override
   String compCertNumber(String number) {
