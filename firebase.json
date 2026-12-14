@@ -28,6 +28,9 @@
     {
       "target": "public",
       "public": "public",
+      "predeploy": [
+        "node tools/site/check_deploy_base.js"
+      ],
       "ignore": [
         "firebase.json",
         "**/node_modules/**"
