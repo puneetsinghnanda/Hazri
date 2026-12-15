@@ -225,7 +225,9 @@ learn the story together.** (otherwise **Share the quiz and learn
 together.**), with **Share the quiz** highlighted. Share makes a 1080 × 1920 image, built like a saakhi
 page's (`13-saakhi.md` SK10): the topic, the score, the challenge line, and
 a band "Take the same quiz · Free in the Hazri app" with the link
-`https://hazri-dfcc1.web.app/q/<topic-id>`. It goes out through Android's
+**`https://hazri.me/k`**, Play's listing through a Hosting redirect (owner,
+2026-12-15, `16-sharing.md` VC15; it was `https://hazri-dfcc1.web.app/q/<topic-id>`,
+which QZ25 still answers). It goes out through Android's
 share sheet; the app itself sends nothing.
 
 **QZ25. The link opens that topic's quiz** on a phone with Hazri (an App Link,

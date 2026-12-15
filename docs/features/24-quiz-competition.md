@@ -186,9 +186,11 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   hazri.me" over a Google Play badge. It does not count rounds. The message
   (`compInviteMessage`) opens with the Fateh, asks the same question, gives
   the dates, five questions a day, prizes for the top 3 and a certificate for
-  all, and ends with the link `kCompetitionLink`, https://hazri.me/competition
-  for now: `public/competition/` (en, pa, hi; a Get Hazri button; it collects
-  nothing), which needs `firebase deploy --only hosting:public`.
+  all, and ends with the link `kCompetitionLink`, **https://hazri.me/c**,
+  Play's listing through a Hosting redirect (owner, 2026-12-15,
+  `16-sharing.md` VC15; the certificate's caption too). It was
+  https://hazri.me/competition, `public/competition/`, which stays up.
+  Needs `firebase deploy --only hosting:public`.
 - **QC18. Reminders are local** (02-notifications), so they reach everybody,
   with or without a profile: the competition's schedule is fetched when Hazri
   opens and kept on the phone, and each round day has a reminder at the

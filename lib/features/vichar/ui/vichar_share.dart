@@ -1,10 +1,12 @@
 import 'dart:io';
 
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/share_targets.dart';
 import '../domain/vichar.dart';
 
 /// The plain-text form, which As text on Make a card sends (16-sharing.md
-/// VC1, PRD 4.15): the line, its meaning, and where it is from.
+/// VC1, PRD 4.15): the line, its meaning, where it is from, and Play's short
+/// link (owner, 2026-12-15).
 String vicharAsText(L l, Vichar v, String language) {
   final buffer = StringBuffer()
     ..writeln(v.gurmukhi)
@@ -14,7 +16,8 @@ String vicharAsText(L l, Vichar v, String language) {
   buffer
     ..writeln()
     ..writeln('— ${l.vicharSource}')
-    ..write(l.shareCardFooter);
+    ..writeln(l.shareCardFooter)
+    ..write(playShareLink('vichar_card'));
   return buffer.toString();
 }
 

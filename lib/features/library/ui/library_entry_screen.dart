@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../app/router.dart';
-import '../../../core/backend/backend.dart';
+import '../../../core/platform/share_targets.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/hazri_colors.dart';
 import '../../../core/theme/hazri_text.dart';
@@ -76,9 +76,9 @@ DateTime? _dayOf(LibraryEntry e, DateTime today) {
   return d == null ? null : parseLocalDateKey(d);
 }
 
-/// What Share sends for a story: its title, summary and its page on the
-/// website, on hazri.me (owner, 2026-12-02), not the web.app host.
-String libraryShareText(LibraryEntry e) => '${e.title}\n\n${e.summary}\n\n$kWebsite/gurpurab/${e.id}'.trim();
+/// What Share sends for a story: its title, summary and Play's short link,
+/// hazri.me/l (owner, 2026-12-15; it was the story's page on the website).
+String libraryShareText(LibraryEntry e) => '${e.title}\n\n${e.summary}\n\n${playShareLink('library')}'.trim();
 
 Future<void> _share(LibraryEntry e) => Share.share(libraryShareText(e), subject: e.title);
 

@@ -47,6 +47,26 @@
           "source": "/e",
           "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Devent_card",
           "type": 302
+        },
+        {
+          "source": "/s",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Dsaakhi",
+          "type": 302
+        },
+        {
+          "source": "/k",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Dquiz",
+          "type": 302
+        },
+        {
+          "source": "/c",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Dcompetition",
+          "type": 302
+        },
+        {
+          "source": "/l",
+          "destination": "https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3Dlibrary",
+          "type": 302
         }
       ],
       "rewrites": [

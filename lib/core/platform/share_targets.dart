@@ -69,8 +69,10 @@ final shareTargetsProvider = Provider<ShareTargets>((ref) => const AndroidShareT
 /// Whether WhatsApp is on the phone, read once a session.
 final whatsAppPackageProvider = FutureProvider<String?>((ref) => ref.watch(shareTargetsProvider).whatsApp());
 
-/// VC15: the one link a card's caption and QR carry, by campaign: short,
-/// on hazri.me (`/v` a Vichar card, `/e` a calendar day), which Firebase
+/// VC15: the one link every share carries, by campaign: short, on hazri.me
+/// (`/v` a Vichar, `/e` a calendar day, `/s` a saakhi, `/k` a quiz score,
+/// `/c` the quiz competition, `/l` a Vichar library story; owner 2026-12-15:
+/// every share goes to Play until there is an iPhone app), which Firebase
 /// Hosting answers with a 302 to [playShareTarget] (`firebase.json`
 /// `redirects`, owner 2026-12-02: "it shows big URL of playstore"). On
 /// hazri.me and not `kSiteBase`, because the manifest claims every path on
@@ -80,7 +82,14 @@ String playShareLink(String campaign) => '$kWebsite/${kShortLinkPaths[campaign]}
 
 /// The short path for each campaign; `test/core/share_link_test.dart` holds
 /// each against its redirect in `firebase.json`.
-const kShortLinkPaths = {'vichar_card': 'v', 'event_card': 'e'};
+const kShortLinkPaths = {
+  'vichar_card': 'v',
+  'event_card': 'e',
+  'saakhi': 's',
+  'quiz': 'k',
+  'competition': 'c',
+  'library': 'l',
+};
 
 /// Where a short link lands: Play's listing with the campaign in the install
 /// referrer, which Play Console's acquisition report reads.

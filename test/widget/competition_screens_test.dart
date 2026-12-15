@@ -274,7 +274,8 @@ void main() {
     );
     final text = l.compInviteMessage('Sahibzade Shaheedi Quiz', '21 Dec', '28 Dec', kCompetitionLink);
     expect(text, contains('From 21 Dec to 28 Dec'));
-    expect(text, contains('https://hazri.me/competition'));
+    expect(text, contains('https://hazri.me/c'));
+    expect(text, isNot(contains('/competition')));
     expect(text, isNot(contains('8 rounds')));
   });
 

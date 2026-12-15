@@ -157,9 +157,9 @@ void main() {
     expect(find.text(L.of(tester.element(find.byType(StoryQuestionCard))).storyQuizEyebrow.toUpperCase()), findsNothing);
   });
 
-  test('Share sends the story\'s page on hazri.me, not the web.app host (owner, 2026-12-02)', () {
+  test('Share sends Play\'s short link, hazri.me/l, not the story\'s page (owner, 2026-12-15)', () {
     final text = libraryShareText(_arjan);
-    expect(text, endsWith('https://hazri.me/gurpurab/prakash-purab-guru-arjan-dev-ji'));
+    expect(text, endsWith('https://hazri.me/l'));
     expect(text, isNot(contains('web.app')));
   });
 }

@@ -145,9 +145,16 @@ picture and caption. Sending closes Make a card.
 **VC15. The links.** Every card's caption and QR use one short link,
 **`https://hazri.me/v`** here and **`https://hazri.me/e`** for a calendar day
 (02 CE8) (owner, 2026-12-02: the Play address was too long in WhatsApp).
+**Since 2026-12-15 every share in the app goes to Play the same way**
+(owner: "I can convert more people from PlayStore directly"; until there is
+an iPhone app, when the redirects point back at hazri.me and no app change
+is needed): a Vichar sent as text `/v`, a saakhi `/s` (13 SK10), a quiz score
+`/k` (14 QZ24), the quiz competition's invite and certificate `/c` (24 QC17a),
+and a Vichar library story `/l` (`docs/vichar-content.md` Library).
 Firebase Hosting answers each with a 302 to
 `https://play.google.com/store/apps/details?id=app.hazri&referrer=utm_source%3Dshare%26utm_campaign%3D{campaign}`,
-with `vichar_card` and `event_card` (`firebase.json` `redirects`), so Play
+with `vichar_card`, `event_card`, `saakhi`, `quiz`, `competition` and
+`library` (`firebase.json` `redirects`, `kShortLinkPaths`), so Play
 Console's acquisition report still reads the campaign. They are on hazri.me,
 not `kSiteBase`, because the manifest claims every path there as an App Link.
 `test/core/share_link_test.dart` holds each link against its redirect. **A

@@ -94,8 +94,10 @@ its bar shows how far (owner, 2026-10-27: the last bar never filled).
 main button of the lesson page, never only an icon in the top bar. It makes a
 1080 x 1920 image of the current page (or the cover, for the whole saakhi):
 the picture, the saakhi's name, the page's text, and a band reading "Read and
-listen to the full saakhi · Free in the Hazri app" with the link. It goes out
-through Android's share sheet with a short message; the app itself sends
+listen to the full saakhi · Free in the Hazri app" with `hazri.me`. It goes out
+through Android's share sheet with a short message ending in
+**`https://hazri.me/s`**, Play's listing (owner, 2026-12-15, `16-sharing.md`
+VC15); the app itself sends
 nothing (PRD §8).
 
 **SK11. The library.** Saakhis are listed as cards: the cover, the Punjabi name
@@ -197,7 +199,7 @@ the owner's times; pages 1-12 are Claude's estimates (SK-24).
 | SK-1 | Images: the Guru as a figure, meat on three pages, the cover's painted title | **Closed**: accepted by the owner, 2026-10-21; the reader draws no second title over a cover that has one |
 | SK-2 | The Punjabi text is Claude's draft | **Closed**: accepted by the owner, 2026-10-21 |
 | SK-3 | The Ang 105 pankti and its English were transcribed from a screenshot | **Closed** 2026-10-25: both match BaniDB (Ang 105, verses 4211-4213, shabad 306) word for word; recorded as `checked` in the saakhi file |
-| SK-4 | Where Share's link leads | `hazri.me` today; a Play Store link or a per-saakhi page later |
+| SK-4 | Where Share's link leads | Decided 2026-12-15: Play, through `hazri.me/s` (SK10) |
 | SK-5 | The recording ends while the voice is still speaking (2:12) | **Closed**: accepted by the owner, 2026-10-21 |
 | SK-6 | The big lesson line and the family question are Claude's wording | Approved by the owner with design D |
 | SK-7 | Punjabi narration | **Closed**: recorded by the owner, 2026-10-27; page timings placed by Claude, open under SK-23 |

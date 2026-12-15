@@ -8,12 +8,13 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/share_targets.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../../../core/widgets/app_mark.dart';
 import '../domain/saakhi.dart';
 import 'saakhi_reader_screen.dart' show SaakhiColors;
 
-/// Where Share's link leads (13-saakhi.md SK-4): the website today.
+/// The site's name as the share picture's band prints it.
 const kSaakhiShareSite = 'hazri.me';
 
 /// SK10: a picture of this page (or the cover, for the whole saakhi) with the
@@ -35,7 +36,7 @@ Future<void> showSaakhiShareSheet(
 
 /// The plain message that goes with the picture.
 String saakhiShareMessage(L l, Saakhi s, String language) =>
-    l.saakhiShareMessage(s.title.of(language), s.blurb.of(language), 'https://$kSaakhiShareSite');
+    l.saakhiShareMessage(s.title.of(language), s.blurb.of(language), playShareLink('saakhi'));
 
 class _ShareSheet extends StatefulWidget {
   const _ShareSheet({required this.saakhi, required this.page, required this.language});
