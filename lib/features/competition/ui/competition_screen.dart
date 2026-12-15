@@ -24,6 +24,14 @@ import '../data/competition_repository.dart';
 import '../domain/competition.dart';
 import 'comp_style.dart';
 import 'comp_invite.dart' show shareCompInvite;
+import '../../../core/settings/settings_controller.dart';
+import '../../live/data/live_controller.dart';
+import '../../noor/data/noor_controller.dart';
+import '../../noor/domain/noor_tour.dart';
+import '../../noor/ui/noor_ask.dart';
+import '../../noor/ui/noor_bubble.dart';
+import '../../noor/ui/noor_spot.dart';
+import '../../simran/data/simran_controller.dart';
 
 /// The competition's page (QC14, design P1, owner 2026-12-11): a maroon hero
 /// with three figures (before the rounds: starts in, rounds, prizes; from the
@@ -37,21 +45,100 @@ class CompetitionScreen extends ConsumerStatefulWidget {
   ConsumerState<CompetitionScreen> createState() => _CompetitionScreenState();
 }
 
-class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
+class _CompetitionScreenState extends ConsumerState<CompetitionScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     Future.microtask(() => ref.read(competitionProvider.notifier).refresh());
     _rateSoon();
+    // NR2 reads whether anything is playing; held open so the answer is
+    // there when the page opens.
+    ref.listenManual(playbackStateProvider, (_, _) {});
+    _noor;
+    _noorSoon();
   }
 
   Timer? _rateTimer;
 
+  /// 22-noor §7: the wait before NR1, the page's scroll, and each lit part's
+  /// key so the page can scroll to it.
+  Timer? _noorWait;
+  final _scroll = ScrollController();
+  final _spots = <String, GlobalKey>{};
+
+  /// Kept from [initState]: the page may not look the controller up once
+  /// it is leaving the tree.
+  late final NoorTourController _noor = ref.read(noorTourProvider.notifier);
+
   @override
   void dispose() {
+    // NR11: leaving the page ends its tour.
+    final noor = _noor;
+    if (noor.playing(NoorTour.competition)) Future.microtask(noor.close);
+    WidgetsBinding.instance.removeObserver(this);
     _rateTimer?.cancel();
+    _noorWait?.cancel();
+    _scroll.dispose();
     super.dispose();
   }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // NR11: Noor pauses when the app goes to the background.
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      if (ref.read(noorTourProvider).only(NoorTour.competition).running) {
+        unawaited(ref.read(noorTourProvider.notifier).pause());
+      }
+    }
+  }
+
+  /// NR1 on this page (§7): once, a moment after it first opens with the
+  /// competition loaded, at a calm moment.
+  void _noorSoon() {
+    _noorWait?.cancel();
+    _noorWait = Timer(const Duration(milliseconds: 1500), () {
+      if (!mounted) return;
+      if (ref.read(competitionProvider).competition == null) return _noorSoon();
+      if (!ref.read(noorTourProvider.notifier).seenOf(NoorTour.competition) && _calm()) unawaited(_startNoor());
+    });
+  }
+
+  /// NR2: nothing playing or sitting, nothing over the page.
+  bool _calm() {
+    if (!mounted) return false;
+    if (!ref.read(settingsProvider).onboardingDone) return false;
+    if (ref.read(playbackStateProvider).value?.playing ?? false) return false;
+    if (ref.read(liveListenerProvider) != null) return false;
+    if (ref.read(simranSessionProvider).active) return false;
+    if (ref.read(noorTourProvider).running) return false;
+    return ModalRoute.of(context)?.isCurrent ?? true;
+  }
+
+  Future<void> _startNoor() async {
+    if (ref.read(noorTourProvider).running) return;
+    await ref.read(noorTourProvider.notifier).start(NoorTour.competition);
+  }
+
+  /// §7: the page scrolls to each part as Noor lights it, and back to the
+  /// top when the tour ends (NR8).
+  void _onNoor(NoorTourState? was, NoorTourState now) {
+    if (now.tour != NoorTour.competition) return;
+    if (was?.cue == now.cue && was?.running == now.running) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final spot = now.cue == null ? null : _spots[now.cue]?.currentContext;
+      if (!now.running) {
+        if (_scroll.hasClients) unawaited(_scroll.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOut));
+      } else if (spot != null) {
+        unawaited(Scrollable.ensureVisible(spot, duration: const Duration(milliseconds: 450), curve: Curves.easeInOut, alignment: 0.3));
+      }
+    });
+  }
+
+  /// A part of the page Noor lights (§7).
+  Widget _spot(String id, Widget child, {double radius = 18}) =>
+      NoorSpot(key: _spots.putIfAbsent(id, GlobalKey.new), ids: {id}, radius: radius, child: child);
 
   int _roundsPlayed(CompView view) => (view.me?.rounds.values ?? const <CompMyRound>[]).where((r) => r.done).length;
 
@@ -83,6 +170,8 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
   @override
   Widget build(BuildContext context) {
     ref.listen(competitionProvider, (_, _) => _rateSoon());
+    ref.listen(noorTourProvider, _onNoor);
+    final noor = ref.watch(noorTourProvider).only(NoorTour.competition);
     final view = ref.watch(competitionProvider);
     final comp = view.competition;
     final c = context.colors;
@@ -167,15 +256,37 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                   icon: const AppIcon(HazriIconData.chevronLeft, size: 20, color: Colors.white),
                 ),
               ),
-              const Spacer(),
-              TextButton.icon(
-                onPressed: () => shareCompInvite(context, ref, comp),
-                icon: const Icon(Icons.share, size: 16),
-                label: Text(l.compInviteFamily),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  backgroundColor: Colors.white.withValues(alpha: 0.14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+              // §7, NR13: Noor's gold "?" in the top bar, before Invite.
+              if (!noor.running)
+                NoorAskButton(
+                  label: l.noorCompAsk,
+                  size: 32,
+                  seen: ref.read(noorTourProvider.notifier).seenOf(NoorTour.competition),
+                  onTap: _startNoor,
+                ),
+              const SizedBox(width: 4),
+              Flexible(
+                child: _spot(
+                  'c-invite-top',
+                  radius: 12,
+                  TextButton.icon(
+                    onPressed: () => shareCompInvite(context, ref, comp),
+                    icon: const Icon(Icons.share, size: 16),
+                    label: Text(l.compInviteFamily, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: Colors.white.withValues(alpha: 0.14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                  ),
+                ),
+              ),
+                  ],
                 ),
               ),
             ],
@@ -183,6 +294,12 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
           const SizedBox(height: 12),
           const CompFlames(size: 20),
           const SizedBox(height: 8),
+          _spot(
+            'c-title',
+            radius: 12,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
           Text(
             (over ? [l.compWinnersAnnounced, dates.dayMonth(dateOfDay(comp.answersDay))] : [l.compEyebrow, range])
                 .followedBy([if (comp.test) l.compTest])
@@ -196,6 +313,9 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
             const SizedBox(height: 4),
             Text(comp.subtitle.of(language), style: HazriText.caption.copyWith(color: Colors.white.withValues(alpha: 0.85), fontSize: 13)),
           ],
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
           if (winners != null)
             CompPodium(
@@ -226,7 +346,10 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
       ),
     );
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
+    // §7: the round Noor points to, today's or else the first still to come.
+    final pointed = todays ?? comp.rounds.where((r) => !(me?.rounds[r.n]?.done ?? false)).firstOrNull;
+
+    final screen = AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         backgroundColor: c.bg,
@@ -234,7 +357,9 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
           child: RefreshIndicator(
             onRefresh: () => ref.read(competitionProvider.notifier).refresh(),
             child: ListView(
-              padding: EdgeInsets.zero,
+              controller: _scroll,
+              // Room under the last card for Noor (design 149).
+              padding: EdgeInsets.only(bottom: noor.running ? 200 : 0),
               children: [
                 header,
                 Padding(
@@ -279,9 +404,9 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                         ),
                         const SizedBox(height: 12),
                       ],
-                      _PrizesCard(comp: comp, language: language),
+                      _spot('c-prizes', _PrizesCard(comp: comp, language: language)),
                       const SizedBox(height: 8),
-                      Material(
+                      _spot('c-cert', radius: 14, Material(
                         color: c.sageSoft,
                         borderRadius: BorderRadius.circular(14),
                         child: InkWell(
@@ -305,9 +430,9 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                             ),
                           ),
                         ),
-                      ),
+                      )),
                       const SizedBox(height: 12),
-                      HazriCard(
+                      _spot('c-rounds', HazriCard(
                         padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -324,25 +449,36 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
                             ),
                             const SizedBox(height: 8),
                             for (final r in comp.rounds)
-                              _RoundStep(round: r, view: view, language: language, last: r == comp.rounds.last, now: now),
+                              r == pointed
+                                  ? _spot(
+                                      'c-today',
+                                      radius: 12,
+                                      _RoundStep(round: r, view: view, language: language, last: r == comp.rounds.last, now: now),
+                                    )
+                                  : _RoundStep(round: r, view: view, language: language, last: r == comp.rounds.last, now: now),
                           ],
                         ),
-                      ),
+                      )),
                       const SizedBox(height: 18),
                       Text(l.compHowItWorks, style: HazriText.sectionTitle.copyWith(color: c.ink)),
                       const SizedBox(height: 8),
                       _HowTiles(
+                        spot: _spot,
                         tiles: [
-                          (Icons.calendar_today, l.compHowRoundTitle, l.compHowRoundSub),
-                          (Icons.help_outline, l.compHowQTitle(comp.questions), l.compHowQSub),
-                          (Icons.timer_outlined, l.compHowSecTitle(comp.seconds), l.compHowSecSub),
-                          (Icons.looks_one_outlined, l.compHowTryTitle, l.compHowTrySub(dates.dayMonth(dateOfDay(comp.answersDay)))),
-                          (Icons.bolt, l.compHowTieTitle, l.compHowTieSub),
-                          (Icons.badge_outlined, l.compHowCardTitle, l.compHowCardSub),
+                          (Icons.calendar_today, l.compHowRoundTitle, l.compHowRoundSub, null),
+                          (Icons.help_outline, l.compHowQTitle(comp.questions), l.compHowQSub, 'c-five'),
+                          (Icons.timer_outlined, l.compHowSecTitle(comp.seconds), l.compHowSecSub, 'c-seconds'),
+                          (Icons.looks_one_outlined, l.compHowTryTitle, l.compHowTrySub(dates.dayMonth(dateOfDay(comp.answersDay))), 'c-once'),
+                          (Icons.bolt, l.compHowTieTitle, l.compHowTieSub, 'c-ties'),
+                          (Icons.badge_outlined, l.compHowCardTitle, l.compHowCardSub, 'c-card'),
                         ],
                       ),
                       const SizedBox(height: 16),
-                      CompGoldButton(label: l.compInviteToPlay, onPressed: () => shareCompInvite(context, ref, comp)),
+                      _spot(
+                        'c-invite',
+                        radius: 14,
+                        CompGoldButton(label: l.compInviteToPlay, onPressed: () => shareCompInvite(context, ref, comp)),
+                      ),
                       const SizedBox(height: 6),
                       Text(
                         l.compInviteToPlaySub,
@@ -357,6 +493,15 @@ class _CompetitionScreenState extends ConsumerState<CompetitionScreen> {
           ),
         ),
       ),
+    );
+    if (!noor.running) return screen;
+    // NR7: look only. The page ignores taps; Noor's own controls answer.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        IgnorePointer(child: screen),
+        const NoorOverlay(tour: NoorTour.competition),
+      ],
     );
   }
 }
@@ -445,15 +590,19 @@ class _PrizesCard extends StatelessWidget {
 }
 
 class _HowTiles extends StatelessWidget {
-  const _HowTiles({required this.tiles});
+  const _HowTiles({required this.tiles, required this.spot});
 
-  final List<(IconData, String, String)> tiles;
+  /// Icon, title, line, and the id Noor lights it by (22-noor §7).
+  final List<(IconData, String, String, String?)> tiles;
+  final Widget Function(String id, Widget child, {double radius}) spot;
+
+  Widget _lit(String? id, Widget child) => id == null ? child : spot(id, child);
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    Widget tile((IconData, String, String) t) => Expanded(
-      child: HazriCard(
+    Widget tile((IconData, String, String, String?) t) => Expanded(
+      child: _lit(t.$4, HazriCard(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -465,7 +614,7 @@ class _HowTiles extends StatelessWidget {
             Text(t.$3, style: HazriText.caption.copyWith(color: c.ink2, fontSize: 12, height: 1.3)),
           ],
         ),
-      ),
+      )),
     );
     return Column(
       children: [

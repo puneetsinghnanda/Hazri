@@ -4857,6 +4857,27 @@ class LPa extends L {
   String get noorTopic7 => 'ਗਰੁੱਪ ਦਾ ਗਲੋਬ';
 
   @override
+  String get noorCompAsk => 'ਨੂਰ ਤੋਂ ਕੁਇਜ਼ ਬਾਰੇ ਸੁਣੋ';
+
+  @override
+  String get noorCompTopic1 => 'ਸਾਹਿਬਜ਼ਾਦੇ ਸ਼ਹੀਦੀ ਕੁਇਜ਼';
+
+  @override
+  String get noorCompTopic2 => 'ਹਰ ਰੋਜ਼ ਇੱਕ ਰਾਊਂਡ';
+
+  @override
+  String get noorCompTopic3 => 'ਪੰਜ ਸਵਾਲ, ਤੀਹ ਸਕਿੰਟ, ਇੱਕ ਮੌਕਾ';
+
+  @override
+  String get noorCompTopic4 => 'ਬਰਾਬਰ ਨੰਬਰ, ਅਤੇ ਤੁਹਾਡਾ ਹਾਜ਼ਰੀ ਕਾਰਡ';
+
+  @override
+  String get noorCompTopic5 => 'ਇਨਾਮ ਅਤੇ ਸਰਟੀਫਿਕੇਟ';
+
+  @override
+  String get noorCompTopic6 => 'ਸਾਰਿਆਂ ਨੂੰ ਨਾਲ ਜੋੜੋ';
+
+  @override
   String get naamCountBar => 'ਵਾਹਿਗੁਰੂ ਗਿਣੋ';
 
   @override

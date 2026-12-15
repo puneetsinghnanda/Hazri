@@ -4875,6 +4875,27 @@ class LEn extends L {
   String get noorTopic7 => 'The group\'s globe';
 
   @override
+  String get noorCompAsk => 'Hear Noor explain the quiz';
+
+  @override
+  String get noorCompTopic1 => 'The Sahibzade Shaheedi Quiz';
+
+  @override
+  String get noorCompTopic2 => 'A round each day';
+
+  @override
+  String get noorCompTopic3 => 'Five questions, 30 seconds, one try';
+
+  @override
+  String get noorCompTopic4 => 'Ties, and your Hazri card';
+
+  @override
+  String get noorCompTopic5 => 'Prizes and the certificate';
+
+  @override
+  String get noorCompTopic6 => 'Bring everyone along';
+
+  @override
   String get naamCountBar => 'Count Waheguru';
 
   @override

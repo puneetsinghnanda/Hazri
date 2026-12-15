@@ -167,6 +167,10 @@ The first one is the **Sahibzade Shaheedi Quiz**, 21 to 28 December 2026
   `promo` (QC17), and the card's contents sit inside it under a thin gold
   rule, so the competition's days are one colour from the first promotion
   day to the end of the results (`quiz-competition/v8/r8-3.png`).
+- **QC14a. Noor on the competition page** (owner, 2026-12-15). Noor's
+  six-clip tour of this page plays once on its first calm open, and again
+  from the gold "?" in the top bar before Invite family; the page scrolls to
+  and lights each part as Noor speaks of it. The rules are `22-noor.md` §7.
 - **QC16. The Gurmat Quiz page.** While `live` and `results`, the
   competition card (maroon and gold, LIVE NOW and Prizes for top 3 chips, a
   footer "Everyone who plays gets a certificate · See ›") is the page's hero,
