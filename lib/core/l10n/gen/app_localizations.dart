@@ -8512,6 +8512,48 @@ abstract class L {
   /// **'The group\'s globe'**
   String get noorTopic7;
 
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear Noor explain the quiz'**
+  String get noorCompAsk;
+
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sahibzade Shaheedi Quiz'**
+  String get noorCompTopic1;
+
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'A round each day'**
+  String get noorCompTopic2;
+
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'Five questions, 30 seconds, one try'**
+  String get noorCompTopic3;
+
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ties, and your Hazri card'**
+  String get noorCompTopic4;
+
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'Prizes and the certificate'**
+  String get noorCompTopic5;
+
+  /// 22-noor §7: Noor's tour of the quiz competition page.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring everyone along'**
+  String get noorCompTopic6;
+
   /// 07-simran NC: the Waheguru counter sheet
   ///
   /// In en, this message translates to:

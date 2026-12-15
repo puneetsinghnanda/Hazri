@@ -13,7 +13,16 @@ const _kesri = Color(0xFFD9730D);
 const _ink = Color(0xFF1B1D3A);
 
 /// The caption beside Noor: the part's topic in the app's language (NR4).
-String noorTopic(L l, int index) => switch (index) {
+String noorTopic(L l, int index, [NoorTour tour = NoorTour.sangat]) => tour == NoorTour.competition
+    ? switch (index) {
+        0 => l.noorCompTopic1,
+        1 => l.noorCompTopic2,
+        2 => l.noorCompTopic3,
+        3 => l.noorCompTopic4,
+        4 => l.noorCompTopic5,
+        _ => l.noorCompTopic6,
+      }
+    : switch (index) {
   0 => l.noorTopic1,
   1 => l.noorTopic2,
   2 => l.noorTopic3,
@@ -21,21 +30,25 @@ String noorTopic(L l, int index) => switch (index) {
   4 => l.noorTopic5,
   5 => l.noorTopic6,
   _ => l.noorTopic7,
-};
+    };
 
 /// Design 149 (option B6): Noor's face in a circle with the tour's ring, the
 /// name tag, Pause and Skip, × on the ring; the caption to its left. Laid
 /// over the Sangat tab while a tour plays; [lift] raises it over a sheet.
 class NoorOverlay extends ConsumerWidget {
-  const NoorOverlay({super.key, this.lift = 0});
+  const NoorOverlay({super.key, this.lift = 0, this.tour = NoorTour.sangat});
 
   final double lift;
+
+  /// The tour this screen owns; nothing shows while another plays.
+  final NoorTour tour;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = L.of(context);
-    final tour = ref.watch(noorTourProvider);
-    final i = tour.index;
+    final state = ref.watch(noorTourProvider).only(tour);
+    final i = state.index;
+    final steps = tour.steps;
     if (i == null) return const SizedBox.shrink();
     final ctl = ref.read(noorTourProvider.notifier);
     final player = ctl.player;
@@ -61,7 +74,7 @@ class NoorOverlay extends ConsumerWidget {
                 ),
                 boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 20, offset: const Offset(0, 8))],
               ),
-              child: Text(noorTopic(l, i), style: HazriText.bodySmall.copyWith(color: _ink, height: 1.35)),
+              child: Text(noorTopic(l, i, tour), style: HazriText.bodySmall.copyWith(color: _ink, height: 1.35)),
             ),
           ),
         ),
@@ -102,7 +115,7 @@ class NoorOverlay extends ConsumerWidget {
                                   : ValueListenableBuilder<Duration>(
                                       valueListenable: player.position,
                                       builder: (context, position, _) =>
-                                          _Face(step: noorSangatTour[i], seconds: position.inMilliseconds / 1000, view: player.view()),
+                                          _Face(step: steps[i], seconds: position.inMilliseconds / 1000, view: player.view()),
                                     ),
                             ),
                           ),
@@ -130,7 +143,7 @@ class NoorOverlay extends ConsumerWidget {
                   boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8, offset: const Offset(0, 2))],
                 ),
                 child: Text(
-                  l.noorPartOf(i + 1, noorSangatTour.length),
+                  l.noorPartOf(i + 1, steps.length),
                   style: HazriText.captionStrong.copyWith(color: _ink, fontSize: 13),
                 ),
               ),
@@ -139,9 +152,9 @@ class NoorOverlay extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _Pill(
-                    label: tour.paused ? l.noorPlay : l.noorPause,
+                    label: state.paused ? l.noorPlay : l.noorPause,
                     colour: _navy,
-                    onTap: () => tour.paused ? ctl.resume() : ctl.pause(),
+                    onTap: () => state.paused ? ctl.resume() : ctl.pause(),
                   ),
                   const SizedBox(width: 6),
                   _Pill(label: '${l.noorSkip} ›', colour: _kesri, onTap: () => ctl.next()),

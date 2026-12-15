@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hazri/features/noor/data/noor_player.dart';
+import 'features/noor/noor_test.dart' show FakeNoorPlayer;
 import 'package:hazri/core/l10n/gen/app_localizations.dart';
 import 'package:hazri/core/theme/hazri_theme.dart';
 import 'package:hazri/features/competition/data/competition_repository.dart';
@@ -112,15 +114,16 @@ void main() {
     });
   }
 
-  Future<void> screen(WidgetTester tester, String name, String location, String today, DateTime now, {Locale locale = const Locale('en'), double height = 844, Map<String, Object?>? me, bool online = false}) async {
+  Future<void> screen(WidgetTester tester, String name, String location, String today, DateTime now, {Locale locale = const Locale('en'), double height = 844, Map<String, Object?>? me, bool online = false, bool noorSeen = true, NoorPlayer Function()? noor, Future<void> Function(WidgetTester t, ProviderContainer c)? then}) async {
     final app = await TestApp.create(
-      prefs: {'onboarding_done': true},
+      prefs: {'onboarding_done': true, 'noor_comp_seen_v1': noorSeen},
       now: now,
       extra: [
         competitionApiProvider.overrideWithValue(_Api(jsonDecode(jsonEncode(_schedule(today, me: me))) as Map<String, Object?>)),
         quizOnlineProvider.overrideWithValue(online),
         if (online) quizMeProvider.overrideWith(_Me.new),
         profileProvider.overrideWithValue(_profile),
+        if (noor != null) noorPlayerFactoryProvider.overrideWithValue(noor),
         quizBoardProvider.overrideWith((ref, key) async => const QuizBoardView(QuizBoard(played: 412, rows: [
               QuizBoardRow(place: 1, name: 'Puneet S.', cityId: 'delhi', score: 330, you: true),
               QuizBoardRow(place: 2, name: 'Melvinder K.', cityId: 'amritsar', score: 270),
@@ -160,6 +163,7 @@ void main() {
       ),
     ));
     await settle(tester);
+    if (then != null) await then(tester, app.container);
     await shoot(tester, name);
   }
 
@@ -176,6 +180,23 @@ void main() {
   testWidgets('certificate live', (t) => screen(t, 'cert-live', '/competition/certificate', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
   testWidgets('page winners', (t) => screen(t, 'page-winners', '/competition', '2026-12-29', DateTime(2026, 12, 29, 9), height: 1200, me: {..._me, 'place': 2}));
   testWidgets('quiz board', (t) => screen(t, 'quiz-board', '/quiz/board', '2026-12-23', DateTime(2026, 12, 23, 8)));
+  // 22-noor §7: the gold "?" in the top bar, and Noor on part 5.
+  testWidgets('page ask', (t) => screen(t, 'page-ask', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me));
+  testWidgets('page noor', (t) {
+    final player = FakeNoorPlayer();
+    return screen(t, 'page-noor', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), me: _me, noorSeen: false, noor: () => player, then: (t, c) async {
+      await t.pump(const Duration(seconds: 2));
+      for (var i = 0; i < 4; i++) {
+        player.finish();
+        await t.pump();
+        await t.pump();
+      }
+      player.at = const Duration(seconds: 2);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 800));
+      await t.pump(const Duration(milliseconds: 300));
+    });
+  });
   testWidgets('page live', (t) => screen(t, 'page-live', '/competition', '2026-12-23', DateTime(2026, 12, 23, 8), height: 1900, me: _me));
   testWidgets('certificate merit', (t) => screen(t, 'cert-merit', '/competition/certificate', '2026-12-29', DateTime(2026, 12, 29, 9), me: {..._me, 'place': 1}));
 

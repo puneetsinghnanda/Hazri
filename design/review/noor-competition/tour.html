@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor on the competition page</title>
+<meta name="claude:search" content="An interactive preview of a video guide named Noor touring a quiz competition page in a phone app. Six short clips play in a round bubble at the foot of the phone while the page scrolls and lights up the part being explained, with pause, skip and close controls. A walkthrough or onboarding tour mock-up.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@500;600;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F1E8,#1A0609);--ink:light-dark(#2A0A10,#F6E9DA);--mut:light-dark(#6B4A4F,#C9AFA9);--card:light-dark(#fff,#2A0E13);--line:light-dark(#E8D9C8,#4A2128);--gold:#F4C26B;--mar:#7A1A24;--org:#E07A1F;--navy:#1F2A5C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(135deg,#3A0A12,#7A1A24 60%,#8E3A12);color:#fff;padding:28px 20px 30px}
+header div{max-width:1180px;margin:0 auto}
+h1{font:700 40px/1.05 'Baloo Paaji 2',sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:62ch;color:#FBE6C8}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:16px;display:flex;justify-content:center}
+@media(max-width:900px){.stage{position:static}}
+.phone{width:390px;height:844px;border-radius:52px;background:#0B0C14;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform-origin:top center}
+.screen{position:relative;width:366px;height:820px;border-radius:42px;overflow:hidden;background:#F1EFF5}
+.page{position:absolute;left:0;top:0;width:366px;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.page img{width:366px;display:block}
+.hl{position:absolute;border-radius:16px;box-shadow:0 0 0 3px var(--gold),0 0 22px 6px rgba(244,194,107,.7);opacity:0;transition:all .5s ease;pointer-events:none}
+.dim{position:absolute;inset:0;background:rgba(20,6,10,.0);transition:background .4s;pointer-events:none}
+.on .dim{background:rgba(20,6,10,.18)}
+.q{position:absolute;width:42px;height:42px;border-radius:50%;color:#5a0f18;font:800 22px/42px 'Baloo Paaji 2';text-align:center;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffe7a8,#F4C26B 55%,#d99a2b);box-shadow:0 4px 12px rgba(0,0,0,.35);animation:qbob 9s ease-in-out infinite}
+.q::before,.q::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #F4C26B;animation:qring 4.5s ease-out infinite;pointer-events:none}
+.q::after{display:none}
+.q.seen{animation:none}.q.seen::before{animation-duration:8s}
+@keyframes qring{0%{transform:scale(1);opacity:.6}60%,100%{transform:scale(1.55);opacity:0}}
+@keyframes qbob{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-7deg)}94%{transform:rotate(5deg)}97%{transform:rotate(-2deg)}}
+.on .q{display:none}
+.bub{position:absolute;right:10px;bottom:74px;width:150px;display:none}
+.on .bub{display:block}
+.face{position:relative;width:140px;height:140px;margin-left:5px}
+.face .c{position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#1b2340;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.face video{position:absolute;width:229px;left:-50px;top:-41px;opacity:0}.face video.on{opacity:1}
+.face svg{position:absolute;inset:0}
+.x{position:absolute;right:-6px;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;border:0;font:700 15px/28px sans-serif;cursor:pointer}
+.tag{display:block;margin:-10px auto 0;position:relative;width:max-content;background:#fff;color:#1d1d2b;border-radius:999px;padding:3px 12px;font:600 13px 'Baloo Paaji 2';box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.btns{display:flex;gap:6px;margin-top:8px;justify-content:center}
+.btns button{border:0;border-radius:999px;padding:6px 12px;font:700 13px 'Baloo Paaji 2';cursor:pointer;color:#fff}
+.btns .p{background:var(--navy)}.btns .s{background:var(--org)}
+.cap{position:absolute;left:10px;bottom:120px;max-width:180px;background:#fff;color:#1d1d2b;border-radius:12px;padding:8px 12px;font:500 13px/1.3 Mukta;box-shadow:0 6px 18px rgba(0,0,0,.2);display:none}
+.on .cap{display:block}
+.start{position:absolute;inset:auto 0 110px 0;display:flex;justify-content:center}
+.on .start{display:none}
+.start button{border:0;border-radius:999px;background:var(--gold);color:#3A0A12;font:700 17px 'Baloo Paaji 2';padding:12px 22px;box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer;min-height:44px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1px solid #e6e3ec;display:flex;justify-content:space-around;align-items:center;font:500 11px Mukta;color:#6b6b80}
+.nav b{display:block;width:22px;height:22px;margin:0 auto 2px;border-radius:6px;background:#e5e2ee}
+.nav .a{color:#7A1A24}.nav .a b{background:#F7D9B8}
+h2{font:700 26px/1.15 'Baloo Paaji 2',sans-serif;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+li .n{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 15px 'Baloo Paaji 2'}
+li.now{border-color:var(--org);box-shadow:0 0 0 2px var(--org)}
+li.now .n{background:var(--org);color:#fff}
+li h3{margin:0;font:700 17px/1.2 'Baloo Paaji 2'}
+li .pa{font:500 16px/1.45 'Baloo Paaji 2';margin:4px 0 2px}
+li .lit{font-size:14px;color:var(--mut)}
+.rules{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.rules h3{margin:0 0 6px;font:700 18px 'Baloo Paaji 2'}
+.rules ul{margin:0;padding-left:18px}
+.rules li{display:list-item;background:none;border:0;padding:2px 0;cursor:auto}
+.small{font-size:13px;color:var(--mut);margin-top:12px}
+@media(prefers-reduced-motion:reduce){.page,.hl{transition:none}}
+</style></head><body>
+<header><div><h1>Noor explains the Sahibzade Shaheedi Quiz</h1>
+<p>A preview of Noor's tour on the competition page, before it's built into the app. Press Play: the six clips play in Noor's bubble, and the page scrolls to and lights up each part as Noor talks about it.</p></div></header>
+<main>
+<div class="stage"><div class="phone" id="ph"><div class="screen" id="sc">
+  <div class="page" id="pg"><img src="page.jpg" alt="The competition page during the quiz"><div class="dim"></div><div class="hl" id="hl"></div>
+    <div class="q" id="q" style="left:170px;top:10px" title="Hear Noor explain the quiz">?</div></div>
+  <div class="start"><button id="go">▶ Play Noor's tour</button></div>
+  <div class="cap" id="cap"></div>
+  <div class="bub"><div class="face"><div class="c"><video id="v1" class="on" src="../../../assets/noor/comp-s01.mp4" playsinline preload="auto" muted></video><video id="v2" src="../../../assets/noor/comp-s02.mp4" playsinline preload="auto" muted></video><video id="v3" src="../../../assets/noor/comp-s03.mp4" playsinline preload="auto" muted></video><video id="v4" src="../../../assets/noor/comp-s04.mp4" playsinline preload="auto" muted></video><video id="v5" src="../../../assets/noor/comp-s05.mp4" playsinline preload="auto" muted></video><video id="v6" src="../../../assets/noor/comp-s06.mp4" playsinline preload="auto" muted></video></div>
+    <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke="rgba(224,122,31,.25)" stroke-width="5"/><circle id="ring" cx="70" cy="70" r="66" fill="none" stroke="#E07A1F" stroke-width="5" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="414.7" stroke-dashoffset="414.7"/></svg>
+    <button class="x" id="x" aria-label="End the tour">×</button></div>
+    <span class="tag" id="tag">Noor · 1 of 6</span>
+    <div class="btns"><button class="p" id="pause">Pause</button><button class="s" id="skip">Skip ›</button></div></div>
+  <div class="nav"><span><b></b>Today</span><span><b></b>Nitnem</span><span><b></b>Simran</span><span><b></b>Sangat</span><span class="a"><b></b>Quiz</span></div>
+</div></div></div>
+<section>
+<h2>The six parts</h2>
+<p class="lead">Each clip is 8 seconds. Tap a part to play from there. The highlight times are my estimates, because I can't hear the clips, so tell me if one lights up too early or too late.</p>
+<ol id="list"></ol>
+<div class="rules"><h3>How it behaves (same as the Sangat tour)</h3><ul>
+<li>Plays once by itself the first time the competition page opens at a calm moment (nothing playing, no sheet open).</li>
+<li>The <b>?</b> beside the quiz name plays it again at any time.</li>
+<li>Look only: while Noor plays, Play now, Invite family and the rest don't respond to taps; only Pause, Skip and × do.</li>
+<li>Pause, Skip and ×, with the orange ring filling over the whole tour. When it ends, the page goes back to the top.</li>
+<li>Noor speaks Punjabi in every app language, with the part's name as a caption in the app's language.</li>
+<li>The clips are bundled in the app (about 21 MB as sent, which comes down to about 5 MB at the Sangat clips' 540 x 960), so the tour works offline.</li>
+</ul><p class="small">The page is a screenshot of the competition page on 23 December with sample points and place.</p></div>
+</section>
+</main>
+<script>
+{
+const P=[
+ {t:'Welcome to the quiz',pa:'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਜੀ! ਮੈਂ ਨੂਰ ਹਾਂ। ਇਹ ਸਾਹਿਬਜ਼ਾਦੇ ਸ਼ਹੀਦੀ ਕੁਇਜ਼ ਹੈ, ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੀ ਯਾਦ ਵਿੱਚ। ਇਹ ਇੱਕੀ ਦਸੰਬਰ ਤੋਂ ਅਠਾਈ ਦਸੰਬਰ ਤੱਕ ਚੱਲੇਗਾ।',lit:'The quiz name and dates in the header',scroll:0,cues:[[0.2,8.1,[18,88,334,96]]]},
+ {t:'A round every day',pa:'ਹਰ ਰੋਜ਼ ਇੱਕ ਨਵਾਂ ਰਾਊਂਡ ਹੋਵੇਗਾ। ਰਾਊਂਡ ਰਾਤ ਬਾਰਾਂ ਵਜੇ ਖੁੱਲ੍ਹਦਾ ਹੈ, ਅਤੇ ਉਸ ਨੂੰ ਉਸੇ ਦਿਨ ਖੇਡਣਾ ਹੈ।',lit:'The eight rounds, then today’s round with Play now',scroll:470,cues:[[0.2,4.1,[20,508,328,566]],[4.1,8.1,[24,708,322,92]]]},
+ {t:'Five questions, 30 seconds',pa:'ਹਰ ਰਾਊਂਡ ਵਿੱਚ ਪੰਜ ਸਵਾਲ ਹਨ। ਹਰ ਸਵਾਲ ਲਈ ਤੀਹ ਸਕਿੰਟ। ਖੇਡਣ ਦਾ ਮੌਕਾ ਬਸ ਇੱਕ ਵਾਰ। ਸਹੀ ਜਵਾਬ ਦੇ ਦਸ ਨੰਬਰ।',lit:'The tiles 5 questions, 30 seconds each, One try',scroll:1030,cues:[[0.2,2.8,[187,1124,162,106]],[2.8,5.4,[18,1236,162,122]],[5.4,8.1,[187,1236,162,122]]]},
+ {t:'Ties and your Hazri card',pa:'ਜੇ ਨੰਬਰ ਬਰਾਬਰ ਹੋਣ, ਤਾਂ ਜਿਸ ਨੇ ਜਲਦੀ ਜਵਾਬ ਦਿੱਤੇ, ਉਹ ਅੱਗੇ। ਲੀਡਰਬੋਰਡ ’ਤੇ ਆਪਣਾ ਨਾਮ ਦੇਖਣ ਲਈ ਆਪਣਾ ਹਾਜ਼ਰੀ ਕਾਰਡ ਬਣਾਓ।',lit:'The tiles Ties: faster wins, then Your Hazri card',scroll:1030,cues:[[0.2,3.9,[18,1364,162,106]],[3.9,8.1,[187,1364,162,106]]]},
+ {t:'Prizes and the certificate',pa:'ਪਹਿਲੇ ਤਿੰਨਾਂ ਨੂੰ ਸਕਾਲਰਲੀ ਬੁੱਕਸ ਕਿੱਟ ਮਿਲੇਗੀ, ਅਤੇ ਪਹਿਲੇ ਨੰਬਰ ਵਾਲੇ ਦੇ ਨਾਮ ’ਤੇ ਲੰਗਰ ਸੇਵਾ ਹੋਵੇਗੀ। ਜੋ ਵੀ ਖੇਡੇਗਾ, ਉਸ ਨੂੰ ਸਰਟੀਫਿਕੇਟ ਮਿਲੇਗਾ।',lit:'The prize podium, then Everyone who plays gets a certificate',scroll:190,cues:[[0.2,5.2,[20,280,328,176]],[5.2,8.1,[20,462,328,36]]]},
+ {t:'Bring everyone along',pa:'ਇਹ ਸਿਰਫ਼ ਕੁਇਜ਼ ਨਹੀਂ, ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਨੂੰ ਯਾਦ ਕਰਨ ਦਾ ਤਰੀਕਾ ਹੈ। ਤੁਸੀਂ ਵੀ ਖੇਡੋ, ਅਤੇ ਆਪਣੇ ਪਰਿਵਾਰ ਤੇ ਦੋਸਤਾਂ ਨੂੰ ਵੀ ਜੋੜੋ। ਜਿੰਨੀ ਵੱਡੀ ਸੰਗਤ, ਓਨੀ ਵੱਡੀ ਯਾਦ। ਚਲੋ, ਸਾਰੇ ਮਿਲ ਕੇ ਹਿੱਸਾ ਲਈਏ!',lit:'Invite family at the top, then Invite family to play',scroll:1056,cues:[[0.2,4,[218,10,130,42]],[4,8.1,[20,1484,328,50]]]},
+];
+const $=id=>document.getElementById(id);
+const sc=$('sc'),pg=$('pg'),hl=$('hl'),VS=[1,2,3,4,5,6].map(i=>$('v'+i)),ring=$('ring');
+const S=366/390, L=414.7, CL=8.04;
+let k=-1,raf=0,v=VS[0];
+$('list').innerHTML=P.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><h3>${p.t}</h3><div class="pa" lang="pa">${p.pa}</div><div class="lit">Lights up: ${p.lit}</div></div></li>`).join('');
+const fit=()=>{const w=Math.min(390,document.querySelector('.stage').clientWidth);$('ph').style.transform=`scale(${w/390})`;$('ph').style.marginBottom=`${(w/390-1)*844}px`};
+new ResizeObserver(fit).observe(document.querySelector('.stage'));
+function box(r){if(!r){hl.style.opacity=0;return}hl.style.opacity=1;hl.style.left=r[0]*S+'px';hl.style.top=r[1]*S+'px';hl.style.width=r[2]*S+'px';hl.style.height=r[3]*S+'px'}
+function part(i){
+  k=i;const p=P[i];sc.classList.add('on');
+  pg.style.transform=`translateY(${-p.scroll*S}px)`;
+  $('tag').textContent=`Noor · ${i+1} of ${P.length}`;$('cap').textContent=p.t;$('pause').textContent='Pause';
+  document.querySelectorAll('#list li').forEach((l,j)=>l.classList.toggle('now',j===i));
+  const old=v;v=VS[i];
+  if(old!==v){old.pause();}
+  v.currentTime=0;v.muted=false;
+  // keep the previous clip's last frame on screen until the new one is really playing, so there is no blank flash
+  const show=()=>{VS.forEach(x=>x.classList.toggle('on',x===v))};
+  if(v.readyState>=2){show()}else{v.addEventListener('playing',show,{once:true})}
+  v.play().catch(()=>{});
+  cancelAnimationFrame(raf);tick();
+}
+function tick(){
+  if(k<0)return;const t=v.currentTime,p=P[k];
+  const c=p.cues.find(c=>t>=c[0]&&t<c[1]);box(c&&c[2]);
+  ring.style.strokeDashoffset=L*(1-(k+Math.min(t/CL,1))/P.length);
+  raf=requestAnimationFrame(tick);
+}
+function end(){k=-1;cancelAnimationFrame(raf);VS.forEach(x=>x.pause());box(null);sc.classList.remove('on');pg.style.transform='translateY(0)';document.querySelectorAll('#list li').forEach(l=>l.classList.remove('now'))}
+VS.forEach(x=>x.addEventListener('ended',()=>{if(x===v)k<P.length-1?part(k+1):end()}));
+$('go').addEventListener('click',()=>part(0));
+$('q').addEventListener('click',()=>{$('q').classList.add('seen');part(0)});
+$('go').addEventListener('click',()=>$('q').classList.add('seen'));
+$('x').addEventListener('click',end);
+$('skip').addEventListener('click',()=>{k<P.length-1?part(k+1):end()});
+$('pause').addEventListener('click',()=>{if(v.paused){v.play();$('pause').textContent='Pause'}else{v.pause();$('pause').textContent='Play'}});
+$('list').addEventListener('click',e=>{const l=e.target.closest('li[data-i]');if(l){part(+l.dataset.i);if(innerWidth<900)scrollTo({top:0,behavior:'smooth'})}});
+}
+</script>
+</body></html>

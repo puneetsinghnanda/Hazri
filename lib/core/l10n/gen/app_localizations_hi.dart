@@ -4851,6 +4851,27 @@ class LHi extends L {
   String get noorTopic7 => 'समूह का ग्लोब';
 
   @override
+  String get noorCompAsk => 'नूर से क्विज़ के बारे में सुनें';
+
+  @override
+  String get noorCompTopic1 => 'साहिबज़ादे शहीदी क्विज़';
+
+  @override
+  String get noorCompTopic2 => 'हर दिन एक राउंड';
+
+  @override
+  String get noorCompTopic3 => 'पाँच सवाल, 30 सेकंड, एक मौका';
+
+  @override
+  String get noorCompTopic4 => 'बराबर अंक, और आपका हाज़री कार्ड';
+
+  @override
+  String get noorCompTopic5 => 'इनाम और सर्टिफ़िकेट';
+
+  @override
+  String get noorCompTopic6 => 'सबको साथ जोड़ें';
+
+  @override
   String get naamCountBar => 'वाहिगुरू गिनें';
 
   @override

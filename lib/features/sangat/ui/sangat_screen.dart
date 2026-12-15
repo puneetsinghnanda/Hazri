@@ -28,6 +28,7 @@ import '../../../core/time/clock.dart';
 import '../../live/ui/live_screen.dart';
 import '../../noor/data/noor_controller.dart';
 import '../../noor/domain/noor_tour.dart';
+import '../../noor/ui/noor_ask.dart';
 import '../../noor/ui/noor_bubble.dart';
 import '../../noor/ui/noor_spot.dart';
 import '../../noor/ui/noor_stages.dart';
@@ -91,7 +92,7 @@ class _SangatScreenState extends ConsumerState<SangatScreen> with WidgetsBinding
     } else {
       _noorWait?.cancel();
       // NR11: another tab ends the tour.
-      if (ref.read(noorTourProvider).running) unawaited(ref.read(noorTourProvider.notifier).close());
+      if (ref.read(noorTourProvider).only(NoorTour.sangat).running) unawaited(ref.read(noorTourProvider.notifier).close());
     }
   }
 
@@ -126,6 +127,8 @@ class _SangatScreenState extends ConsumerState<SangatScreen> with WidgetsBinding
   /// Each part opens at the top of its screen; the built-in groups' part
   /// scrolls to them. When the tour ends, NR8.
   void _onNoor(NoorTourState? was, NoorTourState now) {
+    // Another screen's tour (22-noor §7) is not this tab's.
+    if (now.tour != NoorTour.sangat) return;
     if (was?.index == now.index) return;
     if (!now.running) {
       setState(() {
@@ -204,10 +207,10 @@ class _SangatScreenState extends ConsumerState<SangatScreen> with WidgetsBinding
     if (view != null) _tab ??= count > 0 ? 1 : 0;
     // 22-noor: while Noor plays, the part chooses the tab (§1).
     ref.listen(noorTourProvider, _onNoor);
-    final noor = ref.watch(noorTourProvider);
+    final noor = ref.watch(noorTourProvider).only(NoorTour.sangat);
     final stage = noor.step?.stage;
     final tab = switch (stage) {
-      null => _tab ?? 0,
+      null || NoorStage.page => _tab ?? 0,
       NoorStage.discover || NoorStage.builtIn || NoorStage.live => 0,
       NoorStage.mine || NoorStage.invite || NoorStage.group => 1,
     };
@@ -228,7 +231,13 @@ class _SangatScreenState extends ConsumerState<SangatScreen> with WidgetsBinding
                 TabHeader(
                   title: l.sangatTitle,
                   onMenu: () => showMenuDrawer(context),
-                  titleTrailing: noor.running ? null : _NoorAsk(onTap: _startNoor),
+                  titleTrailing: noor.running
+                      ? null
+                      : NoorAskButton(
+                          label: l.noorAsk,
+                          seen: ref.read(noorTourProvider.notifier).seen,
+                          onTap: _startNoor,
+                        ),
                 ),
                 NoorSpot(
                   ids: const {'tabs'},
@@ -553,42 +562,3 @@ class _Tabs extends StatelessWidget {
   }
 }
 
-/// NR3: the "?" beside the Sangat header, which plays Noor's tour again.
-class _NoorAsk extends StatelessWidget {
-  const _NoorAsk({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    final colour = dark ? c.kesri : c.primary;
-    final label = L.of(context).noorAsk;
-    return Tooltip(
-      message: label,
-      child: Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          // A 26 dp mark in a 40 dp target.
-          child: SizedBox.square(
-            dimension: 40,
-            child: Center(
-              child: Container(
-                width: 26,
-                height: 26,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: colour, width: 2)),
-                child: Text('?', style: HazriText.bodyStrong.copyWith(color: colour, fontSize: 15, height: 1)),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
