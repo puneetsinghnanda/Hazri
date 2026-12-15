@@ -9,13 +9,18 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../core/backend/backend.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/share_targets.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../../../core/widgets/app_mark.dart';
 import '../domain/quiz.dart';
 import 'quiz_widgets.dart';
 
-/// The link a shared quiz carries (QZ24, QZ25): it opens that topic's quiz.
+/// A topic's own link (QZ25): it opens that topic's quiz. A shared score
+/// carries Play's short link instead (QZ24, owner 2026-12-15).
 String quizLink(String topicId) => '$kSiteBase/q/$topicId';
+
+/// The link a shared score carries and its picture prints (QZ24).
+String quizShareLink() => playShareLink('quiz');
 
 /// QZ24: a 1080 x 1920 picture of the score and the challenge, with the
 /// Hazri band and the link, sent through Android's share sheet. The app
@@ -53,7 +58,7 @@ class _ShareSheetState extends State<_ShareSheet> {
   bool _busy = false;
   String _message = '';
 
-  String _text(L l) => l.quizShareMessage(widget.score, widget.topic.name(widget.language), quizLink(widget.topic.id));
+  String _text(L l) => l.quizShareMessage(widget.score, widget.topic.name(widget.language), quizShareLink());
 
   Future<void> _shareImage() async {
     setState(() => _busy = true);
@@ -248,7 +253,7 @@ class QuizShareCard extends StatelessWidget {
                             style: HazriText.bodyStrong.copyWith(color: Colors.white, fontSize: 13),
                           ),
                           Text(
-                            quizLink(topic.id).replaceFirst('https://', ''),
+                            quizShareLink().replaceFirst('https://', ''),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: HazriText.captionStrong.copyWith(color: _gold, fontSize: 11.5),

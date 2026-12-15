@@ -8,15 +8,17 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/platform/share_targets.dart';
 import '../../../core/theme/hazri_text.dart';
 import '../../../core/time/date_format.dart';
 import '../../../core/widgets/app_mark.dart';
 import '../domain/competition.dart';
 import 'comp_style.dart';
 
-/// Where an invite and the certificate point (owner, 2026-12-11: "for now",
-/// until the owner says otherwise). The page is `public/competition/`.
-const kCompetitionLink = 'https://hazri.me/competition';
+/// Where an invite and the certificate point: Play, through the short
+/// hazri.me/c (owner, 2026-12-15, `16-sharing.md` VC15; it was the
+/// website's `public/competition/` page).
+final kCompetitionLink = playShareLink('competition');
 
 /// The site's name as the invite and the certificate print it.
 const kCompetitionSite = 'hazri.me';
