@@ -1,0 +1,311 @@
+{
+  "_note": "One saakhi. Reviewed by the owner, who is the reviewer for every saakhi. Rules: docs/features/13-saakhi.md.",
+  "schema": "saakhi-1.0",
+  "id": "saka-chamkaur",
+  "status": {
+    "en": "final 2026-12-16 (text)",
+    "pa": "final 2026-12-16: text, and the owner's ElevenLabs Jaskirat narration (225.07 s)"
+  },
+  "source": {
+    "kind": "retold",
+    "note": "Retold for children as a bedtime story, checked against the app's own Vichar articles (saka-chamkaur-sahib, sahibzada-baba-ajit-singh-ji, sahibzada-baba-jujhar-singh-ji, parivar-vichhora-sirsa-river). No Gurbani is quoted. Guru Gobind Singh Ji appears in some pictures with only golden light where the face would be (SK2)."
+  },
+  "title": {
+    "en": "The Two Lions of Chamkaur",
+    "pa": "ਚਮਕੌਰ ਦੇ ਦੋ ਸ਼ੇਰ"
+  },
+  "subtitle": {
+    "en": "The Vadde Sahibzade, Baba Ajit Singh Ji and Baba Jujhar Singh Ji",
+    "pa": "ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ, ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਅਤੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ"
+  },
+  "blurb": {
+    "en": "a bedtime saakhi about the courage of the Vadde Sahibzade at Chamkaur, to read and listen to with your children.",
+    "pa": "ਚਮਕੌਰ ਵਿੱਚ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਦੇ ਹੌਸਲੇ ਬਾਰੇ ਇੱਕ ਸਾਖੀ, ਬੱਚਿਆਂ ਨਾਲ ਸੌਣ ਤੋਂ ਪਹਿਲਾਂ ਪੜ੍ਹਨ ਅਤੇ ਸੁਣਨ ਲਈ।"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "p1",
+      "title": {
+        "en": "The road from Anandpur",
+        "pa": "ਅਨੰਦਪੁਰ ਤੋਂ ਵਿਦਾਈ"
+      },
+      "text": {
+        "en": "Long ago, in December 1704, after a long siege, Guru Gobind Singh Ji and the Sikhs left Anandpur Sahib. The Mughal army had sworn they could leave safely, but it broke its promise and attacked.",
+        "pa": "ਬਹੁਤ ਸਮਾਂ ਪਹਿਲਾਂ, ਸੰਨ 1704 ਦੇ ਦਸੰਬਰ ਵਿੱਚ, ਲੰਮੇ ਘੇਰੇ ਤੋਂ ਬਾਅਦ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਅਤੇ ਸਿੱਖਾਂ ਨੇ ਅਨੰਦਪੁਰ ਸਾਹਿਬ ਛੱਡ ਦਿੱਤਾ। ਮੁਗ਼ਲ ਫ਼ੌਜ ਨੇ ਸੁਰੱਖਿਅਤ ਜਾਣ ਦੇਣ ਦੀਆਂ ਕਸਮਾਂ ਖਾਧੀਆਂ ਸਨ, ਪਰ ਕਸਮਾਂ ਤੋੜ ਕੇ ਹਮਲਾ ਕਰ ਦਿੱਤਾ।"
+      }
+    },
+    {
+      "page": 2,
+      "image": "p2",
+      "title": {
+        "en": "The flooded river",
+        "pa": "ਹੜ੍ਹ ਵਾਲੀ ਸਰਸਾ"
+      },
+      "text": {
+        "en": "At the flooded river Sirsa, the Guru's family was separated. Guru Ji's two elder sons stayed by his side: Baba Ajit Singh Ji, about eighteen years old, and Baba Jujhar Singh Ji, about fourteen.",
+        "pa": "ਹੜ੍ਹ ਨਾਲ ਭਰੀ ਸਰਸਾ ਨਦੀ ਉੱਤੇ ਗੁਰੂ ਜੀ ਦਾ ਪਰਿਵਾਰ ਵਿੱਛੜ ਗਿਆ। ਗੁਰੂ ਜੀ ਦੇ ਦੋ ਵੱਡੇ ਸਾਹਿਬਜ਼ਾਦੇ ਉਨ੍ਹਾਂ ਦੇ ਨਾਲ ਰਹੇ: ਲਗਭਗ ਅਠਾਰਾਂ ਸਾਲ ਦੇ ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਅਤੇ ਲਗਭਗ ਚੌਦਾਂ ਸਾਲ ਦੇ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ।"
+      }
+    },
+    {
+      "page": 3,
+      "image": "p3",
+      "title": {
+        "en": "The little mud fort",
+        "pa": "ਕੱਚੀ ਗੜ੍ਹੀ"
+      },
+      "text": {
+        "en": "Tired and cold, Guru Ji, his two sons and about forty Singhs reached the village of Chamkaur. They took shelter in a small mud fort, called a garhi.",
+        "pa": "ਥੱਕੇ ਹੋਏ ਅਤੇ ਠੰਢ ਨਾਲ ਠਰੇ ਹੋਏ ਗੁਰੂ ਜੀ, ਦੋਵੇਂ ਸਾਹਿਬਜ਼ਾਦੇ ਅਤੇ ਲਗਭਗ ਚਾਲੀ ਸਿੰਘ ਚਮਕੌਰ ਪਿੰਡ ਪਹੁੰਚੇ। ਉਨ੍ਹਾਂ ਨੇ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਕੱਚੀ ਗੜ੍ਹੀ ਵਿੱਚ ਡੇਰਾ ਕੀਤਾ।"
+      }
+    },
+    {
+      "page": 4,
+      "image": "p4",
+      "title": {
+        "en": "Surrounded",
+        "pa": "ਚਾਰੇ ਪਾਸੇ ਘੇਰਾ"
+      },
+      "text": {
+        "en": "But when morning came, they looked over the walls and saw a huge army all around them, as far as the eye could see.",
+        "pa": "ਪਰ ਜਦੋਂ ਸਵੇਰ ਹੋਈ, ਤਾਂ ਕੰਧਾਂ ਉੱਤੋਂ ਵੇਖਿਆ ਕਿ ਚਾਰੇ ਪਾਸੇ, ਜਿੱਥੋਂ ਤੱਕ ਨਜ਼ਰ ਜਾਂਦੀ ਸੀ, ਇੱਕ ਬਹੁਤ ਵੱਡੀ ਫ਼ੌਜ ਨੇ ਘੇਰਾ ਪਾਇਆ ਹੋਇਆ ਸੀ।"
+      }
+    },
+    {
+      "page": 5,
+      "image": "p5",
+      "title": {
+        "en": "Five at a time",
+        "pa": "ਪੰਜ-ਪੰਜ ਦੇ ਜਥੇ"
+      },
+      "text": {
+        "en": "Inside the garhi, only a few arrows were left. So the Singhs made a brave plan: they would go out five at a time to face the army. Each group went out with a loud jaikara, \"Bole So Nihal, Sat Sri Akal!\", and fought like lions.",
+        "pa": "ਗੜ੍ਹੀ ਵਿੱਚ ਥੋੜ੍ਹੇ ਜਿਹੇ ਤੀਰ ਹੀ ਬਚੇ ਸਨ। ਤਾਂ ਸਿੰਘਾਂ ਨੇ ਇੱਕ ਬਹਾਦਰੀ ਭਰਿਆ ਫ਼ੈਸਲਾ ਕੀਤਾ: ਉਹ ਪੰਜ-ਪੰਜ ਦੇ ਜਥੇ ਬਣਾ ਕੇ ਬਾਹਰ ਜਾਣਗੇ ਅਤੇ ਫ਼ੌਜ ਦਾ ਸਾਹਮਣਾ ਕਰਨਗੇ। ਹਰ ਜਥਾ \"ਬੋਲੇ ਸੋ ਨਿਹਾਲ, ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!\" ਦਾ ਜੈਕਾਰਾ ਛੱਡ ਕੇ ਬਾਹਰ ਨਿਕਲਦਾ ਅਤੇ ਸ਼ੇਰਾਂ ਵਾਂਗ ਲੜਦਾ।"
+      }
+    },
+    {
+      "page": 6,
+      "image": "p6",
+      "title": {
+        "en": "\"Let me go, Pita Ji\"",
+        "pa": "\"ਪਿਤਾ ਜੀ, ਮੈਨੂੰ ਆਗਿਆ ਦਿਓ\""
+      },
+      "text": {
+        "en": "Baba Ajit Singh Ji watched the Singhs go out, one group after another. He came to his father, folded his hands and said, \"Pita Ji, please let me go too.\"",
+        "pa": "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਸਿੰਘਾਂ ਦੇ ਜਥਿਆਂ ਨੂੰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਜਾਂਦਿਆਂ ਵੇਖ ਰਹੇ ਸਨ। ਉਹ ਆਪਣੇ ਪਿਤਾ ਜੀ ਕੋਲ ਆਏ, ਹੱਥ ਜੋੜੇ ਅਤੇ ਕਿਹਾ, \"ਪਿਤਾ ਜੀ, ਮੈਨੂੰ ਵੀ ਜਾਣ ਦੀ ਆਗਿਆ ਦਿਓ।\""
+      }
+    },
+    {
+      "page": 7,
+      "image": "p7",
+      "title": {
+        "en": "Ready for battle",
+        "pa": "ਸ਼ਸਤਰ ਸਜਾਏ"
+      },
+      "text": {
+        "en": "Guru Ji's heart filled with pride. He hugged his son, and with his own hands he got him ready for battle.",
+        "pa": "ਗੁਰੂ ਜੀ ਦਾ ਦਿਲ ਮਾਣ ਨਾਲ ਭਰ ਗਿਆ। ਉਨ੍ਹਾਂ ਨੇ ਪੁੱਤਰ ਨੂੰ ਗਲ਼ ਨਾਲ ਲਾਇਆ, ਅਤੇ ਆਪਣੇ ਹੱਥੀਂ ਸ਼ਸਤਰ ਸਜਾ ਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਤਿਆਰ ਕੀਤਾ।"
+      }
+    },
+    {
+      "page": 8,
+      "image": "p8",
+      "title": {
+        "en": "Baba Ajit Singh Ji",
+        "pa": "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ"
+      },
+      "text": {
+        "en": "Baba Ajit Singh Ji went out of the garhi with five Singhs. He was so brave and so quick that the soldiers stepped back in surprise.",
+        "pa": "ਬਾਬਾ ਅਜੀਤ ਸਿੰਘ ਜੀ ਪੰਜ ਸਿੰਘਾਂ ਨਾਲ ਗੜ੍ਹੀ ਤੋਂ ਬਾਹਰ ਨਿਕਲੇ। ਉਹ ਇੰਨੀ ਬਹਾਦਰੀ ਅਤੇ ਫੁਰਤੀ ਨਾਲ ਲੜੇ ਕਿ ਸਿਪਾਹੀ ਹੈਰਾਨ ਹੋ ਕੇ ਪਿੱਛੇ ਹਟ ਗਏ।"
+      }
+    },
+    {
+      "page": 9,
+      "image": "p9",
+      "title": {
+        "en": "The one no one could defeat",
+        "pa": "ਜਿਸ ਨੂੰ ਕੋਈ ਜਿੱਤ ਨਾ ਸਕੇ"
+      },
+      "text": {
+        "en": "His name means \"one who cannot be defeated\", and he fought just like that, until at last he fell and became Shaheed.",
+        "pa": "ਉਨ੍ਹਾਂ ਦੇ ਨਾਂ ਦਾ ਅਰਥ ਹੈ \"ਜਿਸ ਨੂੰ ਕੋਈ ਜਿੱਤ ਨਾ ਸਕੇ\", ਅਤੇ ਉਹ ਬਿਲਕੁਲ ਉਸੇ ਤਰ੍ਹਾਂ ਲੜੇ, ਜਦੋਂ ਤੱਕ ਆਖ਼ਰ ਸ਼ਹੀਦ ਨਾ ਹੋ ਗਏ।"
+      }
+    },
+    {
+      "page": 10,
+      "image": "p10",
+      "title": {
+        "en": "The little brother",
+        "pa": "ਛੋਟਾ ਵੀਰ"
+      },
+      "text": {
+        "en": "From the wall of the garhi, Baba Jujhar Singh Ji saw his big brother fall. He was only fourteen, but he did not cry and he did not hide. He went to his father and said, \"Pita Ji, Veer Ji has gone ahead. Please let me go to him.\"",
+        "pa": "ਗੜ੍ਹੀ ਦੀ ਕੰਧ ਤੋਂ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਨੇ ਆਪਣੇ ਵੱਡੇ ਵੀਰ ਨੂੰ ਸ਼ਹੀਦ ਹੁੰਦਿਆਂ ਵੇਖਿਆ। ਉਹ ਸਿਰਫ਼ ਚੌਦਾਂ ਸਾਲ ਦੇ ਸਨ, ਪਰ ਨਾ ਰੋਏ, ਨਾ ਲੁਕੇ। ਉਹ ਪਿਤਾ ਜੀ ਕੋਲ ਗਏ ਅਤੇ ਕਿਹਾ, \"ਪਿਤਾ ਜੀ, ਵੀਰ ਜੀ ਅੱਗੇ ਚਲੇ ਗਏ ਹਨ। ਮੈਨੂੰ ਵੀ ਉਨ੍ਹਾਂ ਕੋਲ ਜਾਣ ਦੀ ਆਗਿਆ ਦਿਓ।\""
+      }
+    },
+    {
+      "page": 11,
+      "image": "p11",
+      "title": {
+        "en": "Guru Ji's blessing",
+        "pa": "ਗੁਰੂ ਜੀ ਦਾ ਅਸ਼ੀਰਵਾਦ"
+      },
+      "text": {
+        "en": "Guru Ji held his young son close. Then he got him ready with his own hands and gave him his blessing. Baba Jujhar Singh Ji bowed to his father, and went out of the garhi with a few Singhs, calling out, \"Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!\"",
+        "pa": "ਗੁਰੂ ਜੀ ਨੇ ਆਪਣੇ ਛੋਟੇ ਪੁੱਤਰ ਨੂੰ ਘੁੱਟ ਕੇ ਗਲ਼ ਨਾਲ ਲਾਇਆ। ਫਿਰ ਆਪਣੇ ਹੱਥੀਂ ਸ਼ਸਤਰ ਸਜਾਏ ਅਤੇ ਅਸ਼ੀਰਵਾਦ ਦਿੱਤਾ। ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਨੇ ਪਿਤਾ ਜੀ ਅੱਗੇ ਸੀਸ ਨਿਵਾਇਆ, ਅਤੇ \"ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ!\" ਗਜਾਉਂਦੇ ਹੋਏ ਕੁਝ ਸਿੰਘਾਂ ਨਾਲ ਗੜ੍ਹੀ ਤੋਂ ਬਾਹਰ ਨਿਕਲ ਪਏ।"
+      }
+    },
+    {
+      "page": 12,
+      "image": "p12",
+      "title": {
+        "en": "Baba Jujhar Singh Ji",
+        "pa": "ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ"
+      },
+      "text": {
+        "en": "His name means \"one who fights to the very end\", and that is just what he did. Fearless as a lion cub, the young Sahibzada went deep into the huge army, until, just like his big brother, he too fell and became Shaheed.",
+        "pa": "ਉਨ੍ਹਾਂ ਦੇ ਨਾਂ ਦਾ ਅਰਥ ਹੈ \"ਜੋ ਆਖ਼ਰੀ ਸਾਹ ਤੱਕ ਜੂਝੇ\", ਅਤੇ ਉਨ੍ਹਾਂ ਨੇ ਬਿਲਕੁਲ ਇਹੀ ਕੀਤਾ। ਸ਼ੇਰ ਦੇ ਬੱਚੇ ਵਾਂਗ ਨਿਡਰ ਹੋ ਕੇ, ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਵੱਡੀ ਫ਼ੌਜ ਦੇ ਐਨ ਵਿਚਕਾਰ ਤੱਕ ਜਾ ਪਹੁੰਚੇ, ਅਤੇ ਆਪਣੇ ਵੱਡੇ ਵੀਰ ਵਾਂਗ ਉਹ ਵੀ ਸ਼ਹੀਦ ਹੋ ਗਏ।"
+      }
+    },
+    {
+      "page": 13,
+      "image": "p13",
+      "title": {
+        "en": "Thanks, not tears",
+        "pa": "ਸ਼ੁਕਰਾਨਾ"
+      },
+      "text": {
+        "en": "Guru Ji watched everything from the garhi. He did not cry out in anger or complain. Instead, he folded his hands and thanked Waheguru, because his sons had given their lives for what is right, and had been welcomed with love in Waheguru's court.",
+        "pa": "ਗੁਰੂ ਜੀ ਗੜ੍ਹੀ ਤੋਂ ਸਭ ਕੁਝ ਵੇਖ ਰਹੇ ਸਨ। ਉਨ੍ਹਾਂ ਨੇ ਗੁੱਸਾ ਨਾ ਕੀਤਾ, ਕੋਈ ਸ਼ਿਕਵਾ ਨਾ ਕੀਤਾ। ਸਗੋਂ ਹੱਥ ਜੋੜ ਕੇ ਵਾਹਿਗੁਰੂ ਦਾ ਸ਼ੁਕਰਾਨਾ ਕੀਤਾ, ਕਿਉਂਕਿ ਉਨ੍ਹਾਂ ਦੇ ਪੁੱਤਰਾਂ ਨੇ ਸੱਚ ਲਈ ਜਾਨਾਂ ਵਾਰੀਆਂ ਸਨ, ਅਤੇ ਵਾਹਿਗੁਰੂ ਦੀ ਦਰਗਾਹ ਵਿੱਚ ਪਰਵਾਨ ਹੋ ਗਏ ਸਨ।"
+      }
+    },
+    {
+      "page": 14,
+      "image": "p14",
+      "title": {
+        "en": "Chamkaur Sahib today",
+        "pa": "ਚਮਕੌਰ ਸਾਹਿਬ ਅੱਜ"
+      },
+      "text": {
+        "en": "Today, Gurdwara Qatalgarh Sahib stands where the Sahibzade fell, and Gurdwara Garhi Sahib where the little mud fort once stood. Every December, the sangat comes to Chamkaur Sahib to remember them. In just a few days, Guru Ji gave all four of his sons, and in every Ardaas we remember the Chaar Sahibzade still.",
+        "pa": "ਅੱਜ ਜਿੱਥੇ ਸਾਹਿਬਜ਼ਾਦੇ ਸ਼ਹੀਦ ਹੋਏ, ਉੱਥੇ ਗੁਰਦੁਆਰਾ ਕਤਲਗੜ੍ਹ ਸਾਹਿਬ ਸੁਸ਼ੋਭਿਤ ਹੈ, ਅਤੇ ਜਿੱਥੇ ਕੱਚੀ ਗੜ੍ਹੀ ਸੀ, ਉੱਥੇ ਗੁਰਦੁਆਰਾ ਗੜ੍ਹੀ ਸਾਹਿਬ। ਹਰ ਦਸੰਬਰ ਸੰਗਤ ਚਮਕੌਰ ਸਾਹਿਬ ਆ ਕੇ ਉਨ੍ਹਾਂ ਨੂੰ ਯਾਦ ਕਰਦੀ ਹੈ। ਕੁਝ ਹੀ ਦਿਨਾਂ ਵਿੱਚ ਗੁਰੂ ਜੀ ਨੇ ਆਪਣੇ ਚਾਰੇ ਪੁੱਤਰ ਵਾਰ ਦਿੱਤੇ, ਅਤੇ ਹਰ ਅਰਦਾਸ ਵਿੱਚ ਅਸੀਂ ਅੱਜ ਵੀ ਚਾਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਨੂੰ ਯਾਦ ਕਰਦੇ ਹਾਂ।"
+      }
+    }
+  ],
+  "lesson": {
+    "image": "p15",
+    "title": {
+      "en": "The lesson",
+      "pa": "ਸਿੱਖਿਆ"
+    },
+    "line": {
+      "en": "Real courage is giving your best for what is right, and thanking Waheguru, whatever happens.",
+      "pa": "ਅਸਲ ਬਹਾਦਰੀ ਹੈ ਸੱਚ ਲਈ ਆਪਣਾ ਸਭ ਕੁਝ ਦੇਣਾ, ਅਤੇ ਹਰ ਹਾਲ ਵਿੱਚ ਵਾਹਿਗੁਰੂ ਦਾ ਸ਼ੁਕਰ ਕਰਨਾ।"
+    },
+    "ask": {
+      "en": "Why do you think Baba Jujhar Singh Ji wanted to follow his big brother?",
+      "pa": "ਤੁਹਾਡੇ ਖ਼ਿਆਲ ਵਿੱਚ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਆਪਣੇ ਵੱਡੇ ਵੀਰ ਦੇ ਪਿੱਛੇ ਕਿਉਂ ਜਾਣਾ ਚਾਹੁੰਦੇ ਸਨ?"
+    },
+    "narration": {
+      "en": "Real courage is giving your best for what is right, and thanking Waheguru, whatever happens. Why do you think Baba Jujhar Singh Ji wanted to follow his big brother? Now close your eyes, and remember the two brave lions of Chamkaur.",
+      "pa": "ਅਸਲ ਬਹਾਦਰੀ ਹੈ ਸੱਚ ਲਈ ਆਪਣਾ ਸਭ ਕੁਝ ਦੇਣਾ, ਅਤੇ ਹਰ ਹਾਲ ਵਿੱਚ ਵਾਹਿਗੁਰੂ ਦਾ ਸ਼ੁਕਰ ਕਰਨਾ। ਸੋਚ ਕੇ ਵੇਖੋ, ਤੁਹਾਡੇ ਖ਼ਿਆਲ ਵਿੱਚ ਬਾਬਾ ਜੁਝਾਰ ਸਿੰਘ ਜੀ ਆਪਣੇ ਵੱਡੇ ਵੀਰ ਦੇ ਪਿੱਛੇ ਕਿਉਂ ਜਾਣਾ ਚਾਹੁੰਦੇ ਸਨ? ਹੁਣ ਅੱਖਾਂ ਬੰਦ ਕਰੋ, ਅਤੇ ਚਮਕੌਰ ਦੇ ਦੋ ਬਹਾਦਰ ਸ਼ੇਰਾਂ ਨੂੰ ਯਾਦ ਕਰੋ।"
+    }
+  },
+  "shabad": null,
+  "narration": {
+    "en": null,
+    "pa": {
+      "file": "saka-chamkaur.pa.mp3",
+      "master": "not in git (SK13)",
+      "duration": 225.07,
+      "page_starts": [
+        0.0,
+        17.41,
+        32.12,
+        43.76,
+        53.44,
+        73.42,
+        85.38,
+        94.25,
+        103.65,
+        112.48,
+        130.87,
+        150.31,
+        167.28,
+        184.2,
+        206.6
+      ],
+      "meaning_at": null,
+      "timing_note": "Owner's recording of 2026-12-16 (Jaskirat); starts read from its longest pauses by Claude, not heard.",
+      "voice": "ElevenLabs, Jaskirat - Expressive Punjabi Storyteller (fBXc7vfuym7wUXyB57Eo), made by the owner"
+    }
+  },
+  "images": {
+    "cover": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16",
+      "title_in_image": true,
+      "note": "Made by the owner and approved, 2026-12-16; Guru Ji is shown with light where the face would be (SK2)."
+    },
+    "p1": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p2": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p3": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p4": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p5": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p6": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p7": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p8": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p9": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p10": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p11": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p12": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p13": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p14": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    },
+    "p15": {
+      "status": "ok",
+      "source": "owner's images, 2026-12-16"
+    }
+  }
+}

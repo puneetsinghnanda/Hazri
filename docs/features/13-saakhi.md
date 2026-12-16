@@ -225,6 +225,26 @@ the owner's times; pages 1-12 are Claude's estimates (SK-24).
 | SK-21 | Punjabi text is Claude's draft; Punjabi narration | **Closed**: the owner recorded it, 2026-10-27 (`sone_di_khaan`); timings under SK-23 |
 | SK-22 | No shabad | None unless the owner sends one with its Ang |
 
+*The Two Lions of Chamkaur* (ਚਮਕੌਰ ਦੇ ਦੋ ਸ਼ੇਰ, the Vadde Sahibzade, Baba Ajit
+Singh Ji and Baba Jujhar Singh Ji, `saka-chamkaur`) became final on 2026-12-16
+as a bedtime saakhi: fourteen story scenes and the lesson, retold by Claude and
+checked against the app's own Vichar articles (Saka Chamkaur Sahib and the two
+Sahibzade's birth pages). The owner asked for the same text split into fifteen
+scenes rather than more story. Its sixteen pictures are the owner's own (not
+ElevenLabs), with Guru Gobind Singh Ji shown from behind and light where the
+face would be (SK2), and its Punjabi narration is the owner's ElevenLabs
+recording in the voice Jaskirat. Content version 17. It and Saka Sirhind are
+the two marked New (SK16).
+
+### The Two Lions of Chamkaur
+
+| # | Item | Default |
+|---|---|---|
+| SK-35 | Page starts were read from the recording's pauses by Claude, not heard | The owner corrects any by ear |
+| SK-36 | No English recording | **Open**: an English recording when the owner has one |
+| SK-37 | The cover's painted Punjabi title reads ਦ for ਦੇ; a little of Guru Ji's beard shows beside the light in pictures 11 and 13 | Flagged to the owner 2026-12-16, who locked the saakhi as it is |
+| SK-38 | No shabad | None unless the owner sends one with its Ang |
+
 *The Two Brave Stars of Sirhind* (ਸਰਹਿੰਦ ਦੇ ਦੋ ਬਹਾਦਰ ਤਾਰੇ, the Chhote
 Sahibzade and Mata Gujri Ji, `saka-sirhind`) became final on 2026-12-16 as a
 bedtime saakhi: eleven story pages and the lesson, retold from the owner-approved
