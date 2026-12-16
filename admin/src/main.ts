@@ -1199,6 +1199,7 @@ async function route(): Promise<void> {
     else if (hash.startsWith('#/announcements')) await announcements();
     else if (hash.startsWith('#/feedback')) await feedback();
     else if (hash.startsWith('#/live-audio')) await liveAudio();
+    else if (hash.startsWith('#/stats')) await (await import('./stats')).statsPage(app, hash.split('/')[2] ?? 'people', { esc, fail });
     else await dashboard();
   } catch (e) {
     fail(e);

@@ -623,7 +623,9 @@ is true of the code now, then what is live, then what is still open.
   library directly: the Flutter plugin uses the `kotlinOptions` block Kotlin
   2.4 rejects.
 - **Admin website** (`admin/`, `11-admin.md`): `https://hazri-admin-d4b72.web.app`, and `https://admin.hazri.me` once its domain is connected (`docs/domain-setup.md` §4a; a People page lists everyone registered since 2026-11-19, and adds a person by hand since 2026-12-03, `11-admin.md` 4.4a),
-  Google sign-in for the one admin address only. Editing a built-in group's
+  Google sign-in for the one admin address only. **Statistics** (2026-12-16,
+  `11-admin.md` 4.9): four tabs counted from stored data, never the backups,
+  and the nightly `statsDaily` Function, which gives "opened the app" a history. Editing a built-in group's
   template changes the **running** goal's target and length at once, and
   its bani from the next goal (owner, 2026-10-18).
 - **Simran and the globe** (step 7, `07-simran.md`): one shared snapshot

@@ -9,6 +9,7 @@ import type { Deps } from './deps';
 import { ApiError, Errors } from './errors';
 import { adminRouter } from './routes/admin';
 import { adminCompetitionRouter } from './routes/admin-competition';
+import { adminStatsRouter } from './routes/admin-stats';
 import { announcementsRouter } from './routes/announcements';
 import { backupRouter } from './routes/backup';
 import { competitionRouter } from './routes/competition';
@@ -60,6 +61,7 @@ export function createApp(deps: Deps): express.Express {
   app.use(miscRouter(deps));
   app.use(adminRouter(deps));
   app.use(adminCompetitionRouter(deps));
+  app.use(adminStatsRouter(deps));
   app.use(announcementsRouter(deps));
   app.use(feedbackRouter(deps));
 

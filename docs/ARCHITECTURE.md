@@ -849,6 +849,7 @@ collection: camelCase fields, server timestamps, rules deny all
 | `sangatNotices/{groupId}_{goalId}_{milestone}` | A milestone notice, sent once | §7.2 |
 | `adminAudit/{autoId}` | Every admin change | `11-admin.md` AC5 |
 | `appConfig/counts` | The count base and Simran's live base added to the counts phones are shown | §5.17 |
+| `statsDaily/{day}` | The day's figures for the admin's Statistics page: numbers only | §5.19 |
 | `quizSessions/{sessionId}` | One quiz: its five questions, then its choices and points | §5.13 |
 | `quizPlayers/{memberKey}` | A player's own totals, recent questions and daily count | §5.13 |
 | `quizScores/{boardId}_{memberKey}` | A player's score on one board (a period and a topic, or everyone) | §5.13 |
@@ -1631,6 +1632,17 @@ it. `PUT /admin/count-base` takes `{ base, liveBase? }` and keeps the stored
   points desc, timeMs asc, at asc; indexes in `firestore.indexes.json`.
 - `compBoards/{board}`: the top 20 and `played`, rebuilt at most every 60 s.
 
+### 5.19 The daily figure (`11-admin.md` 4.9 ST5, 2026-12-16)
+
+`statsDaily/{day}` (`day` the IST date), written only by the scheduled
+Function `statsDaily` at 23:55 IST, read only by `GET /admin/stats/people`:
+`{ day, opened, profiles, newProfiles, paath, quizPlays, liveMinutes,
+installs, installsActive, newInstalls, at }`. Counts only, nobody named or
+keyed; a second run on the same day writes the same numbers (FN4). About 35
+reads a night, and Auth's `listUsers`, which bills no reads. `opened` is
+the dashboard's "opened the app today" taken at the day's end, so it is the
+only history that figure has: nothing before the first night was kept.
+
 ## 6. The API
 
 One HTTPS Cloud Function, `api` (Express, `asia-south1`), reached through the
@@ -2040,6 +2052,10 @@ All under `/api/v1/admin`, admin-only (AC3), following `01-accounts.md` §6.0.
 | `GET /banis` | Bani IDs and names for the goal form |
 | `GET /count-base` | `{ base, stored, updatedAt, updatedBy }`, the count base and whether it was ever saved (11-admin 4.1a) |
 | `PUT /count-base` | `{ base }`, 0-100,000: `{ result: "COUNT_BASE_SET", base }`, `400 VALIDATION_ERROR` otherwise |
+| `GET /stats/people` | 11-admin 4.9 ST1: `{ day, installs: { available, total, withProfile, withoutProfile, activeToday, active7, active30, newPerDay } , profiles: { total, seenToday, active7, active30, quiet, neverSeen, email, emailVerified, phone, addedByAdmin, outsideIndia, cohorts, countries, cities }, languages, phones, announcementsOff, timeZones, history }`. Installs come from Firebase Auth's `listUsers` (anonymous users only), injected as `Deps.installs` |
+| `GET /stats/sangat` | ST2: 30 days of `contributions`: `{ from, to, perDay, paath, simranMinutes, senders, banis, sources, hours[24], customGroups: { total, active, createdPerDay, sizes, goals }, groupCities }` |
+| `GET /stats/quiz?competition=` | ST3: 30 days of `quizSessions`, `quizPlayers` totals, and one competition: `{ from, to, perDay, plays, players, topics, questions, returning, allTime, competitions, competition }` |
+| `GET /stats/live` | ST4: per live group `{ id, members, listening24h, perDay, perMonth, cities, joinsPerDay }` from `liveMinutes`, the listens of the last 24 hours and `liveMembers` |
 
 Errors: `403 NOT_ADMIN`, `404 NOT_FOUND`, `400 VALIDATION_ERROR`, `409 CONFIRM_MISMATCH`.
 
@@ -2154,6 +2170,7 @@ on 2026-11-09: `GET /presence/globe` builds the snapshot when it is stale (§5.5
 |---|---|---|---|
 | `sangatTotals` | Every minute | When a shard moved (or on the hour): adds built-in goals' shards into `total`; marks a goal completed at its target | §6.3 (`08-sangat.md` §7.14) |
 | `sangatRollover` | 00:05 IST daily | Expires goals past their end day, makes ended custom groups inactive, starts built-in groups' next goal | §6.3 |
+| `statsDaily` | 23:55 IST daily | Writes the day's figures to `statsDaily/{day}` for the Statistics page | §5.19 (`11-admin.md` 4.9) |
 | `sangatProfileSync` | Profile name change | Updates the member's name on their rows, and the quiz player's name and city on the current boards (§5.13) | §6.3 |
 | `sangatDispatch` | Hourly | The 21:00 digest, the creator's 20:00 new-members message, waiting milestone notices | §7.2 |
 | `sangatMilestone` | Firestore update | Milestone notices at 25/50/75/100 % | §7.2 |
