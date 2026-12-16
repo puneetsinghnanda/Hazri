@@ -23,6 +23,7 @@ the owner.
 | AD6 | The cities people typed by hand, with how many name each (owner, 2026-12-03) | 4.4b |
 | AD7 | Add people to, and remove them from, built-in and custom groups (owner, 2026-12-05) | 4.3a |
 | AD4 | See analytics, such as how many people opened the app today | 4.1 |
+| AD8 | Every statistic the stored data allows beyond the dashboard, without collecting anything new about anybody (owner, 2026-12-16) | 4.9 |
 
 ## 2. Access
 
@@ -140,6 +141,18 @@ Figures are counted with `count()` aggregations when the page opens and when the
 - A list of competitions, and **New** pre-filled with the Sahibzade Shaheedi Quiz (eight rounds, 21-28 Dec, promotion from 15 Dec, results to 31 Dec, reminders 07:00 and 21:00).
 - Tabs: **Details** (names in three languages, prizes, days, round titles and reminder words), **Questions** (five a round; paste rows from a sheet: round, question, A, B, C, D, answer, explanation), **Publish** (Draft, Test with the testers' emails, Published), **Live** (players per round, fast plays flagged) and **Results** (top 20 with email and phone for the prizes; Clear results for a test).
 - A round's questions cannot change once it has opened in a published competition.
+
+### 4.9 Statistics (owner, 2026-12-16)
+
+A **Statistics** page after Dashboard, with four tabs, each counted by the server when the tab opens or Refresh is pressed (`GET /stats/{people|sangat|quiz|live}`), never polled. It reads only what Hazri already holds for the app's own features; **it never reads the weekly backups** (`profiles/*/backupWeeks` and the rest), because the privacy screen says they are kept so a restore can bring the diary back, and nothing else. Live figures are the real counts, without the count base (4.1a).
+
+- **ST1. People.** *Installs*, from Firebase Auth's anonymous sign-ins (one per install that ever reached the server; the admin's Google account left out): total, with a profile (`count()` of `owners`) and without, used today, in 7 and in 30 days (by the sign-in's last refresh, which happens while Hazri is in use), new per day for 30 days. An uninstalled phone stays counted. *Profiles*: total, opened today, active in 7 and 30 days, gone quiet (last seen over 30 days ago), never seen; gave an email, confirmed it, gave a phone, added by hand. *Do people come back?*: for each of the last eight weeks (Monday to Sunday, IST), the profiles made that week and how many were seen in the last 7 days. *Opened the app, day by day* and a table of each day, from `statsDaily` (ST5). *Where people are*: outside India, countries and the top 20 cities by profile city. *Phones*: app language and time zones from `fcmTokens`, and how many switched announcements off.
+- **ST2. Sangat**, the last 30 days of `contributions`, which only group members send: paath and Naam Simran minutes per day, members who sent any, paath by bani, how it was done (read, listened, Diary, timer), and the hour of day on the member's own phone (`fcmTokens.tz`; IST where unknown). Retracted paath is left out. *Custom groups*: made, active, made per day, size of the active ones, and their goals reached, run out of days and running. *Busiest cities in each group*: active members by city for every built-in group and the ten largest active custom groups. Joins by link and by code cannot be told apart: both send the same code.
+- **ST3. Quiz.** The last 30 days of `quizSessions` (all that are kept; played with a profile only): quizzes and players per day, how many days each player played, topics with their average points, the hardest and the easiest questions (of those asked five times or more, with the question's text from `content/source/quiz/`), and all-time players, quizzes and points from `quizPlayers`. *Competition* (the published one running now, else the newest, or one chosen): players with and without a profile, round by round the players, finished plays and how many had played round 1, how many rounds each player played, and each question's share answered right and average time.
+- **ST4. Live**, per live group: listened in the last 24 hours, members, minutes today and this month, minutes per day (30) and per month (6) from `liveMinutes`, the last day's listeners by city, and joins per day.
+- **ST5. The daily figure.** "Opened the app" keeps only each person's last day, so it has no history. The scheduled Function `statsDaily` writes `statsDaily/{day}` at 23:55 IST: opened, profiles, new profiles, installs, installs used that day and new installs, Sangat paath, quizzes started and live minutes. Numbers only, about nobody; the history starts on the first night after the deploy, and days before it cannot be recovered.
+- **ST6. Cost.** A tab reads its rows once: People every profile and phone token, Sangat 30 days of contributions and every active member row, Quiz 30 days of sessions and one competition's plays, Live 36 periods of 10 shards per group. At Hazri's size that is a few thousand reads an open; nothing runs while nobody looks but the one nightly write.
+- `functions/test/unit/stats.test.ts` (the arithmetic), `functions/test/emulator/stats.test.ts` (each tab and the daily figure from real API calls, admin only).
 
 ## 5. API
 

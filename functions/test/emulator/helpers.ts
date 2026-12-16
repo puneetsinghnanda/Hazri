@@ -12,6 +12,7 @@ import { MemoryMailer } from '../../src/email/mailer';
 import { MemoryMessenger } from '../../src/notifications/messenger';
 import { MemoryAudioStore } from '../../src/live/audio';
 import { forgetCountBase } from '../../src/count-base';
+import type { InstallRow } from '../../src/stats/compute';
 
 export const PROJECT_ID = 'demo-hazri';
 export const hasEmulator = !!process.env.FIRESTORE_EMULATOR_HOST;
@@ -69,6 +70,8 @@ export interface Harness {
   messenger: MemoryMessenger;
   clock: TestClock;
   audio: MemoryAudioStore;
+  /** The anonymous sign-ins the Statistics page lists (11-admin 4.9). */
+  installs: InstallRow[];
   as(uid: string): Caller;
   admin(): Caller;
 }
@@ -87,7 +90,8 @@ export function harness(): Harness {
   const messenger = new MemoryMessenger();
   const clock = new TestClock();
   const audio = new MemoryAudioStore();
-  const app = createApp({ db, verifier: { verifyIdToken: async (t) => verify(t) }, mailer, clock, messenger, audio });
+  const installs: InstallRow[] = [];
+  const app = createApp({ db, verifier: { verifyIdToken: async (t) => verify(t) }, mailer, clock, messenger, audio, installs: { list: async () => installs } });
   const callerFor = (token: string): Caller => ({
     get: (p) => request(app).get(p).set('Authorization', `Bearer ${token}`),
     post: (p, b = {}) => request(app).post(p).set('Authorization', `Bearer ${token}`).send(b),
@@ -95,7 +99,7 @@ export function harness(): Harness {
     put: (p, b = {}) => request(app).put(p).set('Authorization', `Bearer ${token}`).send(b),
     del: (p, b = {}) => request(app).delete(p).set('Authorization', `Bearer ${token}`).send(b),
   });
-  return { app, db, mailer, messenger, clock, audio, as: (uid) => callerFor(`anon:${uid}`), admin: () => callerFor('admin') };
+  return { app, db, mailer, messenger, clock, audio, installs, as: (uid) => callerFor(`anon:${uid}`), admin: () => callerFor('admin') };
 }
 
 /** The raw token in the last mail sent. */

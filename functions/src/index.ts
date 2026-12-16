@@ -17,15 +17,36 @@ import { runBadgeGoalReached } from './jobs/badges';
 import { runSangatDispatch, runSangatMilestone } from './jobs/notify';
 import { runQuizProfileSync } from './jobs/quiz';
 import { bucketStore, runLiveAudioConvert } from './live/audio';
+import { runStatsDaily } from './jobs/stats-daily';
 import { runSangatProfileSync, runSangatRollover, runSangatTotals } from './jobs/sangat';
 import { FcmMessenger } from './notifications/messenger';
 import { systemClock } from './time';
+import type { InstallLister } from './deps';
 
 initializeApp();
 const db = getFirestore();
 db.settings({ ignoreUndefinedProperties: true });
 
 const brevoApiKey = defineSecret(BREVO_SECRET_NAME);
+/** Every anonymous sign-in, one per install (11-admin 4.9). Listing users is
+ * the Auth Admin API, not Firestore, so it bills no reads. */
+const installs: InstallLister = {
+  async list() {
+    const out: { createdMs: number; lastActiveMs: number | null }[] = [];
+    let pageToken: string | undefined;
+    do {
+      const page = await getAuth().listUsers(1000, pageToken);
+      for (const u of page.users) {
+        if (u.providerData.length > 0) continue; // the admin's Google account
+        const last = u.metadata.lastRefreshTime ?? u.metadata.lastSignInTime;
+        out.push({ createdMs: Date.parse(u.metadata.creationTime), lastActiveMs: last ? Date.parse(last) : null });
+      }
+      pageToken = page.pageToken;
+    } while (pageToken);
+    return out;
+  },
+};
+
 const messenger = new FcmMessenger(() => getMessaging());
 // The project's default bucket (21-live-audio LA12), opened on first use.
 const audio = bucketStore({
@@ -45,6 +66,7 @@ export const api = onRequest(
     clock: systemClock,
     messenger,
     audio,
+    installs,
   }),
 );
 
@@ -122,3 +144,11 @@ export const badgeGoalReached = onDocumentUpdated(
 
 // buildGlobeSnapshot is gone (2026-11-09): GET /presence/globe builds the
 // snapshot when it is stale, so nothing is counted while nobody is looking.
+
+/** 23:55 IST daily: the day's figures for the Statistics page's history (11-admin 4.9). */
+export const statsDaily = onSchedule(
+  { ...BACKGROUND_DEFAULTS, schedule: '55 23 * * *', timeZone: 'Asia/Kolkata', timeoutSeconds: 120, memory: '512MiB' },
+  async () => {
+    await runStatsDaily(db, installs, new Date());
+  },
+);

@@ -856,6 +856,12 @@ people. *Rules: `11-admin.md`. Data: ARCHITECTURE §6.6, §8.5.*
 - **Dashboard:** opened the app today, total and new profiles, active custom
   groups, built-in groups with their progress, Sangat paath today, open
   reports — counted when the page opens or on Refresh, never polled.
+- **Statistics** (2026-12-16, `11-admin.md` 4.9): installs, activity, people
+  coming back, places, languages, Sangat paath by bani and hour, custom
+  groups, the quiz's hardest questions and the competition round by round,
+  live minutes. Counted from what is already stored, never from the weekly
+  backups; one figure a day (`statsDaily`, numbers only) gives "opened the
+  app" a history.
 - **Built-in groups:** create and edit (names in three languages, the goal
   template), start, history, disable or enable. Editing applies to the running goal
   too: its target and length change at once, its total and bani do not.
