@@ -225,6 +225,24 @@ the owner's times; pages 1-12 are Claude's estimates (SK-24).
 | SK-21 | Punjabi text is Claude's draft; Punjabi narration | **Closed**: the owner recorded it, 2026-10-27 (`sone_di_khaan`); timings under SK-23 |
 | SK-22 | No shabad | None unless the owner sends one with its Ang |
 
+*The Two Brave Stars of Sirhind* (ਸਰਹਿੰਦ ਦੇ ਦੋ ਬਹਾਦਰ ਤਾਰੇ, the Chhote
+Sahibzade and Mata Gujri Ji, `saka-sirhind`) became final on 2026-12-16 as a
+bedtime saakhi: eleven story pages and the lesson, retold from the owner-approved
+telling and checked against the app's own Vichar articles. Its thirteen
+pictures were made with ElevenLabs (gemini-3-pro-image, 9:16, the cover wired
+as the reference for the rest) and its Punjabi narration is ElevenLabs' voice
+Diljit (eleven_v4), both approved by the owner; pages 2-11 at the owner's times.
+Content version 16.
+
+### The Two Brave Stars of Sirhind
+
+| # | Item | Default |
+|---|---|---|
+| SK-31 | The lesson page's start (3:31) is Claude's estimate | The owner corrects it by ear |
+| SK-32 | No English recording | **Open**: an English recording when the owner has one |
+| SK-33 | Page 11's picture is an AI painting of Gurdwara Fatehgarh Sahib, not a photograph | Accepted by the owner, 2026-12-16 |
+| SK-34 | No shabad; no Guru appears in any picture | None unless the owner sends one with its Ang |
+
 *The Two Pots of Sweets* (ਮਿਠਿਆਈ ਦੀਆਂ ਦੋ ਹਾਂਡੀਆਂ, Pir Bhikhan Shah) became
 final on 2026-11-30: fifteen story pages and the lesson, the owner's Punjabi
 narration, pages 4-16 at the owner's times.
