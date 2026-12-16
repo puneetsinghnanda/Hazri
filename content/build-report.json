@@ -325,6 +325,14 @@
       "narration": [
         "pa"
       ]
+    },
+    {
+      "id": "saka-sirhind",
+      "pages": 11,
+      "shabad": false,
+      "narration": [
+        "pa"
+      ]
     }
   ],
   "quiz": {
@@ -332,7 +340,7 @@
     "questions": 340,
     "days": 92
   },
-  "content_version": 15,
-  "source_digest": "4e1e1d6788022261",
-  "bytes": 10141696
+  "content_version": 16,
+  "source_digest": "bceca63d92fb3364",
+  "bytes": 10153984
 }

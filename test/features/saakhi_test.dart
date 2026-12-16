@@ -25,7 +25,7 @@ void main() {
   });
   tearDown(() => user.close());
 
-  test('the six saakhis ship, in the order Today shows them', () async {
+  test('the seven saakhis ship, in the order Today shows them', () async {
     final all = await repo.all();
     expect(all.map((s) => s.id), [
       'bhai-lalo-malik-bhago',
@@ -34,13 +34,15 @@ void main() {
       'the-saint-soldier',
       'the-shield-of-ardaas',
       'the-two-pots-of-sweets',
+      'saka-sirhind',
     ]);
     for (final s in all) {
       // The Shield of Ardaas and The Two Pots of Sweets have fifteen pages
       // and, so far, a Punjabi recording only (owner, 2026-11-30); the first
-      // four have seven and both.
-      final shield = const {'the-shield-of-ardaas', 'the-two-pots-of-sweets'}.contains(s.id);
-      final pages = shield ? 15 : 7;
+      // four have seven and both. Saka Sirhind has eleven and a Punjabi
+      // recording only (owner, 2026-12-16).
+      final shield = const {'the-shield-of-ardaas', 'the-two-pots-of-sweets', 'saka-sirhind'}.contains(s.id);
+      final pages = s.id == 'saka-sirhind' ? 11 : shield ? 15 : 7;
       expect(s.pages, hasLength(pages), reason: s.id);
       expect(s.pageCount, pages + 1, reason: 'the pages and the lesson');
       expect(s.title.has('en') && s.title.has('pa'), isTrue, reason: s.id);

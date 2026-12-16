@@ -1,0 +1,262 @@
+{
+  "_note": "One saakhi. Reviewed by the owner, who is the reviewer for every saakhi. Rules: docs/features/13-saakhi.md.",
+  "schema": "saakhi-1.0",
+  "id": "saka-sirhind",
+  "status": {
+    "en": "final 2026-12-16 (text; no English recording)",
+    "pa": "final 2026-12-16: ElevenLabs narration, voice Diljit, approved by the owner"
+  },
+  "source": {
+    "kind": "retold",
+    "note": "Retold for children as a bedtime story from the owner-approved telling of 2026-12-16, checked against the app's own Vichar articles (saka-sirhind-chhote-sahibzade-mata-gujri-ji, parivar-vichhora-sirsa-river, the Sahibzade's birth pages). No Gurbani is quoted; no Guru appears in any picture."
+  },
+  "title": {
+    "en": "The Two Brave Stars of Sirhind",
+    "pa": "ਸਰਹਿੰਦ ਦੇ ਦੋ ਬਹਾਦਰ ਤਾਰੇ"
+  },
+  "subtitle": {
+    "en": "The Chhote Sahibzade and Mata Gujri Ji",
+    "pa": "ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ"
+  },
+  "blurb": {
+    "en": "a bedtime saakhi about the courage of the Chhote Sahibzade and Mata Gujri Ji, to read and listen to with your children.",
+    "pa": "ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਗੁਜਰੀ ਜੀ ਦੇ ਹੌਸਲੇ ਬਾਰੇ ਇੱਕ ਸਾਖੀ, ਬੱਚਿਆਂ ਨਾਲ ਸੌਣ ਤੋਂ ਪਹਿਲਾਂ ਪੜ੍ਹਨ ਅਤੇ ਸੁਣਨ ਲਈ।"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "image": "p1",
+      "title": {
+        "en": "The flooded river",
+        "pa": "ਹੜ੍ਹ ਵਾਲੀ ਨਦੀ"
+      },
+      "text": {
+        "en": "Long ago, on a freezing December night in 1704, the river Sirsa roared in a flood. In the rush and the darkness, Guru Gobind Singh Ji's family was separated. Mata Gujri Ji, the Guru's mother, held tight to her two youngest grandsons: Baba Zorawar Singh Ji, who was nine, and Baba Fateh Singh Ji, who was just six.",
+        "pa": "ਬਹੁਤ ਸਮਾਂ ਪਹਿਲਾਂ, ਸੰਨ 1704 ਦੀ ਦਸੰਬਰ ਦੀ ਇੱਕ ਕੜਾਕੇ ਦੀ ਠੰਢੀ ਰਾਤ ਨੂੰ, ਸਰਸਾ ਨਦੀ ਹੜ੍ਹ ਨਾਲ ਗਰਜ ਰਹੀ ਸੀ। ਹਫੜਾ-ਦਫੜੀ ਅਤੇ ਹਨੇਰੇ ਵਿੱਚ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪਰਿਵਾਰ ਵਿੱਛੜ ਗਿਆ। ਗੁਰੂ ਜੀ ਦੇ ਮਾਤਾ, ਮਾਤਾ ਗੁਜਰੀ ਜੀ, ਨੇ ਆਪਣੇ ਦੋ ਛੋਟੇ ਪੋਤਿਆਂ ਨੂੰ ਘੁੱਟ ਕੇ ਫੜੀ ਰੱਖਿਆ: ਨੌਂ ਸਾਲ ਦੇ ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ ਅਤੇ ਸਿਰਫ਼ ਛੇ ਸਾਲ ਦੇ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ।"
+      }
+    },
+    {
+      "page": 2,
+      "image": "p2",
+      "title": {
+        "en": "Gangu's offer",
+        "pa": "ਗੰਗੂ ਦੀ ਪੇਸ਼ਕਸ਼"
+      },
+      "text": {
+        "en": "Walking through the cold, they met Gangu, who had once been a cook in the Guru's house. \"Come to my village, Saheri,\" he said. \"You will be safe with me.\" Mata Ji trusted him, and the three of them went with him to his home.",
+        "pa": "ਠੰਢ ਵਿੱਚ ਤੁਰਦਿਆਂ ਉਨ੍ਹਾਂ ਨੂੰ ਗੰਗੂ ਮਿਲਿਆ, ਜੋ ਕਦੇ ਗੁਰੂ ਘਰ ਵਿੱਚ ਰਸੋਈਆ ਸੀ। ਉਸ ਨੇ ਕਿਹਾ, \"ਮੇਰੇ ਪਿੰਡ ਸਹੇੜੀ ਚੱਲੋ, ਮੇਰੇ ਕੋਲ ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਰਹੋਗੇ।\" ਮਾਤਾ ਜੀ ਨੇ ਉਸ ਉੱਤੇ ਭਰੋਸਾ ਕੀਤਾ, ਅਤੇ ਤਿੰਨੇ ਉਸ ਨਾਲ ਉਸ ਦੇ ਘਰ ਚਲੇ ਗਏ।"
+      }
+    },
+    {
+      "page": 3,
+      "image": "p3",
+      "title": {
+        "en": "Greed",
+        "pa": "ਲਾਲਚ"
+      },
+      "text": {
+        "en": "That night, Gangu saw the small bag of gold coins that Mata Ji carried, and greed filled his heart. He took the coins. Then, hoping for a reward, he told the Mughal soldiers where the Guru's mother and sons were staying.",
+        "pa": "ਉਸ ਰਾਤ ਗੰਗੂ ਨੇ ਮਾਤਾ ਜੀ ਕੋਲ ਸੋਨੇ ਦੀਆਂ ਮੋਹਰਾਂ ਵਾਲੀ ਛੋਟੀ ਜਿਹੀ ਥੈਲੀ ਵੇਖੀ, ਅਤੇ ਉਸ ਦੇ ਮਨ ਵਿੱਚ ਲਾਲਚ ਆ ਗਿਆ। ਉਸ ਨੇ ਮੋਹਰਾਂ ਚੁੱਕ ਲਈਆਂ। ਫਿਰ ਇਨਾਮ ਦੇ ਲਾਲਚ ਵਿੱਚ ਉਸ ਨੇ ਮੁਗ਼ਲ ਸਿਪਾਹੀਆਂ ਨੂੰ ਦੱਸ ਦਿੱਤਾ ਕਿ ਗੁਰੂ ਜੀ ਦੇ ਮਾਤਾ ਜੀ ਅਤੇ ਸਾਹਿਬਜ਼ਾਦੇ ਕਿੱਥੇ ਹਨ।"
+      }
+    },
+    {
+      "page": 4,
+      "image": "p4",
+      "title": {
+        "en": "The Thanda Burj",
+        "pa": "ਠੰਢਾ ਬੁਰਜ"
+      },
+      "text": {
+        "en": "The soldiers took Dadi Ji and the two little Sahibzade to Sirhind and locked them in the Thanda Burj, a tall tower open to the icy winter wind. There were no blankets and no warm food, and the night was bitterly cold.",
+        "pa": "ਸਿਪਾਹੀ ਦਾਦੀ ਜੀ ਅਤੇ ਦੋਵਾਂ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਨੂੰ ਸਰਹਿੰਦ ਲੈ ਗਏ ਅਤੇ ਠੰਢੇ ਬੁਰਜ ਵਿੱਚ ਕੈਦ ਕਰ ਦਿੱਤਾ, ਇੱਕ ਉੱਚਾ ਬੁਰਜ ਜਿਸ ਵਿੱਚ ਸਿਆਲ ਦੀ ਬਰਫ਼ੀਲੀ ਹਵਾ ਵਗਦੀ ਸੀ। ਨਾ ਕੋਈ ਕੰਬਲ ਸੀ, ਨਾ ਗਰਮ ਭੋਜਨ, ਅਤੇ ਰਾਤ ਕੜਾਕੇ ਦੀ ਠੰਢੀ ਸੀ।"
+      }
+    },
+    {
+      "page": 5,
+      "image": "p5",
+      "title": {
+        "en": "Dadi Ji's stories",
+        "pa": "ਦਾਦੀ ਜੀ ਦੀਆਂ ਸਾਖੀਆਂ"
+      },
+      "text": {
+        "en": "But Dadi Ji hugged them close under her shawl. She told them about their brave grandfather, Guru Tegh Bahadur Ji, who gave his life so that others could be free, and she reminded them whose grandsons they were. The tower stayed cold, but their hearts stayed warm.",
+        "pa": "ਪਰ ਦਾਦੀ ਜੀ ਨੇ ਉਨ੍ਹਾਂ ਨੂੰ ਆਪਣੀ ਸ਼ਾਲ ਹੇਠ ਘੁੱਟ ਕੇ ਗਲ਼ ਨਾਲ ਲਾ ਲਿਆ। ਉਨ੍ਹਾਂ ਨੇ ਬੱਚਿਆਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਬਹਾਦਰ ਦਾਦਾ ਜੀ, ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ, ਦੀਆਂ ਸਾਖੀਆਂ ਸੁਣਾਈਆਂ, ਜਿਨ੍ਹਾਂ ਨੇ ਦੂਜਿਆਂ ਦੀ ਆਜ਼ਾਦੀ ਲਈ ਆਪਣਾ ਸੀਸ ਦੇ ਦਿੱਤਾ ਸੀ, ਅਤੇ ਯਾਦ ਕਰਾਇਆ ਕਿ ਉਹ ਕਿਸ ਦੇ ਪੋਤੇ ਹਨ। ਬੁਰਜ ਠੰਢਾ ਰਿਹਾ, ਪਰ ਉਨ੍ਹਾਂ ਦੇ ਦਿਲ ਨਿੱਘੇ ਰਹੇ।"
+      }
+    },
+    {
+      "page": 6,
+      "image": "p6",
+      "title": {
+        "en": "Warm milk at night",
+        "pa": "ਰਾਤ ਨੂੰ ਗਰਮ ਦੁੱਧ"
+      },
+      "text": {
+        "en": "In the dark, a kind man named Bhai Moti Ram Mehra crept up the tower with warm milk for them. He worked in the governor's kitchen and knew he could be punished, but he came anyway, because his love was bigger than his fear.",
+        "pa": "ਹਨੇਰੇ ਵਿੱਚ ਭਾਈ ਮੋਤੀ ਰਾਮ ਮਹਿਰਾ ਨਾਂ ਦਾ ਇੱਕ ਦਿਆਲੂ ਬੰਦਾ ਚੋਰੀ-ਚੋਰੀ ਬੁਰਜ ਉੱਤੇ ਉਨ੍ਹਾਂ ਲਈ ਗਰਮ ਦੁੱਧ ਲੈ ਕੇ ਆਇਆ। ਉਹ ਨਵਾਬ ਦੀ ਰਸੋਈ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਸੀ ਅਤੇ ਜਾਣਦਾ ਸੀ ਕਿ ਉਸ ਨੂੰ ਸਜ਼ਾ ਮਿਲ ਸਕਦੀ ਹੈ, ਫਿਰ ਵੀ ਉਹ ਆਇਆ, ਕਿਉਂਕਿ ਉਸ ਦਾ ਪਿਆਰ ਉਸ ਦੇ ਡਰ ਨਾਲੋਂ ਵੱਡਾ ਸੀ।"
+      }
+    },
+    {
+      "page": 7,
+      "image": "p7",
+      "title": {
+        "en": "The small door",
+        "pa": "ਛੋਟੀ ਖਿੜਕੀ"
+      },
+      "text": {
+        "en": "In the morning, the boys were taken to the court of Nawab Wazir Khan. Only a small, low door was left open, so that the children would have to bow their heads to come in. But the Sahibzade stepped through feet first, heads held high, and called out loudly, \"Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh!\"",
+        "pa": "ਸਵੇਰੇ ਬੱਚਿਆਂ ਨੂੰ ਨਵਾਬ ਵਜ਼ੀਰ ਖ਼ਾਨ ਦੀ ਕਚਹਿਰੀ ਵਿੱਚ ਲਿਜਾਇਆ ਗਿਆ। ਸਿਰਫ਼ ਇੱਕ ਛੋਟੀ, ਨੀਵੀਂ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਛੱਡੀ ਗਈ ਸੀ, ਤਾਂ ਜੋ ਬੱਚਿਆਂ ਨੂੰ ਅੰਦਰ ਆਉਣ ਲਈ ਸਿਰ ਝੁਕਾਉਣਾ ਪਵੇ। ਪਰ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਨੇ ਪਹਿਲਾਂ ਪੈਰ ਅੰਦਰ ਰੱਖੇ, ਸਿਰ ਉੱਚਾ ਰੱਖਿਆ, ਅਤੇ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਫ਼ਤਹਿ ਗਜਾਈ, \"ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ!\""
+      }
+    },
+    {
+      "page": 8,
+      "image": "p8",
+      "title": {
+        "en": "Not for sale",
+        "pa": "ਸਿੱਖੀ ਵਿਕਾਊ ਨਹੀਂ"
+      },
+      "text": {
+        "en": "Wazir Khan offered them gold, palaces and toys if they would give up their Sikhi. The boys only smiled: their faith was not for sale. Then he threatened them, but they did not move. Even the Nawab of Malerkotla stood up and said that children must not be punished. But Wazir Khan would not listen.",
+        "pa": "ਵਜ਼ੀਰ ਖ਼ਾਨ ਨੇ ਲਾਲਚ ਦਿੱਤਾ: ਸੋਨਾ, ਮਹਿਲ ਅਤੇ ਖਿਡੌਣੇ, ਜੇ ਉਹ ਸਿੱਖੀ ਛੱਡ ਦੇਣ। ਬੱਚੇ ਬਸ ਮੁਸਕਰਾ ਪਏ: ਉਨ੍ਹਾਂ ਦੀ ਸਿੱਖੀ ਵਿਕਾਊ ਨਹੀਂ ਸੀ। ਫਿਰ ਉਸ ਨੇ ਡਰਾਵੇ ਦਿੱਤੇ, ਪਰ ਉਹ ਟੱਸ ਤੋਂ ਮੱਸ ਨਾ ਹੋਏ। ਮਲੇਰਕੋਟਲੇ ਦੇ ਨਵਾਬ ਨੇ ਵੀ ਖੜ੍ਹੇ ਹੋ ਕੇ ਹਾਅ ਦਾ ਨਾਅਰਾ ਮਾਰਿਆ ਕਿ ਬੱਚਿਆਂ ਨੂੰ ਸਜ਼ਾ ਨਹੀਂ ਦੇਣੀ ਚਾਹੀਦੀ। ਪਰ ਵਜ਼ੀਰ ਖ਼ਾਨ ਨੇ ਇੱਕ ਨਾ ਸੁਣੀ।"
+      }
+    },
+    {
+      "page": 9,
+      "image": "p9",
+      "title": {
+        "en": "The wall",
+        "pa": "ਨੀਂਹਾਂ ਵਿੱਚ"
+      },
+      "text": {
+        "en": "So Wazir Khan ordered that they be bricked into a wall. As the bricks rose higher and higher, the two little Sahibzade stood calm and fearless, reciting Japji Sahib. That day, Baba Zorawar Singh Ji and Baba Fateh Singh Ji became Shaheed. When Dadi Ji heard, she too left this world, in the cold tower.",
+        "pa": "ਤਾਂ ਵਜ਼ੀਰ ਖ਼ਾਨ ਨੇ ਹੁਕਮ ਦਿੱਤਾ ਕਿ ਉਨ੍ਹਾਂ ਨੂੰ ਨੀਂਹਾਂ ਵਿੱਚ ਚਿਣ ਦਿੱਤਾ ਜਾਵੇ। ਜਿਉਂ-ਜਿਉਂ ਇੱਟਾਂ ਉੱਚੀਆਂ ਹੁੰਦੀਆਂ ਗਈਆਂ, ਦੋਵੇਂ ਛੋਟੇ ਸਾਹਿਬਜ਼ਾਦੇ ਅਡੋਲ ਅਤੇ ਨਿਡਰ ਖੜ੍ਹੇ ਜਪੁਜੀ ਸਾਹਿਬ ਦਾ ਪਾਠ ਕਰਦੇ ਰਹੇ। ਉਸ ਦਿਨ ਬਾਬਾ ਜ਼ੋਰਾਵਰ ਸਿੰਘ ਜੀ ਅਤੇ ਬਾਬਾ ਫ਼ਤਹਿ ਸਿੰਘ ਜੀ ਸ਼ਹੀਦ ਹੋ ਗਏ। ਜਦੋਂ ਦਾਦੀ ਜੀ ਨੇ ਇਹ ਸੁਣਿਆ, ਉਨ੍ਹਾਂ ਨੇ ਵੀ ਠੰਢੇ ਬੁਰਜ ਵਿੱਚ ਸਰੀਰ ਤਿਆਗ ਦਿੱਤਾ।"
+      }
+    },
+    {
+      "page": 10,
+      "image": "p10",
+      "title": {
+        "en": "Gold coins on their edge",
+        "pa": "ਖੜ੍ਹੀਆਂ ਮੋਹਰਾਂ"
+      },
+      "text": {
+        "en": "Gold was demanded for the land where they could be cremated. So a good man, Diwan Todar Mal, laid gold coins standing on their edge across the ground, the costliest land in the world, so that the Sahibzade and Mata Ji could be given a loving farewell.",
+        "pa": "ਸਸਕਾਰ ਲਈ ਜ਼ਮੀਨ ਦੀ ਕੀਮਤ ਸੋਨੇ ਵਿੱਚ ਮੰਗੀ ਗਈ। ਤਾਂ ਇੱਕ ਨੇਕ ਇਨਸਾਨ, ਦੀਵਾਨ ਟੋਡਰ ਮੱਲ, ਨੇ ਜ਼ਮੀਨ ਉੱਤੇ ਸੋਨੇ ਦੀਆਂ ਮੋਹਰਾਂ ਖੜ੍ਹੀਆਂ ਕਰਕੇ ਵਿਛਾ ਦਿੱਤੀਆਂ, ਦੁਨੀਆ ਦੀ ਸਭ ਤੋਂ ਮਹਿੰਗੀ ਜ਼ਮੀਨ, ਤਾਂ ਜੋ ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਅਤੇ ਮਾਤਾ ਜੀ ਦਾ ਪੂਰੇ ਸਤਿਕਾਰ ਨਾਲ ਸਸਕਾਰ ਹੋ ਸਕੇ।"
+      }
+    },
+    {
+      "page": 11,
+      "image": "p11",
+      "title": {
+        "en": "Fatehgarh Sahib",
+        "pa": "ਫ਼ਤਹਿਗੜ੍ਹ ਸਾਹਿਬ"
+      },
+      "text": {
+        "en": "Today, Gurdwara Fatehgarh Sahib stands where the wall once stood. Every December, Sikhs everywhere remember the two little boys who were small in age but the biggest in courage, and in every Ardaas we remember them still.",
+        "pa": "ਅੱਜ ਜਿੱਥੇ ਉਹ ਕੰਧ ਸੀ, ਉੱਥੇ ਗੁਰਦੁਆਰਾ ਫ਼ਤਹਿਗੜ੍ਹ ਸਾਹਿਬ ਸੁਸ਼ੋਭਿਤ ਹੈ। ਹਰ ਦਸੰਬਰ, ਦੁਨੀਆ ਭਰ ਦੇ ਸਿੱਖ ਉਨ੍ਹਾਂ ਦੋ ਨਿੱਕੇ ਬੱਚਿਆਂ ਨੂੰ ਯਾਦ ਕਰਦੇ ਹਨ, ਜੋ ਉਮਰ ਵਿੱਚ ਛੋਟੇ ਸਨ ਪਰ ਹੌਸਲੇ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਡੇ, ਅਤੇ ਹਰ ਅਰਦਾਸ ਵਿੱਚ ਅਸੀਂ ਅੱਜ ਵੀ ਉਨ੍ਹਾਂ ਨੂੰ ਯਾਦ ਕਰਦੇ ਹਾਂ।"
+      }
+    }
+  ],
+  "lesson": {
+    "image": "p12",
+    "title": {
+      "en": "The lesson",
+      "pa": "ਸਿੱਖਿਆ"
+    },
+    "line": {
+      "en": "Being brave means standing up for what is right, even when you are small.",
+      "pa": "ਬਹਾਦਰੀ ਦਾ ਮਤਲਬ ਹੈ ਸੱਚ ਦੇ ਨਾਲ ਖੜ੍ਹਨਾ, ਭਾਵੇਂ ਤੁਸੀਂ ਛੋਟੇ ਹੀ ਕਿਉਂ ਨਾ ਹੋਵੋ।"
+    },
+    "ask": {
+      "en": "What gave the Sahibzade the courage to stay so strong?",
+      "pa": "ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਨੂੰ ਇੰਨੇ ਅਡੋਲ ਰਹਿਣ ਦਾ ਹੌਸਲਾ ਕਿੱਥੋਂ ਮਿਲਿਆ?"
+    },
+    "narration": {
+      "en": "Being brave means standing up for what is right, even when you are small. What gave the Sahibzade the courage to stay so strong? Now close your eyes, and remember the two brave stars of Sirhind.",
+      "pa": "ਬਹਾਦਰੀ ਦਾ ਮਤਲਬ ਹੈ ਸੱਚ ਦੇ ਨਾਲ ਖੜ੍ਹਨਾ, ਭਾਵੇਂ ਤੁਸੀਂ ਛੋਟੇ ਹੀ ਕਿਉਂ ਨਾ ਹੋਵੋ। ਸੋਚ ਕੇ ਵੇਖੋ, ਸਾਹਿਬਜ਼ਾਦਿਆਂ ਨੂੰ ਇੰਨੇ ਅਡੋਲ ਰਹਿਣ ਦਾ ਹੌਸਲਾ ਕਿੱਥੋਂ ਮਿਲਿਆ? ਹੁਣ ਅੱਖਾਂ ਬੰਦ ਕਰੋ, ਅਤੇ ਸਰਹਿੰਦ ਦੇ ਦੋ ਬਹਾਦਰ ਤਾਰਿਆਂ ਨੂੰ ਯਾਦ ਕਰੋ।"
+    }
+  },
+  "shabad": null,
+  "narration": {
+    "en": null,
+    "pa": {
+      "file": "saka-sirhind.pa.mp3",
+      "master": "not in git (SK13)",
+      "duration": 227.71,
+      "page_starts": [
+        0.0,
+        27,
+        43,
+        61,
+        79,
+        102,
+        121,
+        138,
+        153,
+        176,
+        194,
+        211.64
+      ],
+      "meaning_at": null,
+      "timing_note": "Pages 2-11 at the owner's times, 2026-12-16; the lesson's start is Claude's estimate.",
+      "voice": "ElevenLabs, Diljit - Warm, Soft & Gentle Narrator (dDXF3rYCcuphWEQ3oGew), eleven_v4"
+    }
+  },
+  "images": {
+    "cover": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16",
+      "title_in_image": true,
+      "note": "Made with ElevenLabs (gemini-3-pro-image) 2026-12-16 and approved by the owner; no Guru appears in any picture."
+    },
+    "p1": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p2": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p3": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p4": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p5": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p6": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p7": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16",
+      "note": "redone 2026-12-16: the low door, feet first"
+    },
+    "p8": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p9": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p10": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    },
+    "p11": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16",
+      "note": "an AI picture of Gurdwara Fatehgarh Sahib, not a photograph"
+    },
+    "p12": {
+      "status": "ok",
+      "source": "ElevenLabs, gemini-3-pro-image (Nano Banana Pro), 2026-12-16"
+    }
+  }
+}
