@@ -46,9 +46,9 @@ ARTICLES_DIR = os.path.join(ROOT, "tools", "site", "articles")
 QUIZ_BANK_OUT = os.path.join(ROOT, "functions", "src", "quiz-bank.json")
 CITIES_OUT = os.path.join(ROOT, "functions", "src", "cities.json")
 # The order Today's row and the library show them in (owner, 2026-10-25).
-SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier", "the-shield-of-ardaas", "the-two-pots-of-sweets", "saka-sirhind"]
+SAAKHI_ORDER = ["bhai-lalo-malik-bhago", "anand-bhaya-meri-maaye", "why-was-the-hut-broken", "the-saint-soldier", "the-shield-of-ardaas", "the-two-pots-of-sweets", "saka-sirhind", "saka-chamkaur"]
 
-CONTENT_VERSION = 16
+CONTENT_VERSION = 17
 
 # Must match ContentDb.schemaVersion in lib/core/db/content_db.dart.
 DRIFT_SCHEMA_VERSION = 1

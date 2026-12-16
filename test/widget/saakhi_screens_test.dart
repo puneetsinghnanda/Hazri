@@ -139,17 +139,19 @@ void main() {
     expect(find.textContaining(l.saakhiPages(12)), findsWidgets);
     double y(String title) => tester.getTopLeft(find.text(title)).dy;
     // SK16: the newest at the top, the next newest under it.
+    expect(y('The Two Lions of Chamkaur'), lessThan(y('The Two Brave Stars of Sirhind')));
     expect(y('The Two Brave Stars of Sirhind'), lessThan(y('The Two Pots of Sweets')));
     Finder labelIn(String title) => find.descendant(
           of: find.ancestor(of: find.text(title), matching: find.byType(SaakhiCard)),
           matching: find.byType(NewLabel),
         );
+    expect(labelIn('The Two Lions of Chamkaur'), findsOneWidget);
     expect(labelIn('The Two Brave Stars of Sirhind'), findsOneWidget);
-    expect(labelIn('The Two Pots of Sweets'), findsOneWidget);
+    expect(labelIn('The Two Pots of Sweets'), findsNothing);
     expect(find.text(l.saakhiNew.toUpperCase()), findsNWidgets(2));
     // G5: the word sits on the ring at the cover's foot, centred.
-    final ring = find.ancestor(of: labelIn('The Two Brave Stars of Sirhind'), matching: find.byType(NewRing));
-    final label = labelIn('The Two Brave Stars of Sirhind');
+    final ring = find.ancestor(of: labelIn('The Two Lions of Chamkaur'), matching: find.byType(NewRing));
+    final label = labelIn('The Two Lions of Chamkaur');
     expect(tester.getCenter(label).dx, moreOrLessEquals(tester.getCenter(ring).dx, epsilon: 0.5));
     expect(tester.getBottomLeft(ring).dy, inExclusiveRange(tester.getTopLeft(label).dy, tester.getBottomLeft(label).dy));
     // The first saakhi is now last, and not New.
@@ -167,17 +169,17 @@ void main() {
     await settle(tester);
     expect(find.text(l.saakhiSeeAll), findsOneWidget);
     expect(find.text(l.saakhiOfTheDay.toUpperCase()), findsOneWidget);
-    // 25 October 2026 is day 20,751 since 1970: 20,751 % 7 = 3, the fourth saakhi.
-    expect(find.descendant(of: card, matching: find.text('ਸੰਤ ਸਿਪਾਹੀ')), findsWidgets);
+    // 25 October 2026 is day 20,751 since 1970: 20,751 % 8 = 7, the eighth saakhi.
+    expect(find.descendant(of: card, matching: find.text('ਚਮਕੌਰ ਦੇ ਦੋ ਸ਼ੇਰ')), findsWidgets);
     expect(find.descendant(of: card, matching: find.text(l.saakhiListen)), findsOneWidget);
     expect(find.descendant(of: card, matching: find.text(l.saakhiReadShort)), findsOneWidget);
     // SK16: the others newest first, the two newest marked New.
     double x(String title) => tester.getTopLeft(find.descendant(of: card, matching: find.text(title))).dx;
-    for (final other in ['The Two Brave Stars of Sirhind', 'The Two Pots of Sweets', 'Why Was the Hut Broken?']) {
+    for (final other in ['The Two Brave Stars of Sirhind', 'The Two Pots of Sweets', 'The Shield of Ardaas']) {
       expect(find.descendant(of: card, matching: find.text(other)), findsOneWidget, reason: other);
     }
     expect(x('The Two Brave Stars of Sirhind'), lessThan(x('The Two Pots of Sweets')));
-    expect(x('The Two Pots of Sweets'), lessThan(x('Why Was the Hut Broken?')));
+    expect(x('The Two Pots of Sweets'), lessThan(x('The Shield of Ardaas')));
     expect(find.descendant(of: card, matching: find.byType(NewLabel)), findsNWidgets(2));
     // The small covers are a sideways list built as it scrolls: the first
     // saakhi, now the last, is past the edge until the row is swiped.
@@ -192,7 +194,7 @@ void main() {
     final l = await pumpAt(tester, '/today');
     await tester.tap(find.byTooltip(l.menuTooltip).first);
     await settle(tester);
-    expect(find.text('7'), findsOneWidget);
+    expect(find.text('8'), findsOneWidget);
     expect(find.text(l.helpSheetTitle), findsOneWidget);
     // It slides in from the left edge.
     expect(tester.getTopLeft(find.text(l.navToday).last).dx, lessThan(100));
