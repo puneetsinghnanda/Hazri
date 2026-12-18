@@ -182,7 +182,13 @@ export function adminStatsRouter(deps: Deps): Router {
       const from = Timestamp.fromDate(new Date(now.getTime() - STATS_DAYS * 86_400_000));
       const [sessions, players, comps] = await Promise.all([
         db.collection('quizSessions').where('createdAt', '>=', from).select('memberKey', 'topicId', 'dayIst', 'questionIds', 'correct', 'points', 'status').get(),
-        db.collection('quizPlayers').aggregate({ n: AggregateField.count(), attempts: AggregateField.sum('attempts'), points: AggregateField.sum('points') }).get(),
+        // One aggregation per query: two sums in one query need a composite
+        // index on (attempts, points), which production does not have.
+        Promise.all([
+          db.collection('quizPlayers').count().get(),
+          db.collection('quizPlayers').aggregate({ s: AggregateField.sum('attempts') }).get(),
+          db.collection('quizPlayers').aggregate({ s: AggregateField.sum('points') }).get(),
+        ]),
         db.collection('competitions').select('title', 'status', 'promoFromDay', 'resultsUntilDay', 'rounds', 'createdAt').get(),
       ]);
       const rows: SessionRow[] = sessions.docs
@@ -229,7 +235,8 @@ export function adminStatsRouter(deps: Deps): Router {
           ),
         };
       }
-      const agg = players.data();
+      const [count, attempts, points] = players;
+      const agg = { n: count.data().count, attempts: attempts.data().s, points: points.data().s };
       res.json({
         from: days[0],
         to: today,

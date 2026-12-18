@@ -3,6 +3,8 @@
 // through the API, then each tab as the admin sees it.
 import { runStatsDaily } from '../../src/jobs/stats-daily';
 import { questionById } from '../../src/quiz/bank';
+import { dayIst } from '../../src/time';
+import { hourIn } from '../../src/stats/compute';
 import { clearFirestore, createProfile, describeEmu, harness, Harness, uuid } from './helpers';
 
 const TOPIC = 'guru-ram-das-ji';
@@ -22,6 +24,9 @@ describeEmu('statistics', () => {
   });
 
   it('People: installs, profiles, places, languages and the daily history', async () => {
+    // Profiles carry the server's own createdAt, so this test runs on the real clock.
+    h.clock.set(new Date().toISOString());
+    const today = dayIst(h.clock.now());
     const now = h.clock.now().getTime();
     h.installs.push(
       { createdMs: now - 3_600_000, lastActiveMs: now },
@@ -34,7 +39,7 @@ describeEmu('statistics', () => {
     await h.as('u1').post('/api/v1/devices/fcm-token', { token: 't1', locale: 'pa', tz: 'Asia/Kolkata', announcements: true });
     await h.as('u2').post('/api/v1/devices/fcm-token', { token: 't2', locale: 'en', tz: 'America/Toronto', announcements: false });
     const row = await runStatsDaily(h.db, { list: async () => h.installs }, h.clock.now());
-    expect(row).toMatchObject({ day: '2026-12-16', opened: 1, profiles: 2, newProfiles: 2, installs: 3, installsActive: 1, newInstalls: 1 });
+    expect(row).toMatchObject({ day: today, opened: 1, profiles: 2, newProfiles: 2, installs: 3, installsActive: 1, newInstalls: 1 });
 
     const res = await h.admin().get('/api/v1/admin/stats/people');
     expect(res.status).toBe(200);
@@ -44,29 +49,37 @@ describeEmu('statistics', () => {
     expect(res.body.profiles.cities).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'Brampton', people: 1 })]));
     expect(res.body.languages).toEqual([{ locale: 'en', phones: 1 }, { locale: 'pa', phones: 1 }]);
     expect(res.body.announcementsOff).toBe(1);
-    expect(res.body.history).toEqual([expect.objectContaining({ day: '2026-12-16', opened: 1 })]);
+    expect(res.body.history).toEqual([expect.objectContaining({ day: today, opened: 1 })]);
   });
 
   it('Sangat: paath by bani, the hour on the phone, and the custom groups', async () => {
+    // A group carries the server's own createdAt, so this test runs on the real clock,
+    // with the paath two hours ago, ten minutes after that, and an hour after that.
+    h.clock.set(new Date().toISOString());
+    const base = h.clock.now().getTime() - 2 * 3_600_000;
+    const at = (min: number) => new Date(base + min * 60_000).toISOString();
+    const hour = (min: number) => hourIn(new Date(base + min * 60_000), 'Asia/Kolkata');
     await createProfile(h, 'u1');
     await h.as('u1').post('/api/v1/devices/fcm-token', { token: 't1', locale: 'pa', tz: 'Asia/Kolkata', announcements: true });
     const g = await h.as('u1').post('/api/v1/sangat/groups', { name: 'Gill Parivar' });
     const gid = g.body.group.groupId as string;
-    await h.as('u1').post(`/api/v1/sangat/groups/${gid}/goal`, { type: 'BANI', baniId: 'JAPJ', target: 10, endDay: '2026-12-31' });
+    await h.as('u1').post(`/api/v1/sangat/groups/${gid}/goal`, { type: 'BANI', baniId: 'JAPJ', target: 10, endDay: '2027-03-31' });
     const items = [
-      { id: uuid(1), kind: 'BANI', baniId: 'JAPJ', source: 'READER', at: '2026-12-16T00:00:00Z', action: 'ADD' }, // 05:30 IST
-      { id: uuid(2), kind: 'BANI', baniId: 'JAAP', source: 'AUDIO', at: '2026-12-16T00:10:00Z', action: 'ADD' },
-      { id: uuid(3), kind: 'SIMRAN', durationS: 1260, source: 'TIMER', at: '2026-12-16T01:00:00Z', action: 'ADD' },
+      { id: uuid(1), kind: 'BANI', baniId: 'JAPJ', source: 'READER', at: at(0), action: 'ADD' },
+      { id: uuid(2), kind: 'BANI', baniId: 'JAAP', source: 'AUDIO', at: at(10), action: 'ADD' },
+      { id: uuid(3), kind: 'SIMRAN', durationS: 1260, source: 'TIMER', at: at(60), action: 'ADD' },
     ];
     expect((await h.as('u1').post('/api/v1/sangat/contributions', { items })).status).toBe(200);
 
     const res = await h.admin().get('/api/v1/admin/stats/sangat');
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ paath: 2, simranMinutes: 21, senders: 1 });
-    expect(res.body.perDay[29]).toEqual({ day: '2026-12-16', paath: 2, simranMinutes: 21 });
+    const sum = (k: 'paath' | 'simranMinutes') => res.body.perDay.reduce((a: number, d: Record<string, number>) => a + d[k], 0);
+    expect([sum('paath'), sum('simranMinutes')]).toEqual([2, 21]);
     expect(res.body.banis.map((b: { baniId: string }) => b.baniId).sort()).toEqual(['JAAP', 'JAPJ']);
-    expect(res.body.hours[5]).toBe(2);
-    expect(res.body.hours[6]).toBe(1);
+    const hours = Array.from({ length: 24 }, () => 0);
+    [0, 10, 60].forEach((m) => hours[hour(m)]++);
+    expect(res.body.hours).toEqual(hours);
     expect(res.body.customGroups).toMatchObject({ total: 1, active: 1, goals: { running: 1 } });
     expect(res.body.customGroups.createdPerDay[29].count).toBe(1);
     expect(res.body.groupCities).toEqual([
